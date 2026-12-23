@@ -1,0 +1,55 @@
+{
+  "id": "model-001",
+  "description": "用户指定的固定写实女性模特六视图测试资产",
+  "source": {
+    "file": "source.png",
+    "width": 2739,
+    "height": 1530,
+    "sha256": "500a988a7ef901f69a290f236265ad3608b67b0a363ab953f18dcb86f9305e07",
+    "note": "原图右下角可见“豆包 AI 生成”；作为 AI 生成外观测试素材，不用于证明真实人物身份相似度。"
+  },
+  "views": [
+    {
+      "file": "views/01-left-side.png",
+      "angle": "left_side",
+      "label": "左侧面",
+      "width": 456,
+      "height": 1530
+    },
+    {
+      "file": "views/02-three-quarter-left.png",
+      "angle": "three_quarter_left",
+      "label": "左前方 45 度",
+      "width": 457,
+      "height": 1530
+    },
+    {
+      "file": "views/03-front.png",
+      "angle": "front",
+      "label": "正面",
+      "width": 457,
+      "height": 1530
+    },
+    {
+      "file": "views/04-back.png",
+      "angle": "back",
+      "label": "背面",
+      "width": 456,
+      "height": 1530
+    },
+    {
+      "file": "views/05-three-quarter-right.png",
+      "angle": "three_quarter_right",
+      "label": "右前方 45 度",
+      "width": 456,
+      "height": 1530
+    },
+    {
+      "file": "views/06-right-side.png",
+      "angle": "right_side",
+      "label": "右侧面",
+      "width": 457,
+      "height": 1530
+    }
+  ]
+}

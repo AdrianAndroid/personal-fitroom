@@ -45,6 +45,7 @@ open FitRoom.xcodeproj
 - [本地 3D MVP 提案](openspec/changes/local-3d-mvp/proposal.md)
 - [本地 3D MVP 任务](openspec/changes/local-3d-mvp/tasks.md)
 - [完整产品提案](openspec/changes/bootstrap-ios-mvp/proposal.md)
+- [真人照片生成 3D 数字形象调研](docs/research/photo-to-3d-avatar-2026-12-23.md)
 - [技术设计](openspec/changes/bootstrap-ios-mvp/design.md)
 - [实施任务](openspec/changes/bootstrap-ios-mvp/tasks.md)
 - [能力规格](openspec/changes/bootstrap-ios-mvp/specs/)
