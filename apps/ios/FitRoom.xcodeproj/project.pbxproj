@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629B2E68B00B29196D3441C1 /* OutfitsView.swift */; };
+		11D715FA3B07742DFD5EE05C /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */; };
+		5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */; };
+		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
+		A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */; };
+		ADCD71D46023D451A4AABF48 /* WardrobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005C624E3DD75A5DF0531A3E /* WardrobeView.swift */; };
+		B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98895B5C358F08821C091217 /* FitRoomApp.swift */; };
+		B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */; };
+		B5949D1448A5FF87AEF17880 /* Garment.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE923E582D091CCEDC862E44 /* Garment.swift */; };
+		BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3021E4830F0288CAC0C0BB /* Outfit.swift */; };
+		BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB05D9053754FF81E9EFEAC4 /* RootView.swift */; };
+		D712C3559BD2E12D81800987 /* FitRoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DC354B27D3439A55960F70 /* FitRoomTests.swift */; };
+		DE5CC99970060F1AD9FF948D /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C980DAA49424B59948F618CA /* StudioView.swift */; };
+		DE8710F9D51BE95C9F4AD952 /* AvatarProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135FEFAF760376FFD161DB1F /* AvatarProfile.swift */; };
+		DE941178E1DDAA484E519CC1 /* StudioSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB066088E973B3B39BCD0565 /* StudioSceneView.swift */; };
+		EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7A9CA472F17C08A5D8C2CFD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C9F47D4983810C629DE6DBFE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD1BCF4D1E5F5596B4A7B45B;
+			remoteInfo = FitRoom;
+		};
+		CC547B41579438E52798C830 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C9F47D4983810C629DE6DBFE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD1BCF4D1E5F5596B4A7B45B;
+			remoteInfo = FitRoom;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		005C624E3DD75A5DF0531A3E /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
+		0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfileEditor.swift; sourceTree = "<group>"; };
+		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
+		44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomUITests.swift; sourceTree = "<group>"; };
+		50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarFactory.swift; sourceTree = "<group>"; };
+		629B2E68B00B29196D3441C1 /* OutfitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitsView.swift; sourceTree = "<group>"; };
+		6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		98895B5C358F08821C091217 /* FitRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomApp.swift; sourceTree = "<group>"; };
+		AB066088E973B3B39BCD0565 /* StudioSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioSceneView.swift; sourceTree = "<group>"; };
+		AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViewModel.swift; sourceTree = "<group>"; };
+		BB3021E4830F0288CAC0C0BB /* Outfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit.swift; sourceTree = "<group>"; };
+		BE923E582D091CCEDC862E44 /* Garment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Garment.swift; sourceTree = "<group>"; };
+		C1DC354B27D3439A55960F70 /* FitRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomTests.swift; sourceTree = "<group>"; };
+		C980DAA49424B59948F618CA /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		DB05D9053754FF81E9EFEAC4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLocalStore.swift; sourceTree = "<group>"; };
+		F992580143BE002EC9C6A904 /* FitRoom.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FitRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1D8571976D4F129937778A58 /* FitRoomUITests */ = {
+			isa = PBXGroup;
+			children = (
+				44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */,
+			);
+			path = FitRoomUITests;
+			sourceTree = "<group>";
+		};
+		2EBBB4C79E78EEDEEC482DF7 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				135FEFAF760376FFD161DB1F /* AvatarProfile.swift */,
+				BE923E582D091CCEDC862E44 /* Garment.swift */,
+				BB3021E4830F0288CAC0C0BB /* Outfit.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		317A605C68B0F4B33854AB7A /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				DB05D9053754FF81E9EFEAC4 /* RootView.swift */,
+				4B79E17B9BC733DAC084E159 /* Outfits */,
+				B0A3E89C970ED5FC729363BB /* Studio */,
+				E9A83F9E0132DD978CE14639 /* Wardrobe */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		3321094E6338624DB234266B = {
+			isa = PBXGroup;
+			children = (
+				C58AFB3B388D8968FAD86503 /* FitRoom */,
+				FF302B84EFABDECFC24C5477 /* FitRoomTests */,
+				1D8571976D4F129937778A58 /* FitRoomUITests */,
+				4712D579C7C2CD3F3A3D2E3A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4712D579C7C2CD3F3A3D2E3A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F992580143BE002EC9C6A904 /* FitRoom.app */,
+				79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */,
+				6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4B79E17B9BC733DAC084E159 /* Outfits */ = {
+			isa = PBXGroup;
+			children = (
+				629B2E68B00B29196D3441C1 /* OutfitsView.swift */,
+			);
+			path = Outfits;
+			sourceTree = "<group>";
+		};
+		598CEABC165D8418A9D8995F /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */,
+				AB066088E973B3B39BCD0565 /* StudioSceneView.swift */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		AD1A4D9FCFE3BE3D347C922E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				98895B5C358F08821C091217 /* FitRoomApp.swift */,
+				E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AF8154838695545E178F8B3B /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		B0A3E89C970ED5FC729363BB /* Studio */ = {
+			isa = PBXGroup;
+			children = (
+				0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */,
+				C980DAA49424B59948F618CA /* StudioView.swift */,
+				AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */,
+			);
+			path = Studio;
+			sourceTree = "<group>";
+		};
+		C58AFB3B388D8968FAD86503 /* FitRoom */ = {
+			isa = PBXGroup;
+			children = (
+				AD1A4D9FCFE3BE3D347C922E /* App */,
+				2EBBB4C79E78EEDEEC482DF7 /* Domain */,
+				317A605C68B0F4B33854AB7A /* Features */,
+				AF8154838695545E178F8B3B /* Persistence */,
+				598CEABC165D8418A9D8995F /* Rendering */,
+			);
+			path = FitRoom;
+			sourceTree = "<group>";
+		};
+		E9A83F9E0132DD978CE14639 /* Wardrobe */ = {
+			isa = PBXGroup;
+			children = (
+				005C624E3DD75A5DF0531A3E /* WardrobeView.swift */,
+			);
+			path = Wardrobe;
+			sourceTree = "<group>";
+		};
+		FF302B84EFABDECFC24C5477 /* FitRoomTests */ = {
+			isa = PBXGroup;
+			children = (
+				C1DC354B27D3439A55960F70 /* FitRoomTests.swift */,
+			);
+			path = FitRoomTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		068ACA0B705D5BFA6D0671F3 /* FitRoomTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 086244883FF8A27BFB5ABDD7 /* Build configuration list for PBXNativeTarget "FitRoomTests" */;
+			buildPhases = (
+				090B2C967E50169D068D9AE8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E85693378152A74A27A68463 /* PBXTargetDependency */,
+			);
+			name = FitRoomTests;
+			packageProductDependencies = (
+			);
+			productName = FitRoomTests;
+			productReference = 79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BDA55334DDF3F2DC99F08C15 /* FitRoomUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F601E6119D904D4F66C1609 /* Build configuration list for PBXNativeTarget "FitRoomUITests" */;
+			buildPhases = (
+				1B3D91FD60511C4A3D6C4356 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DCCCC513554D08AF14431043 /* PBXTargetDependency */,
+			);
+			name = FitRoomUITests;
+			packageProductDependencies = (
+			);
+			productName = FitRoomUITests;
+			productReference = 6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CD1BCF4D1E5F5596B4A7B45B /* FitRoom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F915C627547524EBAF3A49C /* Build configuration list for PBXNativeTarget "FitRoom" */;
+			buildPhases = (
+				7F078DE6AC7778F379DE304F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FitRoom;
+			packageProductDependencies = (
+			);
+			productName = FitRoom;
+			productReference = F992580143BE002EC9C6A904 /* FitRoom.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C9F47D4983810C629DE6DBFE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					068ACA0B705D5BFA6D0671F3 = {
+						DevelopmentTeam = X9AVSEH2C9;
+						ProvisioningStyle = Automatic;
+					};
+					BDA55334DDF3F2DC99F08C15 = {
+						DevelopmentTeam = X9AVSEH2C9;
+						ProvisioningStyle = Automatic;
+						TestTargetID = CD1BCF4D1E5F5596B4A7B45B;
+					};
+					CD1BCF4D1E5F5596B4A7B45B = {
+						DevelopmentTeam = X9AVSEH2C9;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 39BF835DB302F225B4B4CA70 /* Build configuration list for PBXProject "FitRoom" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3321094E6338624DB234266B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4712D579C7C2CD3F3A3D2E3A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CD1BCF4D1E5F5596B4A7B45B /* FitRoom */,
+				068ACA0B705D5BFA6D0671F3 /* FitRoomTests */,
+				BDA55334DDF3F2DC99F08C15 /* FitRoomUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		090B2C967E50169D068D9AE8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D712C3559BD2E12D81800987 /* FitRoomTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B3D91FD60511C4A3D6C4356 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F078DE6AC7778F379DE304F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */,
+				DE8710F9D51BE95C9F4AD952 /* AvatarProfile.swift in Sources */,
+				A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */,
+				B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */,
+				B5949D1448A5FF87AEF17880 /* Garment.swift in Sources */,
+				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
+				BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */,
+				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
+				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
+				DE941178E1DDAA484E519CC1 /* StudioSceneView.swift in Sources */,
+				DE5CC99970060F1AD9FF948D /* StudioView.swift in Sources */,
+				11D715FA3B07742DFD5EE05C /* StudioViewModel.swift in Sources */,
+				5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */,
+				ADCD71D46023D451A4AABF48 /* WardrobeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DCCCC513554D08AF14431043 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD1BCF4D1E5F5596B4A7B45B /* FitRoom */;
+			targetProxy = CC547B41579438E52798C830 /* PBXContainerItemProxy */;
+		};
+		E85693378152A74A27A68463 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD1BCF4D1E5F5596B4A7B45B /* FitRoom */;
+			targetProxy = A7A9CA472F17C08A5D8C2CFD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		093049F458D3C42FFCE91471 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FitRoom;
+			};
+			name = Release;
+		};
+		0C2FA29D1AAB286FDF985ADA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FitRoom;
+			};
+			name = Debug;
+		};
+		1B48DB38DA4585D1BBE1A273 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FitRoom/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local;
+				PRODUCT_NAME = FitRoom;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		85A5EBBF74CE90019FC32D72 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = X9AVSEH2C9;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AE5F851BA6D221456AE575DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local.tests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitRoom.app/FitRoom";
+			};
+			name = Debug;
+		};
+		B5115CF9E97245B4B2E8F430 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = X9AVSEH2C9;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C49DD52CDC0993A5FEB2C1F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local.tests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitRoom.app/FitRoom";
+			};
+			name = Release;
+		};
+		EDF28D6CFB5CE6992AA256C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FitRoom/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.fitroom.local;
+				PRODUCT_NAME = FitRoom;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		086244883FF8A27BFB5ABDD7 /* Build configuration list for PBXNativeTarget "FitRoomTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE5F851BA6D221456AE575DC /* Debug */,
+				C49DD52CDC0993A5FEB2C1F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		39BF835DB302F225B4B4CA70 /* Build configuration list for PBXProject "FitRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				85A5EBBF74CE90019FC32D72 /* Debug */,
+				B5115CF9E97245B4B2E8F430 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4F601E6119D904D4F66C1609 /* Build configuration list for PBXNativeTarget "FitRoomUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C2FA29D1AAB286FDF985ADA /* Debug */,
+				093049F458D3C42FFCE91471 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6F915C627547524EBAF3A49C /* Build configuration list for PBXNativeTarget "FitRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDF28D6CFB5CE6992AA256C9 /* Debug */,
+				1B48DB38DA4585D1BBE1A273 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C9F47D4983810C629DE6DBFE /* Project object */;
+}

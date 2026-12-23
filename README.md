@@ -4,9 +4,30 @@
 
 ## 当前状态
 
-项目处于需求与技术设计阶段，尚未实现客户端和服务端代码。
+已实现一个**纯本地 iOS 3D 换装 MVP**，代码位于 `apps/ios`。使用 SwiftUI + RealityKit，无账号、无服务端、无网络请求。
 
-首版范围：
+当前可体验：
+
+- 手动调整身高、体重、腰身和肩宽；
+- 程序化参数人偶与上衣、下装、鞋占位模型；
+- 三槽位替换、移除和颜色切换；
+- 旋转、缩放和重置视角；
+- 本地自动保存草稿、多套搭配及重启恢复；
+- 衣橱分类、搭配重命名/删除、3D 截图系统分享。
+
+当前衣服均为内置几何占位资产；**尚未实现照片生成人偶/衣服、照片衣橱、2D AI 试穿、账号或云同步**。完整产品方案仍保留在 `bootstrap-ios-mvp` 变更中，本地切片见 `local-3d-mvp`。
+
+运行方式：
+
+```bash
+cd apps/ios
+xcodegen generate
+open FitRoom.xcodeproj
+```
+
+详见 [iOS 运行说明](apps/ios/README.md)。
+
+## 完整产品范围
 
 - SwiftUI + RealityKit 参数化 3D 人偶；
 - 上衣、下装、鞋三个槽位与预置 3D 服装；
@@ -21,7 +42,9 @@
 
 完整需求和技术方案使用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 管理：
 
-- [项目提案](openspec/changes/bootstrap-ios-mvp/proposal.md)
+- [本地 3D MVP 提案](openspec/changes/local-3d-mvp/proposal.md)
+- [本地 3D MVP 任务](openspec/changes/local-3d-mvp/tasks.md)
+- [完整产品提案](openspec/changes/bootstrap-ios-mvp/proposal.md)
 - [技术设计](openspec/changes/bootstrap-ios-mvp/design.md)
 - [实施任务](openspec/changes/bootstrap-ios-mvp/tasks.md)
 - [能力规格](openspec/changes/bootstrap-ios-mvp/specs/)

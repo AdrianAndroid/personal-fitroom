@@ -1,0 +1,54 @@
+name: FitRoom
+options:
+  bundleIdPrefix: com.personal
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    DEVELOPMENT_TEAM: X9AVSEH2C9
+    CODE_SIGN_STYLE: Automatic
+targets:
+  FitRoom:
+    type: application
+    platform: iOS
+    sources:
+      - path: FitRoom
+        excludes:
+          - Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local
+        PRODUCT_NAME: FitRoom
+        INFOPLIST_FILE: FitRoom/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+  FitRoomTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: FitRoomTests
+    dependencies:
+      - target: FitRoom
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_STRICT_CONCURRENCY: minimal
+  FitRoomUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FitRoomUITests
+    dependencies:
+      - target: FitRoom
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: FitRoom
