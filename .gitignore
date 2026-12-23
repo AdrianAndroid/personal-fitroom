@@ -1,0 +1,60 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Claude Code 本机配置
+.claude/settings.local.json
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+*.keystore
+!debug.keystore
+
+# Xcode
+apps/ios/**/xcuserdata/
+apps/ios/**/xcshareddata/WorkspaceSettings.xcsettings
+apps/ios/**/DerivedData/
+apps/ios/**/build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/*/.build/
+Packages/*/.swiftpm/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# 本地数据库、对象存储与用户导出文件
+.postgres-data/
+.redis-data/
+.minio-data/
+*.sqlite
+*.sqlite3
+*.zip
+
+# 日志和临时文件
+*.log
+logs/
+tmp/
