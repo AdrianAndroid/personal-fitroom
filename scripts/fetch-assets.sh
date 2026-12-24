@@ -47,6 +47,7 @@ FitRoom 大体积资产拉取
   ./scripts/fetch-assets.sh --only <id>     只处理指定资产（id 或文件名）
   ./scripts/fetch-assets.sh --force         忽略已有文件，全部重下
   ./scripts/fetch-assets.sh --quiet         精简输出（构建脚本用）
+  ./scripts/fetch-assets.sh --update-digests 按本地文件回填清单的 bytes 与 sha256
 
 环境变量：
   ASSET_MIRROR=<前缀>   只用指定镜像，例如 https://gh-proxy.com/
@@ -162,6 +163,7 @@ while [ $# -gt 0 ]; do
     --force)    FORCE=1 ;;
     --all)      WANT_ALL=1 ;;
     --only)     shift; ONLY="${1:-}" ;;
+    --update-digests) MODE="digests" ;;
     --quiet|-q) QUIET=1 ;;
     -h|--help)  usage ;;
     *)          err "未知参数：$1"; usage ;;
@@ -179,6 +181,45 @@ fi
 if ! command -v python3 >/dev/null 2>&1; then
   err "需要 python3 解析清单"
   exit 2
+fi
+
+if [ "$MODE" = "digests" ]; then
+  python3 - "$MANIFEST" "$REPO_ROOT" <<'PY'
+import json, sys, os, hashlib, datetime
+manifest, root = sys.argv[1], sys.argv[2]
+with open(manifest, encoding="utf-8") as f:
+    data = json.load(f)
+changed = 0
+for a in data.get("assets", []):
+    dest = a.get("dest", "")
+    path = os.path.join(root, dest) if dest else ""
+    if not path or not os.path.isfile(path):
+        print("跳过 %-26s 本地不存在" % a.get("id", ""))
+        continue
+    size = os.path.getsize(path)
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    if size == a.get("bytes") and digest == a.get("sha256"):
+        print("未变 %-26s %s..." % (a.get("id", ""), digest[:16]))
+        continue
+    print("更新 %-26s bytes %s -> %s" % (a.get("id", ""), a.get("bytes"), size))
+    print("     %-26s sha256 %s... -> %s..." % ("", str(a.get("sha256", ""))[:12], digest[:12]))
+    a["bytes"] = size
+    a["sha256"] = digest
+    a.pop("sha256Variants", None)
+    changed += 1
+if changed:
+    data["updatedAt"] = datetime.date.today().isoformat()
+    with open(manifest, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+print("")
+print("%d 项已更新：%s" % (changed, manifest))
+PY
+  exit $?
 fi
 
 TSV="$(mktemp "${TMPDIR:-/tmp}/fitroom-assets.XXXXXX")"

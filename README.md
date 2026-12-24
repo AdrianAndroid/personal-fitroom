@@ -20,10 +20,9 @@
 运行方式：
 
 ```bash
-./scripts/fetch-assets.sh     # 首次克隆必跑：拉取写真模型等大体积资产
-cd apps/ios
-xcodegen generate
-open FitRoom.xcodeproj
+./scripts/fetch-assets.sh        # 首次克隆必跑：拉取写真模型等大体积资产
+./scripts/generate-project.sh    # 生成 Xcode 工程（自带 XcodeGen，无需 brew）
+open apps/ios/FitRoom.xcodeproj
 ```
 
 详见 [iOS 运行说明](apps/ios/README.md)。

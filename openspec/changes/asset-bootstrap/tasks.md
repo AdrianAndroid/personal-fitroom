@@ -23,3 +23,10 @@
 - [x] 4.1 `README.md` 增加「首次克隆后怎么拿到大资产」小节，说明命令、镜像、代理与校验。
 - [x] 4.2 在干净副本上验证 `--list`、`--check`（缺失态）、`--check`（就绪态）、单文件拉取全流程。
 - [x] 4.3 验证构建期拦截：删掉资产后构建应中断并给出正确提示。
+
+## 5. 工具与清单维护
+
+- [x] 5.1 新增 `scripts/bootstrap-tools.sh`，把 XcodeGen 下到 `tools/xcodegen/`，避免依赖 brew 写系统目录。
+- [x] 5.2 新增 `scripts/generate-project.sh`，一条命令完成 bootstrap + generate。
+- [x] 5.3 `fetch-assets.sh` 增加 `--update-digests`，按本地文件回填 `bytes` / `sha256` 并清空 `sha256Variants`。
+- [x] 5.4 `.gitignore` 忽略 `tools/xcodegen/`；README 运行步骤改用 `generate-project.sh`。
