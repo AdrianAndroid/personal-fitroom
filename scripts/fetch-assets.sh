@@ -1,14 +1,52 @@
 #!/usr/bin/env bash
 #
-# FitRoom 大体积资产拉取脚本
+# 通用大体积资产拉取脚本（清单驱动，不绑定任何具体项目）
 #
-# 仓库只保存 assets/manifest.json 与这个脚本，二进制资产托管在 GitHub Release。
-# 本脚本按清单下载、校验并落位；直连不通时自动切换加速镜像或系统代理。
+# 约定：仓库只保存清单 assets/manifest.json 与本脚本，二进制资产托管在 Release / 对象存储 / 任意 HTTP 服务。
+# 能力：按清单下载 → SHA-256 校验 → 落位；失败自动切镜像或系统代理；成功一次后进本地缓存，之后不再依赖网络。
+#
+# 移植到别的项目：把本文件复制到 <项目>/scripts/ 下，再写一个 <项目>/assets/manifest.json 即可。
+# 清单路径与资产根目录都可以用 --manifest / --root 或 ASSET_MANIFEST / ASSET_ROOT 指定。
 #
 set -uo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-MANIFEST="$REPO_ROOT/assets/manifest.json"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ---------- 先定位清单与资产根目录 ----------
+# 这两项要在解析其余参数之前拿到，后面的缓存位置、镜像表都依赖它们。
+
+pre_manifest="${ASSET_MANIFEST:-}"
+pre_root="${ASSET_ROOT:-}"
+prev=""
+for arg in "$@"; do
+  case "$prev" in
+    --manifest) pre_manifest="$arg" ;;
+    --root)     pre_root="$arg" ;;
+  esac
+  prev="$arg"
+done
+
+if [ -z "$pre_manifest" ]; then
+  for cand in "$SCRIPT_DIR/../assets/manifest.json" "$SCRIPT_DIR/assets/manifest.json" "./assets/manifest.json"; do
+    if [ -f "$cand" ]; then pre_manifest="$cand"; break; fi
+  done
+fi
+
+if [ -z "$pre_manifest" ] || [ ! -f "$pre_manifest" ]; then
+  printf '找不到资产清单\n' >&2
+  printf '  用 --manifest <文件> 指定，或把清单放在 <项目>/assets/manifest.json\n' >&2
+  exit 2
+fi
+
+MANIFEST="$pre_manifest"
+ASSET_ROOT="${pre_root:-$(cd "$(dirname "$MANIFEST")/.." && pwd)}"
+if [ ! -d "$ASSET_ROOT" ]; then
+  printf '资产根目录不存在：%s\n' "$ASSET_ROOT" >&2
+  exit 2
+fi
+
+# 兼容旧变量名，脚本内部统一用 REPO_ROOT 拼落点
+REPO_ROOT="$ASSET_ROOT"
 
 MODE="install"
 FORCE=0
@@ -16,18 +54,49 @@ WANT_ALL=0
 ONLY=""
 QUIET=0
 
-# 本地缓存：下载过一次就不再依赖网络
-CACHE_DIR="${ASSET_CACHE_DIR:-$HOME/.cache/fitroom-assets}"
+# 本地缓存：下载过一次就不再依赖网络。按项目目录名分仓，多个项目互不干扰
+PROJECT_SLUG="$(basename "$ASSET_ROOT")"
+CACHE_DIR="${ASSET_CACHE_DIR:-$HOME/.cache/${PROJECT_SLUG}-assets}"
 CHANNEL_FILE=""
 USE_CACHE=1
 OFFLINE_DIR=""
 EXPORT_DIR=""
 
+# 镜像前缀：默认给 GitHub 加速镜像，清单里写了 mirrors 就完全按清单来（写空数组即不用镜像）
 MIRROR_PREFIXES=(
   "https://gh-proxy.com/"
   "https://ghproxy.net/"
   "https://ghfast.top/"
 )
+
+MIRROR_OUT="$(python3 - "$MANIFEST" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    print("__MISSING__")
+    raise SystemExit
+if "mirrors" not in d:
+    print("__MISSING__")
+    raise SystemExit
+for m in d.get("mirrors") or []:
+    print(m)
+print("__PRESENT__")
+PY
+)"
+
+case "$MIRROR_OUT" in
+  *__MISSING__*) : ;;
+  *)
+    MIRROR_PREFIXES=()
+    while IFS= read -r _m; do
+      case "$_m" in ''|__PRESENT__) continue ;; esac
+      MIRROR_PREFIXES+=("$_m")
+    done <<MIRROR_EOF
+$MIRROR_OUT
+MIRROR_EOF
+    ;;
+esac
 
 # ---------- 输出 ----------
 
@@ -44,10 +113,11 @@ err()   { printf '%s%s%s\n' "$C_ERR" "$*" "$C_RST" >&2; }
 
 usage() {
   cat <<'EOF'
-FitRoom 大体积资产拉取
+大体积资产拉取（清单驱动，可移植到任意项目）
 
 用法：
-  ./scripts/fetch-assets.sh                 拉取必需资产（缺什么补什么）
+  fetch-assets.sh                           拉取必需资产（缺什么补什么）
+  fetch-assets.sh --manifest <文件> --root <目录>   指定清单与资产根目录
   ./scripts/fetch-assets.sh --all           连同可选资产一起拉
   ./scripts/fetch-assets.sh --check         只体检，不下载；不完整时退出码非零
   ./scripts/fetch-assets.sh --list          列出清单与本地状态
@@ -122,13 +192,15 @@ detect_proxy() {
 }
 
 channel_name() {
-  case "$1" in
-    direct)                printf 'github.com 直连' ;;
-    proxy)                 printf '系统代理' ;;
-    https://gh-proxy.com/) printf 'gh-proxy.com 镜像' ;;
-    https://ghproxy.net/)  printf 'ghproxy.net 镜像' ;;
-    https://ghfast.top/)   printf 'ghfast.top 镜像' ;;
-    *)                     printf '%s' "$1" ;;
+  local key="$1" host
+  case "$key" in
+    direct) printf '直连' ;;
+    proxy)  printf '系统代理' ;;
+    *)
+      host="${key#*://}"
+      host="${host%%/*}"
+      [ -n "$host" ] && printf '%s 镜像' "$host" || printf '%s' "$key"
+      ;;
   esac
 }
 
@@ -247,6 +319,8 @@ while [ $# -gt 0 ]; do
     --force)    FORCE=1 ;;
     --all)      WANT_ALL=1 ;;
     --only)     shift; ONLY="${1:-}" ;;
+    --manifest) shift ;;
+    --root)     shift ;;
     --update-digests) MODE="digests" ;;
     --cache-list)     MODE="cache-list" ;;
     --cache-dir)      shift; CACHE_DIR="${1:-}" ;;
@@ -333,11 +407,16 @@ python3 - "$MANIFEST" > "$TSV" <<'PY'
 import json, sys
 with open(sys.argv[1], encoding="utf-8") as f:
     data = json.load(f)
+rel = data.get("release") or {}
 for a in data.get("assets", []):
+    url = a.get("url", "")
+    if not url and rel.get("repo") and rel.get("tag") and a.get("file"):
+        url = "https://github.com/%s/releases/download/%s/%s" % (
+            rel["repo"], rel["tag"], a["file"])
     print("\x1f".join([
         a.get("id", ""),
         a.get("file", ""),
-        a.get("url", ""),
+        url,
         str(a.get("bytes", 0)),
         a.get("sha256", ""),
         ",".join(a.get("sha256Variants") or []),
@@ -511,7 +590,7 @@ while IFS=$'\x1f' read -r id file url bytes sha256 variants dest required note; 
       if [ -n "${ASSET_MIRROR:-}" ]; then
         CANDIDATES=("${ASSET_MIRROR%/}|${ASSET_MIRROR%/}/$url")
       else
-        for pfx in "${MIRROR_PREFIXES[@]}"; do CANDIDATES+=("${pfx}|${pfx}${url}"); done
+        for pfx in ${MIRROR_PREFIXES[@]+"${MIRROR_PREFIXES[@]}"}; do CANDIDATES+=("${pfx}|${pfx}${url}"); done
       fi
     fi
 
@@ -534,12 +613,18 @@ while IFS=$'\x1f' read -r id file url bytes sha256 variants dest required note; 
     else
       rm -f "$part"
       err ""
-      err "⛔ $file 所有来源都失败（缓存 / 离线目录 / 网络通道）"
-      err "   手动下载：$url"
-      err "   另存为：  $abs"
-      err "   离线导入：./scripts/fetch-assets.sh --offline-dir <含该文件的目录>"
-      err "   指定代理：HTTPS_PROXY=http://127.0.0.1:7897 $0 --only $id"
-      err "   别的机器已有该文件时：在那台机器执行 ./scripts/fetch-assets.sh --export <U盘路径>"
+      err "⛔ 下载失败：${file} 在所有来源都取不到"
+      err ""
+      err "   一、用代理重试（最常见的原因）"
+      err "       HTTPS_PROXY=http://127.0.0.1:7897 $0 --only ${id}"
+      err "       把地址换成你自己的代理端口；Clash / Surge 默认就是 127.0.0.1:7897"
+      err ""
+      err "   二、浏览器手动下载，另存为下面这个路径"
+      err "       $abs"
+      err "       下载地址 $url"
+      err ""
+      err "   三、从别的机器或 U 盘导入（仍然会校验 SHA-256）"
+      err "       $0 --offline-dir <含该文件的目录>"
       exit 4
     fi
   fi

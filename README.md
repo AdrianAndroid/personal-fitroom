@@ -87,6 +87,44 @@ ASSET_MAX_TIME=600 ./scripts/fetch-assets.sh           # 单通道总时长上�
 
 脚本还会记住上一次下载成功的通道（写在缓存目录的 `.channel`），下次优先复用，不必每次都先等直连超时；只有它再次失败时才回退并改写记录。
 
+
+### 移植到别的项目
+
+`scripts/fetch-assets.sh` 不绑定 FitRoom，任何项目都能直接用：
+
+1. 把 `scripts/fetch-assets.sh` 复制到目标项目的 `scripts/` 下
+2. 写一个 `<项目>/assets/manifest.json`
+3. 跑 `./scripts/fetch-assets.sh`
+
+脚本会自动把「自身所在目录的上一级」当作资产根目录，并在 `<根>/assets/manifest.json` 找清单；位置不标准时用 `--manifest <文件>` 和 `--root <目录>` 显式指定。
+
+清单最小结构：
+
+```json
+{
+  "version": 1,
+  "mirrors": ["https://gh-proxy.com/"],
+  "release": { "repo": "owner/repo", "tag": "v1.0.0" },
+  "assets": [
+    {
+      "id": "demo-model",
+      "file": "model.usdz",
+      "url": "https://example.com/model.usdz",
+      "bytes": 148558625,
+      "sha256": "…",
+      "dest": "Resources/model.usdz",
+      "required": true
+    }
+  ]
+}
+```
+
+- `mirrors` 省略时默认用三个 GitHub 加速镜像；显式写 `[]` 就只走直连
+- `url` 省略时，按 `release.repo` + `release.tag` + `file` 自动拼 GitHub Release 地址；写成完整 URL 则支持任意源（对象存储、内网文件服务、S3）
+- `dest` 是相对资产根目录的落点，`required: false` 的资产默认不拉，加 `--all` 才带上
+- `sha256Variants` 可放多个可接受的等价摘要，用于同一内容的不同打包产物
+- 缓存按项目目录名分仓（`~/.cache/<项目名>-assets`），多个项目互不干扰
+
 构建期**默认只体检、不联网**，所以断网不会拖住 Xcode。`FETCH_ASSETS_ON_BUILD=1` 才会在构建中下载，此时若某个资产彻底取不到，构建会立刻中断并打印「手动下载 / 离线导入 / 导出」三条出路，不会长时间挂着。
 
 ## 完整产品范围
