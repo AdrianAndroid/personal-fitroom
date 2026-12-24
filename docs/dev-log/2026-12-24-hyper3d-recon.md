@@ -107,3 +107,52 @@ python3 -m http.server 8765 &
 ```
 
 > 踩坑记录：macOS 的 ModelIO / SceneKit **不支持 .glb**（`MDLAsset` 报 "unknown extension"），所以走了 three.js + headless Chrome 的路子。必须带 `--enable-unsafe-swiftshader`，否则 WebGL 软渲染被拒，截出来是全白。
+>
+> 第二个坑：three.js 不能走 CDN。从 jsdelivr 加载时一旦网络抖动，脚本不执行、页面全白且没有任何报错。必须把 `three.min.js` 和 `GLTFLoader.js` 下到本地。
+
+---
+
+# 横向对比：Hyper3D-Gen2 vs Doubao-Seed3D-2.0
+
+同一张换装图（`cg-result-01.jpg`），参数都按 50 万面档，跑出来的差别比预想的大。
+
+| | Hyper3D-Gen2 | Doubao-Seed3D-2.0 |
+|---|---|---|
+| 三角面 | 500,000 | 499,825 |
+| 顶点 | 329,402 | 324,439 |
+| 尺寸（米） | 1.718 × 1.902 × 0.436 | 0.577 × 2.000 × 0.445 |
+| 姿势 | **T-Pose（强制）** | 自然站姿，手臂垂下 |
+| 耗时 | 2 分 24 秒 | 4 分 20 秒 |
+| 产物 | 单个 .glb | zip（内含 `pbr/mesh_textured_pbr.glb`） |
+| 消耗 | 30,000 tokens | 30,000 tokens |
+
+## Seed3D 的优势
+
+**贴图和细节明显更强。** 卫衣的布料褶皱、口袋走向、袖口螺纹都有层次；鞋子能看清 Nike 的 logo 和鞋型结构；头发是一缕一缕的，不是一整块。Hyper3D 那边贴图更"平"，像塑料件。
+
+**姿势更自然。** 保留了原图的站姿，不是强行掰成 T-Pose。拿来给人看效果，Seed3D 更像"真人"。
+
+**侧面厚度略好**（0.445 vs 0.436）。
+
+## Hyper3D 的优势
+
+**T-Pose 是硬需求。** 要往模型上套衣服或者绑骨骼，必须手臂展开、腋下留出空间。Seed3D 手臂贴身体，腋下几何粘在一起，后续做换装几乎没法拆。
+
+**产物是单个 glb**，不用解压。
+
+**快一倍**（2 分半 vs 4 分多）。
+
+## 结论
+
+- **只想"看"** → Seed3D，真实感更好
+- **要做"换装"** → Hyper3D，T-Pose 是前提
+
+这也暴露了 Seed3D 的一个疑点：它是豆包系模型，理论上应该有姿态控制参数，但当前文档里的参数没提到类似 `TAPose` 的东西，返回体里只有 `subdivisionlevel` 和 `fileformat`。需要进一步查 3D 生成 API 的完整参数表，看能不能强制它出 T-Pose。如果能，Seed3D 就是更好的选择（细节更好 + 免费额度 66 次 vs 5 次）。
+
+## 产物位置
+
+- `hyper3d-cg-tryon-multiview.png` — Hyper3D 四视角
+- `seed3d-cg-tryon-multiview.png` — Seed3D 四视角
+- `compare-hyper3d-vs-seed3d.png` — 拼接对比图
+- `seed3d/pbr/mesh_textured_pbr.glb` — Seed3D 的 glb（gitignore，本地保留）
+- `hyper3d-cg-tryon.glb` — Hyper3D 的 glb（gitignore，已传 Release `tryon-3d-v1`）
