@@ -32,6 +32,8 @@ targets:
               echo "error: 写真模型等大体积资产缺失。"
               echo "note: 在仓库根目录执行 ./scripts/fetch-assets.sh 拉取；"
               echo "note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。"
+              echo "note: 断网时用 ./scripts/fetch-assets.sh --offline-dir <目录> 从 U 盘或别的机器导入；"
+              echo "note: 缓存命中会直接复制，不必联网（--cache-list 可查看）。"
               exit 1
             }
           fi

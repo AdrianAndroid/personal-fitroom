@@ -57,6 +57,38 @@ App 内若找不到写真模型会回退程序化人偶，并通过 `RealisticAv
 
 > 校验值说明：清单里 `sha256` 是 Release 官方摘要，`sha256Variants` 收录了本地已验证副本。两者仅 zip 本地文件头的修改时间字段相差 2 字节、CRC32 一致，内容等价。
 
+### 网络不可用怎么办
+
+下载成功一次后，资产会以 `sha256前12位-文件名` 存进 `~/.cache/fitroom-assets`，之后**取件不再依赖网络**。取数顺序固定为：工作区已有文件 → 本地缓存 → 离线目录 → 网络（直连 / 镜像 / 代理），每一层都要过 SHA-256，任何一层失败就跳下一层。
+
+```bash
+./scripts/fetch-assets.sh --seed-cache        # 把当前已有的资产补进缓存（不联网）
+./scripts/fetch-assets.sh --cache-list        # 看缓存内容与占用
+./scripts/fetch-assets.sh --no-cache          # 临时不用缓存
+./scripts/fetch-assets.sh --cache-dir /Volumes/SSD/fitroom-cache   # 把缓存挪到外置盘
+```
+
+完全断网、缓存也没有时，用离线目录从别的机器或 U 盘导入：
+
+```bash
+# 机器 A：把已就绪的资产导出到 U 盘
+./scripts/fetch-assets.sh --export /Volumes/USB/fitroom-assets
+
+# 机器 B：从 U 盘导入，仍然校验 SHA-256
+./scripts/fetch-assets.sh --offline-dir /Volumes/USB/fitroom-assets
+```
+
+超时行为可调，用于网络极慢或需要快速失败时：
+
+```bash
+ASSET_CONNECT_TIMEOUT=3 ./scripts/fetch-assets.sh      # 建连超时秒数，默认 5
+ASSET_MAX_TIME=600 ./scripts/fetch-assets.sh           # 单通道总时长上限，默认 1800
+```
+
+脚本还会记住上一次下载成功的通道（写在缓存目录的 `.channel`），下次优先复用，不必每次都先等直连超时；只有它再次失败时才回退并改写记录。
+
+构建期**默认只体检、不联网**，所以断网不会拖住 Xcode。`FETCH_ASSETS_ON_BUILD=1` 才会在构建中下载，此时若某个资产彻底取不到，构建会立刻中断并打印「手动下载 / 离线导入 / 导出」三条出路，不会长时间挂着。
+
 ## 完整产品范围
 
 - SwiftUI + RealityKit 参数化 3D 人偶；

@@ -340,7 +340,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -uo pipefail\ncd \"$SRCROOT/../..\"\nif [ \"${FETCH_ASSETS_ON_BUILD:-0}\" = \"1\" ]; then\n  ./scripts/fetch-assets.sh --quiet || exit 1\nelse\n  ./scripts/fetch-assets.sh --check --quiet || {\n    echo \"error: 写真模型等大体积资产缺失。\"\n    echo \"note: 在仓库根目录执行 ./scripts/fetch-assets.sh 拉取；\"\n    echo \"note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。\"\n    exit 1\n  }\nfi\n";
+			shellScript = "set -uo pipefail\ncd \"$SRCROOT/../..\"\nif [ \"${FETCH_ASSETS_ON_BUILD:-0}\" = \"1\" ]; then\n  ./scripts/fetch-assets.sh --quiet || exit 1\nelse\n  ./scripts/fetch-assets.sh --check --quiet || {\n    echo \"error: 写真模型等大体积资产缺失。\"\n    echo \"note: 在仓库根目录执行 ./scripts/fetch-assets.sh 拉取；\"\n    echo \"note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。\"\n    echo \"note: 断网时用 ./scripts/fetch-assets.sh --offline-dir <目录> 从 U 盘或别的机器导入；\"\n    echo \"note: 缓存命中会直接复制，不必联网（--cache-list 可查看）。\"\n    exit 1\n  }\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

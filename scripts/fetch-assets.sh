@@ -16,6 +16,13 @@ WANT_ALL=0
 ONLY=""
 QUIET=0
 
+# 本地缓存：下载过一次就不再依赖网络
+CACHE_DIR="${ASSET_CACHE_DIR:-$HOME/.cache/fitroom-assets}"
+CHANNEL_FILE=""
+USE_CACHE=1
+OFFLINE_DIR=""
+EXPORT_DIR=""
+
 MIRROR_PREFIXES=(
   "https://gh-proxy.com/"
   "https://ghproxy.net/"
@@ -48,11 +55,20 @@ FitRoom 大体积资产拉取
   ./scripts/fetch-assets.sh --force         忽略已有文件，全部重下
   ./scripts/fetch-assets.sh --quiet         精简输出（构建脚本用）
   ./scripts/fetch-assets.sh --update-digests 按本地文件回填清单的 bytes 与 sha256
+  ./scripts/fetch-assets.sh --cache-list     查看本地缓存内容与占用
+  ./scripts/fetch-assets.sh --cache-dir <目录> 指定缓存位置
+  ./scripts/fetch-assets.sh --no-cache       不读也不写缓存
+  ./scripts/fetch-assets.sh --offline-dir <目录> 先从该目录取件（离线分发）
+  ./scripts/fetch-assets.sh --export <目录>  把已就绪资产导出，供离线分发
+  ./scripts/fetch-assets.sh --seed-cache    把当前已就绪的资产补入本地缓存
 
 环境变量：
   ASSET_MIRROR=<前缀>   只用指定镜像，例如 https://gh-proxy.com/
   ASSET_NO_MIRROR=1     不尝试加速镜像
   HTTPS_PROXY=<代理>    指定代理，未设置时自动读取 macOS 系统代理
+  ASSET_CACHE_DIR=<目录>      缓存位置，默认 ~/.cache/fitroom-assets
+  ASSET_CONNECT_TIMEOUT=<秒>  建连超时，默认 5
+  ASSET_MAX_TIME=<秒>         单通道总时长上限，默认 1800
 EOF
   exit 0
 }
@@ -107,11 +123,57 @@ detect_proxy() {
 
 channel_name() {
   case "$1" in
-    https://gh-proxy.com/*) printf 'gh-proxy.com 镜像' ;;
-    https://ghproxy.net/*)  printf 'ghproxy.net 镜像' ;;
-    https://ghfast.top/*)   printf 'ghfast.top 镜像' ;;
-    *)                      printf 'github.com 直连' ;;
+    direct)                printf 'github.com 直连' ;;
+    proxy)                 printf '系统代理' ;;
+    https://gh-proxy.com/) printf 'gh-proxy.com 镜像' ;;
+    https://ghproxy.net/)  printf 'ghproxy.net 镜像' ;;
+    https://ghfast.top/)   printf 'ghfast.top 镜像' ;;
+    *)                     printf '%s' "$1" ;;
   esac
+}
+
+# ---------- 本地缓存 ----------
+
+cache_path_for() {  # $1 sha256  $2 文件名
+  printf '%s/%s-%s' "$CACHE_DIR" "$(printf '%s' "$1" | cut -c1-12)" "$2"
+}
+
+# 命中则打印缓存文件路径
+cache_lookup() {
+  local want="$1" alts="$2" file="$3" p alt
+  [ -z "$want" ] && return 1
+  p="$(cache_path_for "$want" "$file")"
+  if [ -f "$p" ] && hash_ok "$want" "$alts" "$p"; then printf '%s\n' "$p"; return 0; fi
+  if [ -n "$alts" ]; then
+    for alt in $(printf '%s' "$alts" | tr ',' ' '); do
+      p="$(cache_path_for "$alt" "$file")"
+      if [ -f "$p" ] && hash_ok "$want" "$alts" "$p"; then printf '%s\n' "$p"; return 0; fi
+    done
+  fi
+  return 1
+}
+
+cache_store() {  # $1 源文件 $2 sha256 $3 文件名
+  [ "$USE_CACHE" -eq 1 ] || return 0
+  [ -n "${2:-}" ] || return 0
+  mkdir -p "$CACHE_DIR" 2>/dev/null || return 0
+  local dst
+  dst="$(cache_path_for "$2" "$3")"
+  [ -f "$dst" ] && return 0
+  if cp -p "$1" "$dst" 2>/dev/null; then
+    info "  ${C_DIM}已存入本地缓存${C_RST}"
+  fi
+  return 0
+}
+
+remember_channel() {
+  [ "$USE_CACHE" -eq 1 ] || return 0
+  mkdir -p "$CACHE_DIR" 2>/dev/null || return 0
+  printf '%s\n' "$1" > "$CHANNEL_FILE" 2>/dev/null || true
+}
+
+forget_channel() {
+  rm -f "$CHANNEL_FILE" 2>/dev/null || true
 }
 
 # ---------- 下载 ----------
@@ -119,7 +181,8 @@ channel_name() {
 try_download() {
   local url="$1" out="$2" proxy="${3:-}"
   local -a base
-  base=(--fail --location --connect-timeout 10 --speed-limit 1024 --speed-time 30 --retry 2 --retry-delay 2)
+  local ct="${ASSET_CONNECT_TIMEOUT:-5}" mt="${ASSET_MAX_TIME:-1800}"
+  base=(--fail --location --connect-timeout "$ct" --max-time "$mt" --speed-limit 1024 --speed-time 30 --retry 1 --retry-delay 2)
   if [ -n "$proxy" ]; then base+=(--proxy "$proxy"); fi
   if [ "$QUIET" -eq 1 ]; then
     base+=(--silent --show-error)
@@ -137,20 +200,41 @@ try_download() {
 
 fetch_with_fallback() {
   local url="$1" out="$2"
-  local proxy cand
+  local proxy saved cand c o dup key churl
   proxy="$(detect_proxy)"
+  saved="$(cat "$CHANNEL_FILE" 2>/dev/null || true)"
 
-  for cand in "${CANDIDATES[@]}"; do
-    info "  ${C_DIM}→ $(channel_name "$cand")${C_RST}"
-    if try_download "$cand" "$out" ""; then return 0; fi
+  # 候选格式为 "通道标识|实际URL"，记忆的标识与具体资产无关，换资产仍可复用
+  local -a order=()
+  if [ -n "$saved" ]; then
+    for c in ${CANDIDATES[@]+"${CANDIDATES[@]}"}; do
+      [ "${c%%|*}" = "$saved" ] && order+=("$c")
+    done
+    if [ "$saved" = "proxy" ] && [ -n "$proxy" ]; then order+=("proxy|$url"); fi
+  fi
+  for c in ${CANDIDATES[@]+"${CANDIDATES[@]}"}; do
+    dup=0
+    for o in ${order[@]+"${order[@]}"}; do [ "${o%%|*}" = "${c%%|*}" ] && dup=1; done
+    [ "$dup" -eq 0 ] && order+=("$c")
+  done
+  if [ -n "$proxy" ]; then
+    dup=0
+    for o in ${order[@]+"${order[@]}"}; do [ "${o%%|*}" = "proxy" ] && dup=1; done
+    [ "$dup" -eq 0 ] && order+=("proxy|$url")
+  fi
+
+  for cand in ${order[@]+"${order[@]}"}; do
+    key="${cand%%|*}"
+    churl="${cand#*|}"
+    info "  ${C_DIM}→ $(channel_name "$key")${C_RST}"
+    if [ "$key" = "proxy" ]; then
+      if try_download "$churl" "$out" "$proxy"; then remember_channel proxy; return 0; fi
+    else
+      if try_download "$churl" "$out" ""; then remember_channel "$key"; return 0; fi
+    fi
     rm -f "$out"
   done
-
-  if [ -n "$proxy" ]; then
-    info "  ${C_DIM}→ 系统代理 $proxy${C_RST}"
-    if try_download "$url" "$out" "$proxy"; then return 0; fi
-    rm -f "$out"
-  fi
+  forget_channel
   return 1
 }
 
@@ -164,6 +248,12 @@ while [ $# -gt 0 ]; do
     --all)      WANT_ALL=1 ;;
     --only)     shift; ONLY="${1:-}" ;;
     --update-digests) MODE="digests" ;;
+    --cache-list)     MODE="cache-list" ;;
+    --cache-dir)      shift; CACHE_DIR="${1:-}" ;;
+    --no-cache)       USE_CACHE=0 ;;
+    --offline-dir)    shift; OFFLINE_DIR="${1:-}" ;;
+    --export)         shift; EXPORT_DIR="${1:-}" ;;
+    --seed-cache)     MODE="seed" ;;
     --quiet|-q) QUIET=1 ;;
     -h|--help)  usage ;;
     *)          err "未知参数：$1"; usage ;;
@@ -172,6 +262,20 @@ while [ $# -gt 0 ]; do
 done
 
 # ---------- 清单 ----------
+
+CHANNEL_FILE="$CACHE_DIR/.channel"
+
+if [ "$MODE" = "cache-list" ]; then
+  if [ ! -d "$CACHE_DIR" ] || [ -z "$(ls -A "$CACHE_DIR" 2>/dev/null)" ]; then
+    info "缓存为空：$CACHE_DIR"
+    exit 0
+  fi
+  ls -lh "$CACHE_DIR" | grep -v '^total'
+  info ""
+  info "位置：$CACHE_DIR"
+  info "合计：$(du -sh "$CACHE_DIR" 2>/dev/null | awk '{print $1}')"
+  exit 0
+fi
 
 if [ ! -f "$MANIFEST" ]; then
   err "找不到资产清单：$MANIFEST"
@@ -244,6 +348,45 @@ for a in data.get("assets", []):
 PY
 
 RELEASE_TAG="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("release",{}).get("tag",""))' "$MANIFEST" 2>/dev/null)"
+
+if [ "$MODE" = "seed" ]; then
+  [ "$USE_CACHE" -eq 1 ] || { err "已指定 --no-cache，无需补缓存"; exit 0; }
+  n=0; skip=0
+  while IFS=$'\x1f' read -r id file url bytes sha256 variants dest required note; do
+    [ -z "$id" ] && continue
+    abs="$REPO_ROOT/$dest"
+    if [ -f "$abs" ] && [ "$(file_size "$abs")" = "$bytes" ] && hash_ok "$sha256" "$variants" "$abs"; then
+      if [ ! -f "$(cache_path_for "$sha256" "$file")" ]; then
+        cache_store "$abs" "$sha256" "$file" && n=$((n + 1))
+      fi
+    else
+      skip=$((skip + 1))
+    fi
+  done < "$TSV"
+  info ""
+  info "已补入缓存 $n 项：$CACHE_DIR"
+  [ "$skip" -gt 0 ] && info "跳过 $skip 项（本地未就绪）"
+  exit 0
+fi
+
+if [ -n "$EXPORT_DIR" ]; then
+  mkdir -p "$EXPORT_DIR" || { err "无法创建目录：$EXPORT_DIR"; exit 2; }
+  n=0; skip=0
+  while IFS=$'\x1f' read -r id file url bytes sha256 variants dest required note; do
+    [ -z "$id" ] && continue
+    abs="$REPO_ROOT/$dest"
+    if [ -f "$abs" ] && [ "$(file_size "$abs")" = "$bytes" ] && hash_ok "$sha256" "$variants" "$abs"; then
+      cp -p "$abs" "$EXPORT_DIR/$file" && info "导出 $file  ${C_DIM}$(human_bytes "$bytes")${C_RST}" && n=$((n + 1))
+    else
+      warn "跳过 ${id}（本地未就绪）"
+      skip=$((skip + 1))
+    fi
+  done < "$TSV"
+  info ""
+  info "已导出 $n 项到 $EXPORT_DIR"
+  [ "$skip" -gt 0 ] && info "跳过 $skip 项（本地未就绪）"
+  exit 0
+fi
 
 case "$MODE" in
   list)
@@ -334,40 +477,74 @@ while IFS=$'\x1f' read -r id file url bytes sha256 variants dest required note; 
   info ""
   info "${C_B}取 $file${C_RST} ${C_DIM}$(human_bytes "$bytes")${C_RST}"
 
-  CANDIDATES=("$url")
-  if [ "${ASSET_NO_MIRROR:-0}" != "1" ]; then
-    if [ -n "${ASSET_MIRROR:-}" ]; then
-      CANDIDATES=("${ASSET_MIRROR%/}/$url")
+  part="$abs.part"
+  installed=0
+
+  # L2：离线目录（用户显式指定，优先于缓存和网络）
+  if [ -n "$OFFLINE_DIR" ] && [ -f "$OFFLINE_DIR/$file" ]; then
+    info "  ${C_DIM}→ 离线目录 $OFFLINE_DIR${C_RST}"
+    if cp -p "$OFFLINE_DIR/$file" "$part" 2>/dev/null && hash_ok "$sha256" "$variants" "$part"; then
+      mv "$part" "$abs"; installed=1
+      info "  ${C_OK}✓ 离线导入，校验通过${C_RST}"
     else
-      for pfx in "${MIRROR_PREFIXES[@]}"; do CANDIDATES+=("${pfx}$url"); done
+      rm -f "$part"
+      warn "  ⚠️  离线文件校验不通过，已忽略"
     fi
   fi
 
-  part="$abs.part"
-  if fetch_with_fallback "$url" "$part"; then
-    got="$(file_sha256 "$part")"
-    if hash_ok "$sha256" "$variants" "$part" "$got"; then
-      mv "$part" "$abs"
-      downloaded=$((downloaded + 1))
-      info "  ${C_OK}✓ 校验通过，已落位${C_RST}"
+  # L1：本地缓存（下载过一次就不再联网）
+  if [ "$installed" -eq 0 ] && [ "$USE_CACHE" -eq 1 ] && [ "$FORCE" -eq 0 ] && [ -d "$CACHE_DIR" ]; then
+    hit="$(cache_lookup "$sha256" "$variants" "$file")"
+    if [ -n "$hit" ]; then
+      info "  ${C_DIM}→ 本地缓存${C_RST}"
+      if cp -p "$hit" "$abs" 2>/dev/null; then
+        installed=1
+        info "  ${C_OK}✓ 缓存命中，已落位${C_RST}"
+      fi
+    fi
+  fi
+
+  # L3：网络（直连 / 镜像 / 代理）
+  if [ "$installed" -eq 0 ]; then
+    CANDIDATES=("direct|$url")
+    if [ "${ASSET_NO_MIRROR:-0}" != "1" ]; then
+      if [ -n "${ASSET_MIRROR:-}" ]; then
+        CANDIDATES=("${ASSET_MIRROR%/}|${ASSET_MIRROR%/}/$url")
+      else
+        for pfx in "${MIRROR_PREFIXES[@]}"; do CANDIDATES+=("${pfx}|${pfx}${url}"); done
+      fi
+    fi
+
+    if fetch_with_fallback "$url" "$part"; then
+      got="$(file_sha256 "$part")"
+      if hash_ok "$sha256" "$variants" "$part" "$got"; then
+        mv "$part" "$abs"
+        installed=1
+        cache_store "$abs" "$sha256" "$file"
+        info "  ${C_OK}✓ 校验通过，已落位${C_RST}"
+      else
+        rm -f "$part"
+        err "  ⛔ SHA-256 不匹配"
+        err "     期望 $sha256"
+        [ -n "$variants" ] && err "     或   $variants"
+        err "     实际 $got"
+        err "     清单可能未同步更新，或下载内容被中间层改写"
+        exit 3
+      fi
     else
       rm -f "$part"
-      err "  ⛔ SHA-256 不匹配"
-      err "     期望 $sha256"
-      [ -n "$variants" ] && err "     或   $variants"
-      err "     实际 $got"
-      err "     清单可能未同步更新，或下载内容被中间层改写"
-      exit 3
+      err ""
+      err "⛔ $file 所有来源都失败（缓存 / 离线目录 / 网络通道）"
+      err "   手动下载：$url"
+      err "   另存为：  $abs"
+      err "   离线导入：./scripts/fetch-assets.sh --offline-dir <含该文件的目录>"
+      err "   指定代理：HTTPS_PROXY=http://127.0.0.1:7897 $0 --only $id"
+      err "   别的机器已有该文件时：在那台机器执行 ./scripts/fetch-assets.sh --export <U盘路径>"
+      exit 4
     fi
-  else
-    rm -f "$part"
-    err ""
-    err "⛔ $file 所有通道都失败"
-    err "   手动下载：$url"
-    err "   另存为：  $abs"
-    err "   或指定代理：HTTPS_PROXY=http://127.0.0.1:7897 $0 --only $id"
-    exit 4
   fi
+
+  [ "$installed" -eq 1 ] && downloaded=$((downloaded + 1))
 done < "$TSV"
 
 # ---------- 汇总 ----------

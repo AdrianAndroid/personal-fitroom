@@ -80,3 +80,9 @@ tmp/
 
 # 本地工具（scripts/bootstrap-tools.sh 下载，不入库）
 tools/xcodegen/
+
+# 兜底：任何位置的 3D 模型文件都不入库，一律走 GitHub Release（见 assets/manifest.json）
+*.fbx
+*.glb
+*.stl
+*.usdz

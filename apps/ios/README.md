@@ -14,7 +14,7 @@
 open apps/ios/FitRoom.xcodeproj
 ```
 
-构建前会自动校验资产，缺失时构建中断并提示拉取命令；设 `FETCH_ASSETS_ON_BUILD=1` 可让构建自动下载。资产清单与通道说明见根目录 [README](../../README.md#大体积资产约-400-mb)。
+构建前会自动校验资产，缺失时构建中断并提示拉取命令；默认**不联网**，所以断网也能正常构建已就绪的工程。设 `FETCH_ASSETS_ON_BUILD=1` 才会在构建中下载。断网且本地没文件时，用 `./scripts/fetch-assets.sh --offline-dir <目录>` 从 U 盘或别的机器导入。资产清单与通道说明见根目录 [README](../../README.md#大体积资产约-400-mb)。
 
 选择 iPhone 模拟器或已配置签名的真机运行。命令行构建示例：
 
