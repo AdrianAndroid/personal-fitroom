@@ -400,6 +400,12 @@
 - <https://smpl-x.is.tue.mpg.de/>
 - <https://meshcapade.com/>
 
+### 5.9 腾讯混元 3D Studio 实测（model-001）
+
+2026-12-23 使用 `model-001` 六视图在腾讯混元 3D Studio 进行了首次生成，导出 V3.6、约 200 万面并开启纹理的结果。正面、背面、发型、服装和鞋的整体完整性可用于第一版静态外观预览；腰部、膝盖纹理和皮肤细节仍有 AI 生成痕迹。
+
+原始 FBX/GLB/USDZ/STL/OBJ 贴图及展示文件通过 v0.1.0 GitHub Release 分发。GLB 检查为单网格、单材质，未发现骨骼、蒙皮或动画，不能直接独立替换服装。文件大小、SHA-256、下载位置和后续验收项见 `test-assets/generated/model-001/hunyuan-v36-2m/README.md`。
+
 ## 6. 照片采集建议
 
 ### 6.1 最低测试输入
