@@ -156,3 +156,22 @@ python3 -m http.server 8765 &
 - `compare-hyper3d-vs-seed3d.png` — 拼接对比图
 - `seed3d/pbr/mesh_textured_pbr.glb` — Seed3D 的 glb（gitignore，本地保留）
 - `hyper3d-cg-tryon.glb` — Hyper3D 的 glb（gitignore，已传 Release `tryon-3d-v1`）
+
+---
+
+# 在线查看
+
+**https://adrianandroid.github.io/personal-fitroom/**
+
+浏览器直接打开就能拖拽旋转、缩放，底部有「正面 / 右侧 / 背面 / 左侧 / 自动旋转」五个按钮。
+
+实现方式：
+
+- 独立 `gh-pages` 分支，不走 main 的历史，避免 23MB 大文件污染主仓库
+- 用 `@gltf-transform/cli optimize --compress quantize --texture-compress webp` 把模型从 **24.51 MB 压到 6.56 MB**（面数 50 万 → 21.4 万，几何减半但外观几乎无损）
+- 页面自带 `three.min.js` / `GLTFLoader.js` / `OrbitControls.js`，全部本地依赖，不走 CDN
+- 加 `.nojekyll` 跳过 Jekyll 处理
+
+> 踩坑：GitHub Release 的下载链接（`release-assets.githubusercontent.com`）**不返回 CORS 头**，所以 Pages 页面不能直接 fetch Release 里的 glb。必须同源部署，这也是要压一个轻量版进 gh-pages 的原因。
+>
+> 踩坑 2：ark-common-storage 上的原始产物链接**有效期只有 7 天**，必须及时下载落盘，否则过期就取不到了。
