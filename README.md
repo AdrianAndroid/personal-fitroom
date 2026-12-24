@@ -20,12 +20,43 @@
 运行方式：
 
 ```bash
+./scripts/fetch-assets.sh     # 首次克隆必跑：拉取写真模型等大体积资产
 cd apps/ios
 xcodegen generate
 open FitRoom.xcodeproj
 ```
 
 详见 [iOS 运行说明](apps/ios/README.md)。
+
+## 大体积资产（约 400 MB）
+
+写真数字人模型单个就 142 MiB，超过 GitHub 单文件 100 MB 的上限，因此**不进 Git**，统一托管在 [Release v0.1.0](https://github.com/AdrianAndroid/personal-fitroom/releases/tag/v0.1.0)，仓库里只保留清单和拉取脚本：
+
+| 文件 | 作用 |
+|---|---|
+| `assets/manifest.json` | 资产清单：文件名、下载直链、字节数、SHA-256、落盘路径、是否必需 |
+| `scripts/fetch-assets.sh` | 按清单下载 + 校验，缺失时给出明确指引 |
+
+```bash
+./scripts/fetch-assets.sh              # 拉取必需资产（默认只拉 usdz）
+./scripts/fetch-assets.sh --check      # 只体检，缺失时退出码非零（CI 用）
+./scripts/fetch-assets.sh --list       # 看清单与本地状态
+./scripts/fetch-assets.sh --all        # 连同 fbx/glb/stl/obj-zip 等可选资产
+./scripts/fetch-assets.sh --only hunyuan-v36-2m-usdz
+```
+
+下载通道按「github.com 直连 → gh-proxy.com / ghproxy.net / ghfast.top 加速镜像 → 系统代理」自动回退，卡住的通道会在 30 秒低速后主动放弃。需要指定通道时：
+
+```bash
+ASSET_MIRROR=https://gh-proxy.com/ ./scripts/fetch-assets.sh
+HTTPS_PROXY=http://127.0.0.1:7897 ./scripts/fetch-assets.sh
+```
+
+Xcode 构建前会自动跑一次 `--check`，缺资产直接中断并提示，不会产出空场景的包。设 `FETCH_ASSETS_ON_BUILD=1` 可让构建自动下载。
+
+App 内若找不到写真模型会回退程序化人偶，并通过 `RealisticAvatarStore.availability` 暴露缺失状态（`.missing(searched:)`），不会静默失败。
+
+> 校验值说明：清单里 `sha256` 是 Release 官方摘要，`sha256Variants` 收录了本地已验证副本。两者仅 zip 本地文件头的修改时间字段相差 2 字节、CRC32 一致，内容等价。
 
 ## 完整产品范围
 

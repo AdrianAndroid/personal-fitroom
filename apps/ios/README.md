@@ -5,10 +5,15 @@
 ## 运行
 
 ```bash
+# 在仓库根目录先拉取大体积资产：写真模型 142 MiB，托管在 GitHub Release
+./scripts/fetch-assets.sh
+
 cd apps/ios
 xcodegen generate
 open FitRoom.xcodeproj
 ```
+
+构建前会自动校验资产，缺失时构建中断并提示拉取命令；设 `FETCH_ASSETS_ON_BUILD=1` 可让构建自动下载。资产清单与通道说明见根目录 [README](../../README.md#大体积资产约-400-mb)。
 
 选择 iPhone 模拟器或已配置签名的真机运行。命令行构建示例：
 

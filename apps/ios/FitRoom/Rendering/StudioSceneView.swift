@@ -60,6 +60,10 @@ struct StudioSceneView: UIViewRepresentable {
         private var figureRoot: Entity?
         private var cameraEntity: PerspectiveCamera?
         private var lastSignature: FigureSignature?
+        private var lastProfile: AvatarProfile?
+        private var lastSelections: [GarmentSlot: GarmentSelection] = [:]
+        private var lastCamera: CameraState?
+        private var isPreparingRealisticAvatar = false
 
         func setup(arView: ARView) {
             self.arView = arView
@@ -103,6 +107,25 @@ struct StudioSceneView: UIViewRepresentable {
             rimLight.position = [0, 2.4, -3.0]
             rimLight.look(at: [0, 1.0, 0], from: rimLight.position, relativeTo: nil)
             anchor.addChild(rimLight)
+
+            Task { [weak self] in
+                await self?.prepareRealisticAvatar()
+            }
+        }
+
+        /// 异步加载写实人像；加载完成后强制重建一次 figure。
+        private func prepareRealisticAvatar() async {
+            guard !isPreparingRealisticAvatar else { return }
+            isPreparingRealisticAvatar = true
+            defer { isPreparingRealisticAvatar = false }
+
+            let avatar = await RealisticAvatarStore.loadIfNeeded()
+            guard avatar != nil else { return }
+
+            lastSignature = nil
+            if let profile = lastProfile, let camera = lastCamera {
+                update(profile: profile, selections: lastSelections, camera: camera)
+            }
         }
 
         func update(
@@ -110,11 +133,31 @@ struct StudioSceneView: UIViewRepresentable {
             selections: [GarmentSlot: GarmentSelection],
             camera: CameraState
         ) {
+            lastProfile = profile
+            lastSelections = selections
+            lastCamera = camera
+
             let signature = FigureSignature(profile: profile, selections: selections)
             if signature != lastSignature {
                 figureRoot?.children.removeAll()
-                let figure = AvatarFactory.makeFigure(profile: profile, selections: selections)
-                figureRoot?.addChild(figure)
+
+                if let avatar = RealisticAvatarStore.entity {
+                    // 写实人像：按用户身高等比缩放，脚底保持在地面
+                    let scaled = avatar.clone(recursive: true)
+                    let heightScale = Float(profile.heightCm / 172.0)
+                    scaled.scale = SIMD3<Float>(repeating: heightScale)
+                    scaled.name = "realisticAvatar"
+
+                    // 写真模型自带衣物，这里在外面套一层可替换的衣物壳
+                    let clothing = RealisticAvatarStore.makeClothing(selections: selections)
+                    scaled.addChild(clothing)
+
+                    figureRoot?.addChild(scaled)
+                } else {
+                    let figure = AvatarFactory.makeFigure(profile: profile, selections: selections)
+                    figureRoot?.addChild(figure)
+                }
+
                 lastSignature = signature
             }
 

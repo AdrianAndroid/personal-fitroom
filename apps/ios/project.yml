@@ -19,6 +19,22 @@ targets:
       - path: FitRoom
         excludes:
           - Resources/Info.plist
+    preBuildScripts:
+      - name: "检查大体积资产"
+        basedOnDependencyAnalysis: false
+        script: |
+          set -uo pipefail
+          cd "$SRCROOT/../.."
+          if [ "${FETCH_ASSETS_ON_BUILD:-0}" = "1" ]; then
+            ./scripts/fetch-assets.sh --quiet || exit 1
+          else
+            ./scripts/fetch-assets.sh --check --quiet || {
+              echo "error: 写真模型等大体积资产缺失。"
+              echo "note: 在仓库根目录执行 ./scripts/fetch-assets.sh 拉取；"
+              echo "note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。"
+              exit 1
+            }
+          fi
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local
@@ -28,6 +44,7 @@ targets:
         ENABLE_PREVIEWS: YES
         SWIFT_STRICT_CONCURRENCY: minimal
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
   FitRoomTests:
     type: bundle.unit-test
     platform: iOS

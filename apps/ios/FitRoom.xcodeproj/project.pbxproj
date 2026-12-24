@@ -9,8 +9,10 @@
 /* Begin PBXBuildFile section */
 		0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629B2E68B00B29196D3441C1 /* OutfitsView.swift */; };
 		11D715FA3B07742DFD5EE05C /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */; };
+		4ED7826C2DAECFD0D2949C14 /* RealisticAvatarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */; };
 		5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */; };
 		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
+		6BFEF035D89A385EFEA05B65 /* hunyuan-v36-2m.usdz in Resources */ = {isa = PBXBuildFile; fileRef = C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */; };
 		A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */; };
 		ADCD71D46023D451A4AABF48 /* WardrobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005C624E3DD75A5DF0531A3E /* WardrobeView.swift */; };
 		B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98895B5C358F08821C091217 /* FitRoomApp.swift */; };
@@ -48,6 +50,7 @@
 		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
 		44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomUITests.swift; sourceTree = "<group>"; };
 		50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarFactory.swift; sourceTree = "<group>"; };
+		5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealisticAvatarStore.swift; sourceTree = "<group>"; };
 		629B2E68B00B29196D3441C1 /* OutfitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitsView.swift; sourceTree = "<group>"; };
 		6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -57,6 +60,7 @@
 		BB3021E4830F0288CAC0C0BB /* Outfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit.swift; sourceTree = "<group>"; };
 		BE923E582D091CCEDC862E44 /* Garment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Garment.swift; sourceTree = "<group>"; };
 		C1DC354B27D3439A55960F70 /* FitRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomTests.swift; sourceTree = "<group>"; };
+		C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "hunyuan-v36-2m.usdz"; sourceTree = "<group>"; };
 		C980DAA49424B59948F618CA /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
 		DB05D9053754FF81E9EFEAC4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -114,6 +118,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		48EBA009DB2908C962921C94 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BDBD900C426C907685CC9787 /* Avatar */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		4B79E17B9BC733DAC084E159 /* Outfits */ = {
 			isa = PBXGroup;
 			children = (
@@ -126,6 +138,7 @@
 			isa = PBXGroup;
 			children = (
 				50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */,
+				5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */,
 				AB066088E973B3B39BCD0565 /* StudioSceneView.swift */,
 			);
 			path = Rendering;
@@ -158,6 +171,14 @@
 			path = Studio;
 			sourceTree = "<group>";
 		};
+		BDBD900C426C907685CC9787 /* Avatar */ = {
+			isa = PBXGroup;
+			children = (
+				C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */,
+			);
+			path = Avatar;
+			sourceTree = "<group>";
+		};
 		C58AFB3B388D8968FAD86503 /* FitRoom */ = {
 			isa = PBXGroup;
 			children = (
@@ -166,6 +187,7 @@
 				317A605C68B0F4B33854AB7A /* Features */,
 				AF8154838695545E178F8B3B /* Persistence */,
 				598CEABC165D8418A9D8995F /* Rendering */,
+				48EBA009DB2908C962921C94 /* Resources */,
 			);
 			path = FitRoom;
 			sourceTree = "<group>";
@@ -229,7 +251,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6F915C627547524EBAF3A49C /* Build configuration list for PBXNativeTarget "FitRoom" */;
 			buildPhases = (
+				6E20D94261ADBAC1D997B004 /* 检查大体积资产 */,
 				7F078DE6AC7778F379DE304F /* Sources */,
+				86D140BE36F9984731C28E11 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -249,7 +273,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					068ACA0B705D5BFA6D0671F3 = {
 						DevelopmentTeam = X9AVSEH2C9;
@@ -287,6 +311,39 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		86D140BE36F9984731C28E11 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BFEF035D89A385EFEA05B65 /* hunyuan-v36-2m.usdz in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		6E20D94261ADBAC1D997B004 /* 检查大体积资产 */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "检查大体积资产";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -uo pipefail\ncd \"$SRCROOT/../..\"\nif [ \"${FETCH_ASSETS_ON_BUILD:-0}\" = \"1\" ]; then\n  ./scripts/fetch-assets.sh --quiet || exit 1\nelse\n  ./scripts/fetch-assets.sh --check --quiet || {\n    echo \"error: 写真模型等大体积资产缺失。\"\n    echo \"note: 在仓库根目录执行 ./scripts/fetch-assets.sh 拉取；\"\n    echo \"note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。\"\n    exit 1\n  }\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		090B2C967E50169D068D9AE8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -316,6 +373,7 @@
 				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
 				BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */,
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
+				4ED7826C2DAECFD0D2949C14 /* RealisticAvatarStore.swift in Sources */,
 				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
 				DE941178E1DDAA484E519CC1 /* StudioSceneView.swift in Sources */,
 				DE5CC99970060F1AD9FF948D /* StudioView.swift in Sources */,
@@ -382,6 +440,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = FitRoom/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -562,6 +621,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = FitRoom/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -1,0 +1,90 @@
+{
+  "$schema": "./manifest.schema.json",
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "release": {
+    "repo": "AdrianAndroid/personal-fitroom",
+    "tag": "v0.1.0",
+    "page": "https://github.com/AdrianAndroid/personal-fitroom/releases/tag/v0.1.0"
+  },
+  "notes": [
+    "仓库只保存本清单与 scripts/fetch-assets.sh，二进制一律托管在 GitHub Release。",
+    "替换任何资产后，必须同步更新对应的 bytes 与 sha256，否则拉取会校验失败。",
+    "required=true 的资产是 App 构建与运行所必需，required=false 仅用于建模与验证。"
+  ],
+  "assets": [
+    {
+      "id": "hunyuan-v36-2m-usdz",
+      "file": "hunyuan-v36-2m.usdz",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.usdz",
+      "bytes": 148558625,
+      "sha256": "44f00b7906e8b6b81933d7c3a055540fbb7291a9e5c7ca179ac66bca868082c3",
+      "sha256Variants": [
+        "1ebbea1981577517d93263f64d39d8b222b541c6e27b45675b2f2074512a2563"
+      ],
+      "dest": "apps/ios/FitRoom/Resources/Avatar/hunyuan-v36-2m.usdz",
+      "required": true,
+      "note": "混元 3D 3.6 写真数字人，App 主资产，约 142 MiB。sha256 为 Release 官方摘要；sha256Variants 是本地已验证副本，两者仅 zip 本地文件头的修改时间字段不同（差 2 字节、CRC32 一致），内容等价"
+    },
+    {
+      "id": "hunyuan-v36-2m-fbx",
+      "file": "hunyuan-v36-2m.fbx",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.fbx",
+      "bytes": 170786252,
+      "sha256": "8c43ed1979cfdd6304121fa3f96fd505280ae149152a624ce60c84053476d2a5",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.fbx",
+      "required": false,
+      "note": "修模、骨骼与后续处理母版，约 163 MiB"
+    },
+    {
+      "id": "hunyuan-v36-2m-glb",
+      "file": "hunyuan-v36-2m.glb",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.glb",
+      "bytes": 67559132,
+      "sha256": "6ae926dc9a335d19ee5eb2e0cd9ecb4f6dcac35edcc7ea20205b1f97853d5093",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.glb",
+      "required": false,
+      "note": "网格与材质检查、格式转换，约 64 MiB"
+    },
+    {
+      "id": "hunyuan-v36-2m-stl",
+      "file": "hunyuan-v36-2m.stl",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.stl",
+      "bytes": 99947284,
+      "sha256": "54305376d98e914fd80a2540afe71aced855006297a81f47912361368828e64a",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.stl",
+      "required": false,
+      "note": "纯几何用途，无材质，约 95 MiB"
+    },
+    {
+      "id": "hunyuan-v36-2m-objzip",
+      "file": "hunyuan-v36-2m.zip",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.zip",
+      "bytes": 52575753,
+      "sha256": "32cd2c7f2085656ed6994e627ade9975024c033925eab1a39f1de83bad634fad",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.zip",
+      "required": false,
+      "note": "OBJ + MTL + PBR 贴图打包，约 50 MiB"
+    },
+    {
+      "id": "hunyuan-v36-2m-mp4",
+      "file": "hunyuan-v36-2m.mp4",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.mp4",
+      "bytes": 331434,
+      "sha256": "520099d932be9cecba548d049b5d5420a4fc25518dc7699c8db5746443003953",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.mp4",
+      "required": false,
+      "note": "混元页面导出的 2 秒旋转展示视频"
+    },
+    {
+      "id": "hunyuan-v36-2m-gif",
+      "file": "hunyuan-v36-2m.gif",
+      "url": "https://github.com/AdrianAndroid/personal-fitroom/releases/download/v0.1.0/hunyuan-v36-2m.gif",
+      "bytes": 423924,
+      "sha256": "9daebb56b17d5592d15c0b30561c3287c19498423b787db9421ae707f530b98a",
+      "dest": "test-assets/generated/model-001/hunyuan-v36-2m/hunyuan-v36-2m.gif",
+      "required": false,
+      "note": "旋转展示动图"
+    }
+  ]
+}

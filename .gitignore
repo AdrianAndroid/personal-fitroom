@@ -68,6 +68,11 @@ test-assets/generated/**/*.png
 test-assets/generated/**/*.mp4
 test-assets/generated/**/*.gif
 
+# 打包进 App 的写真模型（约 142 MiB，通过 GitHub Release 分发）
+# 拉取：./scripts/fetch-assets.sh，清单见 assets/manifest.json
+apps/ios/FitRoom/Resources/Avatar/*.usdz
+apps/ios/FitRoom/Resources/Avatar/*.part
+
 # 日志和临时文件
 *.log
 logs/
