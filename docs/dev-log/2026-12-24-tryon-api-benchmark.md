@@ -324,7 +324,7 @@ npx -y meitu-cli@latest image-outfit-swap \
 | 场景 | 难度 | 状态 |
 |---|---|---|
 | 真人照片试衣 | 低 | ✅ 已验证 |
-| CG 数字人试衣 | **未知** | ❌ 最大风险点 |
+| CG 数字人试衣 | 低（实测） | ✅ **已验证通过**，三件全上、CG 脸完整保留 |
 | 单视角 vs 多视角一致性 | 中 | 未验证 |
 | 上衣/裤/鞋 | 中 | ✅ 已验证 |
 | 包/墨镜/配饰 | 高 | 未验证 |
@@ -333,7 +333,7 @@ npx -y meitu-cli@latest image-outfit-swap \
 
 ## 下一步（按优先级）
 
-1. **用 1 次调用验证 CG 数字人**（10 Credits）—— 决定产品前提是否成立
+1. ~~用 1 次调用验证 CG 数字人~~ ✅ **已通过**，见 `test-assets/tryon/README.md`「第四次：CG 数字人验证」—— 产品前提成立，无 CG 特有失败模式
 2. ~~修正画幅传染~~ ✅ 已完成，见「第三次：竖版修正」
 3. **用新资产跑组合测试** —— `test-assets/garment-multiview/` 有 18 套单品、六类各 3 套可互换，可系统测品类识别
 4. **零成本验证混元多视角** —— 用 `model-001` 的 front/back/left/right 四张原图直接喂混元 3D，看接缝质量，不烧试衣额度
@@ -349,4 +349,7 @@ npx -y meitu-cli@latest image-outfit-swap \
 | 18 套多视角单品（95 张） | `test-assets/garment-multiview/` |
 | 混元模型元数据 | `test-assets/generated/model-001/hunyuan-v36-2m/` |
 | 3D 参数化衣物开发日志 | `docs/dev-log/2026-12-23-realistic-avatar-clothing.md` |
+| CG 数字人正面图（SceneKit 渲染，1024×1536） | `test-assets/tryon/cg-avatar-front.png` |
+| CG 数字人换装结果 + 对照图 | `test-assets/tryon/cg-tryon/cg-result-01.jpg`、`cg-tryon-compare.png` |
+| usdz 渲染脚本（SceneKit 正交正面出图） | `/tmp/render.swift`（本地工具，未入库） |
 | 技术路线调研（部分过时） | `docs/research/virtual-tryon-tech-routes-2026-12-24.md` |
