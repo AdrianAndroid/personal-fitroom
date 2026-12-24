@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitRoom · 换装 3D 模型查看</title>
+<style>
+  html,body{margin:0;height:100%;background:#f2f3f5;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  .hud{position:fixed;left:20px;top:18px;z-index:10;pointer-events:none}
+  .hud h1{margin:0;font-size:17px;font-weight:600;color:#111}
+  .hud p{margin:5px 0 0;font-size:12.5px;color:#666;line-height:1.5}
+  .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:10;display:flex;gap:8px;background:#fff;padding:7px;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.10)}
+  .bar button{border:0;background:#f2f3f5;color:#222;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit}
+  .bar button.on{background:#111;color:#fff}
+  .bar button:hover{background:#e4e6ea}
+  .bar button.on:hover{background:#000}
+  #stat{position:fixed;right:20px;top:18px;z-index:10;font-size:12px;color:#888;font-variant-numeric:tabular-nums}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f2f3f5;z-index:20;font-size:14px;color:#666}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <h1>FitRoom · 写真数字人换装 3D</h1>
+  <p>拖拽旋转 · 滚轮缩放 · 右键平移</p>
+</div>
+<div id="stat"></div>
+<div class="bar">
+  <button data-a="0" class="on">正面</button>
+  <button data-a="90">右侧</button>
+  <button data-a="180">背面</button>
+  <button data-a="270">左侧</button>
+  <button data-a="spin">自动旋转</button>
+</div>
+<div id="loading">模型加载中…</div>
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="OrbitControls.js"></script>
+<script>
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.setClearColor(0xf2f3f5, 1);
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, innerWidth/innerHeight, 0.01, 1000);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8dbe0, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(2.5, 4, 3.5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-3.5, 1.5, -2.5); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.3); rim.position.set(0, -2, -4); scene.add(rim);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.6;
+controls.maxDistance = 24;
+
+let ready = false, model = null;
+
+const loader = new THREE.GLTFLoader();
+loader.load('model.glb', (gltf) => {
+  model = gltf.scene;
+  scene.add(model);
+
+  const box = new THREE.Box3().setFromObject(model);
+  const size = new THREE.Vector3(); box.getSize(size);
+  const center = new THREE.Vector3(); box.getCenter(new THREE.Vector3(size.x/2, size.y/2, size.z/2));
+  const boxCenter = box.getCenter(new THREE.Vector3());
+
+  // normalize: recenter at origin, scale so tallest dim = 2
+  const tallest = Math.max(size.x, size.y, size.z);
+  const s = 2 / tallest;
+  model.position.sub(boxCenter);
+  model.scale.setScalar(s);
+  model.position.multiplyScalar(s);
+
+  const dist = 5.0;
+  camera.position.set(0, 0.02, dist);
+  camera.lookAt(0, 0, 0);
+  controls.target.set(0, 0, 0);
+  controls.update();
+
+  let tris = 0;
+  model.traverse(o => {
+    if (o.isMesh && o.geometry) {
+      const g = o.geometry;
+      tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    }
+  });
+  document.getElementById('stat').textContent = Math.round(tris).toLocaleString() + ' 三角面';
+
+  document.getElementById('loading').remove();
+  ready = true;
+}, (p) => {
+  if (p.total) {
+    const pct = Math.round(p.loaded / p.total * 100);
+    document.getElementById('loading').textContent = `模型加载中… ${pct}%`;
+  }
+}, (e) => {
+  document.getElementById('loading').textContent = '模型加载失败：' + e;
+  console.error(e);
+});
+
+// 视角切换
+function setAngle(deg) {
+  const r = 5.0, a = deg * Math.PI / 180;
+  camera.position.set(Math.sin(a) * r, 0.1, Math.cos(a) * r);
+  camera.lookAt(0, 0, 0);
+  controls.target.set(0, 0, 0);
+  controls.update();
+}
+
+let spinning = false, spinAngle = 0;
+document.querySelectorAll('.bar button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const a = btn.dataset.a;
+    document.querySelectorAll('.bar button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    if (a === 'spin') {
+      spinning = !spinning;
+      btn.classList.toggle('on', spinning);
+    } else {
+      spinning = false;
+      document.querySelector('[data-a="spin"]').classList.remove('on');
+      setAngle(parseFloat(a));
+    }
+  });
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (spinning && ready) {
+    spinAngle += 0.35;
+    const a = spinAngle * Math.PI / 180;
+    camera.position.set(Math.sin(a) * 5.0, 0.1, Math.cos(a) * 5.0);
+    camera.lookAt(0, 0, 0);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
