@@ -15,6 +15,11 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.buttons["3D 试穿"].waitForExistence(timeout: 10))
         app.tabBars.buttons["3D 试穿"].tap()
 
+        // 新版：点右侧窄栏的「上衣」→ 从右滑出全部栏目 → 选绿连帽衫（选完自动收起）
+        let outfitRail = app.buttons["上衣"]
+        XCTAssertTrue(outfitRail.waitForExistence(timeout: 10))
+        outfitRail.tap()
+
         let hoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(hoodie.waitForExistence(timeout: 10))
         hoodie.tap()
@@ -38,6 +43,9 @@ final class FitRoomUITests: XCTestCase {
         app.launch()
 
         app.tabBars.buttons["3D 试穿"].tap()
+        let restoredRail = app.buttons["上衣"]
+        XCTAssertTrue(restoredRail.waitForExistence(timeout: 10))
+        restoredRail.tap()
         let restoredHoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(restoredHoodie.waitForExistence(timeout: 10))
         XCTAssertTrue(restoredHoodie.isSelected)
