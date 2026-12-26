@@ -5,69 +5,46 @@ final class FitRoomUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// 3D 已归档，Tab 只剩 2D 试穿 / 衣橱 / 搭配 / 成片
     @MainActor
-    func testChangeGarmentSaveOutfitAndRestoreAfterRelaunch() throws {
+    func testTabsExposeOnlyTwoDTryOn() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
 
-        XCTAssertTrue(app.tabBars.buttons["3D 试穿"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["3D 试穿"].tap()
-
-        // 新版：点右侧窄栏的「上衣」→ 从右滑出全部栏目 → 选绿连帽衫（选完自动收起）
-        let outfitRail = app.buttons["上衣"]
-        XCTAssertTrue(outfitRail.waitForExistence(timeout: 10))
-        outfitRail.tap()
-
-        let hoodie = app.buttons["绿连帽衫"]
-        XCTAssertTrue(hoodie.waitForExistence(timeout: 10))
-        hoodie.tap()
-
-        let save = app.buttons["保存为搭配"]
-        XCTAssertTrue(save.waitForExistence(timeout: 3))
-        save.tap()
-
-        let nameField = app.textFields.firstMatch
-        XCTAssertTrue(nameField.waitForExistence(timeout: 3))
-        nameField.tap()
-        nameField.typeText("UI Look")
-        app.alerts.buttons["保存"].tap()
-
-        let outfitsTab = app.tabBars.buttons["搭配"]
-        XCTAssertTrue(outfitsTab.waitForExistence(timeout: 3))
-        outfitsTab.tap()
-        XCTAssertTrue(app.staticTexts["UI Look"].waitForExistence(timeout: 3))
-
-        app.terminate()
-        app.launch()
-
-        app.tabBars.buttons["3D 试穿"].tap()
-        let restoredRail = app.buttons["上衣"]
-        XCTAssertTrue(restoredRail.waitForExistence(timeout: 10))
-        restoredRail.tap()
-        let restoredHoodie = app.buttons["绿连帽衫"]
-        XCTAssertTrue(restoredHoodie.waitForExistence(timeout: 10))
-        XCTAssertTrue(restoredHoodie.isSelected)
-        XCTAssertTrue(app.buttons["保存当前搭配"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.tabBars.buttons["3D 试穿"].exists)
+        XCTAssertTrue(app.images["tryOn2DImage"].waitForExistence(timeout: 10))
     }
 
     @MainActor
-    func testEditAvatarAndCancelRestoresSummary() throws {
+    func testSwitchViewAngleByButtons() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
 
-        XCTAssertTrue(app.tabBars.buttons["3D 试穿"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["3D 试穿"].tap()
+        let center = app.buttons["angleCenter"]
+        XCTAssertTrue(center.waitForExistence(timeout: 10))
+        XCTAssertTrue(center.label.contains("正视图"))
 
-        let editAvatar = app.buttons["编辑人偶参数"]
-        XCTAssertTrue(editAvatar.waitForExistence(timeout: 10))
-        editAvatar.tap()
-        XCTAssertTrue(app.navigationBars["我的人偶"].waitForExistence(timeout: 3))
-        app.buttons["取消"].tap()
-        XCTAssertTrue(app.staticTexts["170 cm · 65 kg · 近似体型"].waitForExistence(timeout: 3))
+        app.buttons["angleNext"].tap()
+        XCTAssertTrue(
+            app.buttons["angleCenter"].waitForExistence(timeout: 3)
+        )
+        XCTAssertTrue(app.buttons["angleCenter"].label.contains("右前45"))
+
+        app.buttons["angleNext"].tap()
+        XCTAssertTrue(app.buttons["angleCenter"].label.contains("正右"))
+
+        // 点中间按钮回正
+        app.buttons["angleCenter"].tap()
+        XCTAssertTrue(app.buttons["angleCenter"].label.contains("正视图"))
+
+        // 逆向一格应回到左前45
+        app.buttons["anglePrev"].tap()
+        XCTAssertTrue(app.buttons["angleCenter"].label.contains("左前45"))
     }
 
     @MainActor

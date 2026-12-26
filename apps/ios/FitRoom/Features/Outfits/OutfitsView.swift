@@ -2,7 +2,6 @@ import SwiftUI
 
 struct OutfitsView: View {
     @Bindable var model: StudioViewModel
-    let openStudio: () -> Void
     @State private var outfitToRename: Outfit?
     @State private var renameText = ""
     @State private var outfitToDelete: Outfit?
@@ -14,11 +13,7 @@ struct OutfitsView: View {
                     ContentUnavailableView {
                         Label("还没有保存的搭配", systemImage: "square.stack.3d.up")
                     } description: {
-                        Text("在试衣间调整人偶和衣服，然后点击“保存为搭配”。")
-                    } actions: {
-                        Button("去试衣间") { openStudio() }
-                            .buttonStyle(.borderedProminent)
-                            .tint(FitRoomTheme.accent)
+                        Text("2D 试穿还不支持保存搭配；先在衣橱里挑好单品，搭配会自动记在本机。")
                     }
                 } else {
                     ScrollView {
@@ -64,7 +59,6 @@ struct OutfitsView: View {
     private func outfitCard(_ outfit: Outfit) -> some View {
         Button {
             model.open(outfit)
-            openStudio()
         } label: {
             HStack(spacing: 16) {
                 ZStack {

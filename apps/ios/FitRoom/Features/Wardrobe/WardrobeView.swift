@@ -2,7 +2,6 @@ import SwiftUI
 
 struct WardrobeView: View {
     @Bindable var model: StudioViewModel
-    let openStudio: () -> Void
     @State private var selectedSlot: GarmentSlot?
     @State private var showingAddOptions = false
 
@@ -16,7 +15,7 @@ struct WardrobeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     filterBar
-                    Text("所有衣服均为内置程序化占位资产，不是照片生成的 3D 模型。")
+                    Text("所有衣服均为内置占位资产；2D 搭配用的是预生成成片，不是实时渲染。")
                         .font(.footnote)
                         .foregroundStyle(FitRoomTheme.secondary)
                         .padding(.horizontal, 16)
@@ -43,12 +42,12 @@ struct WardrobeView: View {
                 }
             }
             .confirmationDialog("添加衣服", isPresented: $showingAddOptions, titleVisibility: .visible) {
-                Button("从内置 3D 服装选择") {}
-                Button("拍照生成 3D 衣服（后续开放）") {}
+                Button("从内置服装选择") {}
+                Button("拍照录入衣服（后续开放）") {}
                     .disabled(true)
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("当前 MVP 无需添加照片，所有可穿衣服已内置。照片生成可穿 3D 衣服尚未实现。")
+                Text("当前所有可穿衣服已内置。拍照录入衣服尚未实现。")
             }
         }
     }
@@ -84,7 +83,6 @@ struct WardrobeView: View {
         let isWearing = model.selection(for: asset.slot)?.assetID == asset.id
         return Button {
             model.select(asset)
-            openStudio()
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .topTrailing) {
@@ -94,7 +92,7 @@ struct WardrobeView: View {
                     Image(systemName: asset.slot.symbolName)
                         .font(.system(size: 48, weight: .ultraLight))
                         .foregroundStyle(FitRoomTheme.accent)
-                    Text("可穿 · 3D")
+                    Text("已入库")
                         .font(.caption2.weight(.medium))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
@@ -108,7 +106,7 @@ struct WardrobeView: View {
                     Text(asset.detail)
                         .font(.caption)
                         .foregroundStyle(FitRoomTheme.secondary)
-                    Text(isWearing ? "当前穿着 · 点击换装" : "点击试穿")
+                    Text(isWearing ? "当前穿着" : "点击穿上")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(isWearing ? FitRoomTheme.accent : FitRoomTheme.secondary)
                         .padding(.top, 3)

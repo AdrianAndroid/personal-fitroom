@@ -236,6 +236,7 @@ struct TryOn2DView: View {
         .onLongPressGesture(minimumDuration: 0.35) {
             openCompass()
         }
+        .accessibilityElement(children: .combine)
         .accessibilityIdentifier("angleCenter")
         .accessibilityLabel("当前方位 \(angle.title)，点击回正，长按选方位")
         .accessibilityAddTraits(.isButton)

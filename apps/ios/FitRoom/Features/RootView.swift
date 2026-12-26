@@ -2,9 +2,8 @@ import SwiftUI
 
 struct RootView: View {
     @Bindable var model: StudioViewModel
-    /// 启动落在 2D 试穿：本阶段以「选衣服、看搭配」为主入口
+    /// 启动落在 2D 试穿：本阶段以「选衣服、看搭配」为主入口（3D 已归档，见 archive/3d-studio）
     @State private var selectedTab = 0
-    private static let studioTab = 1
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -12,21 +11,17 @@ struct RootView: View {
                 .tabItem { Label("2D 试穿", systemImage: "square.grid.2x2.fill") }
                 .tag(0)
 
-            StudioView(model: model)
-                .tabItem { Label("3D 试穿", systemImage: "cube.fill") }
-                .tag(Self.studioTab)
-
-            WardrobeView(model: model, openStudio: { selectedTab = Self.studioTab })
+            WardrobeView(model: model)
                 .tabItem { Label("衣橱", systemImage: "tshirt.fill") }
-                .tag(2)
+                .tag(1)
 
-            OutfitsView(model: model, openStudio: { selectedTab = Self.studioTab })
+            OutfitsView(model: model)
                 .tabItem { Label("搭配", systemImage: "square.stack.fill") }
-                .tag(3)
+                .tag(2)
 
             LooksView()
                 .tabItem { Label("成片", systemImage: "photo.stack.fill") }
-                .tag(4)
+                .tag(3)
         }
         .tint(FitRoomTheme.accent)
         .alert("本地数据提示", isPresented: Binding(
