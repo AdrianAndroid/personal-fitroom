@@ -5,7 +5,7 @@
     "width": 1254,
     "height": 1881
   },
-  "method": "每套用同一张正面图作参考，豆包内置图片编辑生成 左前45/正左/正背/后左45 四张，再用水平镜像补 右前45/正右/后右45；front 复用 TryOn2D 原图；外套（bj/ot）与配件层沿用同一方法；配件为独立 8 方位整人图，供合成时按方位取用",
+  "method": "每套用同一张正面图作参考，豆包内置图片编辑生成 左前45/正左/正背/后左45 四张，再用水平镜像补 右前45/正右/后右45；front 复用 TryOn2D 原图；外套（bj/ot）与配件层沿用同一方法；配件为独立 8 方位整人图，供合成时按方位取用；外套（bj/ot）与配件层沿用同一方法；配件为独立 8 方位整人图，供合成时按方位取用",
   "views": [
     "front",
     "fl45",
@@ -16,8 +16,8 @@
     "bl45",
     "br45"
   ],
-  "setCount": 57,
-  "totalImages": 456,
+  "setCount": 75,
+  "totalImages": 600,
   "accessories": {
     "count": 6,
     "totalImages": 48,
@@ -172,6 +172,330 @@
     },
     {
       "id": "b28-tt-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-bj",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-dh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-gh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-gt",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-ot",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-brooklyn28-ve",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-bj",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-dh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-gh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-gt",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-ot",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-swing-zip-ve",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-bj",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-dh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-gh",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-gt",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-ot",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bagfit-tabby26-ve",
       "views": [
         "front.jpg",
         "fl45.jpg",

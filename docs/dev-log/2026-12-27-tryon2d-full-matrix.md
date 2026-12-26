@@ -44,3 +44,9 @@
 2. 配件层白底 keying 出 alpha PNG + 锚点坐标，供 App 叠加合成。
 3. `preview-all.html` 864 组合预览页。
 4. App 侧：衣橱补 bj/ot/包/墨镜条目，试穿页接配件层与 L2 取图优先级（另立 OpenSpec 变更）。
+
+## L2 收尾（648 全部完成）
+
+- `bagfit-*` 18 组（tabby26/brooklyn28/swing-zip × dh/gh/gt/ve/bj/ot）全部 8 方位齐，镜像由 `front→fr45`、`left→right`、`bl45→br45` 本地 `sips -f horizontal` 补齐。
+- 核对：75 套 × 8 = 600 张整图 + 配件 6 件 × 8 = 48 → **648**。`manifest.json` 升 v3。
+- 新增踩坑：L2 的 bj/ot 组侧视同样会退化成无袖马甲，口令里显式写「袖管包住手臂到手腕、不是无袖马甲」可规避。
