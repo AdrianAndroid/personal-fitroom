@@ -1,9 +1,11 @@
 import SwiftUI
 import UIKit
 
+/// 3D 试穿：与 2D 同一套骨架——全屏场景 + 右侧分类竖栏 + 锚定单品条，单屏无滚动。
 struct StudioView: View {
     @Bindable var model: StudioViewModel
-    @State private var selectedSlot: GarmentSlot = .top
+    @State private var activeID: String? = GarmentSlot.top.rawValue
+    @State private var railCollapsed = false
     @State private var showingProfile = false
     @State private var showingSaveDialog = false
     @State private var outfitName = ""
@@ -15,122 +17,88 @@ struct StudioView: View {
     @State private var showingPhotoIntakeNotice = false
     @State private var sceneController = StudioSceneController()
 
+    private var activeSlot: GarmentSlot? {
+        activeID.flatMap(GarmentSlot.init(rawValue:))
+    }
+
     var body: some View {
-        NavigationStack {
-            GeometryReader { geometry in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        sceneHeader
-                            .padding(.horizontal, 20)
-                            .padding(.top, 8)
+        GeometryReader { geometry in
+            let layout = SlotRailLayout(
+                rowCount: rows.count,
+                containerSize: geometry.size,
+                collapsed: railCollapsed
+            )
 
-                        sceneArea
-                            .frame(height: max(300, min(350, geometry.size.height * 0.40)))
+            ZStack(alignment: .topLeading) {
+                scene(in: geometry, railWidth: layout.width)
+                overlayHeader
 
-                        controls
-                            .padding(.horizontal, 16)
-                            .padding(.bottom, 88)
+                SlotRail(
+                    rows: rows,
+                    layout: layout,
+                    activeID: $activeID,
+                    collapsed: $railCollapsed
+                )
+
+                if let slot = activeSlot,
+                   let index = rows.firstIndex(where: { $0.id == slot.rawValue }) {
+                    AnchoredStrip(layout: layout, anchorIndex: index) {
+                        stripContent(for: slot)
                     }
-                }
-                .scrollIndicators(.hidden)
-            }
-            .background(FitRoomTheme.background.ignoresSafeArea())
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await takeSnapshot() }
-                    } label: {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                    .accessibilityLabel("分享当前 3D 搭配")
-                    .disabled(isTakingSnapshot)
+                    .accessibilityIdentifier("studioStrip-\(slot.rawValue)")
                 }
             }
-            .sheet(isPresented: $showingProfile) {
-                AvatarProfileEditor(profile: model.profile) { newProfile in
-                    do {
-                        try model.saveProfile(newProfile)
-                        showingProfile = false
-                    } catch {
-                        // Editor constrains all values; keep the sheet open if validation fails.
-                    }
+            .animation(.spring(response: 0.3, dampingFraction: 0.85), value: activeID)
+            .animation(.spring(response: 0.32, dampingFraction: 0.86), value: railCollapsed)
+        }
+        .background(FitRoomTheme.background.ignoresSafeArea())
+        .sheet(isPresented: $showingProfile) {
+            AvatarProfileEditor(profile: model.profile) { newProfile in
+                do {
+                    try model.saveProfile(newProfile)
+                    showingProfile = false
+                } catch {
+                    // Editor constrains all values; keep the sheet open if validation fails.
                 }
-                .presentationDetents([.medium, .large])
             }
-            .alert("保存搭配", isPresented: $showingSaveDialog) {
-                TextField(suggestedOutfitName, text: $outfitName)
-                    .accessibilityIdentifier("outfitNameField")
-                Button("取消", role: .cancel) {}
-                Button("保存") {
-                    model.saveCurrentOutfit(name: outfitName.isEmpty ? suggestedOutfitName : outfitName)
-                }
-            } message: {
-                Text(model.currentOutfitID == nil ? "将当前人偶和衣服保存为一套搭配。" : "更新当前搭配的名称与内容。")
+            .presentationDetents([.medium, .large])
+        }
+        .alert("保存搭配", isPresented: $showingSaveDialog) {
+            TextField(suggestedOutfitName, text: $outfitName)
+                .accessibilityIdentifier("outfitNameField")
+            Button("取消", role: .cancel) {}
+            Button("保存") {
+                model.saveCurrentOutfit(name: outfitName.isEmpty ? suggestedOutfitName : outfitName)
             }
-            .alert("拍照录入开发中", isPresented: $showingPhotoIntakeNotice) {
-                Button("知道了", role: .cancel) {}
-            } message: {
-                Text("当前仅提供内置占位单品。照片生成 3D 衣服还在开发，开放后你可以把自家衣服拍照录进来。")
-            }
-            .sheet(item: $shareImage) { image in
-                ActivityView(activityItems: [image])
-            }
+        } message: {
+            Text(model.currentOutfitID == nil ? "将当前人偶和衣服保存为一套搭配。" : "更新当前搭配的名称与内容。")
+        }
+        .alert("拍照录入开发中", isPresented: $showingPhotoIntakeNotice) {
+            Button("知道了", role: .cancel) {}
+        } message: {
+            Text("当前仅提供内置占位单品。照片生成 3D 衣服还在开发，开放后你可以把自家衣服拍照录进来。")
+        }
+        .sheet(item: $shareImage) { image in
+            ActivityView(activityItems: [image])
         }
     }
 
-    private var sceneHeader: some View {
-        HStack(alignment: .top) {
-            Button {
-                showingProfile = true
-            } label: {
-                HStack(spacing: 10) {
-                    Circle()
-                        .fill(FitRoomTheme.accentSoft)
-                        .frame(width: 38, height: 38)
-                        .overlay(Image(systemName: "person.fill").foregroundStyle(FitRoomTheme.accent))
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("我的人偶")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(FitRoomTheme.ink)
-                        Text("\(Int(model.profile.heightCm)) cm · \(Int(model.profile.weightKg)) kg · 近似体型")
-                            .font(.caption)
-                            .foregroundStyle(FitRoomTheme.secondary)
-                    }
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(FitRoomTheme.secondary)
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("编辑人偶参数")
+    // MARK: - 竖栏
 
-            Spacer()
-
-            VStack(alignment: .trailing, spacing: 6) {
-                Button {
-                    model.resetCamera()
-                } label: {
-                    Image(systemName: "arrow.counterclockwise")
-                        .font(.body.weight(.medium))
-                        .frame(width: 36, height: 36)
-                        .background(.thinMaterial, in: Circle())
-                }
-                .accessibilityLabel("重置视角")
-
-                Text(model.saveState.title)
-                    .font(.caption2)
-                    .foregroundStyle(saveColor)
-            }
+    private var rows: [SlotRailRow] {
+        GarmentSlot.allCases.map { slot in
+            SlotRailRow(
+                id: slot.rawValue,
+                title: slot.displayName,
+                symbolName: slot.symbolName,
+                thumbnailTextureID: model.asset(for: slot)?.textureID
+            )
         }
     }
 
-    private var saveColor: Color {
-        if case .failed = model.saveState { return FitRoomTheme.warning }
-        return FitRoomTheme.secondary
-    }
+    // MARK: - 场景
 
-    private var sceneArea: some View {
+    private func scene(in geometry: GeometryProxy, railWidth: CGFloat) -> some View {
         ZStack(alignment: .bottom) {
             StudioSceneView(
                 profile: model.profile,
@@ -138,16 +106,21 @@ struct StudioView: View {
                 camera: model.camera,
                 controller: sceneController
             )
-            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-            .padding(.horizontal, 12)
+            .frame(
+                width: max(geometry.size.width - railWidth - 12, 160),
+                height: geometry.size.height,
+                alignment: .leading
+            )
+            .clipped()
+            .ignoresSafeArea()
 
             Text("拖动旋转 · 双指缩放")
-                .font(.caption2)
+                .font(.system(size: 10))
                 .foregroundStyle(FitRoomTheme.secondary)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .background(.ultraThinMaterial, in: Capsule())
-                .padding(.bottom, 12)
+                .padding(.bottom, 16)
                 .allowsHitTesting(false)
 
             if isTakingSnapshot {
@@ -156,6 +129,7 @@ struct StudioView: View {
                     .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
             }
         }
+        .frame(width: geometry.size.width, height: geometry.size.height, alignment: .leading)
         .contentShape(Rectangle())
         .gesture(dragGesture)
         .simultaneousGesture(magnificationGesture)
@@ -195,176 +169,123 @@ struct StudioView: View {
             }
     }
 
-    private var controls: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            categoryRow
-            currentGarmentHeader
-            garmentList
-            saveOutfitButton
-        }
-        .padding(16)
-        .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-    }
+    // MARK: - 左上浮层：人偶 + 动作
 
-    /// 第一排：全部类别，横向滚动
-    private var categoryRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(GarmentSlot.allCases) { slot in
-                    categoryChip(slot)
-                }
-            }
-            .padding(.horizontal, 2)
-            .padding(.vertical, 2)
-        }
-        .accessibilityLabel("服装类别")
-    }
-
-    private func categoryChip(_ slot: GarmentSlot) -> some View {
-        let selected = selectedSlot == slot
-        let worn = model.selection(for: slot) != nil
-        return Button {
-            withAnimation(.easeInOut(duration: 0.18)) { selectedSlot = slot }
-        } label: {
-            HStack(spacing: 6) {
-                Image(systemName: slot.symbolName)
-                    .font(.system(size: 13, weight: .medium))
-                Text(slot.displayName)
-                    .font(.subheadline.weight(.medium))
-                if worn {
+    private var overlayHeader: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                showingProfile = true
+            } label: {
+                HStack(spacing: 8) {
                     Circle()
-                        .fill(selected ? FitRoomTheme.surface : FitRoomTheme.accent)
-                        .frame(width: 5, height: 5)
+                        .fill(FitRoomTheme.accentSoft)
+                        .frame(width: 30, height: 30)
+                        .overlay(
+                            Image(systemName: "person.fill")
+                                .font(.system(size: 13))
+                                .foregroundStyle(FitRoomTheme.accent)
+                        )
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("我的人偶")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(FitRoomTheme.ink)
+                        Text("\(Int(model.profile.heightCm)) cm · \(Int(model.profile.weightKg)) kg · 近似体型")
+                            .font(.system(size: 9))
+                            .foregroundStyle(FitRoomTheme.secondary)
+                    }
                 }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .background(.ultraThinMaterial, in: Capsule())
             }
-            .padding(.horizontal, 13)
-            .padding(.vertical, 9)
-            .foregroundStyle(selected ? FitRoomTheme.surface : FitRoomTheme.secondary)
-            .background(selected ? FitRoomTheme.accent : FitRoomTheme.background, in: Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(slot.displayName)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
+            .buttonStyle(.plain)
+            .accessibilityLabel("编辑人偶参数")
 
-    private var currentGarmentHeader: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(model.asset(for: selectedSlot)?.name ?? "未选择\(selectedSlot.displayName)")
-                    .font(.headline)
-                    .foregroundStyle(FitRoomTheme.ink)
-                Text(model.asset(for: selectedSlot)?.detail ?? "从下面挑一件，点到谁穿谁")
-                    .font(.caption)
-                    .foregroundStyle(FitRoomTheme.secondary)
+            HStack(spacing: 8) {
+                Button {
+                    model.resetCamera()
+                } label: {
+                    badge("arrow.counterclockwise")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("重置视角")
+
+                Button {
+                    Task { await takeSnapshot() }
+                } label: {
+                    badge("square.and.arrow.up")
+                }
+                .buttonStyle(.plain)
+                .disabled(isTakingSnapshot)
+                .accessibilityLabel("分享当前 3D 搭配")
+
+                Button {
+                    suggestedOutfitName = model.currentOutfitName ?? "我的搭配 \(model.outfits.count + 1)"
+                    outfitName = ""
+                    showingSaveDialog = true
+                } label: {
+                    badge("bookmark.fill")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.currentOutfitID == nil ? "保存为搭配" : "保存当前搭配")
             }
-            Spacer()
-            if model.selection(for: selectedSlot) != nil {
-                Button("移除") { model.remove(selectedSlot) }
-                    .font(.subheadline.weight(.medium))
+
+            if case .failed = model.saveState {
+                Text(model.saveState.title)
+                    .font(.system(size: 9))
                     .foregroundStyle(FitRoomTheme.warning)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(.ultraThinMaterial, in: Capsule())
             }
         }
-        .frame(maxWidth: .infinity)
+        .padding(.leading, 12)
+        .padding(.top, 8)
     }
 
-    /// 第二排：当前类别下的单品，横向滚动
-    private var garmentList: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(GarmentCatalog.assets(for: selectedSlot)) { asset in
-                    garmentButton(asset)
-                }
-                photoIntakeButton
+    private func badge(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(FitRoomTheme.ink)
+            .frame(width: 34, height: 34)
+            .background(.ultraThinMaterial, in: Circle())
+            .overlay(Circle().stroke(FitRoomTheme.ink.opacity(0.08)))
+    }
+
+    // MARK: - 单品条内容
+
+    @ViewBuilder
+    private func stripContent(for slot: GarmentSlot) -> some View {
+        let wornID = model.selection(for: slot)?.assetID
+
+        if wornID != nil {
+            Button {
+                model.remove(slot)
+            } label: {
+                GarmentTile(title: "不穿", symbolName: "xmark", removalLabel: "不穿")
             }
-            .padding(.horizontal, 2)
-            .padding(.vertical, 2)
+            .buttonStyle(.plain)
+            .accessibilityLabel("移除\(slot.displayName)")
         }
-        .accessibilityLabel("\(selectedSlot.displayName)单品")
-    }
 
-    /// 自家衣服的录入入口，能力尚未开放时只做说明
-    private var photoIntakeButton: some View {
+        ForEach(GarmentCatalog.assets(for: slot)) { asset in
+            Button {
+                model.select(asset)
+            } label: {
+                GarmentTile(asset: asset, isSelected: wornID == asset.id)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(asset.name)
+            .accessibilityAddTraits(wornID == asset.id ? .isSelected : [])
+        }
+
         Button {
             showingPhotoIntakeNotice = true
         } label: {
-            VStack(spacing: 7) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(
-                            FitRoomTheme.secondary.opacity(0.4),
-                            style: StrokeStyle(lineWidth: 1.2, dash: [4, 3])
-                        )
-                    Image(systemName: "camera.fill")
-                        .font(.system(size: 19, weight: .light))
-                        .foregroundStyle(FitRoomTheme.secondary)
-                }
-                .frame(width: 68, height: 54)
-                Text("拍照录入")
-                    .font(.caption2)
-                    .lineLimit(1)
-            }
-            .frame(width: 76)
-            .foregroundStyle(FitRoomTheme.secondary)
+            GarmentTile(title: "拍照录入", symbolName: "camera.fill")
         }
         .buttonStyle(.plain)
         .accessibilityLabel("拍照录入")
-    }
-
-    private var saveOutfitButton: some View {
-        Button {
-            suggestedOutfitName = model.currentOutfitName ?? "我的搭配 \(model.outfits.count + 1)"
-            outfitName = ""
-            showingSaveDialog = true
-        } label: {
-            Label(model.currentOutfitID == nil ? "保存为搭配" : "保存当前搭配", systemImage: "bookmark.fill")
-                .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .foregroundStyle(FitRoomTheme.surface)
-                .background(FitRoomTheme.ink, in: RoundedRectangle(cornerRadius: 15))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func garmentButton(_ asset: GarmentAsset) -> some View {
-        let selected = model.selection(for: selectedSlot)?.assetID == asset.id
-        return Button {
-            model.select(asset)
-        } label: {
-            VStack(spacing: 7) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(selected ? FitRoomTheme.accentSoft : FitRoomTheme.background)
-                    if let image = GarmentTextures.thumbnail(asset.textureID) {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFit()
-                            .padding(3)
-                    } else {
-                        Image(systemName: selectedSlot.symbolName)
-                            .font(.system(size: 24, weight: .light))
-                            .foregroundStyle(FitRoomTheme.accent)
-                    }
-                }
-                .frame(width: 68, height: 54)
-                .overlay(alignment: .topTrailing) {
-                    if selected {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.caption)
-                            .foregroundStyle(FitRoomTheme.accent)
-                            .padding(5)
-                    }
-                }
-                Text(asset.name)
-                    .font(.caption2)
-                    .lineLimit(1)
-            }
-            .frame(width: 76)
-            .foregroundStyle(FitRoomTheme.ink)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(asset.name)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func takeSnapshot() async {

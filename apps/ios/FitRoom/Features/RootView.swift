@@ -2,16 +2,15 @@ import SwiftUI
 
 struct RootView: View {
     @Bindable var model: StudioViewModel
-    /// 打开 App 先进 2D 试穿：本阶段以「选衣服、看搭配」为主入口
+    /// 启动落在 2D 试穿：本阶段以「选衣服、看搭配」为主入口
     @State private var selectedTab = 0
-    private static let tryOn2DTab = 0
     private static let studioTab = 1
 
     var body: some View {
         TabView(selection: $selectedTab) {
             TryOn2DView()
                 .tabItem { Label("2D 试穿", systemImage: "square.grid.2x2.fill") }
-                .tag(Self.tryOn2DTab)
+                .tag(0)
 
             StudioView(model: model)
                 .tabItem { Label("3D 试穿", systemImage: "cube.fill") }

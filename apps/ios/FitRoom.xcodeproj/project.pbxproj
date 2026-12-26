@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		00957D86BE019F84E4C061DB /* dark-henley-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94FA50C20F558AF71A8A21D0 /* dark-henley-thumb.jpg */; };
 		00AE45DA0040C1A46640846E /* vest-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AB2686F9DBF7FD6935219C59 /* vest-thumb.jpg */; };
+		01A55687DC43A2099C3BE223 /* SlotRail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02CD7B1E69AC2A5911E4EEB3 /* SlotRail.swift */; };
 		0926B3404C19D4DD4B1DFBB9 /* ve-jn-dk.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 798A3B2B217E04A47F39744E /* ve-jn-dk.jpg */; };
 		0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629B2E68B00B29196D3441C1 /* OutfitsView.swift */; };
 		0A279861CD9A94B60749E4EE /* look-01-gray-tee.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8490269AC64884644E10F46F /* look-01-gray-tee.jpg */; };
@@ -132,6 +133,7 @@
 /* Begin PBXFileReference section */
 		002E6D64FB7B41BD7186E014 /* wayfarer-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "wayfarer-thumb.jpg"; sourceTree = "<group>"; };
 		005C624E3DD75A5DF0531A3E /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
+		02CD7B1E69AC2A5911E4EEB3 /* SlotRail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotRail.swift; sourceTree = "<group>"; };
 		0592D0D17990C07B58F305D1 /* look-04-olive-trench.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "look-04-olive-trench.jpg"; sourceTree = "<group>"; };
 		078FF9214371309482B1E9C7 /* af1-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "af1-thumb.jpg"; sourceTree = "<group>"; };
 		0ABBDEC23DD5AAEE2966FF7F /* gh-jn-af1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-jn-af1.jpg"; sourceTree = "<group>"; };
@@ -265,6 +267,7 @@
 				DB05D9053754FF81E9EFEAC4 /* RootView.swift */,
 				3CE9298E5961F1CC68A576EC /* Looks */,
 				4B79E17B9BC733DAC084E159 /* Outfits */,
+				931A4DA8AF45BA26E2B4BD74 /* Shared */,
 				B0A3E89C970ED5FC729363BB /* Studio */,
 				90290B7410A738FA9582D280 /* TryOn2D */,
 				E9A83F9E0132DD978CE14639 /* Wardrobe */,
@@ -423,6 +426,14 @@
 				B0E6550BED1170AB52E60966 /* TryOn2DView.swift */,
 			);
 			path = TryOn2D;
+			sourceTree = "<group>";
+		};
+		931A4DA8AF45BA26E2B4BD74 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				02CD7B1E69AC2A5911E4EEB3 /* SlotRail.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		AD1A4D9FCFE3BE3D347C922E /* App */ = {
@@ -753,6 +764,7 @@
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
 				4ED7826C2DAECFD0D2949C14 /* RealisticAvatarStore.swift in Sources */,
 				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
+				01A55687DC43A2099C3BE223 /* SlotRail.swift in Sources */,
 				DE941178E1DDAA484E519CC1 /* StudioSceneView.swift in Sources */,
 				DE5CC99970060F1AD9FF948D /* StudioView.swift in Sources */,
 				11D715FA3B07742DFD5EE05C /* StudioViewModel.swift in Sources */,
