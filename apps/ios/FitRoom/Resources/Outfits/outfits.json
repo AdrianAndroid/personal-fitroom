@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26",
+  "note": "2D 搭配成片清单。图片与清单一起入包，App 只读本地，不联网生成。",
+  "items": [
+    {
+      "id": "look-00",
+      "name": "灰T + 牛仔裤",
+      "subtitle": "白 AF1 · 美图换装生成",
+      "image": "look-00-meitu-classic.jpg",
+      "engine": "meitu-outfit-swap",
+      "cost": "10 Credits ≈ ¥1.4",
+      "garments": ["top_gray_tshirt", "bottom_jeans", "shoes_af1"]
+    },
+    {
+      "id": "look-01",
+      "name": "灰T + 橙色短裤",
+      "subtitle": "白 AF1 + Wayfarer 墨镜 · 豆包生成",
+      "image": "look-01-gray-tee.jpg",
+      "engine": "doubao-image-edit",
+      "cost": "免费额度",
+      "garments": ["top_gray_tshirt", "bottom_orange_shorts", "shoes_af1", "eyewear_wayfarer"]
+    },
+    {
+      "id": "look-02",
+      "name": "绿连帽衫 + 卡其阔腿裤",
+      "subtitle": "Air Max 90 · 豆包生成",
+      "image": "look-02-green-hoodie.jpg",
+      "engine": "doubao-image-edit",
+      "cost": "免费额度",
+      "garments": ["top_green_hoodie", "bottom_tan_trousers", "shoes_airmax90"]
+    },
+    {
+      "id": "look-03",
+      "name": "蓝夹克 + 牛仔裤",
+      "subtitle": "Dunk Low + 黑色 Tabby 26 · 豆包生成",
+      "image": "look-03-denim-jacket.jpg",
+      "engine": "doubao-image-edit",
+      "cost": "免费额度",
+      "garments": ["outer_blue_jacket", "bottom_jeans", "shoes_dunk_low", "bag_tabby26"]
+    },
+    {
+      "id": "look-04",
+      "name": "橄榄风衣 + 深色长袖",
+      "subtitle": "卡其阔腿裤 + 白 AF1 · 豆包生成",
+      "image": "look-04-olive-trench.jpg",
+      "engine": "doubao-image-edit",
+      "cost": "免费额度",
+      "garments": ["outer_olive_trench", "top_dark_henley", "bottom_tan_trousers", "shoes_af1"]
+    },
+    {
+      "id": "look-05",
+      "name": "荧光背心 + 牛仔裤",
+      "subtitle": "Dunk Low + 焦橙 Brooklyn 28 · 豆包生成",
+      "image": "look-05-vest.jpg",
+      "engine": "doubao-image-edit",
+      "cost": "免费额度",
+      "garments": ["top_vest", "bottom_jeans", "shoes_dunk_low", "bag_brooklyn28"]
+    }
+  ]
+}

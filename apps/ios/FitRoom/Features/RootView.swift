@@ -17,6 +17,10 @@ struct RootView: View {
             OutfitsView(model: model, openStudio: { selectedTab = 0 })
                 .tabItem { Label("搭配", systemImage: "square.stack.fill") }
                 .tag(2)
+
+            LooksView()
+                .tabItem { Label("成片", systemImage: "photo.stack.fill") }
+                .tag(3)
         }
         .tint(FitRoomTheme.accent)
         .alert("本地数据提示", isPresented: Binding(

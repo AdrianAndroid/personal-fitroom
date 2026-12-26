@@ -90,6 +90,21 @@ final class GarmentDomainTests: XCTestCase {
     }
 
     @MainActor
+    func testEveryLookHasBundledImage() {
+        let looks = OutfitLookLibrary.all()
+        XCTAssertFalse(looks.isEmpty, "成片清单为空，成片页会显示空态")
+        for look in looks {
+            XCTAssertNotNil(
+                OutfitLookImages.image(look.image),
+                "成片缺图或无法解码：\(look.image)"
+            )
+            for id in look.garments {
+                XCTAssertNotNil(GarmentCatalog.asset(id: id), "成片引用了不存在的单品 \(id)")
+            }
+        }
+    }
+
+    @MainActor
     func testAccessorySlotsDoNotTouchClothingSlots() throws {
         let store = try makeTemporaryStore()
         let model = StudioViewModel(store: store)
