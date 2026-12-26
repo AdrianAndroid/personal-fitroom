@@ -86,3 +86,6 @@ tools/xcodegen/
 *.glb
 *.stl
 *.usdz
+# 2D 八方位图（47MB，仅本地，不进 git）
+assets/tryon2d-views/*/
+assets/tryon2d-views/_*.jpg
