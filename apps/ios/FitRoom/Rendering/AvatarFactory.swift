@@ -201,6 +201,132 @@ enum AvatarFactory {
                     cornerRadius: 0.055
                 ))
             }
+        case .jacket, .coat:
+            let isCoat = asset.style == .coat
+            let width = bulk * shoulderWidth
+            group.addChild(box(
+                name: "outerBody",
+                size: [isCoat ? 0.54 : 0.52, isCoat ? 0.74 : 0.58, isCoat ? 0.31 : 0.30],
+                position: [0, isCoat ? 1.10 : 1.17, 0],
+                color: color,
+                cornerRadius: 0.095,
+                scaleX: width,
+                scaleZ: bulk
+            ))
+            for side in [-1.0 as Float, 1.0 as Float] {
+                group.addChild(box(
+                    name: "outerSleeve",
+                    size: [0.155, isCoat ? 0.66 : 0.58, isCoat ? 0.18 : 0.17],
+                    position: [side * (isCoat ? 0.30 : 0.29) * shoulderWidth, isCoat ? 1.09 : 1.15, 0],
+                    color: color,
+                    cornerRadius: 0.06,
+                    rotationZ: -side * 0.07
+                ))
+            }
+            group.addChild(box(
+                name: "collar",
+                size: [0.30, 0.07, 0.17],
+                position: [0, isCoat ? 1.47 : 1.45, 0.01],
+                color: color,
+                cornerRadius: 0.03
+            ))
+
+        case .skirt:
+            group.addChild(box(
+                name: "skirtWaist",
+                size: [0.40, 0.16, 0.27],
+                position: [0, 0.93, 0],
+                color: color,
+                cornerRadius: 0.055,
+                scaleX: lowerWidth,
+                scaleZ: lowerWidth
+            ))
+            group.addChild(box(
+                name: "skirtHem",
+                size: [0.50, 0.34, 0.33],
+                position: [0, 0.70, 0],
+                color: color,
+                cornerRadius: 0.07,
+                scaleX: lowerWidth,
+                scaleZ: lowerWidth
+            ))
+
+        case .crossbodyBag:
+            group.addChild(box(
+                name: "strap",
+                size: [0.035, 0.66, 0.022],
+                position: [0.02, 1.16, 0.145 * bulk],
+                color: color,
+                cornerRadius: 0.008,
+                rotationZ: 0.42
+            ))
+            group.addChild(box(
+                name: "bagBody",
+                size: [0.19, 0.16, 0.075],
+                position: [0.175, 0.93, 0.135 * bulk],
+                color: color,
+                cornerRadius: 0.022
+            ))
+
+        case .toteBag:
+            group.addChild(box(
+                name: "toteBody",
+                size: [0.22, 0.26, 0.09],
+                position: [0.275, 0.80, 0.05],
+                color: color,
+                cornerRadius: 0.022
+            ))
+            for side in [-1.0 as Float, 1.0 as Float] {
+                group.addChild(box(
+                    name: "toteHandle",
+                    size: [0.016, 0.12, 0.016],
+                    position: [0.275 + side * 0.06, 0.975, 0.05],
+                    color: color,
+                    cornerRadius: 0.007
+                ))
+            }
+
+        case .sunglasses:
+            let lensColor = UIColor(hex: "#1B1D20")
+            for side in [-1.0 as Float, 1.0 as Float] {
+                group.addChild(box(
+                    name: "lens",
+                    size: [0.072, 0.034, 0.014],
+                    position: [side * 0.048, 1.648, 0.098],
+                    color: lensColor,
+                    cornerRadius: 0.012
+                ))
+                group.addChild(box(
+                    name: "temple",
+                    size: [0.008, 0.008, 0.075],
+                    position: [side * 0.088, 1.648, 0.055],
+                    color: lensColor,
+                    cornerRadius: 0.003
+                ))
+            }
+            group.addChild(box(
+                name: "bridge",
+                size: [0.03, 0.008, 0.01],
+                position: [0, 1.648, 0.098],
+                color: lensColor,
+                cornerRadius: 0.004
+            ))
+
+        case .cap:
+            group.addChild(sphere(
+                name: "capDome",
+                radius: 0.112,
+                position: [0, 1.690, 0],
+                color: color,
+                scale: [1.02, 0.60, 1.02]
+            ))
+            group.addChild(box(
+                name: "capBrim",
+                size: [0.19, 0.014, 0.095],
+                position: [0, 1.700, 0.105],
+                color: color,
+                cornerRadius: 0.005
+            ))
         }
         return group
     }

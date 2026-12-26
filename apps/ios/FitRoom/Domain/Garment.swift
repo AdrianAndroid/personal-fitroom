@@ -2,24 +2,44 @@ import Foundation
 
 enum GarmentSlot: String, Codable, CaseIterable, Identifiable {
     case top
+    case outerwear
     case bottom
     case shoes
+    case bag
+    case eyewear
+    case headwear
 
     var id: String { rawValue }
 
     var displayName: String {
         switch self {
         case .top: "上衣"
+        case .outerwear: "外套"
         case .bottom: "下装"
         case .shoes: "鞋"
+        case .bag: "包"
+        case .eyewear: "眼镜"
+        case .headwear: "帽子"
         }
     }
 
     var symbolName: String {
         switch self {
         case .top: "tshirt.fill"
+        case .outerwear: "tshirt"
         case .bottom: "figure.stand"
         case .shoes: "shoe.fill"
+        case .bag: "bag.fill"
+        case .eyewear: "eyeglasses"
+        case .headwear: "graduationcap.fill"
+        }
+    }
+
+    /// 贴身类别需要跟随身体轮廓，配饰类别挂在固定解剖锚点上
+    var isFitted: Bool {
+        switch self {
+        case .top, .outerwear, .bottom, .shoes: true
+        case .bag, .eyewear, .headwear: false
         }
     }
 }
@@ -44,12 +64,26 @@ struct GarmentColor: Identifiable, Hashable, Codable {
 }
 
 enum GarmentStyle: String, Codable {
+    // 上衣
     case basicTee
     case hoodie
+    // 外套
+    case jacket
+    case coat
+    // 下装
     case straightJeans
     case shorts
+    case skirt
+    // 鞋
     case sneakers
     case boots
+    // 包
+    case crossbodyBag
+    case toteBag
+    // 眼镜
+    case sunglasses
+    // 帽子
+    case cap
 }
 
 struct GarmentAsset: Identifiable, Hashable {
@@ -95,6 +129,22 @@ enum GarmentCatalog {
             defaultColorID: "sage"
         ),
         GarmentAsset(
+            id: "outerwear_denim_jacket",
+            name: "牛仔夹克",
+            detail: "短款开襟 · 占位模型",
+            slot: .outerwear,
+            style: .jacket,
+            defaultColorID: "denim"
+        ),
+        GarmentAsset(
+            id: "outerwear_long_coat",
+            name: "长风衣",
+            detail: "及膝廓形 · 占位模型",
+            slot: .outerwear,
+            style: .coat,
+            defaultColorID: "clay"
+        ),
+        GarmentAsset(
             id: "bottom_straight_jeans",
             name: "直筒长裤",
             detail: "常规版型 · 占位模型",
@@ -111,6 +161,14 @@ enum GarmentCatalog {
             defaultColorID: "clay"
         ),
         GarmentAsset(
+            id: "bottom_a_line_skirt",
+            name: "A 字半裙",
+            detail: "高腰伞摆 · 占位模型",
+            slot: .bottom,
+            style: .skirt,
+            defaultColorID: "black"
+        ),
+        GarmentAsset(
             id: "shoes_daily_sneakers",
             name: "日常运动鞋",
             detail: "低帮鞋型 · 占位模型",
@@ -125,6 +183,38 @@ enum GarmentCatalog {
             slot: .shoes,
             style: .boots,
             defaultColorID: "black"
+        ),
+        GarmentAsset(
+            id: "bag_crossbody",
+            name: "斜挎包",
+            detail: "小号方包 · 占位模型",
+            slot: .bag,
+            style: .crossbodyBag,
+            defaultColorID: "clay"
+        ),
+        GarmentAsset(
+            id: "bag_tote",
+            name: "托特包",
+            detail: "大容量手提 · 占位模型",
+            slot: .bag,
+            style: .toteBag,
+            defaultColorID: "paper"
+        ),
+        GarmentAsset(
+            id: "eyewear_sunglasses",
+            name: "黑框墨镜",
+            detail: "方框镜型 · 占位模型",
+            slot: .eyewear,
+            style: .sunglasses,
+            defaultColorID: "black"
+        ),
+        GarmentAsset(
+            id: "headwear_cap",
+            name: "棒球帽",
+            detail: "弯檐鸭舌 · 占位模型",
+            slot: .headwear,
+            style: .cap,
+            defaultColorID: "navy"
         )
     ]
 

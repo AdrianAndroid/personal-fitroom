@@ -12,6 +12,7 @@ struct StudioView: View {
     @State private var isTakingSnapshot = false
     @State private var lastDragLocation: CGPoint?
     @State private var lastMagnification: CGFloat = 1
+    @State private var showingPhotoIntakeNotice = false
     @State private var sceneController = StudioSceneController()
 
     var body: some View {
@@ -66,6 +67,11 @@ struct StudioView: View {
                 }
             } message: {
                 Text(model.currentOutfitID == nil ? "将当前人偶和衣服保存为一套搭配。" : "更新当前搭配的名称与内容。")
+            }
+            .alert("拍照录入开发中", isPresented: $showingPhotoIntakeNotice) {
+                Button("知道了", role: .cancel) {}
+            } message: {
+                Text("当前仅提供内置占位单品。照片生成 3D 衣服还在开发，开放后你可以把自家衣服拍照录进来。")
             }
             .sheet(item: $shareImage) { image in
                 ActivityView(activityItems: [image])
@@ -190,8 +196,8 @@ struct StudioView: View {
     }
 
     private var controls: some View {
-        VStack(spacing: 12) {
-            slotSelector
+        VStack(alignment: .leading, spacing: 14) {
+            categoryRow
             currentGarmentHeader
             garmentList
             if model.selection(for: selectedSlot) != nil {
@@ -203,41 +209,54 @@ struct StudioView: View {
         .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
-    private var slotSelector: some View {
-        HStack(spacing: 8) {
-            ForEach(GarmentSlot.allCases) { slot in
-                Button {
-                    withAnimation(.easeInOut(duration: 0.18)) { selectedSlot = slot }
-                } label: {
-                    VStack(spacing: 4) {
-                        Image(systemName: slot.symbolName)
-                            .font(.system(size: 18))
-                        Text(slot.displayName)
-                            .font(.caption.weight(.medium))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
-                    .foregroundStyle(selectedSlot == slot ? FitRoomTheme.surface : FitRoomTheme.secondary)
-                    .background(
-                        selectedSlot == slot ? FitRoomTheme.accent : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    )
+    /// 第一排：全部类别，横向滚动
+    private var categoryRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(GarmentSlot.allCases) { slot in
+                    categoryChip(slot)
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selectedSlot == slot ? .isSelected : [])
             }
+            .padding(.horizontal, 2)
+            .padding(.vertical, 2)
         }
-        .padding(5)
-        .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 18))
+        .accessibilityLabel("服装类别")
+    }
+
+    private func categoryChip(_ slot: GarmentSlot) -> some View {
+        let selected = selectedSlot == slot
+        let worn = model.selection(for: slot) != nil
+        return Button {
+            withAnimation(.easeInOut(duration: 0.18)) { selectedSlot = slot }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: slot.symbolName)
+                    .font(.system(size: 13, weight: .medium))
+                Text(slot.displayName)
+                    .font(.subheadline.weight(.medium))
+                if worn {
+                    Circle()
+                        .fill(selected ? FitRoomTheme.surface : FitRoomTheme.accent)
+                        .frame(width: 5, height: 5)
+                }
+            }
+            .padding(.horizontal, 13)
+            .padding(.vertical, 9)
+            .foregroundStyle(selected ? FitRoomTheme.surface : FitRoomTheme.secondary)
+            .background(selected ? FitRoomTheme.accent : FitRoomTheme.background, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(slot.displayName)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var currentGarmentHeader: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text(model.asset(for: selectedSlot)?.name ?? "未穿着\(selectedSlot.displayName)")
+                Text(model.asset(for: selectedSlot)?.name ?? "未选择\(selectedSlot.displayName)")
                     .font(.headline)
                     .foregroundStyle(FitRoomTheme.ink)
-                Text(model.asset(for: selectedSlot)?.detail ?? "选择一件服装完成搭配")
+                Text(model.asset(for: selectedSlot)?.detail ?? "从下面挑一件，点到谁穿谁")
                     .font(.caption)
                     .foregroundStyle(FitRoomTheme.secondary)
             }
@@ -248,16 +267,50 @@ struct StudioView: View {
                     .foregroundStyle(FitRoomTheme.warning)
             }
         }
+        .frame(maxWidth: .infinity)
     }
 
+    /// 第二排：当前类别下的单品，横向滚动
     private var garmentList: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 ForEach(GarmentCatalog.assets(for: selectedSlot)) { asset in
                     garmentButton(asset)
                 }
+                photoIntakeButton
             }
+            .padding(.horizontal, 2)
+            .padding(.vertical, 2)
         }
+        .accessibilityLabel("\(selectedSlot.displayName)单品")
+    }
+
+    /// 自家衣服的录入入口，能力尚未开放时只做说明
+    private var photoIntakeButton: some View {
+        Button {
+            showingPhotoIntakeNotice = true
+        } label: {
+            VStack(spacing: 7) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(
+                            FitRoomTheme.secondary.opacity(0.4),
+                            style: StrokeStyle(lineWidth: 1.2, dash: [4, 3])
+                        )
+                    Image(systemName: "camera.fill")
+                        .font(.system(size: 19, weight: .light))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+                .frame(width: 68, height: 54)
+                Text("拍照录入")
+                    .font(.caption2)
+                    .lineLimit(1)
+            }
+            .frame(width: 76)
+            .foregroundStyle(FitRoomTheme.secondary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("拍照录入")
     }
 
     private var colorControls: some View {

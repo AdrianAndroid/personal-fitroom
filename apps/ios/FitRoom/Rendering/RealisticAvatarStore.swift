@@ -17,6 +17,8 @@ enum RealisticAvatarStore {
         case loaded
         case missing(searched: [String])
         case failed(String)
+        /// 模拟器软渲染 200 万面会触发 Metal XPC 崩溃，主动跳过
+        case skippedOnSimulator
     }
 
     private static var cached: Entity?
@@ -38,6 +40,14 @@ enum RealisticAvatarStore {
         isLoading = true
         defer { isLoading = false }
 
+        #if targetEnvironment(simulator)
+        // 142 MB / 200 万面的写真模型在模拟器软渲染下会 Metal XPC 崩溃，
+        // 这里直接跳过并回退程序化人偶，真机路径保持不变。
+        didFail = true
+        availability = .skippedOnSimulator
+        print("[FitRoom] 模拟器跳过写真模型加载，使用程序化人偶")
+        return nil
+        #else
         let searched = candidateURLs()
         guard let url = searched.first(where: { FileManager.default.fileExists(atPath: $0.path) }) else {
             didFail = true
@@ -66,6 +76,7 @@ enum RealisticAvatarStore {
         cached = normalized
         availability = .loaded
         return normalized
+        #endif
     }
 
     /// 依次尝试：App Bundle → Application Support/Avatar（留给后续运行时下载）
@@ -246,14 +257,28 @@ extension RealisticAvatarStore {
                 node = makeTop(material: material, longSleeve: false)
             case (.top, .hoodie):
                 node = makeTop(material: material, longSleeve: true)
+            case (.outerwear, .jacket):
+                node = makeOuterwear(material: material, isCoat: false)
+            case (.outerwear, .coat):
+                node = makeOuterwear(material: material, isCoat: true)
             case (.bottom, .straightJeans):
                 node = makeBottom(material: material, length: 0.10, width: 1.0)
             case (.bottom, .shorts):
                 node = makeBottom(material: material, length: 0.58, width: 1.06)
+            case (.bottom, .skirt):
+                node = makeSkirt(material: material)
             case (.shoes, .sneakers):
                 node = makeShoes(material: material, highTop: false)
             case (.shoes, .boots):
                 node = makeShoes(material: material, highTop: true)
+            case (.bag, .crossbodyBag):
+                node = makeCrossbodyBag(material: material)
+            case (.bag, .toteBag):
+                node = makeToteBag(material: material)
+            case (.eyewear, .sunglasses):
+                node = makeSunglasses(material: material)
+            case (.headwear, .cap):
+                node = makeCap(material: material)
             default:
                 node = nil
             }
@@ -267,21 +292,29 @@ extension RealisticAvatarStore {
 
     // MARK: 部件
 
-    private static func makeTop(material: Material, longSleeve: Bool) -> Entity {
+    private static func makeTop(
+        material: Material,
+        longSleeve: Bool,
+        bottomY: Float = 0.832,
+        extraWidth: Float = 0.022,
+        extraDepth: Float = 0.028,
+        shoulderFloor: Float = 0.180,
+        sleeveGain: Float = 1.0
+    ) -> Entity {
         let group = Entity()
 
         // 躯干：沿实测轮廓外扩，并跟随身体中线（胸偏前、肩背偏后）；
         // 到脖子自然收口成圆领，实测分位在肩部偏低，这里给保底宽度防止陷肩。
         var sections: [EllipseSection] = []
-        var y: Float = 0.832
+        var y: Float = bottomY
         while y <= 1.47 {
             let c = contour(at: y)
             if y > 1.31 && c.halfWidth < 0.10 { break }
-            let floorWidth: Float = y > 1.30 ? 0.180 : (y > 1.10 ? 0.150 : 0.154)
+            let floorWidth: Float = y > 1.30 ? shoulderFloor : (y > 1.10 ? 0.150 : 0.154)
             sections.append(EllipseSection(
                 y: y,
-                rx: max(c.halfWidth, floorWidth) + 0.022,
-                rz: c.halfDepth + 0.028,
+                rx: max(c.halfWidth, floorWidth) + extraWidth,
+                rz: c.halfDepth + extraDepth,
                 cz: c.centerZ
             ))
             y += 0.028
@@ -305,11 +338,159 @@ extension RealisticAvatarStore {
             ? [0.086, 0.088, 0.082, 0.070, 0.060, 0.050]
             : [0.086, 0.088, 0.082, 0.070, 0.060, 0.058]
         for side in [-1.0 as Float, 1.0 as Float] {
-            let path = sleevePath.map { SIMD3<Float>($0.x * side, $0.y, $0.z) }
-            if let sleeve = sweepTube(path: path, radii: sleeveRadii, segments: 26) {
+            let path = sleevePath.map { SIMD3<Float>($0.x * side * sleeveGain, $0.y, $0.z) }
+            let radii = sleeveRadii.map { $0 * sleeveGain }
+            if let sleeve = sweepTube(path: path, radii: radii, segments: 26) {
                 group.addChild(ModelEntity(mesh: sleeve, materials: [material]))
             }
         }
+        return group
+    }
+
+    /// 外套：在贴身衣物外面再套一层，夹克到胯、风衣到膝，并补一圈领口
+    private static func makeOuterwear(material: Material, isCoat: Bool) -> Entity {
+        let group = Entity()
+        let shell = makeTop(
+            material: material,
+            longSleeve: true,
+            bottomY: isCoat ? 0.700 : 0.840,
+            extraWidth: isCoat ? 0.078 : 0.052,
+            extraDepth: isCoat ? 0.080 : 0.058,
+            shoulderFloor: 0.200,
+            sleeveGain: isCoat ? 1.10 : 1.05
+        )
+        group.addChild(shell)
+
+        var collar: [EllipseSection] = []
+        var y: Float = 1.420
+        while y <= 1.500 {
+            let c = contour(at: y)
+            let radius = max(c.halfWidth, 0.072) + 0.026
+            collar.append(EllipseSection(y: y, rx: radius, rz: c.halfDepth + 0.032, cz: c.centerZ))
+            y += 0.020
+        }
+        if let mesh = ellipticalStack(sections: collar, segments: 40) {
+            group.addChild(ModelEntity(mesh: mesh, materials: [material]))
+        }
+        return group
+    }
+
+    /// A 字半裙：从腰部向下张开，裙摆比胯宽一圈
+    private static func makeSkirt(material: Material) -> Entity {
+        let group = Entity()
+        let waistY: Float = 0.995
+        let hemY: Float = 0.585
+
+        var sections: [EllipseSection] = []
+        var y = hemY
+        while y <= waistY {
+            let t = min(max((y - hemY) / (waistY - hemY), 0), 1)
+            // 裙摆半径 0.235 → 腰部 0.150，越往下越外扩
+            let radius = 0.235 + (0.150 - 0.235) * t
+            sections.append(EllipseSection(
+                y: y,
+                rx: radius,
+                rz: radius * 0.80,
+                cz: contour(at: 0.90).centerZ * 0.3
+            ))
+            y += 0.030
+        }
+        if let mesh = ellipticalStack(sections: sections, segments: 44) {
+            group.addChild(ModelEntity(mesh: mesh, materials: [material]))
+        }
+        return group
+    }
+
+    /// 斜挎包：肩到髋的斜向背带 + 髋部方包
+    private static func makeCrossbodyBag(material: Material) -> Entity {
+        let group = Entity()
+        let strapPath: [SIMD3<Float>] = [
+            SIMD3<Float>(-0.150, 1.380, 0.020),
+            SIMD3<Float>(-0.020, 1.230, 0.150),
+            SIMD3<Float>(0.110, 1.060, 0.150),
+            SIMD3<Float>(0.168, 0.980, 0.140)
+        ]
+        if let strap = sweepTube(path: strapPath, radii: Array(repeating: 0.013, count: strapPath.count), segments: 12) {
+            group.addChild(ModelEntity(mesh: strap, materials: [material]))
+        }
+
+        let body = ModelEntity(
+            mesh: .generateBox(width: 0.190, height: 0.155, depth: 0.075, cornerRadius: 0.022),
+            materials: [material]
+        )
+        body.position = [0.176, 0.905, 0.132]
+        group.addChild(body)
+        return group
+    }
+
+    /// 托特包：垂在左手边的大方包 + 两根提手
+    private static func makeToteBag(material: Material) -> Entity {
+        let group = Entity()
+        let body = ModelEntity(
+            mesh: .generateBox(width: 0.215, height: 0.255, depth: 0.090, cornerRadius: 0.022),
+            materials: [material]
+        )
+        body.position = [0.278, 0.790, 0.050]
+        group.addChild(body)
+
+        for side in [-1.0 as Float, 1.0 as Float] {
+            let handle = ModelEntity(
+                mesh: .generateBox(width: 0.016, height: 0.120, depth: 0.016, cornerRadius: 0.007),
+                materials: [material]
+            )
+            handle.position = [0.278 + side * 0.062, 0.972, 0.050]
+            group.addChild(handle)
+        }
+        return group
+    }
+
+    /// 墨镜：两片镜片 + 鼻梁 + 镜腿，挂在眼部高度
+    private static func makeSunglasses(material: Material) -> Entity {
+        let group = Entity()
+        let eyeY: Float = 1.615
+
+        for side in [-1.0 as Float, 1.0 as Float] {
+            let lens = ModelEntity(
+                mesh: .generateBox(width: 0.070, height: 0.033, depth: 0.014, cornerRadius: 0.012),
+                materials: [material]
+            )
+            lens.position = [side * 0.047, eyeY, 0.078]
+            group.addChild(lens)
+
+            let temple = ModelEntity(
+                mesh: .generateBox(width: 0.008, height: 0.008, depth: 0.070, cornerRadius: 0.003),
+                materials: [material]
+            )
+            temple.position = [side * 0.086, eyeY, 0.040]
+            group.addChild(temple)
+        }
+
+        let bridge = ModelEntity(
+            mesh: .generateBox(width: 0.030, height: 0.008, depth: 0.010, cornerRadius: 0.004),
+            materials: [material]
+        )
+        bridge.position = [0, eyeY, 0.078]
+        group.addChild(bridge)
+        return group
+    }
+
+    /// 棒球帽：半球帽身 + 前檐
+    private static func makeCap(material: Material) -> Entity {
+        let group = Entity()
+        let dome = ModelEntity(
+            mesh: .generateSphere(radius: 0.104),
+            materials: [material]
+        )
+        dome.scale = [1.04, 0.62, 1.04]
+        dome.position = [0, 1.652, 0]
+        group.addChild(dome)
+
+        let brim = ModelEntity(
+            mesh: .generateBox(width: 0.180, height: 0.013, depth: 0.092, cornerRadius: 0.005),
+            materials: [material]
+        )
+        brim.position = [0, 1.662, 0.098]
+        group.addChild(brim)
         return group
     }
 

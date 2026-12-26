@@ -62,6 +62,41 @@ final class GarmentDomainTests: XCTestCase {
         XCTAssertNotNil(model.selection(for: .bottom))
     }
 
+    func testEverySlotHasAtLeastOneBuiltInAsset() {
+        XCTAssertEqual(GarmentSlot.allCases.count, 7)
+        for slot in GarmentSlot.allCases {
+            XCTAssertFalse(
+                GarmentCatalog.assets(for: slot).isEmpty,
+                "类别 \(slot.displayName) 没有内置单品，界面会空白"
+            )
+        }
+    }
+
+    @MainActor
+    func testAccessorySlotsDoNotTouchClothingSlots() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        let tee = try XCTUnwrap(GarmentCatalog.asset(id: "top_basic_tee"))
+        model.select(tee)
+        let before = model.selection(for: .top)
+
+        let bag = try XCTUnwrap(GarmentCatalog.asset(id: "bag_crossbody"))
+        model.select(bag)
+        XCTAssertEqual(model.selection(for: .bag)?.assetID, bag.id)
+        XCTAssertEqual(model.selection(for: .top), before)
+
+        let cap = try XCTUnwrap(GarmentCatalog.asset(id: "headwear_cap"))
+        model.select(cap)
+        XCTAssertEqual(model.selection(for: .headwear)?.assetID, cap.id)
+        XCTAssertEqual(model.selection(for: .top), before)
+        XCTAssertNotNil(model.selection(for: .bag))
+
+        model.remove(.bag)
+        XCTAssertNil(model.selection(for: .bag))
+        XCTAssertEqual(model.selection(for: .headwear)?.assetID, cap.id)
+        XCTAssertEqual(model.selection(for: .top), before)
+    }
+
     func testCameraStateIsBounded() {
         var camera = CameraState()
         for _ in 0..<100 { camera.zoom(scale: 10) }
