@@ -249,45 +249,94 @@ extension RealisticAvatarStore {
         for slot in GarmentSlot.allCases {
             guard let selection = selections[slot],
                   let asset = GarmentCatalog.asset(id: selection.assetID) else { continue }
-            let color = UIColor(hex: GarmentColor.find(selection.colorID).hex)
-            let material = clothMaterial(color: color)
+            let material = garmentMaterial(for: asset)
             let node: Entity?
-            switch (slot, asset.style) {
-            case (.top, .basicTee):
-                node = makeTop(material: material, longSleeve: false)
-            case (.top, .hoodie):
-                node = makeTop(material: material, longSleeve: true)
-            case (.outerwear, .jacket):
-                node = makeOuterwear(material: material, isCoat: false)
-            case (.outerwear, .coat):
-                node = makeOuterwear(material: material, isCoat: true)
-            case (.bottom, .straightJeans):
-                node = makeBottom(material: material, length: 0.10, width: 1.0)
-            case (.bottom, .shorts):
-                node = makeBottom(material: material, length: 0.58, width: 1.06)
-            case (.bottom, .skirt):
-                node = makeSkirt(material: material)
-            case (.shoes, .sneakers):
-                node = makeShoes(material: material, highTop: false)
-            case (.shoes, .boots):
-                node = makeShoes(material: material, highTop: true)
-            case (.bag, .crossbodyBag):
-                node = makeCrossbodyBag(material: material)
-            case (.bag, .toteBag):
-                node = makeToteBag(material: material)
-            case (.eyewear, .sunglasses):
+            switch asset.style {
+            case .basicTee:
+                node = makeTop(material: material, longSleeve: false, projection: .top)
+            case .longSleeve, .hoodie:
+                node = makeTop(material: material, longSleeve: true, projection: .top)
+            case .vest:
+                node = makeTop(
+                    material: material,
+                    longSleeve: false,
+                    sleeves: false,
+                    bottomY: 0.845,
+                    projection: .top
+                )
+            case .jacket:
+                node = makeOuterwear(material: material, isCoat: false, projection: .outer)
+            case .coat:
+                node = makeOuterwear(material: material, isCoat: true, projection: .outer)
+            case .straightJeans:
+                node = makeBottom(material: material, length: 0.10, width: 1.0, projection: .bottom)
+            case .shorts:
+                node = makeBottom(material: material, length: 0.58, width: 1.06, projection: .bottom)
+            case .sneakers:
+                node = makeShoes(material: material, highTop: false, projection: .shoe)
+            case .crossbodyBag:
+                node = makeCrossbodyBag(material: material, projection: .bag)
+            case .toteBag:
+                node = makeToteBag(material: material, projection: .bag)
+            case .sunglasses:
                 node = makeSunglasses(material: material)
-            case (.headwear, .cap):
-                node = makeCap(material: material)
-            default:
-                node = nil
             }
+            node?.name = "garment.\(asset.id)"
             if let node {
-                node.name = "garment.\(asset.id)"
                 root.addChild(node)
             }
         }
         return root
+    }
+
+    // MARK: 真实素材纹理
+
+    /// 平面投影范围：把衣物网格的 (x, y) 映射到图集的左半（正面）或右半（背面）
+    struct TextureProjection {
+        var xMin: Float
+        var xMax: Float
+        var yMin: Float
+        var yMax: Float
+
+        static let top = TextureProjection(xMin: -0.235, xMax: 0.235, yMin: 0.80, yMax: 1.50)
+        static let outer = TextureProjection(xMin: -0.260, xMax: 0.260, yMin: 0.66, yMax: 1.54)
+        static let bottom = TextureProjection(xMin: -0.195, xMax: 0.195, yMin: 0.02, yMax: 1.02)
+        static let shoe = TextureProjection(xMin: -0.195, xMax: 0.195, yMin: 0.00, yMax: 0.24)
+        static let bag = TextureProjection(xMin: 0.040, xMax: 0.400, yMin: 0.60, yMax: 1.08)
+    }
+
+    /// 每个顶点的 UV：正反面各取图集的一半，背面水平镜像，读起来才不反
+    static func textureCoordinate(
+        _ position: SIMD3<Float>,
+        normalZ: Float,
+        projection: TextureProjection
+    ) -> SIMD2<Float> {
+        let width = max(projection.xMax - projection.xMin, 0.001)
+        let height = max(projection.yMax - projection.yMin, 0.001)
+        let tx = min(max((position.x - projection.xMin) / width, 0), 1)
+        let ty = min(max((projection.yMax - position.y) / height, 0), 1)
+        let u = normalZ >= 0 ? 0.01 + tx * 0.48 : 0.51 + (1 - tx) * 0.48
+        return SIMD2<Float>(u, ty)
+    }
+
+    static func garmentMaterial(for asset: GarmentAsset) -> Material {
+        var material = PhysicallyBasedMaterial()
+        material.roughness = .init(floatLiteral: 0.9)
+        material.metallic = .init(floatLiteral: 0.0)
+        if let texture = GarmentTextures.atlas(asset.textureID) {
+            material.baseColor = .init(tint: .white, texture: .init(texture))
+        } else {
+            material.baseColor = .init(tint: UIColor(hex: asset.defaultColor.hex))
+        }
+        return material
+    }
+
+    static func garmentMaterial(color: UIColor) -> Material {
+        var material = PhysicallyBasedMaterial()
+        material.baseColor = .init(tint: color)
+        material.roughness = .init(floatLiteral: 0.9)
+        material.metallic = .init(floatLiteral: 0.0)
+        return material
     }
 
     // MARK: 部件
@@ -295,11 +344,13 @@ extension RealisticAvatarStore {
     private static func makeTop(
         material: Material,
         longSleeve: Bool,
+        sleeves: Bool = true,
         bottomY: Float = 0.832,
         extraWidth: Float = 0.022,
         extraDepth: Float = 0.028,
         shoulderFloor: Float = 0.180,
-        sleeveGain: Float = 1.0
+        sleeveGain: Float = 1.0,
+        projection: TextureProjection
     ) -> Entity {
         let group = Entity()
 
@@ -319,9 +370,11 @@ extension RealisticAvatarStore {
             ))
             y += 0.028
         }
-        if sections.count >= 2, let mesh = ellipticalStack(sections: sections, segments: 48) {
+        if sections.count >= 2, let mesh = ellipticalStack(sections: sections, segments: 48, projection: projection) {
             group.addChild(ModelEntity(mesh: mesh, materials: [material]))
         }
+
+        guard sleeves else { return group }
 
         // 袖子：沿"肩顶 → 肩外 → 上臂 → 腕"的曲线扫掠，做出肩膀圆过渡而不是直筒
         let torso = contour(at: 1.30)
@@ -340,7 +393,7 @@ extension RealisticAvatarStore {
         for side in [-1.0 as Float, 1.0 as Float] {
             let path = sleevePath.map { SIMD3<Float>($0.x * side * sleeveGain, $0.y, $0.z) }
             let radii = sleeveRadii.map { $0 * sleeveGain }
-            if let sleeve = sweepTube(path: path, radii: radii, segments: 26) {
+            if let sleeve = sweepTube(path: path, radii: radii, segments: 26, projection: projection) {
                 group.addChild(ModelEntity(mesh: sleeve, materials: [material]))
             }
         }
@@ -348,7 +401,11 @@ extension RealisticAvatarStore {
     }
 
     /// 外套：在贴身衣物外面再套一层，夹克到胯、风衣到膝，并补一圈领口
-    private static func makeOuterwear(material: Material, isCoat: Bool) -> Entity {
+    private static func makeOuterwear(
+        material: Material,
+        isCoat: Bool,
+        projection: TextureProjection
+    ) -> Entity {
         let group = Entity()
         let shell = makeTop(
             material: material,
@@ -357,7 +414,8 @@ extension RealisticAvatarStore {
             extraWidth: isCoat ? 0.078 : 0.052,
             extraDepth: isCoat ? 0.080 : 0.058,
             shoulderFloor: 0.200,
-            sleeveGain: isCoat ? 1.10 : 1.05
+            sleeveGain: isCoat ? 1.10 : 1.05,
+            projection: projection
         )
         group.addChild(shell)
 
@@ -369,40 +427,14 @@ extension RealisticAvatarStore {
             collar.append(EllipseSection(y: y, rx: radius, rz: c.halfDepth + 0.032, cz: c.centerZ))
             y += 0.020
         }
-        if let mesh = ellipticalStack(sections: collar, segments: 40) {
-            group.addChild(ModelEntity(mesh: mesh, materials: [material]))
-        }
-        return group
-    }
-
-    /// A 字半裙：从腰部向下张开，裙摆比胯宽一圈
-    private static func makeSkirt(material: Material) -> Entity {
-        let group = Entity()
-        let waistY: Float = 0.995
-        let hemY: Float = 0.585
-
-        var sections: [EllipseSection] = []
-        var y = hemY
-        while y <= waistY {
-            let t = min(max((y - hemY) / (waistY - hemY), 0), 1)
-            // 裙摆半径 0.235 → 腰部 0.150，越往下越外扩
-            let radius = 0.235 + (0.150 - 0.235) * t
-            sections.append(EllipseSection(
-                y: y,
-                rx: radius,
-                rz: radius * 0.80,
-                cz: contour(at: 0.90).centerZ * 0.3
-            ))
-            y += 0.030
-        }
-        if let mesh = ellipticalStack(sections: sections, segments: 44) {
+        if let mesh = ellipticalStack(sections: collar, segments: 40, projection: projection) {
             group.addChild(ModelEntity(mesh: mesh, materials: [material]))
         }
         return group
     }
 
     /// 斜挎包：肩到髋的斜向背带 + 髋部方包
-    private static func makeCrossbodyBag(material: Material) -> Entity {
+    private static func makeCrossbodyBag(material: Material, projection: TextureProjection) -> Entity {
         let group = Entity()
         let strapPath: [SIMD3<Float>] = [
             SIMD3<Float>(-0.150, 1.380, 0.020),
@@ -410,36 +442,35 @@ extension RealisticAvatarStore {
             SIMD3<Float>(0.110, 1.060, 0.150),
             SIMD3<Float>(0.168, 0.980, 0.140)
         ]
-        if let strap = sweepTube(path: strapPath, radii: Array(repeating: 0.013, count: strapPath.count), segments: 12) {
+        if let strap = sweepTube(
+            path: strapPath,
+            radii: Array(repeating: 0.013, count: strapPath.count),
+            segments: 12,
+            projection: projection
+        ) {
             group.addChild(ModelEntity(mesh: strap, materials: [material]))
         }
 
-        let body = ModelEntity(
-            mesh: .generateBox(width: 0.190, height: 0.155, depth: 0.075, cornerRadius: 0.022),
-            materials: [material]
-        )
-        body.position = [0.176, 0.905, 0.132]
-        group.addChild(body)
+        if let body = planarBox(center: [0.176, 0.905, 0.132], size: [0.190, 0.155, 0.075], projection: projection) {
+            group.addChild(ModelEntity(mesh: body, materials: [material]))
+        }
         return group
     }
 
     /// 托特包：垂在左手边的大方包 + 两根提手
-    private static func makeToteBag(material: Material) -> Entity {
+    private static func makeToteBag(material: Material, projection: TextureProjection) -> Entity {
         let group = Entity()
-        let body = ModelEntity(
-            mesh: .generateBox(width: 0.215, height: 0.255, depth: 0.090, cornerRadius: 0.022),
-            materials: [material]
-        )
-        body.position = [0.278, 0.790, 0.050]
-        group.addChild(body)
-
+        if let body = planarBox(center: [0.278, 0.790, 0.050], size: [0.215, 0.255, 0.090], projection: projection) {
+            group.addChild(ModelEntity(mesh: body, materials: [material]))
+        }
         for side in [-1.0 as Float, 1.0 as Float] {
-            let handle = ModelEntity(
-                mesh: .generateBox(width: 0.016, height: 0.120, depth: 0.016, cornerRadius: 0.007),
-                materials: [material]
-            )
-            handle.position = [0.278 + side * 0.062, 0.972, 0.050]
-            group.addChild(handle)
+            if let handle = planarBox(
+                center: [0.278 + side * 0.062, 0.972, 0.050],
+                size: [0.016, 0.120, 0.016],
+                projection: projection
+            ) {
+                group.addChild(ModelEntity(mesh: handle, materials: [material]))
+            }
         }
         return group
     }
@@ -474,27 +505,12 @@ extension RealisticAvatarStore {
         return group
     }
 
-    /// 棒球帽：半球帽身 + 前檐
-    private static func makeCap(material: Material) -> Entity {
-        let group = Entity()
-        let dome = ModelEntity(
-            mesh: .generateSphere(radius: 0.104),
-            materials: [material]
-        )
-        dome.scale = [1.04, 0.62, 1.04]
-        dome.position = [0, 1.652, 0]
-        group.addChild(dome)
-
-        let brim = ModelEntity(
-            mesh: .generateBox(width: 0.180, height: 0.013, depth: 0.092, cornerRadius: 0.005),
-            materials: [material]
-        )
-        brim.position = [0, 1.662, 0.098]
-        group.addChild(brim)
-        return group
-    }
-
-    private static func makeBottom(material: Material, length: Float, width: Float) -> Entity {
+    private static func makeBottom(
+        material: Material,
+        length: Float,
+        width: Float,
+        projection: TextureProjection
+    ) -> Entity {
         let group = Entity()
         let hipY: Float = 0.985
         let crotchY: Float = 0.845
@@ -512,7 +528,7 @@ extension RealisticAvatarStore {
             ))
             hipCursor += 0.035
         }
-        if let mesh = ellipticalStack(sections: hipSections, segments: 40) {
+        if let mesh = ellipticalStack(sections: hipSections, segments: 40, projection: projection) {
             group.addChild(ModelEntity(mesh: mesh, materials: [material]))
         }
 
@@ -530,14 +546,18 @@ extension RealisticAvatarStore {
                 ))
                 y += 0.045
             }
-            if let mesh = ellipticalStack(sections: sections, segments: 32) {
+            if let mesh = ellipticalStack(sections: sections, segments: 32, projection: projection) {
                 group.addChild(ModelEntity(mesh: mesh, materials: [material]))
             }
         }
         return group
     }
 
-    private static func makeShoes(material: Material, highTop: Bool) -> Entity {
+    private static func makeShoes(
+        material: Material,
+        highTop: Bool,
+        projection: TextureProjection
+    ) -> Entity {
         let group = Entity()
         let centerX: Float = 0.080
         let top: Float = highTop ? 0.22 : 0.13
@@ -556,7 +576,7 @@ extension RealisticAvatarStore {
                 ))
                 y += 0.02
             }
-            if let mesh = ellipticalStack(sections: sections, segments: 28) {
+            if let mesh = ellipticalStack(sections: sections, segments: 28, projection: projection) {
                 group.addChild(ModelEntity(mesh: mesh, materials: [material]))
             }
         }
@@ -584,11 +604,16 @@ struct EllipseSection {
 
 extension RealisticAvatarStore {
     /// 沿 Y 轴堆叠椭圆截面，生成带端盖的筒体
-    static func ellipticalStack(sections: [EllipseSection], segments: Int) -> MeshResource? {
+    static func ellipticalStack(
+        sections: [EllipseSection],
+        segments: Int,
+        projection: TextureProjection? = nil
+    ) -> MeshResource? {
         guard sections.count >= 2, segments >= 3 else { return nil }
 
         var positions: [SIMD3<Float>] = []
         var normals: [SIMD3<Float>] = []
+        var uvs: [SIMD2<Float>] = []
         var indices: [UInt32] = []
 
         for section in sections {
@@ -596,13 +621,17 @@ extension RealisticAvatarStore {
                 let angle = Float(index) / Float(segments) * 2 * .pi
                 let cosA = cos(angle)
                 let sinA = sin(angle)
-                positions.append(SIMD3<Float>(
+                let position = SIMD3<Float>(
                     section.cx + cosA * section.rx,
                     section.y,
                     section.cz + sinA * section.rz
-                ))
+                )
+                positions.append(position)
                 let normal = simd_normalize(SIMD3<Float>(cosA / max(section.rx, 1e-4), 0, sinA / max(section.rz, 1e-4)))
                 normals.append(normal)
+                if let projection {
+                    uvs.append(textureCoordinate(position, normalZ: normal.z, projection: projection))
+                }
             }
         }
 
@@ -619,8 +648,12 @@ extension RealisticAvatarStore {
         // 端盖
         for (section, isTop) in [(sections[0], false), (sections[sections.count - 1], true)] {
             let centerIndex = UInt32(positions.count)
-            positions.append(SIMD3<Float>(section.cx, section.y, section.cz))
+            let center = SIMD3<Float>(section.cx, section.y, section.cz)
+            positions.append(center)
             normals.append(SIMD3<Float>(0, isTop ? 1 : -1, 0))
+            if let projection {
+                uvs.append(textureCoordinate(center, normalZ: isTop ? 1 : -1, projection: projection))
+            }
             let base = UInt32(positions.count - 1 - segments)
             for i in 0..<segments {
                 let a = base + UInt32(i)
@@ -633,7 +666,50 @@ extension RealisticAvatarStore {
             }
         }
 
-        return makeDoubleSidedMesh(name: "cloth", positions: positions, normals: normals, indices: indices)
+        return makeDoubleSidedMesh(
+            name: "cloth",
+            positions: positions,
+            normals: normals,
+            uvs: projection == nil ? nil : uvs,
+            indices: indices
+        )
+    }
+
+    /// 轴对齐方盒，六个面各自用平面投影取 UV（包、提手这类刚性配饰）
+    static func planarBox(
+        center: SIMD3<Float>,
+        size: SIMD3<Float>,
+        projection: TextureProjection
+    ) -> MeshResource? {
+        let hx = size.x / 2, hy = size.y / 2, hz = size.z / 2
+
+        // 每个面：法线 + 四个角（逆时针），UV 由顶点位置投影得到
+        let faces: [(SIMD3<Float>, [SIMD3<Float>])] = [
+            (SIMD3(0, 0, 1), [SIMD3(-hx, -hy, hz), SIMD3(hx, -hy, hz), SIMD3(hx, hy, hz), SIMD3(-hx, hy, hz)]),
+            (SIMD3(0, 0, -1), [SIMD3(hx, -hy, -hz), SIMD3(-hx, -hy, -hz), SIMD3(-hx, hy, -hz), SIMD3(hx, hy, -hz)]),
+            (SIMD3(1, 0, 0), [SIMD3(hx, -hy, hz), SIMD3(hx, -hy, -hz), SIMD3(hx, hy, -hz), SIMD3(hx, hy, hz)]),
+            (SIMD3(-1, 0, 0), [SIMD3(-hx, -hy, -hz), SIMD3(-hx, -hy, hz), SIMD3(-hx, hy, hz), SIMD3(-hx, hy, -hz)]),
+            (SIMD3(0, 1, 0), [SIMD3(-hx, hy, hz), SIMD3(hx, hy, hz), SIMD3(hx, hy, -hz), SIMD3(-hx, hy, -hz)]),
+            (SIMD3(0, -1, 0), [SIMD3(-hx, -hy, -hz), SIMD3(hx, -hy, -hz), SIMD3(hx, -hy, hz), SIMD3(-hx, -hy, hz)])
+        ]
+
+        var positions: [SIMD3<Float>] = []
+        var normals: [SIMD3<Float>] = []
+        var uvs: [SIMD2<Float>] = []
+        var indices: [UInt32] = []
+
+        for (normal, corners) in faces {
+            let base = UInt32(positions.count)
+            for corner in corners {
+                let position = center + corner
+                positions.append(position)
+                normals.append(normal)
+                uvs.append(textureCoordinate(position, normalZ: normal.z, projection: projection))
+            }
+            indices.append(contentsOf: [base, base + 1, base + 2, base, base + 2, base + 3])
+        }
+
+        return makeDoubleSidedMesh(name: "box", positions: positions, normals: normals, uvs: uvs, indices: indices)
     }
 
     /// 沿任意两点生成锥台（用于袖子）
@@ -683,11 +759,12 @@ extension RealisticAvatarStore {
         name: String,
         positions: [SIMD3<Float>],
         normals: [SIMD3<Float>],
+        uvs: [SIMD2<Float>]? = nil,
         indices: [UInt32]
     ) -> MeshResource? {
         let count = UInt32(positions.count)
-        var allPositions = positions + positions
-        var allNormals = normals + normals.map { -$0 }
+        let allPositions = positions + positions
+        let allNormals = normals + normals.map { -$0 }
         var allIndices = indices
         allIndices.reserveCapacity(indices.count * 2)
 
@@ -704,12 +781,20 @@ extension RealisticAvatarStore {
         var descriptor = MeshDescriptor(name: name)
         descriptor.positions = MeshBuffers.Positions(allPositions)
         descriptor.normals = MeshBuffers.Normals(allNormals)
+        if let uvs, uvs.count == positions.count {
+            descriptor.textureCoordinates = MeshBuffers.TextureCoordinates(uvs + uvs)
+        }
         descriptor.primitives = .triangles(allIndices)
         return try? MeshResource.generate(from: [descriptor])
     }
 
     /// 沿折线路径扫掠椭圆截面（用于袖子这种带肩部转折的部件）
-    static func sweepTube(path: [SIMD3<Float>], radii: [Float], segments: Int = 24) -> MeshResource? {
+    static func sweepTube(
+        path: [SIMD3<Float>],
+        radii: [Float],
+        segments: Int = 24,
+        projection: TextureProjection? = nil
+    ) -> MeshResource? {
         guard path.count >= 2, path.count == radii.count, segments >= 3 else { return nil }
 
         var frames: [(center: SIMD3<Float>, u: SIMD3<Float>, v: SIMD3<Float>, r: Float)] = []
@@ -728,14 +813,19 @@ extension RealisticAvatarStore {
 
         var positions: [SIMD3<Float>] = []
         var normals: [SIMD3<Float>] = []
+        var uvs: [SIMD2<Float>] = []
         var indices: [UInt32] = []
 
         for frame in frames {
             for k in 0..<segments {
                 let angle = Float(k) / Float(segments) * 2 * .pi
                 let normal = frame.u * cos(angle) + frame.v * sin(angle)
-                positions.append(frame.center + normal * frame.r)
+                let position = frame.center + normal * frame.r
+                positions.append(position)
                 normals.append(normal)
+                if let projection {
+                    uvs.append(textureCoordinate(position, normalZ: normal.z, projection: projection))
+                }
             }
         }
         for s in 0..<(frames.count - 1) {
@@ -754,6 +844,9 @@ extension RealisticAvatarStore {
             positions.append(frame.center)
             let dirSign: Float = isStart ? -1 : 1
             normals.append(simd_normalize(path[min(frames.count - 1, max(0, frameIndex + (isStart ? 0 : 0)))] - frame.center + SIMD3<Float>(0, dirSign, 0) * 0.0001))
+            if let projection {
+                uvs.append(textureCoordinate(frame.center, normalZ: 1, projection: projection))
+            }
             let base = UInt32(frameIndex * segments)
             for k in 0..<segments {
                 let a = base + UInt32(k)
@@ -766,6 +859,12 @@ extension RealisticAvatarStore {
             }
         }
 
-        return makeDoubleSidedMesh(name: "sleeve", positions: positions, normals: normals, indices: indices)
+        return makeDoubleSidedMesh(
+            name: "sleeve",
+            positions: positions,
+            normals: normals,
+            uvs: projection == nil ? nil : uvs,
+            indices: indices
+        )
     }
 }

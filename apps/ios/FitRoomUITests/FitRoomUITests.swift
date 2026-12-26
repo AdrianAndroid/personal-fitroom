@@ -6,19 +6,15 @@ final class FitRoomUITests: XCTestCase {
     }
 
     @MainActor
-    func testChangeGarmentColorSaveOutfitAndRestoreAfterRelaunch() throws {
+    func testChangeGarmentSaveOutfitAndRestoreAfterRelaunch() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
 
-        let hoodie = app.buttons["宽松卫衣"]
+        let hoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(hoodie.waitForExistence(timeout: 10))
         hoodie.tap()
-
-        let clay = app.buttons["陶土色"]
-        XCTAssertTrue(clay.waitForExistence(timeout: 3))
-        clay.tap()
 
         let save = app.buttons["保存为搭配"]
         XCTAssertTrue(save.waitForExistence(timeout: 3))
@@ -38,7 +34,7 @@ final class FitRoomUITests: XCTestCase {
         app.terminate()
         app.launch()
 
-        let restoredHoodie = app.buttons["宽松卫衣"]
+        let restoredHoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(restoredHoodie.waitForExistence(timeout: 10))
         XCTAssertTrue(restoredHoodie.isSelected)
         XCTAssertTrue(app.buttons["保存当前搭配"].waitForExistence(timeout: 3))

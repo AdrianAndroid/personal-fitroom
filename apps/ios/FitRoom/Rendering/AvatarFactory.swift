@@ -117,7 +117,7 @@ enum AvatarFactory {
         group.name = "garment.\(asset.id)"
 
         switch asset.style {
-        case .basicTee, .hoodie:
+        case .basicTee, .longSleeve, .vest, .hoodie:
             let isHoodie = asset.style == .hoodie
             let width = bulk * shoulderWidth
             let torsoHeight: Float = isHoodie ? 0.60 : 0.54
@@ -181,8 +181,8 @@ enum AvatarFactory {
                 ))
             }
 
-        case .sneakers, .boots:
-            let isBoot = asset.style == .boots
+        case .sneakers:
+            let isBoot: Bool = false
             let soleColor = UIColor(hex: "#E5E1D8")
             for side in [-1.0 as Float, 1.0 as Float] {
                 let x = side * 0.105 * lowerWidth
@@ -229,26 +229,6 @@ enum AvatarFactory {
                 position: [0, isCoat ? 1.47 : 1.45, 0.01],
                 color: color,
                 cornerRadius: 0.03
-            ))
-
-        case .skirt:
-            group.addChild(box(
-                name: "skirtWaist",
-                size: [0.40, 0.16, 0.27],
-                position: [0, 0.93, 0],
-                color: color,
-                cornerRadius: 0.055,
-                scaleX: lowerWidth,
-                scaleZ: lowerWidth
-            ))
-            group.addChild(box(
-                name: "skirtHem",
-                size: [0.50, 0.34, 0.33],
-                position: [0, 0.70, 0],
-                color: color,
-                cornerRadius: 0.07,
-                scaleX: lowerWidth,
-                scaleZ: lowerWidth
             ))
 
         case .crossbodyBag:
@@ -312,21 +292,6 @@ enum AvatarFactory {
                 cornerRadius: 0.004
             ))
 
-        case .cap:
-            group.addChild(sphere(
-                name: "capDome",
-                radius: 0.112,
-                position: [0, 1.690, 0],
-                color: color,
-                scale: [1.02, 0.60, 1.02]
-            ))
-            group.addChild(box(
-                name: "capBrim",
-                size: [0.19, 0.014, 0.095],
-                position: [0, 1.700, 0.105],
-                color: color,
-                cornerRadius: 0.005
-            ))
         }
         return group
     }

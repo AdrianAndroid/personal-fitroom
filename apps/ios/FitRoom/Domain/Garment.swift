@@ -7,7 +7,6 @@ enum GarmentSlot: String, Codable, CaseIterable, Identifiable {
     case shoes
     case bag
     case eyewear
-    case headwear
 
     var id: String { rawValue }
 
@@ -19,7 +18,6 @@ enum GarmentSlot: String, Codable, CaseIterable, Identifiable {
         case .shoes: "鞋"
         case .bag: "包"
         case .eyewear: "眼镜"
-        case .headwear: "帽子"
         }
     }
 
@@ -31,7 +29,6 @@ enum GarmentSlot: String, Codable, CaseIterable, Identifiable {
         case .shoes: "shoe.fill"
         case .bag: "bag.fill"
         case .eyewear: "eyeglasses"
-        case .headwear: "graduationcap.fill"
         }
     }
 
@@ -39,7 +36,7 @@ enum GarmentSlot: String, Codable, CaseIterable, Identifiable {
     var isFitted: Bool {
         switch self {
         case .top, .outerwear, .bottom, .shoes: true
-        case .bag, .eyewear, .headwear: false
+        case .bag, .eyewear: false
         }
     }
 }
@@ -66,24 +63,22 @@ struct GarmentColor: Identifiable, Hashable, Codable {
 enum GarmentStyle: String, Codable {
     // 上衣
     case basicTee
+    case longSleeve
     case hoodie
+    case vest
     // 外套
     case jacket
     case coat
     // 下装
     case straightJeans
     case shorts
-    case skirt
     // 鞋
     case sneakers
-    case boots
     // 包
     case crossbodyBag
     case toteBag
     // 眼镜
     case sunglasses
-    // 帽子
-    case cap
 }
 
 struct GarmentAsset: Identifiable, Hashable {
@@ -92,6 +87,9 @@ struct GarmentAsset: Identifiable, Hashable {
     let detail: String
     let slot: GarmentSlot
     let style: GarmentStyle
+    /// 正面+背面拼成的纹理图集，同时用它的正面当缩略图
+    let textureID: String
+    /// 保留字段：真实素材不再按颜色渲染，仅用于兼容旧快照
     let defaultColorID: String
 
     var defaultColor: GarmentColor {
@@ -110,111 +108,177 @@ extension GarmentAsset {
     }
 }
 
+/// 衣橱内容全部来自 `test-assets/garment-multiview` 的真实单品照，
+/// 由 `scripts/prepare-garment-textures.swift` 生成为图集与缩略图。
 enum GarmentCatalog {
     static let all: [GarmentAsset] = [
+        // 上衣
         GarmentAsset(
-            id: "top_basic_tee",
-            name: "基础 T 恤",
-            detail: "轻薄短袖 · 占位模型",
-            slot: .top,
-            style: .basicTee,
-            defaultColorID: "paper"
-        ),
-        GarmentAsset(
-            id: "top_soft_hoodie",
-            name: "宽松卫衣",
-            detail: "长袖廓形 · 占位模型",
+            id: "top_green_hoodie",
+            name: "绿连帽衫",
+            detail: "平铺实拍 · 正面+背面",
             slot: .top,
             style: .hoodie,
+            textureID: "green-hoodie",
             defaultColorID: "sage"
         ),
         GarmentAsset(
-            id: "outerwear_denim_jacket",
-            name: "牛仔夹克",
-            detail: "短款开襟 · 占位模型",
+            id: "top_gray_tshirt",
+            name: "灰色短袖",
+            detail: "转台实拍 · 正面+背面",
+            slot: .top,
+            style: .basicTee,
+            textureID: "gray-tshirt",
+            defaultColorID: "paper"
+        ),
+        GarmentAsset(
+            id: "top_dark_henley",
+            name: "深色长袖",
+            detail: "转台实拍 · 正面+背面",
+            slot: .top,
+            style: .longSleeve,
+            textureID: "dark-henley",
+            defaultColorID: "black"
+        ),
+        GarmentAsset(
+            id: "top_vest",
+            name: "荧光背心",
+            detail: "转台实拍 · 无袖",
+            slot: .top,
+            style: .vest,
+            textureID: "vest",
+            defaultColorID: "paper"
+        ),
+        // 外套
+        GarmentAsset(
+            id: "outer_blue_jacket",
+            name: "蓝色夹克",
+            detail: "平铺实拍 · 正面+背面",
             slot: .outerwear,
             style: .jacket,
+            textureID: "blue-jacket",
             defaultColorID: "denim"
         ),
         GarmentAsset(
-            id: "outerwear_long_coat",
-            name: "长风衣",
-            detail: "及膝廓形 · 占位模型",
+            id: "outer_olive_trench",
+            name: "橄榄色风衣",
+            detail: "平铺实拍 · 正面+背面",
             slot: .outerwear,
             style: .coat,
+            textureID: "olive-trench",
             defaultColorID: "clay"
         ),
+        // 下装
         GarmentAsset(
-            id: "bottom_straight_jeans",
-            name: "直筒长裤",
-            detail: "常规版型 · 占位模型",
+            id: "bottom_jeans",
+            name: "牛仔裤",
+            detail: "实拍 · 正面+背面",
             slot: .bottom,
             style: .straightJeans,
+            textureID: "jeans",
             defaultColorID: "denim"
         ),
         GarmentAsset(
-            id: "bottom_relaxed_shorts",
-            name: "休闲短裤",
-            detail: "及膝版型 · 占位模型",
+            id: "bottom_tan_trousers",
+            name: "卡其阔腿裤",
+            detail: "平铺实拍 · 正面+背面",
+            slot: .bottom,
+            style: .straightJeans,
+            textureID: "tan-trousers",
+            defaultColorID: "paper"
+        ),
+        GarmentAsset(
+            id: "bottom_orange_shorts",
+            name: "橙色短裤",
+            detail: "平铺实拍 · 正面+背面",
             slot: .bottom,
             style: .shorts,
+            textureID: "orange-shorts",
             defaultColorID: "clay"
         ),
+        // 鞋
         GarmentAsset(
-            id: "bottom_a_line_skirt",
-            name: "A 字半裙",
-            detail: "高腰伞摆 · 占位模型",
-            slot: .bottom,
-            style: .skirt,
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "shoes_daily_sneakers",
-            name: "日常运动鞋",
-            detail: "低帮鞋型 · 占位模型",
+            id: "shoes_af1",
+            name: "白色 AF1",
+            detail: "商品实拍 · 斜前+内侧",
             slot: .shoes,
             style: .sneakers,
+            textureID: "af1",
             defaultColorID: "paper"
         ),
         GarmentAsset(
-            id: "shoes_ankle_boots",
-            name: "短靴",
-            detail: "高帮鞋型 · 占位模型",
+            id: "shoes_airmax90",
+            name: "深灰 Air Max 90",
+            detail: "商品实拍 · 斜前+内侧",
             slot: .shoes,
-            style: .boots,
+            style: .sneakers,
+            textureID: "airmax90",
             defaultColorID: "black"
         ),
         GarmentAsset(
-            id: "bag_crossbody",
-            name: "斜挎包",
-            detail: "小号方包 · 占位模型",
+            id: "shoes_dunk_low",
+            name: "黑白 Dunk Low",
+            detail: "商品实拍 · 斜前+内侧",
+            slot: .shoes,
+            style: .sneakers,
+            textureID: "dunk-low",
+            defaultColorID: "paper"
+        ),
+        // 包
+        GarmentAsset(
+            id: "bag_tabby26",
+            name: "黑色 Tabby 26",
+            detail: "商品实拍 · 正面+背面",
             slot: .bag,
             style: .crossbodyBag,
+            textureID: "tabby26",
+            defaultColorID: "black"
+        ),
+        GarmentAsset(
+            id: "bag_brooklyn28",
+            name: "焦橙 Brooklyn 28",
+            detail: "商品实拍 · 正面+背面",
+            slot: .bag,
+            style: .toteBag,
+            textureID: "brooklyn28",
             defaultColorID: "clay"
         ),
         GarmentAsset(
-            id: "bag_tote",
-            name: "托特包",
-            detail: "大容量手提 · 占位模型",
+            id: "bag_swing_zip",
+            name: "枫糖棕 Swing Zip",
+            detail: "商品实拍 · 正面+背面",
             slot: .bag,
             style: .toteBag,
-            defaultColorID: "paper"
+            textureID: "swing-zip",
+            defaultColorID: "clay"
         ),
+        // 眼镜
         GarmentAsset(
-            id: "eyewear_sunglasses",
-            name: "黑框墨镜",
-            detail: "方框镜型 · 占位模型",
+            id: "eyewear_wayfarer",
+            name: "Wayfarer 墨镜",
+            detail: "商品实拍 · 正面+背面",
             slot: .eyewear,
             style: .sunglasses,
+            textureID: "wayfarer",
             defaultColorID: "black"
         ),
         GarmentAsset(
-            id: "headwear_cap",
-            name: "棒球帽",
-            detail: "弯檐鸭舌 · 占位模型",
-            slot: .headwear,
-            style: .cap,
-            defaultColorID: "navy"
+            id: "eyewear_aviator",
+            name: "Aviator 墨镜",
+            detail: "商品实拍 · 正面+背面",
+            slot: .eyewear,
+            style: .sunglasses,
+            textureID: "aviator",
+            defaultColorID: "black"
+        ),
+        GarmentAsset(
+            id: "eyewear_clubmaster",
+            name: "Clubmaster 墨镜",
+            detail: "商品实拍 · 正面+背面",
+            slot: .eyewear,
+            style: .sunglasses,
+            textureID: "clubmaster",
+            defaultColorID: "black"
         )
     ]
 
@@ -227,8 +291,8 @@ enum GarmentCatalog {
     }
 
     static let defaultSelections: [GarmentSlot: GarmentSelection] = [
-        .top: GarmentCatalog.asset(id: "top_basic_tee")!.selection,
-        .bottom: GarmentCatalog.asset(id: "bottom_straight_jeans")!.selection,
-        .shoes: GarmentCatalog.asset(id: "shoes_daily_sneakers")!.selection
+        .top: GarmentCatalog.asset(id: "top_gray_tshirt")!.selection,
+        .bottom: GarmentCatalog.asset(id: "bottom_jeans")!.selection,
+        .shoes: GarmentCatalog.asset(id: "shoes_af1")!.selection
     ]
 }

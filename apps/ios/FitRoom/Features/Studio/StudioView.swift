@@ -200,9 +200,6 @@ struct StudioView: View {
             categoryRow
             currentGarmentHeader
             garmentList
-            if model.selection(for: selectedSlot) != nil {
-                colorControls
-            }
             saveOutfitButton
         }
         .padding(16)
@@ -313,38 +310,6 @@ struct StudioView: View {
         .accessibilityLabel("拍照录入")
     }
 
-    private var colorControls: some View {
-        HStack(spacing: 12) {
-            Text("颜色")
-                .font(.subheadline)
-                .foregroundStyle(FitRoomTheme.secondary)
-            ForEach(GarmentColor.all) { color in
-                colorButton(color)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func colorButton(_ color: GarmentColor) -> some View {
-        let selected = model.color(for: selectedSlot).id == color.id
-        return Button {
-            model.setColor(color, for: selectedSlot)
-        } label: {
-            Circle()
-                .fill(Color(hex: color.hex))
-                .frame(width: 28, height: 28)
-                .overlay {
-                    if selected {
-                        Circle().stroke(FitRoomTheme.accent, lineWidth: 2)
-                            .padding(-4)
-                    }
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(color.name)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
     private var saveOutfitButton: some View {
         Button {
             suggestedOutfitName = model.currentOutfitName ?? "我的搭配 \(model.outfits.count + 1)"
@@ -370,9 +335,16 @@ struct StudioView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(selected ? FitRoomTheme.accentSoft : FitRoomTheme.background)
-                    Image(systemName: selectedSlot.symbolName)
-                        .font(.system(size: 24, weight: .light))
-                        .foregroundStyle(FitRoomTheme.accent)
+                    if let image = GarmentTextures.thumbnail(asset.textureID) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .padding(3)
+                    } else {
+                        Image(systemName: selectedSlot.symbolName)
+                            .font(.system(size: 24, weight: .light))
+                            .foregroundStyle(FitRoomTheme.accent)
+                    }
                 }
                 .frame(width: 68, height: 54)
                 .overlay(alignment: .topTrailing) {

@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import FitRoom
 
 final class AvatarProfileTests: XCTestCase {
@@ -46,7 +47,7 @@ final class GarmentDomainTests: XCTestCase {
         let store = try makeTemporaryStore()
         let model = StudioViewModel(store: store)
         let originalBottom = model.selection(for: .bottom)
-        let newTop = try XCTUnwrap(GarmentCatalog.asset(id: "top_soft_hoodie"))
+        let newTop = try XCTUnwrap(GarmentCatalog.asset(id: "top_green_hoodie"))
 
         model.select(newTop)
         XCTAssertEqual(model.selection(for: .top)?.assetID, newTop.id)
@@ -63,7 +64,7 @@ final class GarmentDomainTests: XCTestCase {
     }
 
     func testEverySlotHasAtLeastOneBuiltInAsset() {
-        XCTAssertEqual(GarmentSlot.allCases.count, 7)
+        XCTAssertEqual(GarmentSlot.allCases.count, 6)
         for slot in GarmentSlot.allCases {
             XCTAssertFalse(
                 GarmentCatalog.assets(for: slot).isEmpty,
@@ -72,28 +73,44 @@ final class GarmentDomainTests: XCTestCase {
         }
     }
 
+    /// 真实素材靠 bundle 内的图集/缩略图，缺任一文件都会退化成纯色/占位图
+    @MainActor
+    func testEveryAssetTextureIsBundled() {
+        XCTAssertEqual(GarmentCatalog.all.count, 18)
+        for asset in GarmentCatalog.all {
+            XCTAssertNotNil(
+                GarmentTextures.thumbnail(asset.textureID),
+                "缺少缩略图 \(asset.textureID)-thumb.jpg"
+            )
+            XCTAssertNotNil(
+                GarmentTextures.atlas(asset.textureID),
+                "缺少图集或无法解码 \(asset.textureID)-atlas.jpg"
+            )
+        }
+    }
+
     @MainActor
     func testAccessorySlotsDoNotTouchClothingSlots() throws {
         let store = try makeTemporaryStore()
         let model = StudioViewModel(store: store)
-        let tee = try XCTUnwrap(GarmentCatalog.asset(id: "top_basic_tee"))
+        let tee = try XCTUnwrap(GarmentCatalog.asset(id: "top_gray_tshirt"))
         model.select(tee)
         let before = model.selection(for: .top)
 
-        let bag = try XCTUnwrap(GarmentCatalog.asset(id: "bag_crossbody"))
+        let bag = try XCTUnwrap(GarmentCatalog.asset(id: "bag_tabby26"))
         model.select(bag)
         XCTAssertEqual(model.selection(for: .bag)?.assetID, bag.id)
         XCTAssertEqual(model.selection(for: .top), before)
 
-        let cap = try XCTUnwrap(GarmentCatalog.asset(id: "headwear_cap"))
-        model.select(cap)
-        XCTAssertEqual(model.selection(for: .headwear)?.assetID, cap.id)
+        let glasses = try XCTUnwrap(GarmentCatalog.asset(id: "eyewear_wayfarer"))
+        model.select(glasses)
+        XCTAssertEqual(model.selection(for: .eyewear)?.assetID, glasses.id)
         XCTAssertEqual(model.selection(for: .top), before)
         XCTAssertNotNil(model.selection(for: .bag))
 
         model.remove(.bag)
         XCTAssertNil(model.selection(for: .bag))
-        XCTAssertEqual(model.selection(for: .headwear)?.assetID, cap.id)
+        XCTAssertEqual(model.selection(for: .eyewear)?.assetID, glasses.id)
         XCTAssertEqual(model.selection(for: .top), before)
     }
 
@@ -116,7 +133,7 @@ final class LocalPersistenceTests: XCTestCase {
     func testDraftAndOutfitsSurviveReload() throws {
         let store = try makeTemporaryStore()
         let first = StudioViewModel(store: store)
-        let top = try XCTUnwrap(GarmentCatalog.asset(id: "top_soft_hoodie"))
+        let top = try XCTUnwrap(GarmentCatalog.asset(id: "top_green_hoodie"))
         first.select(top)
         first.setColor(.find("clay"), for: .top)
         var profile = first.profile

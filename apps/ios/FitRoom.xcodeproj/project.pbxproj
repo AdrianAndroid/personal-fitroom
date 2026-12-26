@@ -7,24 +7,61 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00957D86BE019F84E4C061DB /* dark-henley-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94FA50C20F558AF71A8A21D0 /* dark-henley-thumb.jpg */; };
+		00AE45DA0040C1A46640846E /* vest-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AB2686F9DBF7FD6935219C59 /* vest-thumb.jpg */; };
 		0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629B2E68B00B29196D3441C1 /* OutfitsView.swift */; };
 		11D715FA3B07742DFD5EE05C /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */; };
+		124D87370F04A80B165056CE /* blue-jacket-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0F0FF3168A1943D4C123A772 /* blue-jacket-thumb.jpg */; };
+		2405CBF913DED7AD714A1819 /* dunk-low-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F104DA2869FE972806AF00C1 /* dunk-low-thumb.jpg */; };
+		25BCB391917F6A4E6F4E5DA5 /* airmax90-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0FC2F66440FB40E0A0453C8F /* airmax90-thumb.jpg */; };
+		29EF8840833C5F10A41B1224 /* wayfarer-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C1E34CD608B5D68B93F224C7 /* wayfarer-atlas.jpg */; };
+		366A31F35098BC57104B0A0E /* blue-jacket-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3BEAA6BDA633FDB0A2A9392A /* blue-jacket-atlas.jpg */; };
+		3ACC8D4F5866115DFC7C62B7 /* dunk-low-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */; };
+		4EC749267F21276C36565626 /* jeans-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A06A5C66DCA7BE6599C5231D /* jeans-atlas.jpg */; };
 		4ED7826C2DAECFD0D2949C14 /* RealisticAvatarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */; };
+		4F4F5F82858BFEC85BAEDD3A /* af1-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 37531814A364EFEB303B74A7 /* af1-atlas.jpg */; };
 		5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */; };
+		54F7DE79E6FB02BBE8FD9C17 /* tan-trousers-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 96C168B483FE79F2FBF81D25 /* tan-trousers-atlas.jpg */; };
+		5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 078FF9214371309482B1E9C7 /* af1-thumb.jpg */; };
+		5C0C670C250CE40D6957ECEE /* wayfarer-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 002E6D64FB7B41BD7186E014 /* wayfarer-thumb.jpg */; };
+		5D7AF98ED5D562D8B27D3487 /* gray-tshirt-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E670514043386FD5274DD5D4 /* gray-tshirt-atlas.jpg */; };
 		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
+		62423EF6AE783830A069ED5A /* swing-zip-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9E0FEAD4F3790627E3ED4503 /* swing-zip-thumb.jpg */; };
+		633CCFFD6AABD3D0073BA25C /* tabby26-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 919E65FC16105A0FFE628DE6 /* tabby26-thumb.jpg */; };
+		66AF8C4366186AE9E3AC871D /* swing-zip-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F56174DCB5241E7FE01BF71D /* swing-zip-atlas.jpg */; };
 		6BFEF035D89A385EFEA05B65 /* hunyuan-v36-2m.usdz in Resources */ = {isa = PBXBuildFile; fileRef = C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */; };
+		70EAA0CBDEC81B3352675BCE /* vest-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = DBFA075EC41B72A6994742AE /* vest-atlas.jpg */; };
+		727903DF08A55DF888FCFE88 /* green-hoodie-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6D63C1CCBAADEDCFF11A85D3 /* green-hoodie-atlas.jpg */; };
+		7B900240DE402BF06435465D /* brooklyn28-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 23213A8A829C68D4DFE22741 /* brooklyn28-thumb.jpg */; };
+		7C073DCB224A9B07E716CE87 /* dark-henley-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B8C2953E2A5413E4E420630A /* dark-henley-atlas.jpg */; };
+		7E575F5BE1271222977CCFDA /* orange-shorts-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2C7162548303549602E01176 /* orange-shorts-thumb.jpg */; };
+		7F43E2F92548E1CF4BE11C4F /* brooklyn28-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AFAE7960CA651BE36162703D /* brooklyn28-atlas.jpg */; };
+		818EF0471CD6A0299284BB44 /* olive-trench-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = EC24DB7512980016C1F22DEE /* olive-trench-thumb.jpg */; };
+		8559B8B623C1B643962C5F5C /* gray-tshirt-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8D9EF949C43B2C2EBED5A551 /* gray-tshirt-thumb.jpg */; };
+		895265DE9F254B689283A5DC /* green-hoodie-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0D5A54F8D633D27FA7FA560D /* green-hoodie-thumb.jpg */; };
+		99D330E555D1549EAC066CB5 /* clubmaster-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9C2C0C1C4B15A70C76C80C97 /* clubmaster-thumb.jpg */; };
+		9BD8552F61850925AC13EB6E /* GarmentTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B91BDE1B3106A56DB7E5925 /* GarmentTextures.swift */; };
 		A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */; };
+		ABA88F5162BC54AFBF33E31D /* olive-trench-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B6ECEA86C383001795BA156 /* olive-trench-atlas.jpg */; };
 		ADCD71D46023D451A4AABF48 /* WardrobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005C624E3DD75A5DF0531A3E /* WardrobeView.swift */; };
 		B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98895B5C358F08821C091217 /* FitRoomApp.swift */; };
 		B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */; };
 		B5949D1448A5FF87AEF17880 /* Garment.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE923E582D091CCEDC862E44 /* Garment.swift */; };
+		B639A7306BEC84114A4A06D0 /* clubmaster-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A0DA796BBBCF0BB0CC21C903 /* clubmaster-atlas.jpg */; };
+		B7506F9A7A5549455C031182 /* aviator-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 7B8CCA9B5F049C401B4802F2 /* aviator-atlas.jpg */; };
 		BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3021E4830F0288CAC0C0BB /* Outfit.swift */; };
 		BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB05D9053754FF81E9EFEAC4 /* RootView.swift */; };
+		C76FCF624C8EC9497CACB708 /* tan-trousers-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5F2C7A4FCC311A08226596B8 /* tan-trousers-thumb.jpg */; };
+		CA1B58E2A07864B85BA500F7 /* orange-shorts-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 13441D42E9B34D9E8A09E52F /* orange-shorts-atlas.jpg */; };
+		D3B64C7346FF22A28EDE8A18 /* tabby26-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = BAAF44B78A5E16FEF9CF1B5F /* tabby26-atlas.jpg */; };
 		D712C3559BD2E12D81800987 /* FitRoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DC354B27D3439A55960F70 /* FitRoomTests.swift */; };
 		DE5CC99970060F1AD9FF948D /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C980DAA49424B59948F618CA /* StudioView.swift */; };
 		DE8710F9D51BE95C9F4AD952 /* AvatarProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135FEFAF760376FFD161DB1F /* AvatarProfile.swift */; };
 		DE941178E1DDAA484E519CC1 /* StudioSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB066088E973B3B39BCD0565 /* StudioSceneView.swift */; };
+		E6E55EC779BC3A32EBA4E06B /* jeans-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = BD1AD183ED3D9AA36D91B1E9 /* jeans-thumb.jpg */; };
+		EA133E9FB1E2BC2FCE423EC8 /* aviator-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FDFB6C281865610A36C17FA3 /* aviator-thumb.jpg */; };
 		EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */; };
+		F17446A1C07728F0AFAB82E3 /* airmax90-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B708633E80E8CA83492B545 /* airmax90-atlas.jpg */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,27 +82,64 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		002E6D64FB7B41BD7186E014 /* wayfarer-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "wayfarer-thumb.jpg"; sourceTree = "<group>"; };
 		005C624E3DD75A5DF0531A3E /* WardrobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WardrobeView.swift; sourceTree = "<group>"; };
+		078FF9214371309482B1E9C7 /* af1-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "af1-thumb.jpg"; sourceTree = "<group>"; };
 		0AF7FFC730897A3C5B71CDA5 /* AvatarProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfileEditor.swift; sourceTree = "<group>"; };
+		0D5A54F8D633D27FA7FA560D /* green-hoodie-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "green-hoodie-thumb.jpg"; sourceTree = "<group>"; };
+		0F0FF3168A1943D4C123A772 /* blue-jacket-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "blue-jacket-thumb.jpg"; sourceTree = "<group>"; };
+		0FC2F66440FB40E0A0453C8F /* airmax90-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "airmax90-thumb.jpg"; sourceTree = "<group>"; };
+		13441D42E9B34D9E8A09E52F /* orange-shorts-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-atlas.jpg"; sourceTree = "<group>"; };
 		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
+		1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dunk-low-atlas.jpg"; sourceTree = "<group>"; };
+		23213A8A829C68D4DFE22741 /* brooklyn28-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "brooklyn28-thumb.jpg"; sourceTree = "<group>"; };
+		2C7162548303549602E01176 /* orange-shorts-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-thumb.jpg"; sourceTree = "<group>"; };
+		37531814A364EFEB303B74A7 /* af1-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "af1-atlas.jpg"; sourceTree = "<group>"; };
+		3BEAA6BDA633FDB0A2A9392A /* blue-jacket-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "blue-jacket-atlas.jpg"; sourceTree = "<group>"; };
 		44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomUITests.swift; sourceTree = "<group>"; };
 		50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarFactory.swift; sourceTree = "<group>"; };
+		5B6ECEA86C383001795BA156 /* olive-trench-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "olive-trench-atlas.jpg"; sourceTree = "<group>"; };
+		5B708633E80E8CA83492B545 /* airmax90-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "airmax90-atlas.jpg"; sourceTree = "<group>"; };
 		5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealisticAvatarStore.swift; sourceTree = "<group>"; };
+		5F2C7A4FCC311A08226596B8 /* tan-trousers-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "tan-trousers-thumb.jpg"; sourceTree = "<group>"; };
 		629B2E68B00B29196D3441C1 /* OutfitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitsView.swift; sourceTree = "<group>"; };
+		6D63C1CCBAADEDCFF11A85D3 /* green-hoodie-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "green-hoodie-atlas.jpg"; sourceTree = "<group>"; };
 		6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B8CCA9B5F049C401B4802F2 /* aviator-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "aviator-atlas.jpg"; sourceTree = "<group>"; };
+		8D9EF949C43B2C2EBED5A551 /* gray-tshirt-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gray-tshirt-thumb.jpg"; sourceTree = "<group>"; };
+		919E65FC16105A0FFE628DE6 /* tabby26-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "tabby26-thumb.jpg"; sourceTree = "<group>"; };
+		94FA50C20F558AF71A8A21D0 /* dark-henley-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dark-henley-thumb.jpg"; sourceTree = "<group>"; };
+		96C168B483FE79F2FBF81D25 /* tan-trousers-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "tan-trousers-atlas.jpg"; sourceTree = "<group>"; };
 		98895B5C358F08821C091217 /* FitRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomApp.swift; sourceTree = "<group>"; };
+		9B91BDE1B3106A56DB7E5925 /* GarmentTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentTextures.swift; sourceTree = "<group>"; };
+		9C2C0C1C4B15A70C76C80C97 /* clubmaster-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "clubmaster-thumb.jpg"; sourceTree = "<group>"; };
+		9E0FEAD4F3790627E3ED4503 /* swing-zip-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "swing-zip-thumb.jpg"; sourceTree = "<group>"; };
+		A06A5C66DCA7BE6599C5231D /* jeans-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "jeans-atlas.jpg"; sourceTree = "<group>"; };
+		A0DA796BBBCF0BB0CC21C903 /* clubmaster-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "clubmaster-atlas.jpg"; sourceTree = "<group>"; };
 		AB066088E973B3B39BCD0565 /* StudioSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioSceneView.swift; sourceTree = "<group>"; };
+		AB2686F9DBF7FD6935219C59 /* vest-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "vest-thumb.jpg"; sourceTree = "<group>"; };
 		AC4B6957BA3DBEB8CB65126F /* StudioViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViewModel.swift; sourceTree = "<group>"; };
+		AFAE7960CA651BE36162703D /* brooklyn28-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "brooklyn28-atlas.jpg"; sourceTree = "<group>"; };
+		B8C2953E2A5413E4E420630A /* dark-henley-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dark-henley-atlas.jpg"; sourceTree = "<group>"; };
+		BAAF44B78A5E16FEF9CF1B5F /* tabby26-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "tabby26-atlas.jpg"; sourceTree = "<group>"; };
 		BB3021E4830F0288CAC0C0BB /* Outfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit.swift; sourceTree = "<group>"; };
+		BD1AD183ED3D9AA36D91B1E9 /* jeans-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "jeans-thumb.jpg"; sourceTree = "<group>"; };
 		BE923E582D091CCEDC862E44 /* Garment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Garment.swift; sourceTree = "<group>"; };
 		C1DC354B27D3439A55960F70 /* FitRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomTests.swift; sourceTree = "<group>"; };
+		C1E34CD608B5D68B93F224C7 /* wayfarer-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "wayfarer-atlas.jpg"; sourceTree = "<group>"; };
 		C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "hunyuan-v36-2m.usdz"; sourceTree = "<group>"; };
 		C980DAA49424B59948F618CA /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
 		DB05D9053754FF81E9EFEAC4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		DBFA075EC41B72A6994742AE /* vest-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "vest-atlas.jpg"; sourceTree = "<group>"; };
+		E670514043386FD5274DD5D4 /* gray-tshirt-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gray-tshirt-atlas.jpg"; sourceTree = "<group>"; };
 		E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		EC24DB7512980016C1F22DEE /* olive-trench-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "olive-trench-thumb.jpg"; sourceTree = "<group>"; };
+		F104DA2869FE972806AF00C1 /* dunk-low-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dunk-low-thumb.jpg"; sourceTree = "<group>"; };
+		F56174DCB5241E7FE01BF71D /* swing-zip-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "swing-zip-atlas.jpg"; sourceTree = "<group>"; };
 		F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLocalStore.swift; sourceTree = "<group>"; };
 		F992580143BE002EC9C6A904 /* FitRoom.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FitRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDFB6C281865610A36C17FA3 /* aviator-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "aviator-thumb.jpg"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -108,6 +182,49 @@
 			);
 			sourceTree = "<group>";
 		};
+		352E811E7EE9EC2381D7687E /* Garments */ = {
+			isa = PBXGroup;
+			children = (
+				37531814A364EFEB303B74A7 /* af1-atlas.jpg */,
+				078FF9214371309482B1E9C7 /* af1-thumb.jpg */,
+				5B708633E80E8CA83492B545 /* airmax90-atlas.jpg */,
+				0FC2F66440FB40E0A0453C8F /* airmax90-thumb.jpg */,
+				7B8CCA9B5F049C401B4802F2 /* aviator-atlas.jpg */,
+				FDFB6C281865610A36C17FA3 /* aviator-thumb.jpg */,
+				3BEAA6BDA633FDB0A2A9392A /* blue-jacket-atlas.jpg */,
+				0F0FF3168A1943D4C123A772 /* blue-jacket-thumb.jpg */,
+				AFAE7960CA651BE36162703D /* brooklyn28-atlas.jpg */,
+				23213A8A829C68D4DFE22741 /* brooklyn28-thumb.jpg */,
+				A0DA796BBBCF0BB0CC21C903 /* clubmaster-atlas.jpg */,
+				9C2C0C1C4B15A70C76C80C97 /* clubmaster-thumb.jpg */,
+				B8C2953E2A5413E4E420630A /* dark-henley-atlas.jpg */,
+				94FA50C20F558AF71A8A21D0 /* dark-henley-thumb.jpg */,
+				1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */,
+				F104DA2869FE972806AF00C1 /* dunk-low-thumb.jpg */,
+				E670514043386FD5274DD5D4 /* gray-tshirt-atlas.jpg */,
+				8D9EF949C43B2C2EBED5A551 /* gray-tshirt-thumb.jpg */,
+				6D63C1CCBAADEDCFF11A85D3 /* green-hoodie-atlas.jpg */,
+				0D5A54F8D633D27FA7FA560D /* green-hoodie-thumb.jpg */,
+				A06A5C66DCA7BE6599C5231D /* jeans-atlas.jpg */,
+				BD1AD183ED3D9AA36D91B1E9 /* jeans-thumb.jpg */,
+				5B6ECEA86C383001795BA156 /* olive-trench-atlas.jpg */,
+				EC24DB7512980016C1F22DEE /* olive-trench-thumb.jpg */,
+				13441D42E9B34D9E8A09E52F /* orange-shorts-atlas.jpg */,
+				2C7162548303549602E01176 /* orange-shorts-thumb.jpg */,
+				F56174DCB5241E7FE01BF71D /* swing-zip-atlas.jpg */,
+				9E0FEAD4F3790627E3ED4503 /* swing-zip-thumb.jpg */,
+				BAAF44B78A5E16FEF9CF1B5F /* tabby26-atlas.jpg */,
+				919E65FC16105A0FFE628DE6 /* tabby26-thumb.jpg */,
+				96C168B483FE79F2FBF81D25 /* tan-trousers-atlas.jpg */,
+				5F2C7A4FCC311A08226596B8 /* tan-trousers-thumb.jpg */,
+				DBFA075EC41B72A6994742AE /* vest-atlas.jpg */,
+				AB2686F9DBF7FD6935219C59 /* vest-thumb.jpg */,
+				C1E34CD608B5D68B93F224C7 /* wayfarer-atlas.jpg */,
+				002E6D64FB7B41BD7186E014 /* wayfarer-thumb.jpg */,
+			);
+			path = Garments;
+			sourceTree = "<group>";
+		};
 		4712D579C7C2CD3F3A3D2E3A /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -122,6 +239,7 @@
 			isa = PBXGroup;
 			children = (
 				BDBD900C426C907685CC9787 /* Avatar */,
+				352E811E7EE9EC2381D7687E /* Garments */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -138,6 +256,7 @@
 			isa = PBXGroup;
 			children = (
 				50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */,
+				9B91BDE1B3106A56DB7E5925 /* GarmentTextures.swift */,
 				5BAAD69AF4B2826F816F352A /* RealisticAvatarStore.swift */,
 				AB066088E973B3B39BCD0565 /* StudioSceneView.swift */,
 			);
@@ -316,7 +435,43 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F4F5F82858BFEC85BAEDD3A /* af1-atlas.jpg in Resources */,
+				5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */,
+				F17446A1C07728F0AFAB82E3 /* airmax90-atlas.jpg in Resources */,
+				25BCB391917F6A4E6F4E5DA5 /* airmax90-thumb.jpg in Resources */,
+				B7506F9A7A5549455C031182 /* aviator-atlas.jpg in Resources */,
+				EA133E9FB1E2BC2FCE423EC8 /* aviator-thumb.jpg in Resources */,
+				366A31F35098BC57104B0A0E /* blue-jacket-atlas.jpg in Resources */,
+				124D87370F04A80B165056CE /* blue-jacket-thumb.jpg in Resources */,
+				7F43E2F92548E1CF4BE11C4F /* brooklyn28-atlas.jpg in Resources */,
+				7B900240DE402BF06435465D /* brooklyn28-thumb.jpg in Resources */,
+				B639A7306BEC84114A4A06D0 /* clubmaster-atlas.jpg in Resources */,
+				99D330E555D1549EAC066CB5 /* clubmaster-thumb.jpg in Resources */,
+				7C073DCB224A9B07E716CE87 /* dark-henley-atlas.jpg in Resources */,
+				00957D86BE019F84E4C061DB /* dark-henley-thumb.jpg in Resources */,
+				3ACC8D4F5866115DFC7C62B7 /* dunk-low-atlas.jpg in Resources */,
+				2405CBF913DED7AD714A1819 /* dunk-low-thumb.jpg in Resources */,
+				5D7AF98ED5D562D8B27D3487 /* gray-tshirt-atlas.jpg in Resources */,
+				8559B8B623C1B643962C5F5C /* gray-tshirt-thumb.jpg in Resources */,
+				727903DF08A55DF888FCFE88 /* green-hoodie-atlas.jpg in Resources */,
+				895265DE9F254B689283A5DC /* green-hoodie-thumb.jpg in Resources */,
 				6BFEF035D89A385EFEA05B65 /* hunyuan-v36-2m.usdz in Resources */,
+				4EC749267F21276C36565626 /* jeans-atlas.jpg in Resources */,
+				E6E55EC779BC3A32EBA4E06B /* jeans-thumb.jpg in Resources */,
+				ABA88F5162BC54AFBF33E31D /* olive-trench-atlas.jpg in Resources */,
+				818EF0471CD6A0299284BB44 /* olive-trench-thumb.jpg in Resources */,
+				CA1B58E2A07864B85BA500F7 /* orange-shorts-atlas.jpg in Resources */,
+				7E575F5BE1271222977CCFDA /* orange-shorts-thumb.jpg in Resources */,
+				66AF8C4366186AE9E3AC871D /* swing-zip-atlas.jpg in Resources */,
+				62423EF6AE783830A069ED5A /* swing-zip-thumb.jpg in Resources */,
+				D3B64C7346FF22A28EDE8A18 /* tabby26-atlas.jpg in Resources */,
+				633CCFFD6AABD3D0073BA25C /* tabby26-thumb.jpg in Resources */,
+				54F7DE79E6FB02BBE8FD9C17 /* tan-trousers-atlas.jpg in Resources */,
+				C76FCF624C8EC9497CACB708 /* tan-trousers-thumb.jpg in Resources */,
+				70EAA0CBDEC81B3352675BCE /* vest-atlas.jpg in Resources */,
+				00AE45DA0040C1A46640846E /* vest-thumb.jpg in Resources */,
+				29EF8840833C5F10A41B1224 /* wayfarer-atlas.jpg in Resources */,
+				5C0C670C250CE40D6957ECEE /* wayfarer-thumb.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -370,6 +525,7 @@
 				A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */,
 				B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */,
 				B5949D1448A5FF87AEF17880 /* Garment.swift in Sources */,
+				9BD8552F61850925AC13EB6E /* GarmentTextures.swift in Sources */,
 				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
 				BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */,
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
