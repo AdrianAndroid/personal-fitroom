@@ -12,6 +12,9 @@ final class FitRoomUITests: XCTestCase {
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
 
+        XCTAssertTrue(app.tabBars.buttons["3D 试穿"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["3D 试穿"].tap()
+
         let hoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(hoodie.waitForExistence(timeout: 10))
         hoodie.tap()
@@ -34,6 +37,7 @@ final class FitRoomUITests: XCTestCase {
         app.terminate()
         app.launch()
 
+        app.tabBars.buttons["3D 试穿"].tap()
         let restoredHoodie = app.buttons["绿连帽衫"]
         XCTAssertTrue(restoredHoodie.waitForExistence(timeout: 10))
         XCTAssertTrue(restoredHoodie.isSelected)
@@ -46,6 +50,9 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+
+        XCTAssertTrue(app.tabBars.buttons["3D 试穿"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["3D 试穿"].tap()
 
         let editAvatar = app.buttons["编辑人偶参数"]
         XCTAssertTrue(editAvatar.waitForExistence(timeout: 10))

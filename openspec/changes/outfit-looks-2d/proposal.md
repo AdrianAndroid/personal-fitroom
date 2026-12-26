@@ -11,7 +11,7 @@
   - 美图 MeituHub `image-outfit-swap`：1 张，10 Credits ≈ ¥1.4（免费额度已用完，余额 0）。
   - 豆包图片编辑（免费额度）：5 张。
 - 新增 `scripts/compose-outfit-reference.swift`：把若干件单品的正面图拼成 1024×1536 竖版参考图（换装接口的输出画幅会跟随参考图，必须 2:3）。
-- App 新增「成片」Tab：两列网格、点开大图、保存到相册、系统分享。
+- App 新增「成片」Tab 并设为**首个 Tab、启动默认页**：两列网格、点开大图、保存到相册、系统分享；3D 试穿退到第二个 Tab 并改名为「3D 试穿」。
 - 成片清单 `Resources/Outfits/outfits.json` 记录每张的引擎、成本与所用单品，详情页直接展示。
 
 ## Capabilities
@@ -27,7 +27,7 @@
 ## Impact
 
 - 新增 `Domain/OutfitLook.swift`、`Features/Looks/LooksView.swift`、`Resources/Outfits/`（6 张 jpg + 清单，2.1 MB）、`scripts/compose-outfit-reference.swift`。
-- 修改 `Features/RootView.swift`（新增第 4 个 Tab）。
+- 修改 `Features/RootView.swift`（成片设为第 1 个 Tab，3D 试穿改为第 2 个）与 `FitRoomUITests`（先切到「3D 试穿」再操作）。
 - 生成期会调用付费接口，App 运行期完全离线、不产生费用。
 - 成片是静态图，不能换姿势、不能转视角——这一点由 3D 试穿承担。
 
