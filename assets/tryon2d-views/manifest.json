@@ -1,11 +1,11 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generatedAt": "2026-12-27",
   "size": {
     "width": 1254,
     "height": 1881
   },
-  "method": "每套用同一张正面图作参考，豆包内置图片编辑生成 左前45/正左/正背/后左45 四张，再用水平镜像补 右前45/正右/后右45；front 复用 TryOn2D 原图",
+  "method": "每套用同一张正面图作参考，豆包内置图片编辑生成 左前45/正左/正背/后左45 四张，再用水平镜像补 右前45/正右/后右45；front 复用 TryOn2D 原图；外套（bj/ot）与配件层沿用同一方法；配件为独立 8 方位整人图，供合成时按方位取用",
   "views": [
     "front",
     "fl45",
@@ -16,9 +16,340 @@
     "bl45",
     "br45"
   ],
-  "setCount": 36,
-  "totalImages": 288,
+  "setCount": 57,
+  "totalImages": 456,
+  "accessories": {
+    "count": 6,
+    "totalImages": 48,
+    "dir": "accessories/",
+    "items": [
+      {
+        "id": "bag-brooklyn28",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      },
+      {
+        "id": "bag-swing-zip",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      },
+      {
+        "id": "bag-tabby26",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      },
+      {
+        "id": "eyewear-aviator",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      },
+      {
+        "id": "eyewear-clubmaster",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      },
+      {
+        "id": "eyewear-wayfarer",
+        "views": [
+          "front.jpg",
+          "fl45.jpg",
+          "fr45.jpg",
+          "left.jpg",
+          "right.jpg",
+          "back.jpg",
+          "bl45.jpg",
+          "br45.jpg"
+        ],
+        "mirrored": [
+          "fr45.jpg",
+          "right.jpg",
+          "br45.jpg"
+        ]
+      }
+    ]
+  },
   "sets": [
+    {
+      "id": "b28-jn-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "b28-os-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "b28-tt-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-jn-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-jn-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-jn-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-os-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-os-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-os-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-tt-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-tt-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "bj-tt-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
     {
       "id": "dh-jn-af1",
       "views": [
@@ -489,6 +820,168 @@
     },
     {
       "id": "gt-tt-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-jn-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-jn-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-jn-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-os-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-os-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-os-dk",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-tt-af1",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-tt-am90",
+      "views": [
+        "front.jpg",
+        "fl45.jpg",
+        "fr45.jpg",
+        "left.jpg",
+        "right.jpg",
+        "back.jpg",
+        "bl45.jpg",
+        "br45.jpg"
+      ],
+      "mirrored": [
+        "fr45.jpg",
+        "right.jpg",
+        "br45.jpg"
+      ]
+    },
+    {
+      "id": "ot-tt-dk",
       "views": [
         "front.jpg",
         "fl45.jpg",
