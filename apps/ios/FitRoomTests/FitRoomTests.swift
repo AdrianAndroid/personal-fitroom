@@ -105,6 +105,25 @@ final class GarmentDomainTests: XCTestCase {
     }
 
     @MainActor
+    func testEveryTryOn2DComboIsBundled() {
+        let combos = TryOn2DLibrary.allCombos
+        XCTAssertEqual(combos.count, 36, "2D 试穿组合数应为 4×3×3=36")
+        XCTAssertEqual(TryOn2DLibrary.options(for: .top).count, 4)
+        XCTAssertEqual(TryOn2DLibrary.options(for: .bottom).count, 3)
+        XCTAssertEqual(TryOn2DLibrary.options(for: .shoes).count, 3)
+        for combo in combos {
+            XCTAssertNotNil(
+                TryOn2DLibrary.image(for: combo),
+                "2D 组合缺图或无法解码：\(combo.image)"
+            )
+            XCTAssertNotNil(GarmentCatalog.asset(id: combo.top), "组合引用了不存在的上衣 \(combo.top)")
+            XCTAssertNotNil(GarmentCatalog.asset(id: combo.bottom), "组合引用了不存在的下装 \(combo.bottom)")
+            XCTAssertNotNil(GarmentCatalog.asset(id: combo.shoes), "组合引用了不存在的鞋 \(combo.shoes)")
+        }
+        XCTAssertNotNil(TryOn2DLibrary.combo(top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1"))
+    }
+
+    @MainActor
     func testAccessorySlotsDoNotTouchClothingSlots() throws {
         let store = try makeTemporaryStore()
         let model = StudioViewModel(store: store)

@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26",
+  "engine": "doubao-image-edit",
+  "note": "4 件上衣 × 3 件下装 × 3 双鞋 = 36 套，全部由豆包免费额度生成",
+  "slots": {
+    "top": [
+      "top_gray_tshirt",
+      "top_green_hoodie",
+      "top_dark_henley",
+      "top_vest"
+    ],
+    "bottom": [
+      "bottom_jeans",
+      "bottom_tan_trousers",
+      "bottom_orange_shorts"
+    ],
+    "shoes": [
+      "shoes_af1",
+      "shoes_airmax90",
+      "shoes_dunk_low"
+    ]
+  },
+  "items": [
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "dh-jn-af1.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "dh-jn-am90.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "dh-jn-dk.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "dh-os-af1.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "dh-os-am90.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "dh-os-dk.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "dh-tt-af1.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "dh-tt-am90.jpg"
+    },
+    {
+      "top": "top_dark_henley",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "dh-tt-dk.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "gh-jn-af1.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "gh-jn-am90.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "gh-jn-dk.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "gh-os-af1.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "gh-os-am90.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "gh-os-dk.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "gh-tt-af1.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "gh-tt-am90.jpg"
+    },
+    {
+      "top": "top_green_hoodie",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "gh-tt-dk.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "gt-jn-af1.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "gt-jn-am90.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "gt-jn-dk.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "gt-os-af1.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "gt-os-am90.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "gt-os-dk.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "gt-tt-af1.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "gt-tt-am90.jpg"
+    },
+    {
+      "top": "top_gray_tshirt",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "gt-tt-dk.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "ve-jn-af1.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "ve-jn-am90.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "ve-jn-dk.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "ve-os-af1.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "ve-os-am90.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "ve-os-dk.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "ve-tt-af1.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "ve-tt-am90.jpg"
+    },
+    {
+      "top": "top_vest",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "ve-tt-dk.jpg"
+    }
+  ]
+}
