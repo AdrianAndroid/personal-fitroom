@@ -19,6 +19,12 @@ targets:
       - path: FitRoom
         excludes:
           - Resources/Info.plist
+          - Resources/TryOn2D/Views
+      # 八方位试穿图（288 张 / 47MB，不进 git）用 folder reference 整目录打包：
+      # 换图、补图都不需要重跑 xcodegen，也不占 project.pbxproj 篇幅。
+      - path: FitRoom/Resources/TryOn2D/Views
+        type: folder
+        buildPhase: resources
     preBuildScripts:
       - name: "检查大体积资产"
         basedOnDependencyAnalysis: false

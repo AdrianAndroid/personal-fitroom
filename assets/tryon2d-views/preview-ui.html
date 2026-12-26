@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FitRoom 2D 试穿 · UI 方案 B 预览</title>
+<style>
+  :root{
+    --bg:#0b0c0e; --card:#1b1c20; --card2:#24262b; --line:#33363d;
+    --fg:#f2f3f5; --fg2:#9aa0aa; --accent:#5b9dff;
+  }
+  *{box-sizing:border-box; -webkit-font-smoothing:antialiased}
+  html,body{margin:0; background:#141518; color:var(--fg);
+    font-family:-apple-system,"SF Pro Text","PingFang SC",system-ui,sans-serif}
+  .stage{min-height:100vh; display:flex; gap:36px; align-items:center; justify-content:center; padding:28px 24px}
+  .notes{max-width:360px; font-size:13px; line-height:1.75; color:#c8ccd4}
+  .notes h1{font-size:16px; margin:0 0 12px; color:#fff}
+  .notes b{color:#fff}
+  .notes ul{padding-left:18px; margin:10px 0}
+  .notes li{margin:6px 0}
+  .notes .k{color:var(--accent)}
+
+  /* ---------- 手机外框 ---------- */
+  .phone{position:relative; width:390px; height:844px; border-radius:46px; background:#000;
+    box-shadow:0 0 0 10px #23252a, 0 30px 70px rgba(0,0,0,.65); flex:0 0 auto; overflow:hidden}
+  .screen{position:absolute; inset:0; display:flex; flex-direction:column; background:#0e0f12; overflow:hidden}
+  .status{height:44px; display:flex; align-items:flex-end; justify-content:space-between;
+    padding:0 26px 6px; font-size:12px; font-weight:600; color:#fff; letter-spacing:.3px}
+  .notch{position:absolute; top:8px; left:50%; transform:translateX(-50%); width:112px; height:26px;
+    background:#000; border-radius:0 0 16px 16px; z-index:9}
+
+  .header{padding:2px 16px 10px}
+  .hrow{display:flex; align-items:center; justify-content:space-between}
+  .title{font-size:20px; font-weight:700; letter-spacing:.2px}
+  .sub{font-size:11.5px; color:var(--fg2); margin-top:3px}
+  .hbtns{display:flex; gap:8px}
+  .iconbtn{width:32px; height:32px; border-radius:16px; background:var(--card); display:grid; place-items:center;
+    border:1px solid var(--line)}
+  .iconbtn svg{width:15px; height:15px; stroke:#cfd4dc; fill:none; stroke-width:1.7; stroke-linecap:round}
+
+  /* ---------- 主体：画布 + 右栏 ---------- */
+  .body{flex:1; display:flex; gap:10px; padding:0 12px 10px; min-height:0}
+  .col{flex:1; min-width:0; display:flex; flex-direction:column; gap:8px}
+
+  .card{position:relative; flex:1; min-height:0; border-radius:24px; overflow:hidden; background:var(--card);
+    box-shadow:inset 0 0 0 1px #2a2d33}
+  .card img{width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block;
+    transition:transform .22s ease; user-select:none; -webkit-user-drag:none}
+  .card.dragging img{transition:none}
+  .hint{position:absolute; left:0; right:0; bottom:8px; text-align:center; font-size:10.5px; color:#ffffff66;
+    pointer-events:none; letter-spacing:.4px}
+
+  /* 底部三按钮 */
+  .anglebar{display:flex; gap:8px; height:52px; flex:0 0 auto}
+  .abtn{flex:0 0 74px; border-radius:16px; background:var(--card); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:4px; color:#e8ebf0; font-size:13px;
+    font-weight:600; cursor:pointer; user-select:none; transition:transform .12s, background .15s}
+  .abtn:active{transform:scale(.96); background:var(--card2)}
+  .abtn .chev{font-size:15px; color:#8f96a2; line-height:1}
+  .abtn.mid{flex:1; flex-direction:column; gap:1px; padding:0 6px}
+  .abtn.mid .now{font-size:13.5px; font-weight:650}
+  .abtn.mid .lab{font-size:9.5px; color:var(--fg2); font-weight:500; letter-spacing:.3px}
+
+  /* 右侧栏 */
+  .rail{flex:0 0 62px; border-radius:22px; background:var(--card); border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:6px; padding:7px 5px}
+  .rbtn{flex:1; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; color:#aab0ba; cursor:pointer; transition:background .15s, color .15s; position:relative}
+  .rbtn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  .rbtn span{font-size:9.5px; font-weight:600; letter-spacing:.2px}
+  .rbtn:active{background:#2a2d33}
+  .rbtn.on{background:#2c3a52; color:#cfe0ff}
+
+  /* ---------- 浮层通用 ---------- */
+  .layer{position:absolute; inset:0; z-index:30; pointer-events:none}
+  .backdrop{position:absolute; inset:0; background:#000; opacity:0; transition:opacity .24s; pointer-events:none}
+  .layer.open .backdrop{opacity:.32; pointer-events:auto}
+
+  /* 全栏目浮层（从右滑入，压在界面上，不占宽度） */
+  .picker{position:absolute; top:0; right:0; bottom:0; width:min(330px, 84%); background:#17181c;
+    border-radius:22px 0 0 22px; transform:translateX(102%); transition:transform .3s cubic-bezier(.22,.9,.25,1);
+    display:flex; flex-direction:column; padding:16px 14px 18px; box-shadow:-18px 0 40px rgba(0,0,0,.5)}
+  .layer.open .picker{transform:translateX(0)}
+  .phead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+  .phead b{font-size:15px}
+  .close{width:26px;height:26px;border-radius:13px;background:#2a2d33;display:grid;place-items:center;
+    color:#c3c8d2; font-size:14px; cursor:pointer}
+  .pscroll{overflow:auto; -webkit-overflow-scrolling:touch}
+  .pscroll::-webkit-scrollbar{width:0}
+  .sect{margin-bottom:16px}
+  .sect h3{font-size:11px; color:var(--fg2); font-weight:650; letter-spacing:.6px; margin:0 0 8px 2px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .tile{border-radius:14px; background:var(--card2); border:1.5px solid transparent; overflow:hidden;
+    cursor:pointer; transition:border-color .15s, transform .12s}
+  .tile:active{transform:scale(.97)}
+  .tile.on{border-color:var(--accent)}
+  .thumb{aspect-ratio:3/4; background-size:250% auto; background-position:50% 12%; background-repeat:no-repeat;
+    background-color:#2b2e34}
+  .tile .nm{font-size:10px; color:#b9bfc9; padding:5px 4px 6px; text-align:center; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis}
+  .tile.on .nm{color:#fff}
+  .tile.off{opacity:.42; cursor:default}
+  .empty{font-size:11px; color:#6f757f; padding:8px 2px 2px}
+
+  /* 罗盘浮层（锚在中间按钮上方） */
+  .compass{position:absolute; left:50%; bottom:76px; transform:translate(-50%, 12px) scale(.96); opacity:0;
+    pointer-events:none; transition:transform .22s cubic-bezier(.22,.9,.25,1), opacity .18s;
+    background:#1d1f24; border:1px solid #34373e; border-radius:20px; padding:9px;
+    box-shadow:0 22px 50px rgba(0,0,0,.6)}
+  .layer.open .compass{transform:translate(-50%,0) scale(1); opacity:1; pointer-events:auto}
+  .cgrid{display:grid; grid-template-columns:repeat(3,64px); grid-template-rows:repeat(3,82px); gap:6px}
+  .cell{position:relative; border-radius:12px; overflow:hidden; background:#2b2e34; cursor:pointer;
+    display:grid; place-items:center; font-size:10.5px; color:#9aa0aa; font-weight:600; text-align:center;
+    line-height:1.25; transition:transform .12s}
+  .cell:active{transform:scale(.96)}
+  .cell img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.78}
+  .cell i{position:relative; z-index:2; font-style:normal; padding:1px 5px; border-radius:6px;
+    background:#000000a6; color:#fff; font-size:10px}
+  .cell.on{box-shadow:inset 0 0 0 2px var(--accent)}
+  .cell.on img{opacity:1}
+  .cell.mid{background:#26282e; color:#dfe3ea}
+  .carrow{position:absolute; left:50%; bottom:-7px; transform:translateX(-50%) rotate(45deg);
+    width:12px; height:12px; background:#1d1f24; border-right:1px solid #34373e; border-bottom:1px solid #34373e}
+
+  .toast{position:absolute; left:50%; bottom:150px; transform:translate(-50%,8px); background:#000c;
+    color:#fff; font-size:11.5px; padding:7px 12px; border-radius:11px; opacity:0; transition:.2s; z-index:40}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="notes">
+    <h1>方案 B · 三按钮在图上、图下一条</h1>
+    <ul>
+      <li><b>‹ 左切换 / 右切换 ›</b>：一次转 45°，8 方位循环</li>
+      <li><b>中间按钮</b>：显示当前方位，点它回正</li>
+      <li><b>长按中间按钮 / 双指?</b>：弹出 3×3 罗盘，一步跳到任意方位</li>
+      <li><b>右栏</b>：点任一栏从右滑入全栏目面板，点暗区或左上角关闭，<b>不占左右位置</b>（浮在界面上）</li>
+      <li>在图上<b>横滑</b>也能换方位（键盘 ← → 同样）</li>
+      <li>按钮在图下，<b>不遮鞋</b>；未开浮层时画布上没有任何多余元素</li>
+    </ul>
+    <p style="color:#8b919b">这套 36×8 方位图都是真实素材，换衣时联动换方位。</p>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>◇ ▮▮▮ 100%</span></div>
+
+      <div class="header">
+        <div class="hrow">
+          <div>
+            <div class="title">2D 试穿</div>
+            <div class="sub" id="combo">绿连帽衫 · 牛仔裤 · 白 AF1</div>
+          </div>
+          <div class="hbtns">
+            <div class="iconbtn"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+            <div class="iconbtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="col">
+          <div class="card" id="card">
+            <img id="shot" alt="">
+            <div class="hint">在图上横滑可换方位</div>
+          </div>
+
+          <div class="anglebar">
+            <div class="abtn" id="prev"><span class="chev">‹</span>左切换</div>
+            <div class="abtn mid" id="mid">
+              <div class="now" id="nowName">正视图</div>
+              <div class="lab" id="nowLab">点击回正 · 长按选方位</div>
+            </div>
+            <div class="abtn" id="next">右切换<span class="chev">›</span></div>
+          </div>
+        </div>
+
+        <div class="rail">
+          <div class="rbtn" data-slot="top">
+            <svg viewBox="0 0 24 24"><path d="M8.5 3.5 10 2h4l1.5 1.5L20 6l-1.8 3.4-2.2-1.1V21H8V8.3L5.8 9.4 4 6z"/></svg>
+            <span>上衣</span>
+          </div>
+          <div class="rbtn" data-slot="bottom">
+            <svg viewBox="0 0 24 24"><path d="M8 3h8l1.5 18H13l-1-11-1 11H6.5z"/></svg>
+            <span>下装</span>
+          </div>
+          <div class="rbtn" data-slot="shoes">
+            <svg viewBox="0 0 24 24"><path d="M3 16h13a5 5 0 0 0 5-5v-2l-6 1-3-2-3 1H3z"/><path d="M3 19h18"/></svg>
+            <span>鞋</span>
+          </div>
+          <div class="rbtn" data-slot="other">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>
+            <span>其它</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 浮层 -->
+      <div class="layer" id="layer">
+        <div class="backdrop" id="backdrop"></div>
+
+        <div class="compass" id="compass">
+          <div class="cgrid" id="cgrid"></div>
+          <div class="carrow"></div>
+        </div>
+
+        <div class="picker">
+          <div class="phead">
+            <b id="ptitle">上衣</b>
+            <div class="close" id="pclose">✕</div>
+          </div>
+          <div class="pscroll" id="pscroll"></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SETS = ["dh","gh","gt","ve"].flatMap(t=>["jn","tt","os"].flatMap(b=>["af1","am90","dk"].map(s=>`${t}-${b}-${s}`)));
+const TOPS = [{k:"dh",n:"深色亨利衫"},{k:"gh",n:"绿连帽衫"},{k:"gt",n:"灰短袖"},{k:"ve",n:"荧光背心"}];
+const BOTTOMS = [{k:"jn",n:"牛仔裤"},{k:"tt",n:"卡其阔腿裤"},{k:"os",n:"橙短裤"}];
+const SHOES = [{k:"af1",n:"白 AF1"},{k:"am90",n:"灰 AirMax90"},{k:"dk",n:"黑白 Dunk"}];
+const VIEWS = [
+  {k:"front", n:"正视图", s:"正"},
+  {k:"fr45",  n:"右前45", s:"右前"},
+  {k:"right", n:"正右",   s:"右"},
+  {k:"br45",  n:"后右45", s:"后右"},
+  {k:"back",  n:"正背",   s:"背"},
+  {k:"bl45",  n:"后左45", s:"后左"},
+  {k:"left",  n:"正左",   s:"左"},
+  {k:"fl45",  n:"左前45", s:"左前"}
+];
+const sel = {top:"gh", bottom:"jn", shoes:"af1"};
+let vi = 0;
+
+const $ = id => document.getElementById(id);
+const set = () => `${sel.top}-${sel.bottom}-${sel.shoes}`;
+const path = (v) => `${set()}/${v}.jpg`;
+const tn = k => TOPS.find(t=>t.k===k).n, bn = k => BOTTOMS.find(b=>b.k===k).n, sn = k => SHOES.find(s=>s.k===k).n;
+
+function render(){
+  const v = VIEWS[vi];
+  $("shot").src = path(v.k);
+  $("combo").textContent = `${tn(sel.top)} · ${bn(sel.bottom)} · ${sn(sel.shoes)}`;
+  $("nowName").textContent = v.n;
+  $("nowLab").textContent = vi===0 ? "当前为正面" : "点击回正 · 长按选方位";
+  [...$("cgrid").children].forEach(c=>c.classList.toggle("on", c.dataset.k===v.k));
+  $("pscroll").querySelectorAll(".tile").forEach(t=>t.classList.toggle("on",
+    t.dataset.slot ? sel[t.dataset.slot]===t.dataset.k : false));
+}
+
+/* 罗盘 */
+function buildCompass(){
+  const order = ["bl45","back","br45","left","front","right","fl45",null,"fr45"];
+  $("cgrid").innerHTML = order.map(k=>{
+    if(!k) return `<div class="cell mid">8<br>方位</div>`;
+    const v = VIEWS.find(x=>x.k===k);
+    return `<div class="cell" data-k="${k}"><img src="${path(k)}" alt=""><i>${v.s}</i></div>`;
+  }).join("");
+  $("cgrid").querySelectorAll(".cell[data-k]").forEach(c=>{
+    c.onclick = ()=>{ vi = VIEWS.findIndex(v=>v.k===c.dataset.k); render(); closeLayer(); };
+  });
+}
+
+/* 浮层 */
+let layerMode = null;
+function openPicker(slot){
+  layerMode = "picker";
+  $("layer").classList.add("open");
+  const railBtns = document.querySelectorAll(".rbtn");
+  railBtns.forEach(b=>b.classList.toggle("on", b.dataset.slot===slot));
+  const scroll = $("pscroll");
+  const sect = (title, items, slotKey, cropPos, cropSize) => `
+    <div class="sect">
+      <h3>${title}</h3>
+      <div class="grid3">${items.map(it=>{
+        const src = slotKey==="top" ? `${it.k}-${sel.bottom}-${sel.shoes}/front.jpg`
+                  : slotKey==="bottom" ? `${sel.top}-${it.k}-${sel.shoes}/front.jpg`
+                  : `${sel.top}-${sel.bottom}-${it.k}/front.jpg`;
+        const on = sel[slotKey]===it.k ? "on" : "";
+        return `<div class="tile ${on}" data-slot="${slotKey}" data-k="${it.k}">
+          <div class="thumb" style="background-image:url('${src}'); background-size:${cropSize}; background-position:50% ${cropPos}"></div>
+          <div class="nm">${it.n}</div></div>`;
+      }).join("")}</div>
+    </div>`;
+
+  if(slot==="other"){
+    $("ptitle").textContent = "包 / 眼镜";
+    scroll.innerHTML = `
+      <div class="sect"><h3>包（3）</h3>
+        <div class="grid3">${["Tabby 26","Brooklyn 28","Swing Zip"].map(n=>`<div class="tile off"><div class="thumb" style="background:#26282e"></div><div class="nm">${n}</div></div>`).join("")}</div>
+        <div class="empty">2D 仅生成了上衣 / 下装 / 鞋三类组合，配件叠加方案待定</div>
+      </div>
+      <div class="sect"><h3>眼镜（3）</h3>
+        <div class="grid3">${["墨镜 A","墨镜 B","墨镜 C"].map(n=>`<div class="tile off"><div class="thumb" style="background:#26282e"></div><div class="nm">${n}</div></div>`).join("")}</div>
+      </div>`;
+  } else {
+    const cfg = slot==="top"
+      ? {t:"上衣", items:TOPS, key:"top", pos:"14%", size:"270%"}
+      : slot==="bottom"
+      ? {t:"下装", items:BOTTOMS, key:"bottom", pos:"58%", size:"270%"}
+      : {t:"鞋", items:SHOES, key:"shoes", pos:"96%", size:"430%"};
+    $("ptitle").textContent = cfg.t;
+    scroll.innerHTML = sect(cfg.t, cfg.items, cfg.key, cfg.pos, cfg.size);
+  }
+  scroll.querySelectorAll(".tile[data-slot]").forEach(t=>{
+    t.onclick = ()=>{
+      sel[t.dataset.slot] = t.dataset.k;
+      render(); openPicker(t.dataset.slot); // 重绘高亮与缩略图
+    };
+  });
+  scroll.scrollTop = 0;
+}
+function openCompass(){
+  layerMode = "compass";
+  buildCompass();
+  $("layer").classList.add("open");
+}
+function closeLayer(){
+  layerMode = null;
+  $("layer").classList.remove("open");
+  document.querySelectorAll(".rbtn").forEach(b=>b.classList.remove("on"));
+}
+
+/* 事件 */
+document.querySelectorAll(".rbtn").forEach(b=> b.onclick = ()=>openPicker(b.dataset.slot));
+$("backdrop").onclick = closeLayer;
+$("pclose").onclick = closeLayer;
+$("prev").onclick = ()=>{ vi = (vi+7)%8; render(); };
+$("next").onclick = ()=>{ vi = (vi+1)%8; render(); };
+$("mid").onclick = ()=>{ vi = 0; render(); };
+
+let pressTimer=null;
+$("mid").addEventListener("pointerdown", e=>{
+  pressTimer = setTimeout(()=>{ pressTimer=null; openCompass(); }, 420);
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>
+  $("mid").addEventListener(ev, ()=>{ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }));
+
+/* 图上横滑 */
+let sx=null;
+const card=$("card");
+card.addEventListener("pointerdown", e=>{ sx=e.clientX; card.classList.add("dragging"); });
+card.addEventListener("pointermove", e=>{
+  if(sx===null) return;
+  const dx=e.clientX-sx;
+  $("shot").style.transform = `translateX(${dx*0.28}px)`;
+});
+card.addEventListener("pointerup", e=>{
+  if(sx===null) return;
+  const dx=e.clientX-sx;
+  card.classList.remove("dragging");
+  $("shot").style.transform="";
+  if(dx<-34){ vi=(vi+1)%8; render(); }
+  else if(dx>34){ vi=(vi+7)%8; render(); }
+  sx=null;
+});
+card.addEventListener("pointercancel", ()=>{ sx=null; card.classList.remove("dragging"); $("shot").style.transform=""; });
+
+addEventListener("keydown", e=>{
+  if(e.key==="ArrowLeft"){ vi=(vi+7)%8; render(); }
+  if(e.key==="ArrowRight"){ vi=(vi+1)%8; render(); }
+  if(e.key==="ArrowUp"){ vi=0; render(); }
+  if(e.key==="Escape") closeLayer();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -2,12 +2,16 @@ import SwiftUI
 
 /// 2D 试穿：左边一张铺满的整图，右边一条固定窄栏；点栏位 → 从右向左滑出「全部栏目」浮层。
 ///
-/// 这个页面只有三个固定块：顶部一条状态、左侧画布卡、右侧窄栏。浮层不占布局、点外部即收起。
+/// 这个页面只有四个固定块：顶部一条状态、画布卡、画布下方一排方位按钮、右侧窄栏。
+/// 两个浮层（换衣、方位罗盘）都悬浮在界面上、互斥、点外部即收起。
 struct TryOn2DView: View {
     @State private var topID = "top_gray_tshirt"
     @State private var bottomID = "bottom_jeans"
     @State private var shoesID = "shoes_af1"
+    @State private var angle: TryOn2DViewAngle = .front
     @State private var showingPicker = false
+    @State private var showingCompass = false
+    @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
 
     private var combo: TryOn2DCombo? {
@@ -16,7 +20,7 @@ struct TryOn2DView: View {
 
     private var image: UIImage? {
         guard let combo else { return nil }
-        return TryOn2DLibrary.image(for: combo)
+        return TryOn2DLibrary.image(for: combo, angle: angle)
     }
 
     private var comboTitle: String {
@@ -25,11 +29,19 @@ struct TryOn2DView: View {
             .joined(separator: " · ")
     }
 
+    private var angleSubtitle: String {
+        if !TryOn2DLibrary.hasAngleImages { return "未同步八方位图" }
+        return angle.isFront ? "当前为正面" : "点击回正 · 长按选方位"
+    }
+
     var body: some View {
         VStack(spacing: 10) {
             header
             HStack(spacing: 10) {
-                canvasCard
+                VStack(spacing: 8) {
+                    canvasCard
+                    angleBar
+                }
                 TryOnRail(rows: railRows, width: 62) { _ in
                     openPicker()
                 }
@@ -43,6 +55,9 @@ struct TryOn2DView: View {
             SlideInPicker(isPresented: $showingPicker, title: "选择单品") {
                 pickerSections
             }
+        }
+        .overlay {
+            compassLayer
         }
         .alert("已保存", isPresented: Binding(
             get: { savedNotice != nil },
@@ -108,6 +123,7 @@ struct TryOn2DView: View {
                         .scaledToFill()
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .clipped()
+                        .offset(x: dragOffset * 0.28)
                         .accessibilityIdentifier("tryOn2DImage")
                 } else {
                     VStack(spacing: 6) {
@@ -121,13 +137,130 @@ struct TryOn2DView: View {
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
+            .contentShape(Rectangle())
+            .gesture(swipeGesture)
         }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(FitRoomTheme.ink.opacity(0.06))
         )
-        .animation(.easeInOut(duration: 0.12), value: combo?.image)
+    }
+
+    /// 图上横滑：跟手 0.28 倍，松手吸附到最近方位，不做惯性连跳
+    private var swipeGesture: some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                dragOffset = value.translation.width
+            }
+            .onEnded { value in
+                let dx = value.translation.width
+                dragOffset = 0
+                if dx < -34 {
+                    withAnimation(.easeInOut(duration: 0.16)) { angle = angle.next }
+                } else if dx > 34 {
+                    withAnimation(.easeInOut(duration: 0.16)) { angle = angle.previous }
+                }
+            }
+    }
+
+    // MARK: - 方位按钮（图下独立一条，不压图）
+
+    private var angleBar: some View {
+        HStack(spacing: 8) {
+            angleStepButton(forward: false)
+            angleCenterButton
+            angleStepButton(forward: true)
+        }
+        .frame(height: 52)
+    }
+
+    private func angleStepButton(forward: Bool) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.16)) {
+                angle = forward ? angle.next : angle.previous
+            }
+        } label: {
+            HStack(spacing: 3) {
+                if !forward {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+                Text(forward ? "右切换" : "左切换")
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .lineLimit(1)
+                if forward {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+            }
+            .foregroundStyle(FitRoomTheme.ink)
+            .frame(width: 74, height: 52)
+            .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(FitRoomTheme.ink.opacity(0.08))
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(forward ? "angleNext" : "anglePrev")
+        .accessibilityLabel(forward ? "右切换方位" : "左切换方位")
+    }
+
+    /// 中间按钮同时是状态显示：点击回正、长按弹罗盘
+    private var angleCenterButton: some View {
+        VStack(spacing: 1) {
+            Text(angle.title)
+                .font(.system(size: 13.5, weight: .semibold))
+            Text(angleSubtitle)
+                .font(.system(size: 9.5))
+                .foregroundStyle(FitRoomTheme.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(FitRoomTheme.ink)
+        .frame(maxWidth: .infinity)
+        .frame(height: 52)
+        .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(FitRoomTheme.ink.opacity(0.08))
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .onTapGesture {
+            withAnimation(.easeInOut(duration: 0.16)) { angle = .front }
+        }
+        .onLongPressGesture(minimumDuration: 0.35) {
+            openCompass()
+        }
+        .accessibilityIdentifier("angleCenter")
+        .accessibilityLabel("当前方位 \(angle.title)，点击回正，长按选方位")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    // MARK: - 方位罗盘浮层
+
+    @ViewBuilder
+    private var compassLayer: some View {
+        if showingCompass {
+            ZStack(alignment: .bottom) {
+                Color.black.opacity(0.14)
+                    .ignoresSafeArea()
+                    .contentShape(Rectangle())
+                    .onTapGesture { closeCompass() }
+                    .transition(.opacity)
+
+                AngleCompass(combo: combo, current: angle) { picked in
+                    angle = picked
+                    closeCompass()
+                }
+                .padding(.bottom, 78)
+                .transition(.scale(scale: 0.96, anchor: .bottom).combined(with: .opacity))
+            }
+        }
     }
 
     // MARK: - 右侧窄栏
@@ -194,6 +327,7 @@ struct TryOn2DView: View {
 
     private func openPicker() {
         withAnimation(.spring(response: 0.34, dampingFraction: 0.88)) {
+            showingCompass = false
             showingPicker = true
         }
     }
@@ -201,6 +335,19 @@ struct TryOn2DView: View {
     private func closePicker() {
         withAnimation(.spring(response: 0.32, dampingFraction: 0.9)) {
             showingPicker = false
+        }
+    }
+
+    private func openCompass() {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.9)) {
+            showingPicker = false
+            showingCompass = true
+        }
+    }
+
+    private func closeCompass() {
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.92)) {
+            showingCompass = false
         }
     }
 

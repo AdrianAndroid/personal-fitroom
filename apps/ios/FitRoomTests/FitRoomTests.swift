@@ -123,6 +123,44 @@ final class GarmentDomainTests: XCTestCase {
         XCTAssertNotNil(TryOn2DLibrary.combo(top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1"))
     }
 
+    /// 八方位图靠 scripts/sync-8views.sh 同步，未同步时跳过（不让本地缺图把测试判红）
+    @MainActor
+    func testEveryTryOn2DComboHasEightViewImages() throws {
+        let root = try XCTUnwrap(Bundle.main.resourceURL).appendingPathComponent("Views")
+        guard FileManager.default.fileExists(atPath: root.path) else {
+            throw XCTSkip("八方位图未同步，先跑 ./scripts/sync-8views.sh")
+        }
+        for combo in TryOn2DLibrary.allCombos {
+            for angle in TryOn2DViewAngle.allCases where !angle.isFront {
+                let url = root
+                    .appendingPathComponent(combo.folderName)
+                    .appendingPathComponent("\(angle.fileName).jpg")
+                XCTAssertTrue(
+                    FileManager.default.fileExists(atPath: url.path),
+                    "缺 \(combo.folderName)/\(angle.fileName).jpg"
+                )
+                XCTAssertNotNil(
+                    TryOn2DLibrary.image(for: combo, angle: angle),
+                    "方位图无法解码：\(combo.folderName)/\(angle.fileName).jpg"
+                )
+            }
+        }
+    }
+
+    func testViewAngleCyclesClockwise() {
+        XCTAssertEqual(TryOn2DViewAngle.allCases.count, 8)
+        XCTAssertEqual(TryOn2DViewAngle.front.next, .frontRight45)
+        XCTAssertEqual(TryOn2DViewAngle.front.previous, .frontLeft45)
+        XCTAssertEqual(TryOn2DViewAngle.back.next, .backLeft45)
+
+        var angle = TryOn2DViewAngle.front
+        for _ in 0..<8 { angle = angle.next }
+        XCTAssertEqual(angle, .front, "连点 8 次应回到原方位")
+
+        let cells = TryOn2DViewAngle.allCases.map { "\($0.compassCell.row)-\($0.compassCell.column)" }
+        XCTAssertEqual(Set(cells).count, 8, "罗盘落点不能重叠")
+    }
+
     @MainActor
     func testAccessorySlotsDoNotTouchClothingSlots() throws {
         let store = try makeTemporaryStore()

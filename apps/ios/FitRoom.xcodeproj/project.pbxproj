@@ -29,6 +29,7 @@
 		3730F10ED55EC9875BDFC17E /* look-04-olive-trench.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0592D0D17990C07B58F305D1 /* look-04-olive-trench.jpg */; };
 		3ACC8D4F5866115DFC7C62B7 /* dunk-low-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */; };
 		3D6ABE7A55537585AF8C439D /* look-05-vest.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1FF38C116EB9A654A02BBF21 /* look-05-vest.jpg */; };
+		40F8C7AE532A533121C0EBAF /* AngleCompass.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB38D27FA0075C979B991A90 /* AngleCompass.swift */; };
 		43EAF523E40621A7F10D20D9 /* outfits.json in Resources */ = {isa = PBXBuildFile; fileRef = E56BFF50F8884594E4FDBD91 /* outfits.json */; };
 		4534A03D9D7D6ED58217B1A3 /* ve-os-dk.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6965E698675BDB5E33C9B224 /* ve-os-dk.jpg */; };
 		4B4DE33F6B2B7D7A6EA74F7F /* combos.json in Resources */ = {isa = PBXBuildFile; fileRef = 3021719D20D7FE41F96ED9F5 /* combos.json */; };
@@ -38,6 +39,7 @@
 		4F4F5F82858BFEC85BAEDD3A /* af1-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 37531814A364EFEB303B74A7 /* af1-atlas.jpg */; };
 		5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB919A8F63E11B3109FBEF /* AvatarFactory.swift */; };
 		50E170DED6B93473AB31CF51 /* OutfitLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D978C1AA610461E27A90838 /* OutfitLook.swift */; };
+		519DC0E93D12FE6DF96381AE /* Views in Resources */ = {isa = PBXBuildFile; fileRef = 2D0AC0298DCF31FBD5B17D58 /* Views */; };
 		54F7DE79E6FB02BBE8FD9C17 /* tan-trousers-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 96C168B483FE79F2FBF81D25 /* tan-trousers-atlas.jpg */; };
 		5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 078FF9214371309482B1E9C7 /* af1-thumb.jpg */; };
 		5A14C170FEB2050379026823 /* dh-jn-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 998C1B78F552484C50FE6F92 /* dh-jn-am90.jpg */; };
@@ -154,6 +156,7 @@
 		24F9FAD02AC6C1A0549644D0 /* gt-os-am90.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-os-am90.jpg"; sourceTree = "<group>"; };
 		284DDC7666FAAA78C4C7419A /* LooksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LooksView.swift; sourceTree = "<group>"; };
 		2C7162548303549602E01176 /* orange-shorts-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-thumb.jpg"; sourceTree = "<group>"; };
+		2D0AC0298DCF31FBD5B17D58 /* Views */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Views; path = FitRoom/Resources/TryOn2D/Views; sourceTree = SOURCE_ROOT; };
 		3021719D20D7FE41F96ED9F5 /* combos.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = combos.json; sourceTree = "<group>"; };
 		3711A9C117EEF0A03ADB1F96 /* ve-tt-am90.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "ve-tt-am90.jpg"; sourceTree = "<group>"; };
 		37531814A364EFEB303B74A7 /* af1-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "af1-atlas.jpg"; sourceTree = "<group>"; };
@@ -223,6 +226,7 @@
 		D212957404F9ABDA6A0F3EDF /* gh-jn-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-jn-dk.jpg"; sourceTree = "<group>"; };
 		D92279C2C3D7B030C22B1F2D /* gh-os-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-os-dk.jpg"; sourceTree = "<group>"; };
 		DB05D9053754FF81E9EFEAC4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		DB38D27FA0075C979B991A90 /* AngleCompass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AngleCompass.swift; sourceTree = "<group>"; };
 		DBFA075EC41B72A6994742AE /* vest-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "vest-atlas.jpg"; sourceTree = "<group>"; };
 		DE5BAEA99AE06B03794DBC17 /* ve-jn-af1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "ve-jn-af1.jpg"; sourceTree = "<group>"; };
 		E56BFF50F8884594E4FDBD91 /* outfits.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = outfits.json; sourceTree = "<group>"; };
@@ -376,6 +380,7 @@
 				4BD86FAE06AD5D317A663E5E /* ve-tt-af1.jpg */,
 				3711A9C117EEF0A03ADB1F96 /* ve-tt-am90.jpg */,
 				510397C77F850C8AB1F29C78 /* ve-tt-dk.jpg */,
+				2D0AC0298DCF31FBD5B17D58 /* Views */,
 			);
 			path = TryOn2D;
 			sourceTree = "<group>";
@@ -423,6 +428,7 @@
 		90290B7410A738FA9582D280 /* TryOn2D */ = {
 			isa = PBXGroup;
 			children = (
+				DB38D27FA0075C979B991A90 /* AngleCompass.swift */,
 				B0E6550BED1170AB52E60966 /* TryOn2DView.swift */,
 			);
 			path = TryOn2D;
@@ -622,6 +628,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				519DC0E93D12FE6DF96381AE /* Views in Resources */,
 				4F4F5F82858BFEC85BAEDD3A /* af1-atlas.jpg in Resources */,
 				5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */,
 				F17446A1C07728F0AFAB82E3 /* airmax90-atlas.jpg in Resources */,
@@ -751,6 +758,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				40F8C7AE532A533121C0EBAF /* AngleCompass.swift in Sources */,
 				5044D8FB20BF72D34779A611 /* AvatarFactory.swift in Sources */,
 				DE8710F9D51BE95C9F4AD952 /* AvatarProfile.swift in Sources */,
 				A364C4267644F5F07849B1A2 /* AvatarProfileEditor.swift in Sources */,

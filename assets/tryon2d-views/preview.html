@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2D 试穿 · 八方位预览</title>
+<style>
+  :root{
+    --bg:#f4f2ed; --card:#fff; --ink:#1c1b19; --sub:#8a857c;
+    --line:#e3ded4; --accent:#2f6b4f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.45 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    display:flex;flex-direction:column;
+  }
+  header{
+    padding:10px 16px;display:flex;align-items:baseline;gap:12px;
+    border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(12px);
+  }
+  header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.02em}
+  header .meta{font-size:12px;color:var(--sub)}
+  main{flex:1;display:flex;min-height:0}
+  .stage{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    padding:18px;position:relative;min-width:0;
+  }
+  .frame{
+    position:relative;height:100%;aspect-ratio:1254/1881;max-width:100%;
+    background:var(--card);border-radius:22px;overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,.10),0 1px 0 rgba(0,0,0,.04);
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{
+    position:absolute;right:12px;bottom:12px;
+    background:rgba(28,27,25,.72);color:#fff;font-size:12px;
+    padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);
+    letter-spacing:.04em;
+  }
+  .arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.9);color:var(--ink);font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .arrow:hover{background:#fff}
+  .arrow.prev{left:10px} .arrow.next{right:10px}
+
+  aside{
+    width:236px;border-left:1px solid var(--line);background:rgba(255,255,255,.6);
+    padding:14px;overflow:auto;flex-shrink:0;
+  }
+  aside h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--sub);margin:14px 0 8px;font-weight:600}
+  aside h2:first-child{margin-top:0}
+  .grid{display:grid;gap:6px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:8px 4px;font-size:12px;text-align:center;cursor:pointer;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.15s;
+  }
+  .chip:hover{border-color:#c9c2b4}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.sub{font-size:11px;color:var(--sub);border-style:dashed;cursor:default}
+  .anglegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .angle{
+    border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 2px;
+    font-size:12px;cursor:pointer;text-align:center;transition:.15s;
+  }
+  .angle.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .angle.mirror::after{content:"镜像";display:block;font-size:9px;opacity:.55;margin-top:1px}
+  footer{
+    padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);
+    display:flex;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.6);
+  }
+  kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;
+      border-radius:5px;padding:1px 5px;background:#fff;color:var(--ink)}
+  @media (max-width:820px){
+    main{flex-direction:column}
+    aside{width:auto;border-left:none;border-top:1px solid var(--line);max-height:42vh}
+    .frame{aspect-ratio:auto;width:100%;height:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>2D 试穿 · 八方位预览</h1>
+  <span class="meta" id="meta"></span>
+</header>
+
+<main>
+  <div class="stage">
+    <button class="arrow prev" id="prev" title="上一个方位">‹</button>
+    <div class="frame">
+      <img id="shot" alt="">
+      <span class="badge" id="badge">正</span>
+    </div>
+    <button class="arrow next" id="next" title="下一个方位">›</button>
+  </div>
+
+  <aside>
+    <h2>上衣</h2>
+    <div class="grid g4" id="tops"></div>
+    <h2>下装</h2>
+    <div class="grid g3" id="bottoms"></div>
+    <h2>鞋</h2>
+    <div class="grid g3" id="shoes"></div>
+    <h2>方位 <span id="angleName" style="color:var(--accent)">正</span></h2>
+    <div class="anglegrid" id="angles"></div>
+  </aside>
+</main>
+
+<footer>
+  <span><kbd>←</kbd> <kbd>→</kbd> 换方位</span>
+  <span><kbd>1</kbd>–<kbd>8</kbd> 直接跳方位</span>
+  <span>共 <b id="total">36</b> 套 × 8 方位 = <b>288</b> 张</span>
+</footer>
+
+<script>
+const TOPS = {dh:"深色长袖", gh:"绿连帽衫", gt:"灰短袖", ve:"荧光背心"};
+const BOTTOMS = {jn:"牛仔裤", tt:"卡其阔腿裤", os:"橙短裤"};
+const SHOES = {af1:"白AF1", am90:"灰AirMax", dk:"黑白Dunk"};
+const ANGLES = [
+  ["front","正",false], ["fl45","左前45",false], ["fr45","右前45",true],
+  ["left","正左",false], ["right","正右",true], ["back","正背",false],
+  ["bl45","后左45",false], ["br45","后右45",true]
+];
+
+let cur = {top:"gh", bottom:"jn", shoes:"af1", angle:"front"};
+
+const $ = id => document.getElementById(id);
+const setId = () => `${cur.top}-${cur.bottom}-${cur.shoes}`;
+
+function chips(el, map, key){
+  el.innerHTML = "";
+  Object.entries(map).forEach(([id,label])=>{
+    const b = document.createElement("button");
+    b.className = "chip" + (cur[key]===id ? " on" : "");
+    b.textContent = label;
+    b.onclick = ()=>{ cur[key]=id; render(); };
+    el.appendChild(b);
+  });
+}
+
+function angles(){
+  const g = $("angles"); g.innerHTML = "";
+  ANGLES.forEach(([id,label,mirror],i)=>{
+    const b = document.createElement("button");
+    b.className = "angle" + (cur.angle===id?" on":"") + (mirror?" mirror":"");
+    b.innerHTML = label + `<span style="display:block;font-size:9px;opacity:.5">${i+1}</span>`;
+    b.onclick = ()=>{ cur.angle=id; render(); };
+    g.appendChild(b);
+  });
+}
+
+function render(){
+  chips($("tops"), TOPS, "top");
+  chips($("bottoms"), BOTTOMS, "bottom");
+  chips($("shoes"), SHOES, "shoes");
+  angles();
+  const set = setId();
+  $("shot").src = `${set}/${cur.angle}.jpg`;
+  const a = ANGLES.find(x=>x[0]===cur.angle);
+  $("badge").textContent = a[1];
+  $("angleName").textContent = a[1];
+  $("meta").textContent = `${set}　${TOPS[cur.top]} × ${BOTTOMS[cur.bottom]} × ${SHOES[cur.shoes]}`;
+}
+
+function step(d){
+  const i = ANGLES.findIndex(a=>a[0]===cur.angle);
+  cur.angle = ANGLES[(i+d+ANGLES.length)%ANGLES.length][0];
+  render();
+}
+
+$("prev").onclick = ()=>step(-1);
+$("next").onclick = ()=>step(1);
+addEventListener("keydown", e=>{
+  if(e.key==="ArrowLeft") step(-1);
+  if(e.key==="ArrowRight") step(1);
+  const n = parseInt(e.key,10);
+  if(n>=1 && n<=8){ cur.angle = ANGLES[n-1][0]; render(); }
+});
+render();
+</script>
+</body>
+</html>
