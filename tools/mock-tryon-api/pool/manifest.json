@@ -174,14 +174,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0006__gt-jn-af1-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0006__gt-jn-af1-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -201,14 +201,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0007__gt-jn-af1-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0007__gt-jn-af1-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -228,14 +228,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0008__gt-jn-af1-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0008__gt-jn-af1-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -282,14 +282,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0010__gt-jn-af1-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0010__gt-jn-af1-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -309,14 +309,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0011__gt-jn-af1-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0011__gt-jn-af1-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -336,14 +336,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0012__gt-jn-af1-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0012__gt-jn-af1-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -390,14 +390,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0014__gt-jn-af1-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0014__gt-jn-af1-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -417,14 +417,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0015__gt-jn-af1-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0015__gt-jn-af1-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -444,14 +444,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0016__gt-jn-af1-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0016__gt-jn-af1-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -498,14 +498,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0018__gt-jn-am90-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0018__gt-jn-am90-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -525,14 +525,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0019__gt-jn-am90-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -552,14 +552,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0020__gt-jn-am90-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -579,14 +579,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0021__gt-jn-am90-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -606,14 +606,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0022__gt-jn-am90-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -633,14 +633,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0023__gt-jn-am90-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -660,14 +660,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0024__gt-jn-am90-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -687,14 +687,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0025__gt-jn-am90-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -714,14 +714,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0026__gt-jn-am90-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -741,14 +741,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0027__gt-jn-am90-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -768,14 +768,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0028__gt-jn-am90-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -795,14 +795,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0029__gt-jn-am90-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -822,14 +822,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0030__gt-jn-am90-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -849,14 +849,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0031__gt-jn-am90-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0031__gt-jn-am90-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -876,14 +876,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0032__gt-jn-am90-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0032__gt-jn-am90-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -930,14 +930,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0034__gt-jn-dk-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0034__gt-jn-dk-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -957,14 +957,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0035__gt-jn-dk-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0035__gt-jn-dk-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -984,14 +984,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0036__gt-jn-dk-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0036__gt-jn-dk-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1011,14 +1011,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0037__gt-jn-dk-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0037__gt-jn-dk-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -1038,14 +1038,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0038__gt-jn-dk-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0038__gt-jn-dk-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1065,14 +1065,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0039__gt-jn-dk-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0039__gt-jn-dk-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -1092,14 +1092,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0040__gt-jn-dk-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0040__gt-jn-dk-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1119,14 +1119,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0041__gt-jn-dk-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0041__gt-jn-dk-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -1146,14 +1146,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0042__gt-jn-dk-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0042__gt-jn-dk-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1173,14 +1173,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0043__gt-jn-dk-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0043__gt-jn-dk-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -1200,14 +1200,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0044__gt-jn-dk-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0044__gt-jn-dk-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1227,14 +1227,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0045__gt-jn-dk-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0045__gt-jn-dk-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -1254,14 +1254,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0046__gt-jn-dk-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0046__gt-jn-dk-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1281,14 +1281,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0047__gt-jn-dk-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0047__gt-jn-dk-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -1308,14 +1308,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0048__gt-jn-dk-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0048__gt-jn-dk-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1362,14 +1362,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0050__gt-tt-af1-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0050__gt-tt-af1-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1389,14 +1389,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0051__gt-tt-af1-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0051__gt-tt-af1-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -1416,14 +1416,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0052__gt-tt-af1-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0052__gt-tt-af1-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1443,14 +1443,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0053__gt-tt-af1-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0053__gt-tt-af1-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -1470,14 +1470,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0054__gt-tt-af1-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0054__gt-tt-af1-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1497,14 +1497,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0055__gt-tt-af1-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0055__gt-tt-af1-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -1524,14 +1524,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0056__gt-tt-af1-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0056__gt-tt-af1-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1578,14 +1578,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0058__gt-tt-af1-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0058__gt-tt-af1-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1605,14 +1605,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0059__gt-tt-af1-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0059__gt-tt-af1-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -1632,14 +1632,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0060__gt-tt-af1-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0060__gt-tt-af1-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1659,14 +1659,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0061__gt-tt-af1-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0061__gt-tt-af1-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -1686,14 +1686,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0062__gt-tt-af1-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0062__gt-tt-af1-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1713,14 +1713,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0063__gt-tt-af1-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0063__gt-tt-af1-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -1740,14 +1740,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0064__gt-tt-af1-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0064__gt-tt-af1-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1794,14 +1794,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0066__gt-tt-am90-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0066__gt-tt-am90-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1821,14 +1821,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0067__gt-tt-am90-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0067__gt-tt-am90-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -1848,14 +1848,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0068__gt-tt-am90-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0068__gt-tt-am90-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1875,14 +1875,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0069__gt-tt-am90-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0069__gt-tt-am90-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -1902,14 +1902,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0070__gt-tt-am90-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0070__gt-tt-am90-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -1929,14 +1929,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0071__gt-tt-am90-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0071__gt-tt-am90-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -1956,14 +1956,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0072__gt-tt-am90-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0072__gt-tt-am90-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -1983,14 +1983,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0073__gt-tt-am90-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0073__gt-tt-am90-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -2010,14 +2010,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0074__gt-tt-am90-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0074__gt-tt-am90-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2037,14 +2037,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0075__gt-tt-am90-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0075__gt-tt-am90-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -2064,14 +2064,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0076__gt-tt-am90-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0076__gt-tt-am90-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2091,14 +2091,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0077__gt-tt-am90-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -2118,14 +2118,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0078__gt-tt-am90-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2145,14 +2145,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0079__gt-tt-am90-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -2172,14 +2172,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0080__gt-tt-am90-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2226,14 +2226,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0082__gt-tt-dk-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2253,14 +2253,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0083__gt-tt-dk-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -2280,14 +2280,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0084__gt-tt-dk-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2307,14 +2307,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0085__gt-tt-dk-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -2334,14 +2334,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0086__gt-tt-dk-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2361,14 +2361,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0087__gt-tt-dk-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0087__gt-tt-dk-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -2388,14 +2388,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0088__gt-tt-dk-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0088__gt-tt-dk-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2415,14 +2415,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0089__gt-tt-dk-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0089__gt-tt-dk-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -2442,14 +2442,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0090__gt-tt-dk-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0090__gt-tt-dk-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2469,14 +2469,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0091__gt-tt-dk-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0091__gt-tt-dk-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -2496,14 +2496,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0092__gt-tt-dk-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0092__gt-tt-dk-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2523,14 +2523,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0093__gt-tt-dk-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0093__gt-tt-dk-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -2550,14 +2550,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0094__gt-tt-dk-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0094__gt-tt-dk-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2577,14 +2577,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0095__gt-tt-dk-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0095__gt-tt-dk-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -2604,14 +2604,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0096__gt-tt-dk-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0096__gt-tt-dk-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2658,14 +2658,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0098__gt-os-af1-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2685,14 +2685,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0099__gt-os-af1-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0099__gt-os-af1-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -2712,14 +2712,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0100__gt-os-af1-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0100__gt-os-af1-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2739,14 +2739,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0101__gt-os-af1-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0101__gt-os-af1-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -2766,14 +2766,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0102__gt-os-af1-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0102__gt-os-af1-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2793,14 +2793,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0103__gt-os-af1-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0103__gt-os-af1-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -2820,14 +2820,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0104__gt-os-af1-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0104__gt-os-af1-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2847,14 +2847,14 @@
    "source": "existing",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0105__gt-os-af1-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0105__gt-os-af1-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -2874,14 +2874,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0106__gt-os-af1-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0106__gt-os-af1-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2901,14 +2901,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0107__gt-os-af1-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0107__gt-os-af1-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -2928,14 +2928,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0108__gt-os-af1-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0108__gt-os-af1-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -2955,14 +2955,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0109__gt-os-af1-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0109__gt-os-af1-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -2982,14 +2982,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0110__gt-os-af1-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0110__gt-os-af1-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3009,14 +3009,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0111__gt-os-af1-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0111__gt-os-af1-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -3036,14 +3036,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0112__gt-os-af1-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0112__gt-os-af1-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3090,14 +3090,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0114__gt-os-am90-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3117,14 +3117,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0115__gt-os-am90-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -3144,14 +3144,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0116__gt-os-am90-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3171,14 +3171,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0117__gt-os-am90-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0117__gt-os-am90-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -3198,14 +3198,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0118__gt-os-am90-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0118__gt-os-am90-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3225,14 +3225,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0119__gt-os-am90-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0119__gt-os-am90-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -3252,14 +3252,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0120__gt-os-am90-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0120__gt-os-am90-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3279,14 +3279,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0121__gt-os-am90-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0121__gt-os-am90-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -3306,14 +3306,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0122__gt-os-am90-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0122__gt-os-am90-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3333,14 +3333,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0123__gt-os-am90-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0123__gt-os-am90-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -3360,14 +3360,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0124__gt-os-am90-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0124__gt-os-am90-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3387,14 +3387,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0125__gt-os-am90-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0125__gt-os-am90-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -3414,14 +3414,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0126__gt-os-am90-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0126__gt-os-am90-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3441,14 +3441,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0127__gt-os-am90-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0127__gt-os-am90-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -3468,14 +3468,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0128__gt-os-am90-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0128__gt-os-am90-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3522,14 +3522,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0130__gt-os-dk-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3549,14 +3549,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0131__gt-os-dk-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0131__gt-os-dk-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -3576,14 +3576,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0132__gt-os-dk-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0132__gt-os-dk-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3603,14 +3603,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0133__gt-os-dk-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0133__gt-os-dk-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -3630,14 +3630,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0134__gt-os-dk-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0134__gt-os-dk-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3657,14 +3657,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0135__gt-os-dk-tabby26-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0135__gt-os-dk-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -3684,14 +3684,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0136__gt-os-dk-tabby26-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0136__gt-os-dk-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3711,14 +3711,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0137__gt-os-dk-brooklyn28-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0137__gt-os-dk-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -3738,14 +3738,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0138__gt-os-dk-brooklyn28-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0138__gt-os-dk-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3765,14 +3765,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0139__gt-os-dk-brooklyn28-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0139__gt-os-dk-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -3792,14 +3792,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0140__gt-os-dk-brooklyn28-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0140__gt-os-dk-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3819,14 +3819,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0141__gt-os-dk-swing-zip-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0141__gt-os-dk-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -3846,14 +3846,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0142__gt-os-dk-swing-zip-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0142__gt-os-dk-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3873,14 +3873,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0143__gt-os-dk-swing-zip-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0143__gt-os-dk-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -3900,14 +3900,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0144__gt-os-dk-swing-zip-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0144__gt-os-dk-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3954,14 +3954,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3981,14 +3981,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0147__gh-jn-af1-nb-aviator/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0147__gh-jn-af1-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -4008,14 +4008,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0148__gh-jn-af1-nb-clubmaster/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0148__gh-jn-af1-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -4035,14 +4035,14 @@
    "source": "existing",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0149__gh-jn-af1-tabby26-ng/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0149__gh-jn-af1-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -4062,14 +4062,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0150__gh-jn-af1-tabby26-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0150__gh-jn-af1-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -4386,14 +4386,14 @@
    "source": "ai",
    "images_ready": 8,
    "files": {
-    "front": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/front.jpg",
-    "fr45": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/fr45.jpg",
-    "right": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/right.jpg",
-    "br45": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/br45.jpg",
-    "back": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/back.jpg",
-    "bl45": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/bl45.jpg",
-    "left": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/left.jpg",
-    "fl45": "assets/tryon2d-full-matrix/F0162__gh-jn-am90-nb-wayfarer/fl45.jpg"
+    "front": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/front.jpg",
+    "fr45": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/fr45.jpg",
+    "right": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/right.jpg",
+    "br45": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/br45.jpg",
+    "back": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/back.jpg",
+    "bl45": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/bl45.jpg",
+    "left": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/left.jpg",
+    "fl45": "tools/mock-tryon-api/pool/F0162__gh-jn-am90-nb-wayfarer/fl45.jpg"
    }
   },
   {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """生成 2D 全量矩阵的待办队列（864 组合，跳过已有精确图）。
 
-输出 assets/tryon2d-full-matrix-queue.json，字段：
+输出 tools/mock-tryon-api/pool/queue.json，字段：
   groups[]: id / top / bottom / shoes / bag / eyewear / includes / base_ref / bag_ref / eye_ref / target / status
 
 status: pending 待生成 / done 已验收 / failed 重跑仍不合格 / existing 已有素材直接可用
@@ -14,7 +14,7 @@ import itertools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEWS = os.path.join(ROOT, "assets", "tryon2d-views")
-OUT = os.path.join(ROOT, "assets", "tryon2d-full-matrix-queue.json")
+OUT = os.path.join(ROOT, "tools", "mock-tryon-api", "pool", "queue.json")
 
 TOPS = ["gt", "gh", "dh", "ve", "bj", "ot"]          # bj/ot 为外套，替代内搭参与上装维度
 BOTTOMS = ["jn", "tt", "os"]
@@ -67,7 +67,7 @@ def main():
             # 配件参考用「挂基座图」而不是白底商品图：同一 CG 人物、同风格，颜色也一致
             "bag_ref": os.path.relpath(os.path.join(VIEWS, "accessories", "bag-" + bag, "front.jpg"), ROOT) if bag else None,
             "eye_ref": os.path.relpath(os.path.join(VIEWS, "accessories", "eyewear-" + eye, "front.jpg"), ROOT) if eye else None,
-            "target": os.path.join("assets", "tryon2d-full-matrix", gid),
+            "target": os.path.join("tools", "mock-tryon-api", "pool", gid),
         }
         groups.append(group)
 

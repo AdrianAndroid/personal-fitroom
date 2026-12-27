@@ -95,4 +95,9 @@ apps/ios/FitRoom/Resources/TryOn2D/Views/*
 !apps/ios/FitRoom/Resources/TryOn2D/Views/.gitkeep
 
 # 2D 全量矩阵 AI 生成图：只入库清单，图片走本地/远端
+# 旧路径，保留兼容
 assets/tryon2d-full-matrix/*/*.jpg
+# 服务专用图池：与 mock 服务同级，随服务整体搬迁
+tools/mock-tryon-api/pool/**/*.jpg
+# mock 服务运行时数据：sqlite、上传图、缩略图
+tools/mock-tryon-api/data/

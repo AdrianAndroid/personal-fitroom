@@ -5,9 +5,9 @@
 永不变动。目录名 F0123__gt-jn-af1-tabby26-wayfarer，编好即固定。
 
 产物：
-  assets/tryon2d-full-matrix-queue.json   队列（含 code / status）
-  assets/tryon2d-full-matrix/manifest.json   客户端查询用（编号 -> 8 张图）
-  assets/tryon2d-full-matrix/manifest.csv    给表格/肉眼查
+  tools/mock-tryon-api/pool/queue.json     队列（含 code / status）
+  tools/mock-tryon-api/pool/manifest.json  服务查询用（编号 -> 8 张图）
+  tools/mock-tryon-api/pool/manifest.csv   给表格/肉眼查
 
 用法：
   python3 scripts/build-manifest.py            # 重建队列编号 + 清单
@@ -21,8 +21,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEWS = os.path.join(ROOT, "assets", "tryon2d-views")
-OUTDIR = os.path.join(ROOT, "assets", "tryon2d-full-matrix")
-QUEUE = os.path.join(ROOT, "assets", "tryon2d-full-matrix-queue.json")
+POOL = os.path.join(ROOT, "tools", "mock-tryon-api", "pool")
+OUTDIR = POOL
+QUEUE = os.path.join(POOL, "queue.json")
 
 TOPS = ["gt", "gh", "dh", "ve", "bj", "ot"]
 BOTTOMS = ["jn", "tt", "os"]
@@ -93,7 +94,7 @@ def build():
             "base_ref": os.path.relpath(os.path.join(VIEWS, "{}-{}-{}".format(t, b, s), "front.jpg"), ROOT),
             "bag_ref": os.path.relpath(os.path.join(VIEWS, "accessories", "bag-" + bag, "front.jpg"), ROOT) if bag else None,
             "eye_ref": os.path.relpath(os.path.join(VIEWS, "accessories", "eyewear-" + eye, "front.jpg"), ROOT) if eye else None,
-            "target": os.path.join("assets", "tryon2d-full-matrix", "{}__{}".format(code, gid.replace("full-", "", 1))),
+            "target": os.path.join("tools", "mock-tryon-api", "pool", "{}__{}".format(code, gid.replace("full-", "", 1))),
         })
     payload = {
         "schemaVersion": 2,
@@ -126,7 +127,12 @@ def scan_manifest(payload):
         else:
             for a in ANGLES:
                 p = os.path.join(g["target"], a + ".jpg")
-                imgs[a] = p if os.path.exists(os.path.join(ROOT, p)) else None
+                if os.path.exists(os.path.join(ROOT, p)):
+                    imgs[a] = p
+                    continue
+                # 兼容：旧会话若还写 assets/tryon2d-full-matrix/<dir>/
+                old = os.path.join("assets", "tryon2d-full-matrix", g["dir"], a + ".jpg")
+                imgs[a] = old if os.path.exists(os.path.join(ROOT, old)) else None
         have = sum(1 for v in imgs.values() if v)
         rows.append({
             "code": g["code"],

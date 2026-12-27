@@ -22,7 +22,7 @@
   ```bash
   cd /Users/zhaojian/code/personal-fitroom && python3 - <<'EOF'
   import json,collections
-  q=json.load(open('assets/tryon2d-full-matrix-queue.json'))
+  q=json.load(open('tools/mock-tryon-api/pool/queue.json'))
   print(dict(collections.Counter(g['status'] for g in q['groups'])))
   print('完成', len([g for g in q['groups'] if g['status'] in ('done','existing')]), '/', len(q['groups']))
   EOF
@@ -33,11 +33,11 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `assets/tryon2d-full-matrix-queue.json` | 生产队列，`groups[]` 里每项的 `status` 就是进度 |
-| `assets/tryon2d-refs-urls.json` | 60 张参考图（54 净搭配正面 + 6 配件挂基座）的 URL 缓存 |
-| `assets/tryon2d-anchors.json` | 每个衣服基底的人物锚点正面图 URL |
-| `assets/tryon2d-full-matrix/<编号>__<组合>/` | 落盘目录，含 8 个方位 jpg |
-| `assets/tryon2d-full-matrix/manifest.json` | 客户端查询清单 |
+| `tools/mock-tryon-api/pool/queue.json` | 生产队列，`groups[]` 里每项的 `status` 就是进度 |
+| `tools/mock-tryon-api/pool/refs-urls.json` | 60 张参考图（54 净搭配正面 + 6 配件挂基座）的 URL 缓存 |
+| `tools/mock-tryon-api/pool/anchors.json` | 每个衣服基底的人物锚点正面图 URL |
+| `tools/mock-tryon-api/pool/<编号>__<组合>/` | 落盘目录，含 8 个方位 jpg |
+| `tools/mock-tryon-api/pool/manifest.json` | 客户端查询清单 |
 | `scripts/next-batch.py` | 取下一批任务 |
 | `scripts/full-matrix-ingest.sh` | 落盘 + 镜像 + 改状态 + 记台账 |
 | `scripts/build-manifest.py` | 重建编号与清单 |
@@ -132,12 +132,12 @@ cd /Users/zhaojian/code/personal-fitroom && ./scripts/full-matrix-ingest.sh <组
 
 **第 5 步 — 首套要记锚点**
 
-如果本批有 `is_first_of_base=true` 的套，跑完把它的 front URL 写进 `assets/tryon2d-anchors.json`：
+如果本批有 `is_first_of_base=true` 的套，跑完把它的 front URL 写进 `tools/mock-tryon-api/pool/anchors.json`：
 
 ```bash
 python3 - <<'PY'
 import json,os
-p='assets/tryon2d-anchors.json'
+p='tools/mock-tryon-api/pool/anchors.json'
 d=json.load(open(p)) if os.path.exists(p) else {}
 d['<基底，例如 gt-jn-am90>']='<该套 front 的 URL>'
 json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)
@@ -163,7 +163,7 @@ python3 scripts/build-manifest.py
 ### 五、禁止
 
 - **不要**用图层差分叠加合成（已验证残影/串色/位置偏移，不可用）。
-- **不要**把 jpg 提交进 git（`.gitignore` 已排除 `assets/tryon2d-full-matrix/*/*.jpg`）。
+- **不要**把 jpg 提交进 git（`.gitignore` 已排除 `tools/mock-tryon-api/pool/*/*.jpg`）。
 - **不要**改 App 代码、不改 `assets/tryon2d-views/` 下的老素材。
 - **不要**重跑已经 `done` / `existing` 的编号。
 - **不要**改编号规则或目录命名。

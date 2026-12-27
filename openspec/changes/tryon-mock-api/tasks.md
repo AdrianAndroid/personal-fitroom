@@ -16,7 +16,7 @@
 - [ ] 2.2 `store.py`：SQLite 建表（jobs / uploads / mapping / rule_log）、WAL、启动清理僵尸 `processing`
 - [ ] 2.3 `GET /healthz` → `{ok, served, total}`
 - [ ] 2.4 `GET /img/{code}/{angle}.jpg` 直读 `assets/`，Range / ETag / 长缓存
-- [ ] 2.4b 图池策略落地：启动读 `assets/tryon2d-full-matrix/manifest.json` 的 `files` 建 `code → {angle: path}` 内存索引（`images_ready==8` 才可用），**不复制图片、不建副本目录**；manifest 陈旧时按未生成走替换阶梯
+- [ ] 2.4b 图池策略落地：启动读 `tools/mock-tryon-api/pool/manifest.json` 的 `files` 建 `code → {angle: path}` 内存索引（`images_ready==8` 才可用），**不复制图片、不建副本目录**；manifest 陈旧时按未生成走替换阶梯
 - [ ] 2.5 `GET /v1/models` → `["tryon-mock"]`
 
 ## 3. 回放与替换

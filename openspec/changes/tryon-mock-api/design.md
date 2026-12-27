@@ -244,7 +244,10 @@ tools/mock-tryon-api/
   rules.json       # 延迟、替换开关、token、默认五维
   mapping.json     # 编号 → 实际回放编号
   web/index.html · app.js · style.css
-  data/            # mock.sqlite3、uploads/<job>/
+  pool/            # 服务专用图池（服务专属素材，随服务整体搬迁）
+    queue.json · manifest.json · manifest.csv · ledger.md · anchors.json · refs-urls.json
+    F0146__gh-jn-af1-nb-ng/{front,fr45,…,fl45}.jpg
+  data/            # mock.sqlite3、uploads/<job>/  （gitignore）
 ```
 
 ```sql
@@ -256,18 +259,18 @@ mapping(code PK, target_code, note, enabled, updated_at)
 rule_log(id PK, at, key, old_value, new_value)
 ```
 
-### 7.1 图池策略：只读清单，不复制图片
+### 7.1 图池策略：素材跟服务放一起，只读清单不复制
 
-实测（209 套）：每套 8 张**已全部落在同一目录**（`images_ready=8`，缺图 0），1672 条引用对应 1672 个唯一文件，**零共享、零重复**，去重后 339.1 MB，逐套复制同样是 339.1 MB（膨胀 1.0x）。
+**服务专用素材独立成池，放在服务目录下**：`tools/mock-tryon-api/pool/`。它与 `server.py` 同级，删/搬服务目录时素材跟着走，与 App 工程、与 `assets/` 里给 App 用的素材彻底分开（已从 `assets/tryon2d-full-matrix/` 迁入，2026-12-27）。
 
-因此**不新建图片副本目录**。图片来源两处，仅目录命名不同：
+实测（209 套）：每套 8 张全部落在同一目录（`images_ready=8`，缺图 0），1672 条引用对应 1672 个唯一文件，零共享、零重复，339.1 MB（**不再复制第二份**）。
 
-| 来源 | 目录形态 | 套数 |
-|---|---|---|
-| 老素材 | `assets/tryon2d-views/<基底或历史名>/` | 75 |
-| 新生成 | `assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-ng/` | 134（增长中） |
+| 素材 | 位置 | 套数 | 为什么在这 |
+|---|---|---|---|
+| AI 生成套图 | `tools/mock-tryon-api/pool/F0146__gh-jn-af1-nb-ng/` | 134（增长中） | 唯一用途就是模拟 AIGC 出图，属服务专属 |
+| 老素材套图 | `assets/tryon2d-views/<基底或历史名>/` | 75 | 同时被 App 衣橱种子与 `sync-8views.sh` 使用，**不能搬走** |
 
-服务靠 `assets/tryon2d-full-matrix/manifest.json` 的 `files` 字段（每套 8 张的仓库相对路径，864 条全覆盖）建内存索引：
+服务靠 `pool/manifest.json` 的 `files` 字段（每套 8 张的仓库相对路径，864 条全覆盖，跨两处目录均可表达）建内存索引：
 
 ```python
 index = {it["code"]: it["files"] for it in manifest["items"] if it["images_ready"] == 8}

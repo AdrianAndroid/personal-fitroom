@@ -22,10 +22,10 @@ GID="$1"; FRONT="$2"; FL45="$3"; LEFT="$4"; BACK="$5"; BL45="$6"
 DIR="$(python3 - "$ROOT" "$GID" <<'PY'
 import json, os, sys
 root, gid = sys.argv[1], sys.argv[2]
-q = json.load(open(os.path.join(root, "assets", "tryon2d-full-matrix-queue.json"), encoding="utf-8"))
+q = json.load(open(os.path.join(root, "tools", "mock-tryon-api", "pool", "queue.json"), encoding="utf-8"))
 for g in q["groups"]:
     if g["id"] == gid or g["code"] == gid:
-        print(os.path.join(root, "assets", "tryon2d-full-matrix", g["dir"]))
+        print(os.path.join(root, "tools", "mock-tryon-api", "pool", g["dir"]))
         break
 else:
     raise SystemExit("队列里没有这个组合: " + gid)
@@ -68,7 +68,7 @@ done
 python3 - "$ROOT" "$GID" <<'PY'
 import json, sys, os, datetime
 root, gid = sys.argv[1], sys.argv[2]
-qp = os.path.join(root, "assets", "tryon2d-full-matrix-queue.json")
+qp = os.path.join(root, "tools", "mock-tryon-api", "pool", "queue.json")
 q = json.load(open(qp, encoding="utf-8"))
 hit = 0
 for g in q["groups"]:
@@ -85,7 +85,7 @@ print("队列: done={} pending={}".format(done, pending))
 PY
 
 # 台账一行
-LEDGER="$ROOT/assets/tryon2d-full-matrix-台账.md"
+LEDGER="$ROOT/tools/mock-tryon-api/pool/ledger.md"
 if [ -f "$LEDGER" ]; then
   printf '| %s | %s | 8 张 |\n' "$(date '+%m-%d %H:%M')" "$GID" >> "$LEDGER"
 fi

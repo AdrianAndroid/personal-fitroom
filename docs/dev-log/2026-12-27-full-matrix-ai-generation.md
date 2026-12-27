@@ -82,3 +82,25 @@
 - 第一节改为开工先跑统计命令读队列文件，任何写死的套数都视为过期；
 - 新增「已验证的必踩坑」表（绿卫衣 / 黑包 / 白袜 / 墨镜串味），每条给出要写进 prompt 的原话；
 - 节奏一节补明真实瓶颈：每批 10 张高清图会回到会话上下文，一个窗口约装 18–20 套，装满就换会话从队列续跑，状态全在文件里。
+
+## 素材迁入服务目录（2026-12-27，服务专属化）
+
+用户提出：这批套图只为模拟 AI 出图服务存在，应与服务同级，便于整体搬迁。据此迁移：
+
+| 原位置 | 新位置 | 说明 |
+|---|---|---|
+| `assets/tryon2d-full-matrix/F0xxx__<短名>/` | `tools/mock-tryon-api/pool/F0xxx__<短名>/` | 134 套 AI 生成图，244 MB，与 `server.py` 同级 |
+| `assets/tryon2d-full-matrix-queue.json` | `tools/mock-tryon-api/pool/queue.json` | 生产队列（864 条，`target` 字段已改指 pool） |
+| `assets/tryon2d-full-matrix/manifest.{json,csv}` | `tools/mock-tryon-api/pool/manifest.{json,csv}` | 编号 → 8 张路径，服务索引来源 |
+| `assets/tryon2d-full-matrix-台账.md` | `tools/mock-tryon-api/pool/ledger.md` | 落盘台账 |
+| `assets/tryon2d-anchors.json` | `tools/mock-tryon-api/pool/anchors.json` | 11 条锚点 |
+| `assets/tryon2d-refs-urls.json` | `tools/mock-tryon-api/pool/refs-urls.json` | 60 张参考图 URL |
+| `assets/tryon2d-full-matrix/_总览-已完成.jpg` | `tools/mock-tryon-api/pool/overview-209.jpg` | 209 套 front 拼版 |
+
+**不动的一处**：`assets/tryon2d-views/`（75 套老素材）留在原地——它同时被 App 衣橱种子（`test-assets` 同源）与 `scripts/sync-8views.sh` 使用，不是服务专属。服务通过 manifest 里跨目录的相对路径读它。
+
+同步改的路径引用：`scripts/build-manifest.py`、`scripts/gen-full-matrix-queue.py`、`scripts/next-batch.py`、`scripts/full-matrix-ingest.sh`、`docs/prompts/full-matrix-generation.md`、`.gitignore`（新增 `tools/mock-tryon-api/pool/*/*.jpg` 与 `tools/mock-tryon-api/data/`）。
+
+**兼容兜底**：`build-manifest.py` 扫图时先找 pool 路径，找不到再回退 `assets/tryon2d-full-matrix/<dir>`，防止另一个正在生成的会话用旧脚本写回旧目录导致图“失踪”。
+
+迁移后重建清单核对：`complete=209 / partial=0 / empty=655`，缺图 0；路径来源 `tools/mock-tryon-api/pool` 1072 张（134 套）+ `assets/tryon2d-views` 600 张（75 套），与预期一致。

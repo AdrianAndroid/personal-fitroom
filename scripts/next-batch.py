@@ -16,9 +16,10 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QUEUE = os.path.join(ROOT, "assets", "tryon2d-full-matrix-queue.json")
-URLS = os.path.join(ROOT, "assets", "tryon2d-refs-urls.json")
-ANCHORS = os.path.join(ROOT, "assets", "tryon2d-anchors.json")
+POOL = os.path.join(ROOT, "tools", "mock-tryon-api", "pool")
+QUEUE = os.path.join(POOL, "queue.json")
+URLS = os.path.join(POOL, "refs-urls.json")
+ANCHORS = os.path.join(POOL, "anchors.json")
 
 FALLBACK_ANCHOR = "https://aka.doubaocdn.com/s/BtwnNEGkXF"  # F0006 正面：已验收的真人锚点
 
