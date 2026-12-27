@@ -515,3 +515,96 @@ final class SettingsPersistenceTests: XCTestCase {
         XCTAssertGreaterThan(stats.folders, 60)
     }
 }
+
+// MARK: - 阶段 1：录入优先的资源模型与仓库
+
+final class ItemRepositoryTests: XCTestCase {
+    private func temporaryLibrary() throws -> URL {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("fitroom-library-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    private func writeUserItem(_ root: URL, id: String, kind: WardrobeKind, slot: GarmentSlot?, angles: [String]) throws {
+        let folder = root
+            .appendingPathComponent(kind == .avatar ? "avatars" : "items")
+            .appendingPathComponent(id.replacingOccurrences(of: "user:", with: ""))
+        try FileManager.default.createDirectory(at: folder.appendingPathComponent("views"), withIntermediateDirectories: true)
+        var views: [String: ItemView] = [:]
+        for angle in angles {
+            let url = folder.appendingPathComponent("views").appendingPathComponent("\(angle).jpg")
+            try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: url)
+            views[angle] = ItemView(path: "views/\(angle).jpg")
+        }
+        let item = WardrobeItem(
+            id: id,
+            source: .user,
+            kind: kind,
+            slot: slot,
+            name: "我的测试单品",
+            textureID: nil,
+            views: views,
+            createdAt: Date()
+        )
+        let data = try JSONEncoder.fitRoom.encode(item)
+        try data.write(to: folder.appendingPathComponent("item.json"))
+    }
+
+    func testSeedItemsComeFromJSONNotHardcoded() {
+        let repo = ItemRepository()
+        XCTAssertEqual(repo.seed.items().count, 19, "18 件单品 + 1 个内置人像")
+        XCTAssertEqual(repo.avatars().count, 1)
+        XCTAssertEqual(GarmentCatalog.all.count, 18)
+        XCTAssertNotNil(GarmentCatalog.asset(id: "top_gray_tshirt"))
+        XCTAssertEqual(repo.item(id: "top_gray_tshirt")?.id, "seed:top_gray_tshirt", "裸 id 要能归一化")
+    }
+
+    func testSeedImageURLsResolve() throws {
+        let repo = ItemRepository()
+        let avatar = try XCTUnwrap(repo.avatars().first)
+        let front = try XCTUnwrap(repo.imageURL(for: avatar, angle: .front))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: front.url.path))
+        XCTAssertEqual(front.angle, .front)
+
+        let top = try XCTUnwrap(repo.item(id: "top_gray_tshirt"))
+        let back = try XCTUnwrap(top.view(.back))
+        XCTAssertEqual(back.crop, .right, "背面是图集右半")
+        XCTAssertNotNil(repo.imageURL(for: top, relativePath: back.path))
+    }
+
+    func testUserLibraryItemsAreReadFromDisk() throws {
+        let root = try temporaryLibrary()
+        try writeUserItem(root, id: "user:AAA", kind: .garment, slot: .top, angles: ["front"])
+        let repo = ItemRepository(libraryRoot: root)
+
+        XCTAssertEqual(repo.allItems().count, 20, "种子 19 + 我的 1")
+        XCTAssertEqual(repo.stats.userGarments, 1)
+        XCTAssertEqual(repo.stats.seedTotal, 19)
+
+        let mine = try XCTUnwrap(repo.item(id: "user:AAA"))
+        XCTAssertTrue(mine.isFrontOnly)
+        XCTAssertEqual(repo.source(of: mine).isWritable, true)
+
+        // UI 桥：我的单品也要能被旧页面看到，且 id 带前缀，不会顶掉种子
+        XCTAssertTrue(repo.garments.contains { $0.id == "user:AAA" })
+        XCTAssertNotNil(repo.imageURL(for: mine, angle: .front))
+    }
+
+    func testMissingAngleFallsBackToClosest() throws {
+        let root = try temporaryLibrary()
+        try writeUserItem(root, id: "user:BBB", kind: .avatar, slot: nil, angles: ["front"])
+        let repo = ItemRepository(libraryRoot: root)
+        let mine = try XCTUnwrap(repo.item(id: "user:BBB"))
+
+        let left = try XCTUnwrap(repo.imageURL(for: mine, angle: .left))
+        XCTAssertEqual(left.angle, .front, "只有正面时，取侧面应退回正面并告知")
+    }
+
+    func testEmptyLibraryFallsBackToBuiltin() throws {
+        let root = try temporaryLibrary()
+        let repo = ItemRepository(libraryRoot: root)
+        XCTAssertEqual(repo.allItems().count, 19, "删掉 Library/ 就是纯内置测试版")
+        XCTAssertEqual(repo.stats.userTotal, 0)
+    }
+}

@@ -111,7 +111,15 @@ extension GarmentAsset {
 /// 衣橱内容全部来自 `test-assets/garment-multiview` 的真实单品照，
 /// 由 `scripts/prepare-garment-textures.swift` 生成为图集与缩略图。
 enum GarmentCatalog {
-    static let all: [GarmentAsset] = [
+    /// 仓库化之后的唯一入口：单品来自 `ItemRepository`（内置种子 + 我的录入）。
+    /// 只有仓库完全为空（种子文件缺失）时才回落到下面这份历史硬编码清单。
+    static var all: [GarmentAsset] {
+        let fromRepository = ItemRepository.shared.garments
+        return fromRepository.isEmpty ? legacyAll : fromRepository
+    }
+
+    /// 历史硬编码清单，仅作兜底
+    private static let legacyAll: [GarmentAsset] = [
         // 上衣
         GarmentAsset(
             id: "top_green_hoodie",
