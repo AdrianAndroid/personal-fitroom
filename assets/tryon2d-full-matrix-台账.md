@@ -28,3 +28,11 @@
 ## 折中方案（建议先走）
 覆盖「所有组合都能看到效果」，但不逐张重跑：648 张已含 54 组合全矩阵 + 包/镜独立层，运行时叠加即可覆盖 864 组合。
 若只为测试核对贴合度，建议批量改为 **864 组合 × 2 方位（front + fl45）= 1728 张**，约 12 小时，性价比最高。
+| 12-27 17:48 | full-gt-jn-af1-tabby26-wayfarer | 8 张 |
+| 12-27 17:49 | full-gt-jn-af1-tabby26-aviator | 8 张 |
+| 12-27 17:50 | full-gt-jn-af1-tabby26-clubmaster | 8 张 |
+| 12-27 17:50 | full-gt-jn-af1-brooklyn28-wayfarer | 8 张 |
+| 12-27 17:51 | full-gt-jn-af1-brooklyn28-aviator | 8 张 |
+| 12-27 17:51 | full-gt-jn-af1-brooklyn28-clubmaster | 8 张 |
+| 12-27 17:52 | full-gt-jn-af1-swing-zip-wayfarer | 8 张 |
+| 12-27 17:52 | full-gt-jn-af1-swing-zip-aviator | 8 张 |
