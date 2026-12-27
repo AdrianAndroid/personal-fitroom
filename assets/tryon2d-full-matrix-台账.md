@@ -60,3 +60,11 @@
 | 12-27 18:10 | full-gt-jn-dk-tabby26-wayfarer | 8 张 |
 | 12-27 18:11 | full-gt-jn-dk-tabby26-aviator | 8 张 |
 | 12-27 18:11 | full-gt-jn-dk-tabby26-clubmaster | 8 张 |
+| 12-27 18:12 | full-gt-jn-dk-brooklyn28-ng | 8 张 |
+| 12-27 18:12 | full-gt-jn-dk-brooklyn28-wayfarer | 8 张 |
+| 12-27 18:13 | full-gt-jn-dk-brooklyn28-aviator | 8 张 |
+| 12-27 18:13 | full-gt-jn-dk-brooklyn28-clubmaster | 8 张 |
+| 12-27 18:13 | full-gt-jn-dk-swing-zip-ng | 8 张 |
+| 12-27 18:13 | full-gt-jn-dk-swing-zip-wayfarer | 8 张 |
+| 12-27 18:14 | full-gt-jn-dk-swing-zip-aviator | 8 张 |
+| 12-27 18:14 | full-gt-jn-dk-swing-zip-clubmaster | 8 张 |
