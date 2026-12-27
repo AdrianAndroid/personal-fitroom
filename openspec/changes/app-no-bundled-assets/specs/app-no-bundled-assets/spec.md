@@ -31,9 +31,11 @@ App 构建产物 SHALL NOT 包含任何示例图片、示例清单或内置 3D �
 - **WHEN** 服务未启动或超时
 - **THEN** 显示失败态与明确文案，可重试，不显示任何本地假成品
 
-### Requirement: 测试编号由用户显式指定
-App MUST NOT 通过图片内容推断素材编号。若请求需要编号（mock 服务），编号 MUST 由用户在录入时显式填写。
+### Requirement: App 不出现编号概念
+App MUST NOT 在任何界面展示素材编号，也 MUST NOT 在请求中发送编号字段；试穿请求只携带图片与常规参数。
+App MUST NOT 通过图片内容推断编号。
 
-#### Scenario: 未填编号
-- **WHEN** 用户未填测试编号并发起试穿
-- **THEN** 请求只带图片，不带编号；服务端拒绝时 App 原样展示错误原因
+#### Scenario: 发起试穿
+- **WHEN** 用户选中相册录入的人像与单品发起试穿
+- **THEN** 请求只带图片（`model_image` / `garment_image*` / `category` / `views`），不带任何编号
+- **AND** 服务按兜底套回放时，App 正常显示成品，不把它误判为失败

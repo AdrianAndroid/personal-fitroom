@@ -31,7 +31,8 @@
 
 - [ ] 4.1 `POST /v1/tryon/jobs`：解析 multipart（图片 + `model_id` + `garment_ids` + `category` + `views`）→ 202；**不提供成品编号入参**
 - [ ] 4.2 `GET /v1/tryon/jobs/{id}`：`processing` 停留延迟区间后 `succeeded`，返回 `result.images[]` + `mock` 明细
-- [ ] 4.3 错误码：400（`item_not_found` / `model_not_found` / `duplicate_category`）、404、409、413、422（`mock_requires_code`）
+- [ ] 4.3 错误码：400（`item_not_found` / `model_not_found` / `duplicate_category`）、404、409、413；422 `mock_requires_code` 仅在关闭兜底时出现
+- [ ] 4.3b 无编号兜底：回放可配置兜底套（默认 `F0001`），响应标 `substitute_reason="no_code_default"`
 - [ ] 4.4 `POST /v1/images/generations` 兼容层（`metadata` 带编号）
 - [ ] 4.4b `DELETE /v1/tryon/jobs/{id}` 取消端点：未完成标 `cancelled`，已完成仅清内存态
 - [ ] 4.5 Web API：`GET /api/jobs`、`GET /api/jobs/{id}`、`GET /api/items`、`POST /api/mapping`、`DELETE /api/mapping/{code}`、`POST /api/rules`、`POST /api/jobs/{id}/replay`
@@ -49,7 +50,7 @@
 
 ## 6. 验收（脚本化）
 
-- [ ] 6.1 `scripts/test-mock-api.sh`：起服务 → 打 6 条请求（人+一件单品 / 人+整套 / 未生成套替换 / 未知单品 / 重复类别 / 只有图片）→ 断言状态码与 `served_code` → 退出码 0/1
+- [ ] 6.1 `scripts/test-mock-api.sh`：起服务 → 打 6 条请求（人+一件单品 / 人+整套 / 未生成套替换 / 未知单品 / 重复类别 / 只有图片→期望 200 + `served_code=F0001` + `no_code_default`）→ 断言状态码与 `served_code` → 退出码 0/1
 - [ ] 6.2 断言图片可取：返回的每个 url HEAD 200 且 Content-Length > 0
 - [ ] 6.2b 断言延迟：把区间设成 3000–3000 → 建任务后 1 s 内仍 `processing`、4 s 内变 `succeeded`，且 `simulated_delay_ms` 为 3000；再设 0–0 → 立刻 `succeeded`
 - [ ] 6.3 断言确定性：同输入连打 3 次 `served_code` 完全一致

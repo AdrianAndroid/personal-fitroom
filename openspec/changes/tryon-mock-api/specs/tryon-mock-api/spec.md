@@ -31,9 +31,10 @@
 - `model_id` SHALL 只校验存在性，不参与成品推导；当前仅 `P0001` 有效，其余返回 400 `model_not_found`。
 - 不存在的 `I` 编号 SHALL 返回 400 `item_not_found`。
 
-## 只有图片
+## 无编号时的行为
 
-- 未提供可解析的 `garment_ids` 时，服务 SHALL 返回 422 `mock_requires_code`，说明本地不做真实生成、需传单品编号或改用真实服务地址。
+- `model_id` / `garment_ids` SHALL 为可选参数，仅用于测试方（curl、自动化脚本、Web）指定回放目标；App 侧 SHALL NOT 依赖或暴露编号。
+- 未提供编号时，服务 SHALL 回放可配置的兜底套（默认 `F0001`），并在 `mock.substitute_reason` 标明 `no_code_default`；规则中关闭兜底后 SHALL 返回 422 `mock_requires_code`。
 - 服务 SHALL NOT 通过图片内容推测单品编号。
 - 上传的图片 SHALL 仅作为日志证据保存，不影响成品推导。
 
