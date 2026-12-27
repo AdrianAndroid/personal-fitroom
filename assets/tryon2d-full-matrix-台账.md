@@ -80,3 +80,5 @@
 | 12-27 18:18 | full-gt-tt-af1-swing-zip-ng | 8 张 |
 | 12-27 18:19 | full-gt-tt-af1-swing-zip-wayfarer | 8 张 |
 | 12-27 18:19 | full-gt-tt-af1-swing-zip-aviator | 8 张 |
+| 12-27 18:20 | full-gt-tt-af1-swing-zip-clubmaster | 8 张 |
+| 12-27 18:20 | full-gt-tt-am90-nb-wayfarer | 8 张 |

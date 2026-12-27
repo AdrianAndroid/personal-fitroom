@@ -18,8 +18,8 @@
  "totals": {
   "groups": 864,
   "existing": 77,
-  "done": 52,
-  "pending": 735,
+  "done": 54,
+  "pending": 733,
   "failed": 0,
   "images_total": 6912
  },
@@ -1104,7 +1104,7 @@
    "shoes": "af1",
    "bag": "swing-zip",
    "eyewear": "clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-tt-af1/front.jpg",
@@ -1138,7 +1138,7 @@
    "shoes": "am90",
    "bag": null,
    "eyewear": "wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-tt-am90/front.jpg",
