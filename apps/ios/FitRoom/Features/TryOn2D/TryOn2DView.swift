@@ -200,9 +200,9 @@ struct TryOn2DView: View {
                 if let image {
                     Image(uiImage: image)
                         .resizable()
-                        .scaledToFill()
+                        // 按原比例完整显示整张人像，不裁头脚
+                        .scaledToFit()
                         .frame(width: geometry.size.width, height: geometry.size.height)
-                        .clipped()
                         .offset(x: dragOffset * 0.28)
                         .accessibilityIdentifier("tryOn2DImage")
                 } else {

@@ -14,6 +14,7 @@
 | 成品 | 唯一来源是服务返回 → 复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存，重启直接在「成品」Tab 显示；临时缓存可清，不影响已保存成品 |
 | 编号 | App 侧完全不出现编号；请求只发图片，编号只属于服务、测试脚本与 Web 面板 |
 | 空槽 | `TryOn2DGuideGlyph` 用代码画矢量示意图，不是真实照片 |
+| 画布 | 2D 试穿与成品页均按原比例完整显示整个人像（`.scaledToFit`），不裁头脚 |
 | 自动化测试后 | 不恢复空库：由 `scripts/seed-test-data.py` 往沙盒注入 1 人像 + 18 件单品（6 槽位各 3 件）+ 3 套搭配，成品清空；详见 [CLAUDE.md](CLAUDE.md) |
 
 ## 运行
@@ -89,7 +90,7 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
 - [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
 - [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
-- [项目规则](CLAUDE.md) · [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [测后保留测试数据](docs/dev-log/2026-12-27-autotest-keep-data.md) · [逐日开发日志](docs/dev-log/)
+- [项目规则](CLAUDE.md) · [整人像按比例显示](docs/dev-log/2026-12-28-full-body-aspect-fit.md) · [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [测后保留测试数据](docs/dev-log/2026-12-27-autotest-keep-data.md) · [逐日开发日志](docs/dev-log/)
 
 > 历史脚本 `scripts/fetch-assets.sh` 与 `assets/manifest.json` 服务于已归档的 3D 写真模型，
 > 当前 App 运行不需要它们；离线分发整套 2D 图池时另走 Release。

@@ -167,9 +167,9 @@ struct ResultsView: View {
                 if let image {
                     Image(uiImage: image)
                         .resizable()
-                        .scaledToFill()
+                        // 按原比例完整显示整张人像，不裁头脚
+                        .scaledToFit()
                         .frame(width: geometry.size.width, height: geometry.size.height)
-                        .clipped()
                         .accessibilityIdentifier("resultImage")
                 } else {
                     placeholder
@@ -282,7 +282,7 @@ struct ResultsView: View {
                         VStack(spacing: 4) {
                             Group {
                                 if let thumb = TryOn2DCache.resultImage(result.id, angle: .front) {
-                                    Image(uiImage: thumb).resizable().scaledToFill()
+                                    Image(uiImage: thumb).resizable().scaledToFit()
                                 } else {
                                     ZStack {
                                         FitRoomTheme.accentSoft
@@ -292,6 +292,7 @@ struct ResultsView: View {
                                 }
                             }
                             .frame(width: 54, height: 68)
+                            .background(Color.white)
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)
