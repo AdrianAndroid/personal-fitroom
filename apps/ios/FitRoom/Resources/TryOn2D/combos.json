@@ -1,14 +1,36 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-26",
-  "engine": "doubao-image-edit",
-  "note": "4 件上衣 × 3 件下装 × 3 双鞋 = 36 套，全部由豆包免费额度生成",
+  "schemaVersion": 2,
+  "accessoryBase": "gt-jn-af1",
+  "codes": {
+    "top_gray_tshirt": "gt",
+    "top_green_hoodie": "gh",
+    "top_dark_henley": "dh",
+    "top_vest": "ve",
+    "outer_blue_jacket": "bj",
+    "outer_olive_trench": "ot",
+    "bottom_jeans": "jn",
+    "bottom_tan_trousers": "tt",
+    "bottom_orange_shorts": "os",
+    "shoes_af1": "af1",
+    "shoes_airmax90": "am90",
+    "shoes_dunk_low": "dk",
+    "bag_tabby26": "tabby26",
+    "bag_brooklyn28": "brooklyn28",
+    "bag_swing_zip": "swing-zip",
+    "eyewear_wayfarer": "wayfarer",
+    "eyewear_aviator": "aviator",
+    "eyewear_clubmaster": "clubmaster"
+  },
   "slots": {
     "top": [
       "top_gray_tshirt",
       "top_green_hoodie",
       "top_dark_henley",
       "top_vest"
+    ],
+    "outerwear": [
+      "outer_blue_jacket",
+      "outer_olive_trench"
     ],
     "bottom": [
       "bottom_jeans",
@@ -19,9 +41,73 @@
       "shoes_af1",
       "shoes_airmax90",
       "shoes_dunk_low"
+    ],
+    "bag": [
+      "bag_tabby26",
+      "bag_brooklyn28",
+      "bag_swing_zip"
+    ],
+    "eyewear": [
+      "eyewear_wayfarer",
+      "eyewear_aviator",
+      "eyewear_clubmaster"
     ]
   },
   "items": [
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "bj-jn-af1.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "bj-jn-am90.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "bj-jn-dk.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "bj-os-af1.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "bj-os-am90.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "bj-os-dk.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "bj-tt-af1.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "bj-tt-am90.jpg"
+    },
+    {
+      "top": "outer_blue_jacket",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "bj-tt-dk.jpg"
+    },
     {
       "top": "top_dark_henley",
       "bottom": "bottom_jeans",
@@ -183,6 +269,60 @@
       "bottom": "bottom_tan_trousers",
       "shoes": "shoes_dunk_low",
       "image": "gt-tt-dk.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_af1",
+      "image": "ot-jn-af1.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_airmax90",
+      "image": "ot-jn-am90.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_jeans",
+      "shoes": "shoes_dunk_low",
+      "image": "ot-jn-dk.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_af1",
+      "image": "ot-os-af1.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_airmax90",
+      "image": "ot-os-am90.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_orange_shorts",
+      "shoes": "shoes_dunk_low",
+      "image": "ot-os-dk.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_af1",
+      "image": "ot-tt-af1.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_airmax90",
+      "image": "ot-tt-am90.jpg"
+    },
+    {
+      "top": "outer_olive_trench",
+      "bottom": "bottom_tan_trousers",
+      "shoes": "shoes_dunk_low",
+      "image": "ot-tt-dk.jpg"
     },
     {
       "top": "top_vest",

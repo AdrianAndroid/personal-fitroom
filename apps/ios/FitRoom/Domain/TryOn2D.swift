@@ -22,7 +22,7 @@ struct TryOn2DCombo: Codable, Hashable {
 
 /// 2D 试穿的 8 个观察方位。声明顺序就是顺时针顺序：正 → 右前45 → 正右 → 后右45 → 正背 → 后左45 → 正左 → 左前45。
 ///
-/// 文件名与 `assets/tryon2d-views/manifest.json` 的 `views` 一致；正视图直接复用 `TryOn2D/<组合>.jpg`。
+/// 文件名与 `assets/tryon2d-views/manifest.json` 的 `views` 一致；取图一律走 `Views/<目录>/<方位>.jpg`。
 enum TryOn2DViewAngle: String, CaseIterable, Identifiable, Codable {
     case front
     case frontRight45
@@ -104,24 +104,57 @@ enum TryOn2DViewAngle: String, CaseIterable, Identifiable, Codable {
     }
 }
 
-/// 2D 试穿可切换的三个类别（外套/包/眼镜暂未纳入矩阵）
+/// 2D 试穿可切换的类别：外套按「上装维度」参与组合，包/眼镜走独立的解析链
 enum TryOn2DSlot: String, CaseIterable, Identifiable {
     case top
+    case outerwear
     case bottom
     case shoes
+    case bag
+    case eyewear
 
     var id: String { rawValue }
 
     var garmentSlot: GarmentSlot {
         switch self {
         case .top: .top
+        case .outerwear: .outerwear
         case .bottom: .bottom
         case .shoes: .shoes
+        case .bag: .bag
+        case .eyewear: .eyewear
         }
     }
 
     var title: String { garmentSlot.displayName }
     var symbolName: String { garmentSlot.symbolName }
+
+    /// 配饰可以「不背 / 不戴」，其它类别必选
+    var clearTitle: String? {
+        switch self {
+        case .bag: "不背"
+        case .eyewear: "不戴"
+        default: nil
+        }
+    }
+
+    var clearSymbol: String {
+        switch self {
+        case .bag: "handbag"
+        case .eyewear: "eye.slash"
+        default: "xmark"
+        }
+    }
+}
+
+/// 一次解析的结果：用哪个目录取图，以及「哪个部位是替身」的提示
+struct TryOn2DResolution {
+    let folder: String?
+    let note: String?
+
+    static let missing = TryOn2DResolution(folder: nil, note: nil)
+
+    var isAvailable: Bool { folder != nil }
 }
 
 @MainActor
@@ -129,10 +162,15 @@ enum TryOn2DLibrary {
     private static var loaded = false
     private static var combosByKey: [String: TryOn2DCombo] = [:]
     private static var optionsBySlot: [TryOn2DSlot: [GarmentAsset]] = [:]
+    /// 单品 id → 目录里的短代号（combos.json 的 codes）
+    private static var codes: [String: String] = [:]
+    /// 配件层整人图固定穿的基座组合
+    private static var accessoryBase = "gt-jn-af1"
+    /// 已知存在的目录，避免反复查 Bundle
+    private static var availableFolders: Set<String> = []
+    /// 按「目录#方位」缓存的图
     private static var images: [String: UIImage] = [:]
-    /// 按「组合#方位」缓存的方位图（正面就是 images 那张，不重复存）
-    private static var angleImages: [String: UIImage] = [:]
-    /// 已知缺图的「组合#方位」，避免反复查 Bundle
+    /// 已知缺图的「目录#方位」
     private static var missingAngles: Set<String> = Set()
 
     static var isEmpty: Bool { allCombos.isEmpty }
@@ -152,30 +190,93 @@ enum TryOn2DLibrary {
         return combosByKey[TryOn2DCombo.key(top: top, bottom: bottom, shoes: shoes)]
     }
 
-    static func image(for combo: TryOn2DCombo) -> UIImage? {
-        if let hit = images[combo.image] { return hit }
-        guard let url = Bundle.main.url(forResource: combo.image, withExtension: nil),
+    static func code(for assetID: String) -> String? {
+        ensureLoaded()
+        return codes[assetID]
+    }
+
+    // MARK: - 解析
+
+    /// 选了什么就尽量给什么：包 → 包×上装 → 长背带包 → 眼镜 → 净搭配，先命中先用。
+    /// 命中图与当前选择不完全一致时，`note` 说明哪个部位是替身。
+    static func resolve(
+        top: String,
+        bottom: String,
+        shoes: String,
+        bag: String?,
+        eyewear: String?
+    ) -> TryOn2DResolution {
+        ensureLoaded()
+        guard let topCode = codes[top], let bottomCode = codes[bottom], let shoesCode = codes[shoes] else {
+            return .missing
+        }
+        let base = "\(topCode)-\(bottomCode)-\(shoesCode)"
+        let bagCode = bag.flatMap { codes[$0] }
+        let eyewearCode = eyewear.flatMap { codes[$0] }
+
+        // 1. 包 × 上装：基座就是 牛仔裤 + 白 AF1，完全命中
+        if let bagCode, bottomCode == "jn", shoesCode == "af1",
+           hasFolder("bagfit-\(bagCode)-\(topCode)") {
+            if eyewearCode != nil {
+                return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: "这张图没戴墨镜")
+            }
+            return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: nil)
+        }
+
+        // 2. 长背带包 × 下装：基座是 灰色短袖 + 白 AF1，下装能精确命中（裤型比上衣更影响判断）
+        if let bagCode, bagCode == "brooklyn28", shoesCode == "af1",
+           hasFolder("b28-\(bottomCode)-\(shoesCode)") {
+            var notes: [String] = []
+            if topCode != "gt" { notes.append("长背带包的效果图基于灰色短袖，上装是替身") }
+            if eyewearCode != nil { notes.append("这张图没戴墨镜") }
+            return TryOn2DResolution(
+                folder: "b28-\(bottomCode)-\(shoesCode)",
+                note: notes.isEmpty ? nil : notes.joined(separator: "，")
+            )
+        }
+
+        // 3. 包 × 上装但下装/鞋对不上：仍给包的效果图，提示替身
+        if let bagCode, hasFolder("bagfit-\(bagCode)-\(topCode)") {
+            var notes = ["包的效果图基于牛仔裤 + 白 AF1"]
+            if eyewearCode != nil { notes.append("这张图没戴墨镜") }
+            return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: notes.joined(separator: "，"))
+        }
+
+        // 4. 眼镜（这一批固定 灰短袖 + 牛仔裤 + 白 AF1）
+        if let eyewearCode, bagCode == nil, base == accessoryBase,
+           hasFolder("accessories/eyewear-\(eyewearCode)") {
+            return TryOn2DResolution(folder: "accessories/eyewear-\(eyewearCode)", note: nil)
+        }
+
+        // 5. 净搭配
+        if hasFolder(base) {
+            var notes: [String] = []
+            if bagCode != nil || eyewearCode != nil { notes.append("这套没有包/眼镜的效果图，显示净搭配") }
+            if topCode == "bj" || topCode == "ot" { notes.append("外套内搭固定浅灰短袖") }
+            return TryOn2DResolution(folder: base, note: notes.isEmpty ? nil : notes.joined(separator: "，"))
+        }
+
+        return .missing
+    }
+
+    // MARK: - 取图
+
+    static func image(folder: String, angle: TryOn2DViewAngle) -> UIImage? {
+        let key = "\(folder)#\(angle.fileName)"
+        if let hit = images[key] { return hit }
+        guard !missingAngles.contains(key),
+              let url = angleURL(folder: folder, angle: angle),
               let image = UIImage(contentsOfFile: url.path) else {
-            print("[FitRoom] 缺少 2D 组合图 \(combo.image)")
+            if !missingAngles.contains(key) { print("[FitRoom] 缺少 2D 图 \(folder)/\(angle.fileName).jpg") }
+            missingAngles.insert(key)
             return nil
         }
-        images[combo.image] = image
+        images[key] = image
         return image
     }
 
-    /// 按方位取图：正面用 `TryOn2D/<组合>.jpg`，其余找 `Views/<组合>/<方位>.jpg`；缺图回落正面。
     static func image(for combo: TryOn2DCombo, angle: TryOn2DViewAngle) -> UIImage? {
-        guard !angle.isFront else { return image(for: combo) }
-        let key = "\(combo.folderName)#\(angle.rawValue)"
-        if let hit = angleImages[key] { return hit }
-        if !missingAngles.contains(key),
-           let url = angleURL(set: combo.folderName, angle: angle),
-           let image = UIImage(contentsOfFile: url.path) {
-            angleImages[key] = image
-            return image
-        }
-        missingAngles.insert(key)
-        return image(for: combo)
+        image(folder: combo.folderName, angle: angle)
     }
 
     /// 八方位图是否随包打进来（没同步过资源就是 false）
@@ -186,14 +287,37 @@ enum TryOn2DLibrary {
         return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
     }
 
-    private static func angleURL(set: String, angle: TryOn2DViewAngle) -> URL? {
+    /// 目录里的方位图 → 正面回落旧版顶层单图 → 都没有就是 nil
+    private static func angleURL(folder: String, angle: TryOn2DViewAngle) -> URL? {
         guard let base = Bundle.main.resourceURL else { return nil }
-        let url = base
+        let viewURL = base
             .appendingPathComponent("Views")
-            .appendingPathComponent(set)
+            .appendingPathComponent(folder)
             .appendingPathComponent("\(angle.fileName).jpg")
-        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+        if FileManager.default.fileExists(atPath: viewURL.path) { return viewURL }
+        guard angle.isFront else { return nil }
+        let legacy = base
+            .appendingPathComponent("TryOn2D")
+            .appendingPathComponent("\(folder).jpg")
+        return FileManager.default.fileExists(atPath: legacy.path) ? legacy : nil
     }
+
+    private static func hasFolder(_ folder: String) -> Bool {
+        if availableFolders.contains(folder) { return true }
+        guard let base = Bundle.main.resourceURL else { return false }
+        var isDirectory: ObjCBool = false
+        let path = base
+            .appendingPathComponent("Views")
+            .appendingPathComponent(folder)
+            .path
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory), isDirectory.boolValue else {
+            return false
+        }
+        availableFolders.insert(folder)
+        return true
+    }
+
+    // MARK: - 清单
 
     private static func ensureLoaded() {
         guard !loaded else { return }
@@ -208,10 +332,15 @@ enum TryOn2DLibrary {
             for combo in payload.items {
                 combosByKey[combo.key] = combo
             }
-            // 选项顺序按清单里的 slots 顺序，再映射成 GarmentAsset
+            if let mapping = payload.codes { codes = mapping }
+            if let base = payload.accessoryBase { accessoryBase = base }
+
             optionsBySlot[.top] = payload.slots.top.compactMap { GarmentCatalog.asset(id: $0) }
+            optionsBySlot[.outerwear] = (payload.slots.outerwear ?? []).compactMap { GarmentCatalog.asset(id: $0) }
             optionsBySlot[.bottom] = payload.slots.bottom.compactMap { GarmentCatalog.asset(id: $0) }
             optionsBySlot[.shoes] = payload.slots.shoes.compactMap { GarmentCatalog.asset(id: $0) }
+            optionsBySlot[.bag] = (payload.slots.bag ?? []).compactMap { GarmentCatalog.asset(id: $0) }
+            optionsBySlot[.eyewear] = (payload.slots.eyewear ?? []).compactMap { GarmentCatalog.asset(id: $0) }
         } catch {
             print("[FitRoom] 2D 组合清单解析失败：\(error)")
         }
@@ -222,9 +351,14 @@ enum TryOn2DLibrary {
             let top: [String]
             let bottom: [String]
             let shoes: [String]
+            let outerwear: [String]?
+            let bag: [String]?
+            let eyewear: [String]?
         }
 
         let slots: Slots
         let items: [TryOn2DCombo]
+        let codes: [String: String]?
+        let accessoryBase: String?
     }
 }

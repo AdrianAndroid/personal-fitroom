@@ -107,13 +107,16 @@ final class GarmentDomainTests: XCTestCase {
     @MainActor
     func testEveryTryOn2DComboIsBundled() {
         let combos = TryOn2DLibrary.allCombos
-        XCTAssertEqual(combos.count, 36, "2D 试穿组合数应为 4×3×3=36")
+        XCTAssertEqual(combos.count, 54, "2D 试穿组合数应为 (4 上衣 + 2 外套)×3×3=54")
         XCTAssertEqual(TryOn2DLibrary.options(for: .top).count, 4)
+        XCTAssertEqual(TryOn2DLibrary.options(for: .outerwear).count, 2)
         XCTAssertEqual(TryOn2DLibrary.options(for: .bottom).count, 3)
         XCTAssertEqual(TryOn2DLibrary.options(for: .shoes).count, 3)
+        XCTAssertEqual(TryOn2DLibrary.options(for: .bag).count, 3)
+        XCTAssertEqual(TryOn2DLibrary.options(for: .eyewear).count, 3)
         for combo in combos {
             XCTAssertNotNil(
-                TryOn2DLibrary.image(for: combo),
+                TryOn2DLibrary.image(folder: combo.folderName, angle: .front),
                 "2D 组合缺图或无法解码：\(combo.image)"
             )
             XCTAssertNotNil(GarmentCatalog.asset(id: combo.top), "组合引用了不存在的上衣 \(combo.top)")
@@ -121,6 +124,64 @@ final class GarmentDomainTests: XCTestCase {
             XCTAssertNotNil(GarmentCatalog.asset(id: combo.shoes), "组合引用了不存在的鞋 \(combo.shoes)")
         }
         XCTAssertNotNil(TryOn2DLibrary.combo(top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1"))
+    }
+
+    @MainActor
+    func testResolvePicksAccessoryImages() {
+        // 包 × 上装：牛仔 + AF1 基座，直接命中
+        let baggy = TryOn2DLibrary.resolve(
+            top: "top_green_hoodie", bottom: "bottom_jeans", shoes: "shoes_af1",
+            bag: "bag_tabby26", eyewear: nil
+        )
+        XCTAssertEqual(baggy.folder, "bagfit-tabby26-gh")
+        XCTAssertNil(baggy.note, "基座一致时不该有替身提示")
+
+        // 同一个包配卡其裤：仍给包的效果图，但必须提示下装是替身
+        let standIn = TryOn2DLibrary.resolve(
+            top: "top_green_hoodie", bottom: "bottom_tan_trousers", shoes: "shoes_af1",
+            bag: "bag_tabby26", eyewear: nil
+        )
+        XCTAssertEqual(standIn.folder, "bagfit-tabby26-gh")
+        XCTAssertTrue(standIn.note?.contains("牛仔裤") == true, "应提示下装是替身，实际：\(String(describing: standIn.note))")
+
+        // 长背带包 + 卡其裤：下装能精确命中，上装是灰色短袖替身
+        let b28 = TryOn2DLibrary.resolve(
+            top: "top_vest", bottom: "bottom_tan_trousers", shoes: "shoes_af1",
+            bag: "bag_brooklyn28", eyewear: nil
+        )
+        XCTAssertEqual(b28.folder, "b28-tt-af1")
+        XCTAssertTrue(b28.note?.contains("上装") == true)
+
+        // 长背带包 + 牛仔：包×上装那张更准（上装精确命中），优先它
+        let b28Jeans = TryOn2DLibrary.resolve(
+            top: "top_vest", bottom: "bottom_jeans", shoes: "shoes_af1",
+            bag: "bag_brooklyn28", eyewear: nil
+        )
+        XCTAssertEqual(b28Jeans.folder, "bagfit-brooklyn28-ve")
+        XCTAssertNil(b28Jeans.note)
+
+        // 眼镜：只有 gt-jn-af1 这一套基座有图
+        let glasses = TryOn2DLibrary.resolve(
+            top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1",
+            bag: nil, eyewear: "eyewear_aviator"
+        )
+        XCTAssertEqual(glasses.folder, "accessories/eyewear-aviator")
+
+        // 眼镜配别的上装：没有效果图，回落净搭配并提示
+        let noGlasses = TryOn2DLibrary.resolve(
+            top: "top_vest", bottom: "bottom_jeans", shoes: "shoes_af1",
+            bag: nil, eyewear: "eyewear_aviator"
+        )
+        XCTAssertEqual(noGlasses.folder, "ve-jn-af1")
+        XCTAssertTrue(noGlasses.note?.contains("净搭配") == true)
+
+        // 外套属于上装维度
+        let outer = TryOn2DLibrary.resolve(
+            top: "outer_olive_trench", bottom: "bottom_jeans", shoes: "shoes_af1",
+            bag: nil, eyewear: nil
+        )
+        XCTAssertEqual(outer.folder, "ot-jn-af1")
+        XCTAssertTrue(outer.note?.contains("内搭") == true)
     }
 
     /// 八方位图靠 scripts/sync-8views.sh 同步，未同步时跳过（不让本地缺图把测试判红）

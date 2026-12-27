@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// 每格直接展示该方位的整图缩略，所以用户不用读文字也知道点下去会看到什么。
 struct AngleCompass: View {
-    let combo: TryOn2DCombo?
+    let folder: String?
     let current: TryOn2DViewAngle
     var onPick: (TryOn2DViewAngle) -> Void
 
@@ -47,7 +47,7 @@ struct AngleCompass: View {
         } label: {
             ZStack {
                 Color.white
-                if let combo, let image = TryOn2DLibrary.image(for: combo, angle: angle) {
+                if let folder, let image = TryOn2DLibrary.image(folder: folder, angle: angle) {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()

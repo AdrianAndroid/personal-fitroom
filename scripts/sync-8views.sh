@@ -25,6 +25,8 @@ skipped=0
 for dir in "$SRC"/*/; do
   [ -d "$dir" ] || continue
   name="$(basename "$dir")"
+  # refs 只给生成用（白底单品图），App 里用不到，别跟着打进包
+  [ "$name" = "refs" ] && continue
   mkdir -p "$DST/$name"
   for file in "$dir"*.jpg; do
     [ -e "$file" ] || continue
@@ -37,6 +39,26 @@ for dir in "$SRC"/*/; do
     copied=$((copied + 1))
   done
 done
+
+# accessories/<件>/*.jpg 比套图多一层目录：按 8 方位整人图逐件同步
+ACC="$SRC/accessories"
+if [ -d "$ACC" ]; then
+  for dir in "$ACC"/*/; do
+    [ -d "$dir" ] || continue
+    name="accessories/$(basename "$dir")"
+    mkdir -p "$DST/$name"
+    for file in "$dir"*.jpg; do
+      [ -e "$file" ] || continue
+      target="$DST/$name/$(basename "$file")"
+      if [ -f "$target" ]; then
+        skipped=$((skipped + 1))
+        continue
+      fi
+      cp -c "$file" "$target" 2>/dev/null || cp "$file" "$target"
+      copied=$((copied + 1))
+    done
+  done
+fi
 
 sets=$(find "$DST" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
 images=$(find "$DST" -name '*.jpg' | wc -l | tr -d ' ')

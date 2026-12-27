@@ -8,23 +8,32 @@ struct TryOn2DView: View {
     @State private var topID = "top_gray_tshirt"
     @State private var bottomID = "bottom_jeans"
     @State private var shoesID = "shoes_af1"
+    /// 包 / 眼镜是可选项，nil 表示「不背 / 不戴」
+    @State private var bagID: String?
+    @State private var eyewearID: String?
     @State private var angle: TryOn2DViewAngle = .front
     @State private var showingPicker = false
     @State private var showingCompass = false
     @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
 
-    private var combo: TryOn2DCombo? {
-        TryOn2DLibrary.combo(top: topID, bottom: bottomID, shoes: shoesID)
+    private var resolution: TryOn2DResolution {
+        TryOn2DLibrary.resolve(
+            top: topID,
+            bottom: bottomID,
+            shoes: shoesID,
+            bag: bagID,
+            eyewear: eyewearID
+        )
     }
 
     private var image: UIImage? {
-        guard let combo else { return nil }
-        return TryOn2DLibrary.image(for: combo, angle: angle)
+        guard let folder = resolution.folder else { return nil }
+        return TryOn2DLibrary.image(folder: folder, angle: angle)
     }
 
     private var comboTitle: String {
-        [topID, bottomID, shoesID]
+        ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
             .compactMap { GarmentCatalog.asset(id: $0)?.name }
             .joined(separator: " · ")
     }
@@ -134,6 +143,24 @@ struct TryOn2DView: View {
                     }
                     .foregroundStyle(FitRoomTheme.secondary)
                     .accessibilityIdentifier("tryOn2DMissing")
+                }
+
+                if let note = resolution.note, !note.isEmpty {
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Text(note)
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(FitRoomTheme.ink.opacity(0.7))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 5)
+                                .background(.white.opacity(0.9), in: Capsule())
+                                .lineLimit(2)
+                                .accessibilityIdentifier("tryOn2DNote")
+                            Spacer(minLength: 0)
+                        }
+                        .padding(10)
+                    }
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -254,7 +281,7 @@ struct TryOn2DView: View {
                     .onTapGesture { closeCompass() }
                     .transition(.opacity)
 
-                AngleCompass(combo: combo, current: angle) { picked in
+                AngleCompass(folder: resolution.folder, current: angle) { picked in
                     angle = picked
                     closeCompass()
                 }
@@ -268,12 +295,16 @@ struct TryOn2DView: View {
 
     private var railRows: [RailButton] {
         [
-            RailButton(id: TryOn2DSlot.top.rawValue, title: "上衣", symbolName: "tshirt.fill", thumbnailTextureID: thumb(topID)),
+            RailButton(id: TryOn2DSlot.top.rawValue, title: "上衣", symbolName: "tshirt.fill", thumbnailTextureID: thumb(currentTopID)),
             RailButton(id: TryOn2DSlot.bottom.rawValue, title: "下装", symbolName: "figure.stand", thumbnailTextureID: thumb(bottomID)),
             RailButton(id: TryOn2DSlot.shoes.rawValue, title: "鞋", symbolName: "shoe.fill", thumbnailTextureID: thumb(shoesID)),
-            RailButton(id: "others", title: "其它", symbolName: "bag", thumbnailTextureID: nil, enabled: false)
+            RailButton(id: TryOn2DSlot.bag.rawValue, title: "包", symbolName: "bag.fill", thumbnailTextureID: bagID.flatMap(thumb)),
+            RailButton(id: TryOn2DSlot.eyewear.rawValue, title: "眼镜", symbolName: "eyeglasses", thumbnailTextureID: eyewearID.flatMap(thumb))
         ]
     }
+
+    /// 选了外套时，上衣栏的缩略图仍然显示外套那件（用户看到的就是身上这件）
+    private var currentTopID: String { topID }
 
     private func thumb(_ assetID: String) -> String? {
         GarmentCatalog.asset(id: assetID)?.textureID
@@ -289,6 +320,12 @@ struct TryOn2DView: View {
             }
         }
 
+        PickerSection(title: "外套（内搭固定浅灰短袖）") {
+            ForEach(TryOn2DLibrary.options(for: .outerwear)) { asset in
+                pickerTile(asset: asset, isSelected: topID == asset.id, slot: .outerwear)
+            }
+        }
+
         PickerSection(title: "下装") {
             ForEach(TryOn2DLibrary.options(for: .bottom)) { asset in
                 pickerTile(asset: asset, isSelected: bottomID == asset.id, slot: .bottom)
@@ -301,14 +338,37 @@ struct TryOn2DView: View {
             }
         }
 
-        VStack(alignment: .leading, spacing: 6) {
-            Text("其它")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(FitRoomTheme.secondary)
-            Text("外套、包、眼镜还没进入 2D 组合矩阵，等素材齐了再开放。")
-                .font(.system(size: 11))
-                .foregroundStyle(FitRoomTheme.secondary.opacity(0.8))
+        PickerSection(title: "包") {
+            optionalTile(slot: .bag, isSelected: bagID == nil) { bagID = nil }
+            ForEach(TryOn2DLibrary.options(for: .bag)) { asset in
+                pickerTile(asset: asset, isSelected: bagID == asset.id, slot: .bag)
+            }
         }
+
+        PickerSection(title: "眼镜") {
+            optionalTile(slot: .eyewear, isSelected: eyewearID == nil) { eyewearID = nil }
+            ForEach(TryOn2DLibrary.options(for: .eyewear)) { asset in
+                pickerTile(asset: asset, isSelected: eyewearID == asset.id, slot: .eyewear)
+            }
+        }
+    }
+
+    /// 「不背 / 不戴」格
+    private func optionalTile(slot: TryOn2DSlot, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            closePicker()
+        } label: {
+            GarmentTile(
+                title: slot.clearTitle ?? "不选",
+                symbolName: slot.clearSymbol,
+                isSelected: isSelected,
+                removalStyle: true
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("tryOn2DClear-\(slot.rawValue)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func pickerTile(asset: GarmentAsset, isSelected: Bool, slot: TryOn2DSlot) -> some View {
@@ -354,9 +414,11 @@ struct TryOn2DView: View {
 
     private func select(_ id: String, for slot: TryOn2DSlot) {
         switch slot {
-        case .top: topID = id
+        case .top, .outerwear: topID = id
         case .bottom: bottomID = id
         case .shoes: shoesID = id
+        case .bag: bagID = id
+        case .eyewear: eyewearID = id
         }
     }
 
