@@ -14,6 +14,8 @@ struct TryOn2DView: View {
     @State private var angle: TryOn2DViewAngle = .front
     @State private var showingPicker = false
     @State private var showingCompass = false
+    /// 选择器默认只列「当前搭配下能直接出图」的单品，关掉才显示会退回替身图的
+    @State private var onlyCompatible = true
     @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
 
@@ -314,42 +316,89 @@ struct TryOn2DView: View {
 
     @ViewBuilder
     private var pickerSections: some View {
-        PickerSection(title: "上衣") {
-            ForEach(TryOn2DLibrary.options(for: .top)) { asset in
-                pickerTile(asset: asset, isSelected: topID == asset.id, slot: .top)
+        VStack(alignment: .leading, spacing: 5) {
+            Toggle(isOn: $onlyCompatible) {
+                Text("只看能直接出图的搭配")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(FitRoomTheme.ink)
+            }
+            .toggleStyle(.switch)
+            .tint(FitRoomTheme.accent)
+            .accessibilityIdentifier("tryOn2DOnlyCompatible")
+
+            Text(onlyCompatible
+                 ? "已按当前选择过滤；灰掉的是这套搭配里出不了实拍的单品。"
+                 : "全部展示，选中会退回最接近的一张图，并在画布上标注哪部分是替身。")
+                .font(.system(size: 10.5))
+                .foregroundStyle(FitRoomTheme.secondary)
+        }
+        .padding(.bottom, 2)
+
+        section(title: "上衣", slot: .top)
+        section(title: "外套（内搭固定浅灰短袖）", slot: .outerwear)
+        section(title: "下装", slot: .bottom)
+        section(title: "鞋", slot: .shoes)
+        section(title: "包", slot: .bag, clear: { bagID = nil }, clearSelected: bagID == nil)
+        section(title: "眼镜", slot: .eyewear, clear: { eyewearID = nil }, clearSelected: eyewearID == nil)
+    }
+
+    private func section(
+        title: String,
+        slot: TryOn2DSlot,
+        clear: (() -> Void)? = nil,
+        clearSelected: Bool = false
+    ) -> some View {
+        let options = visibleOptions(for: slot)
+        return PickerSection(title: title) {
+            if let clear {
+                optionalTile(slot: slot, isSelected: clearSelected, action: clear)
+            }
+            if options.isEmpty {
+                Text("这套搭配下没有能直接出图的\(slot.title)，关掉上面的开关可以看到替身图。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(FitRoomTheme.secondary.opacity(0.85))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gridCellColumns(3)
+            } else {
+                ForEach(options) { asset in
+                    pickerTile(asset: asset, isSelected: isSelected(asset.id, in: slot), slot: slot)
+                }
             }
         }
+    }
 
-        PickerSection(title: "外套（内搭固定浅灰短袖）") {
-            ForEach(TryOn2DLibrary.options(for: .outerwear)) { asset in
-                pickerTile(asset: asset, isSelected: topID == asset.id, slot: .outerwear)
-            }
+    /// 关掉过滤时全部给；开着时只留「选中后能直接出图」的，外加当前已选的那件（避免看不见自己的选择）
+    private func visibleOptions(for slot: TryOn2DSlot) -> [GarmentAsset] {
+        let all = TryOn2DLibrary.options(for: slot)
+        guard onlyCompatible else { return all }
+        return all.filter { asset in
+            isSelected(asset.id, in: slot) || isExact(choosing: asset.id, in: slot)
         }
+    }
 
-        PickerSection(title: "下装") {
-            ForEach(TryOn2DLibrary.options(for: .bottom)) { asset in
-                pickerTile(asset: asset, isSelected: bottomID == asset.id, slot: .bottom)
-            }
+    private func isSelected(_ id: String, in slot: TryOn2DSlot) -> Bool {
+        switch slot {
+        case .top, .outerwear: topID == id
+        case .bottom: bottomID == id
+        case .shoes: shoesID == id
+        case .bag: bagID == id
+        case .eyewear: eyewearID == id
         }
+    }
 
-        PickerSection(title: "鞋") {
-            ForEach(TryOn2DLibrary.options(for: .shoes)) { asset in
-                pickerTile(asset: asset, isSelected: shoesID == asset.id, slot: .shoes)
-            }
-        }
-
-        PickerSection(title: "包") {
-            optionalTile(slot: .bag, isSelected: bagID == nil) { bagID = nil }
-            ForEach(TryOn2DLibrary.options(for: .bag)) { asset in
-                pickerTile(asset: asset, isSelected: bagID == asset.id, slot: .bag)
-            }
-        }
-
-        PickerSection(title: "眼镜") {
-            optionalTile(slot: .eyewear, isSelected: eyewearID == nil) { eyewearID = nil }
-            ForEach(TryOn2DLibrary.options(for: .eyewear)) { asset in
-                pickerTile(asset: asset, isSelected: eyewearID == asset.id, slot: .eyewear)
-            }
+    /// 把候选代进当前搭配，看能不能直接出图（没有任何替身）
+    private func isExact(choosing id: String, in slot: TryOn2DSlot) -> Bool {
+        switch slot {
+        case .top, .outerwear:
+            TryOn2DLibrary.isExact(top: id, bottom: bottomID, shoes: shoesID, bag: bagID, eyewear: eyewearID)
+        case .bottom:
+            TryOn2DLibrary.isExact(top: topID, bottom: id, shoes: shoesID, bag: bagID, eyewear: eyewearID)
+        case .shoes:
+            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: id, bag: bagID, eyewear: eyewearID)
+        case .bag:
+            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: shoesID, bag: id, eyewear: eyewearID)
+        case .eyewear:
+            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: shoesID, bag: bagID, eyewear: id)
         }
     }
 

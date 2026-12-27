@@ -151,10 +151,18 @@ enum TryOn2DSlot: String, CaseIterable, Identifiable {
 struct TryOn2DResolution {
     let folder: String?
     let note: String?
+    /// 是否完全命中：false 表示这张图有部位是替身（基座不一样）
+    let exact: Bool
 
-    static let missing = TryOn2DResolution(folder: nil, note: nil)
+    static let missing = TryOn2DResolution(folder: nil, note: nil, exact: false)
 
     var isAvailable: Bool { folder != nil }
+
+    init(folder: String?, note: String?, exact: Bool = true) {
+        self.folder = folder
+        self.note = note
+        self.exact = exact
+    }
 }
 
 @MainActor
@@ -218,7 +226,7 @@ enum TryOn2DLibrary {
         if let bagCode, bottomCode == "jn", shoesCode == "af1",
            hasFolder("bagfit-\(bagCode)-\(topCode)") {
             if eyewearCode != nil {
-                return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: "这张图没戴墨镜")
+                return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: "这张图没戴墨镜", exact: false)
             }
             return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: nil)
         }
@@ -231,7 +239,8 @@ enum TryOn2DLibrary {
             if eyewearCode != nil { notes.append("这张图没戴墨镜") }
             return TryOn2DResolution(
                 folder: "b28-\(bottomCode)-\(shoesCode)",
-                note: notes.isEmpty ? nil : notes.joined(separator: "，")
+                note: notes.isEmpty ? nil : notes.joined(separator: "，"),
+                exact: topCode == "gt" && eyewearCode == nil
             )
         }
 
@@ -239,7 +248,11 @@ enum TryOn2DLibrary {
         if let bagCode, hasFolder("bagfit-\(bagCode)-\(topCode)") {
             var notes = ["包的效果图基于牛仔裤 + 白 AF1"]
             if eyewearCode != nil { notes.append("这张图没戴墨镜") }
-            return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: notes.joined(separator: "，"))
+            return TryOn2DResolution(
+                folder: "bagfit-\(bagCode)-\(topCode)",
+                note: notes.joined(separator: "，"),
+                exact: false
+            )
         }
 
         // 4. 眼镜（这一批固定 灰短袖 + 牛仔裤 + 白 AF1）
@@ -250,13 +263,28 @@ enum TryOn2DLibrary {
 
         // 5. 净搭配
         if hasFolder(base) {
+            let hasAccessory = bagCode != nil || eyewearCode != nil
             var notes: [String] = []
-            if bagCode != nil || eyewearCode != nil { notes.append("这套没有包/眼镜的效果图，显示净搭配") }
+            if hasAccessory { notes.append("这套没有包/眼镜的效果图，显示净搭配") }
             if topCode == "bj" || topCode == "ot" { notes.append("外套内搭固定浅灰短袖") }
-            return TryOn2DResolution(folder: base, note: notes.isEmpty ? nil : notes.joined(separator: "，"))
+            return TryOn2DResolution(
+                folder: base,
+                note: notes.isEmpty ? nil : notes.joined(separator: "，"),
+                exact: !hasAccessory
+            )
         }
 
         return .missing
+    }
+
+    /// 这套选择能不能直接出图（没有任何替身）；选择器用它来筛「可选搭配」
+    static func isExact(top: String, bottom: String, shoes: String, bag: String?, eyewear: String?) -> Bool {
+        resolve(top: top, bottom: bottom, shoes: shoes, bag: bag, eyewear: eyewear).exact
+    }
+
+    /// 有没有图（含替身图）
+    static func hasImage(top: String, bottom: String, shoes: String, bag: String?, eyewear: String?) -> Bool {
+        resolve(top: top, bottom: bottom, shoes: shoes, bag: bag, eyewear: eyewear).isAvailable
     }
 
     // MARK: - 取图

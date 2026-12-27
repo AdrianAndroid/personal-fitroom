@@ -184,6 +184,54 @@ final class GarmentDomainTests: XCTestCase {
         XCTAssertTrue(outer.note?.contains("内搭") == true)
     }
 
+    @MainActor
+    func testIsExactFiltersStandInCombos() {
+        // 包 + 牛仔 + AF1：包×上装就是实拍，全部上装都算「能直接出图」
+        for top in ["top_gray_tshirt", "top_vest", "outer_blue_jacket"] {
+            XCTAssertTrue(
+                TryOn2DLibrary.isExact(
+                    top: top, bottom: "bottom_jeans", shoes: "shoes_af1",
+                    bag: "bag_tabby26", eyewear: nil
+                ),
+                "\(top) 配 tabby26 应该有实拍"
+            )
+        }
+        // 包 + 卡其裤：只有包×上装能出，但下装是替身 → 不算精确
+        XCTAssertFalse(
+            TryOn2DLibrary.isExact(
+                top: "top_vest", bottom: "bottom_tan_trousers", shoes: "shoes_af1",
+                bag: "bag_tabby26", eyewear: nil
+            )
+        )
+        // 眼镜只有 gt-jn-af1 是实拍
+        XCTAssertTrue(
+            TryOn2DLibrary.isExact(
+                top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1",
+                bag: nil, eyewear: "eyewear_wayfarer"
+            )
+        )
+        XCTAssertFalse(
+            TryOn2DLibrary.isExact(
+                top: "top_vest", bottom: "bottom_jeans", shoes: "shoes_af1",
+                bag: nil, eyewear: "eyewear_wayfarer"
+            )
+        )
+        // 包 + 眼镜没有叠加图
+        XCTAssertFalse(
+            TryOn2DLibrary.isExact(
+                top: "top_gray_tshirt", bottom: "bottom_jeans", shoes: "shoes_af1",
+                bag: "bag_tabby26", eyewear: "eyewear_wayfarer"
+            )
+        )
+        // 净搭配永远算实拍
+        XCTAssertTrue(
+            TryOn2DLibrary.isExact(
+                top: "top_green_hoodie", bottom: "bottom_orange_shorts", shoes: "shoes_dunk_low",
+                bag: nil, eyewear: nil
+            )
+        )
+    }
+
     /// 八方位图靠 scripts/sync-8views.sh 同步，未同步时跳过（不让本地缺图把测试判红）
     @MainActor
     func testEveryTryOn2DComboHasEightViewImages() throws {
