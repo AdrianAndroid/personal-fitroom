@@ -37,11 +37,11 @@ struct ImportWizardView: View {
             }
         }
 
-        /// 空槽底下的那行字：告诉用户照着示例怎么拍
+        /// 空槽底下的拍摄提示（纯文字，不画模拟方位图）
         func guideLine(_ angle: TryOn2DViewAngle) -> String {
             switch self {
             case .avatar:
-                return "照这个站位，拍全身"
+                return "\(angle.shortTitle)全身，背景干净"
             case .garment:
                 return angle == .front ? "平铺或挂拍，拍全整件" : "拍背面，别漏下摆"
             }
@@ -70,8 +70,6 @@ struct ImportWizardView: View {
     @State private var batchItems: [PhotosPickerItem] = []
 
     @State private var previewAngle: TryOn2DViewAngle?
-    @State private var guidePreview: TryOn2DViewAngle?
-    @State private var didSetDefaultName = false
 
     init(mode: Mode, onImported: @escaping (WardrobeItem) -> Void = { _ in }) {
         self.mode = mode
@@ -126,7 +124,7 @@ struct ImportWizardView: View {
                             .foregroundStyle(.red)
                     }
 
-                    Text("图片会存进「我的库」，和示例素材一样能改名、能删。")
+                    Text("图片会存进「我的库」，能改名、能删。没有录入的方位不显示，也不会用模拟图占位。")
                         .font(.system(size: 10.5))
                         .foregroundStyle(FitRoomTheme.secondary)
                 }
@@ -160,9 +158,6 @@ struct ImportWizardView: View {
             .sheet(item: $previewAngle) { angle in
                 previewSheet(angle)
             }
-            .sheet(item: $guidePreview) { angle in
-                guideSheet(angle)
-            }
         }
     }
 
@@ -186,7 +181,7 @@ struct ImportWizardView: View {
         }
     }
 
-    /// 空槽：叠一层该方位的示例图，让人一眼知道「拍成什么样」
+    /// 空槽：只给加号与文字提示，不叠任何模拟方位图
     private func emptyCell(_ angle: TryOn2DViewAngle) -> some View {
         Button {
             openPicker(for: angle)
@@ -194,10 +189,6 @@ struct ImportWizardView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(FitRoomTheme.surface)
-
-                TryOn2DGuideGlyph(isAvatar: mode == .avatar, slot: slot, angle: angle)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.vertical, 12)
 
                 Circle()
                     .strokeBorder(FitRoomTheme.ink.opacity(0.26), lineWidth: 1)
@@ -207,7 +198,6 @@ struct ImportWizardView: View {
                             .font(.system(size: 13, weight: .ultraLight))
                             .foregroundStyle(FitRoomTheme.ink.opacity(0.65))
                     )
-                    .offset(y: -8)
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text(mode.slotTitle(angle))
@@ -242,18 +232,11 @@ struct ImportWizardView: View {
             )
         }
         .buttonStyle(.plain)
-        .contextMenu {
-            Button {
-                guidePreview = angle
-            } label: {
-                Label("查看这个方位的示例", systemImage: "person.crop.rectangle")
-            }
-        }
         .accessibilityIdentifier("importSlot_\(angle.fileName)")
-        .accessibilityLabel("\(angle.title)方位，示例已就位，点击选图")
+        .accessibilityLabel("\(mode.slotTitle(angle))，点击选图")
     }
 
-    /// 已填槽：全彩预览，不再叠示例底图
+    /// 已填槽：只显示真实录入的图
     private func filledCell(_ angle: TryOn2DViewAngle, image: ImportImage) -> some View {
         Button {
             previewAngle = angle
@@ -384,30 +367,6 @@ struct ImportWizardView: View {
     }
 
     // MARK: - 预览
-
-    private func guideSheet(_ angle: TryOn2DViewAngle) -> some View {
-        NavigationStack {
-            VStack(spacing: 14) {
-                TryOn2DGuideGlyph(isAvatar: mode == .avatar, slot: slot, angle: angle, tint: FitRoomTheme.ink)
-                    .aspectRatio(0.78, contentMode: .fit)
-                    .frame(maxWidth: 280)
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                Text(mode.guideLine(angle))
-                    .font(.system(size: 12))
-                    .foregroundStyle(FitRoomTheme.secondary)
-            }
-            .padding(16)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(FitRoomTheme.background.ignoresSafeArea())
-            .navigationTitle("\(angle.title)示例")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("关闭") { guidePreview = nil }
-                }
-            }
-        }
-    }
 
     private func previewSheet(_ angle: TryOn2DViewAngle) -> some View {
         NavigationStack {

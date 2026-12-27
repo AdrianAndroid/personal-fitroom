@@ -16,29 +16,25 @@ struct WardrobeView: View {
     @State private var itemToDelete: GarmentAsset?
     @State private var itemToRename: GarmentAsset?
     @State private var renameText = ""
-    @State private var firstAppear = true
 
-    private var focusedAsset: GarmentAsset {
+    private var focusedAsset: GarmentAsset? {
         if let focusedID, let asset = GarmentCatalog.asset(id: focusedID) { return asset }
         if let worn = model.selection(for: .top), let asset = GarmentCatalog.asset(id: worn.assetID) {
             return asset
         }
-        return GarmentCatalog.assets(for: .top).first ?? GarmentCatalog.placeholder
+        return GarmentCatalog.all.first
     }
 
     private var image: UIImage? {
-        if focusedAsset.textureID.isEmpty {
-            return userImage(focusedAsset, back: showingBack)
-        }
-        return GarmentTextures.side(focusedAsset.textureID, back: showingBack)
+        guard let asset = focusedAsset else { return nil }
+        return userImage(asset, back: showingBack)
     }
 
     /// 我的录入：图在 `Library/` 里，按方位取；只有正面时背面也退到正面
     private func userImage(_ asset: GarmentAsset, back: Bool) -> UIImage? {
         guard let item = ItemRepository.shared.item(id: "user:" + asset.id) else { return nil }
         let angle: TryOn2DViewAngle = back ? .back : .front
-        guard let hit = ItemRepository.shared.imageURL(for: item, angle: angle) else { return nil }
-        return UIImage(contentsOfFile: hit.url.path)
+        return ItemRepository.shared.thumbnail(for: item, angle: angle)
     }
 
     var body: some View {
@@ -101,12 +97,6 @@ struct WardrobeView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .fitRoomLibraryChanged)) { _ in
             libraryVersion += 1
-        }
-        .task {
-            guard firstAppear else { return }
-            firstAppear = false
-            // 包内零素材：不再播种任何示例
-
         }
     }
 
@@ -184,7 +174,8 @@ struct WardrobeView: View {
             .accessibilityIdentifier("wardrobeAdd")
             .accessibilityLabel("录入")
 
-            if let worn = model.selection(for: focusedAsset.slot)?.assetID, worn == focusedAsset.id {
+            if let asset = focusedAsset,
+               let worn = model.selection(for: asset.slot)?.assetID, worn == asset.id {
                 Text("当前穿着")
                     .font(.system(size: 10.5, weight: .semibold))
                     .foregroundStyle(FitRoomTheme.accent)
@@ -195,7 +186,7 @@ struct WardrobeView: View {
 
             Spacer(minLength: 8)
 
-            Text("\(focusedAsset.name) · \(focusedAsset.slot.displayName)")
+            Text(focusedAsset.map { "\($0.name) · \($0.slot.displayName)" } ?? "衣橱还是空的")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(FitRoomTheme.ink)
                 .lineLimit(1)
@@ -224,34 +215,31 @@ struct WardrobeView: View {
                 if let image {
                     Image(uiImage: image)
                         .resizable()
-                        .scaledToFill()
+                        .scaledToFit()
                         .frame(width: geometry.size.width, height: geometry.size.height)
-                        .clipped()
                         .accessibilityIdentifier("wardrobeImage")
                 } else {
-                    VStack(spacing: 6) {
-                        Image(systemName: focusedAsset.id.isEmpty ? "plus.rectangle.on.rectangle" : focusedAsset.slot.symbolName)
-                            .font(.system(size: 30, weight: .ultraLight))
-                        Text(focusedAsset.id.isEmpty ? "衣橱还是空的，点左上角 ＋ 从相册录入" : "这件还没有商品图")
-                            .font(.footnote.weight(.medium))
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 24)
-                    }
-                    .foregroundStyle(FitRoomTheme.secondary)
+                    Text(focusedAsset == nil ? "衣橱还是空的，点左上角 ＋ 从相册录入" : "这件还没有录入图")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
                 }
 
-                VStack {
-                    Spacer()
-                    HStack {
-                        Text(focusedAsset.detail)
-                            .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(FitRoomTheme.ink.opacity(0.7))
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 5)
-                            .background(.white.opacity(0.9), in: Capsule())
-                        Spacer(minLength: 0)
+                if let asset = focusedAsset, !asset.detail.isEmpty {
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Text(asset.detail)
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(FitRoomTheme.ink.opacity(0.7))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 5)
+                                .background(.white.opacity(0.9), in: Capsule())
+                            Spacer(minLength: 0)
+                        }
+                        .padding(10)
                     }
-                    .padding(10)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -349,15 +337,16 @@ struct WardrobeView: View {
 
     // MARK: - 右侧窄栏
 
+    /// 只列真实录入过的槽位；缩略图取真实录入图，没有就不占位
     private var railRows: [RailButton] {
-        GarmentSlot.allCases.map { slot in
-            let assetID = model.selection(for: slot)?.assetID ?? GarmentCatalog.assets(for: slot).first?.id
-            let textureID = assetID.flatMap { GarmentCatalog.asset(id: $0)?.textureID }.flatMap { $0.isEmpty ? nil : $0 }
+        GarmentSlot.allCases.compactMap { slot in
+            let items = GarmentCatalog.assets(for: slot)
+            guard !items.isEmpty else { return nil }
+            guard let assetID = model.selection(for: slot)?.assetID ?? items.first?.id else { return nil }
             return RailButton(
                 id: slot.rawValue,
                 title: slot.displayName,
-                symbolName: slot.symbolName,
-                thumbnailTextureID: textureID
+                thumbnail: ItemRepository.shared.thumbnail(legacyID: assetID)
             )
         }
     }
@@ -366,12 +355,12 @@ struct WardrobeView: View {
 
     @ViewBuilder
     private var pickerSections: some View {
-        ForEach(GarmentSlot.allCases) { slot in
+        ForEach(GarmentSlot.allCases, id: \.self) { slot in
             let items = GarmentCatalog.assets(for: slot)
             if !items.isEmpty {
                 PickerSection(title: "\(slot.displayName) \(items.count)") {
                     ForEach(items) { asset in
-                        pickerTile(asset, isSelected: focusedAsset.id == asset.id)
+                        pickerTile(asset, isSelected: focusedAsset?.id == asset.id)
                     }
                 }
             }
@@ -387,20 +376,16 @@ struct WardrobeView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
-            if isUserItem(asset) {
-                Button {
-                    renameText = asset.name
-                    itemToRename = asset
-                } label: {
-                    Label("重命名", systemImage: "pencil")
-                }
-                Button(role: .destructive) {
-                    itemToDelete = asset
-                } label: {
-                    Label("删除", systemImage: "trash")
-                }
-            } else {
-                Text("示例素材，可直接删除（设置里可恢复）")
+            Button {
+                renameText = asset.name
+                itemToRename = asset
+            } label: {
+                Label("重命名", systemImage: "pencil")
+            }
+            Button(role: .destructive) {
+                itemToDelete = asset
+            } label: {
+                Label("删除", systemImage: "trash")
             }
         }
         .accessibilityIdentifier("wardrobeItem-\(asset.id)")
@@ -409,10 +394,6 @@ struct WardrobeView: View {
     }
 
     // MARK: - 动作
-
-    private func isUserItem(_ asset: GarmentAsset) -> Bool {
-        ItemRepository.shared.item(id: "user:" + asset.id) != nil
-    }
 
     private func deleteFocused() {
         guard let asset = itemToDelete else { return }

@@ -113,18 +113,6 @@ enum GarmentCatalog {
     /// 单品唯一来源是我的录入（`ItemRepository`）；包里没有任何内置单品，空库就是空选择器。
     static var all: [GarmentAsset] { ItemRepository.shared.garments }
 
-    /// 空衣橱时的占位（不给任何默认单品，避免「没录过却看见别人家的衣服」）
-    static let placeholder = GarmentAsset(
-        id: "",
-        name: "衣橱还是空的",
-        detail: "点左上角 ＋ 从相册录入",
-        slot: .top,
-        style: .basicTee,
-        textureID: "",
-        defaultColorID: "paper"
-    )
-
-
     static func assets(for slot: GarmentSlot) -> [GarmentAsset] {
         all.filter { $0.slot == slot }
     }

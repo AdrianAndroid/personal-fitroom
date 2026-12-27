@@ -317,9 +317,8 @@ final class ItemRepositoryTests: XCTestCase {
         try writeUserItem(root, id: "user:AAA", kind: .garment, slot: .top, angles: ["front"])
         let repo = ItemRepository(libraryRoot: root)
 
-        XCTAssertEqual(repo.allItems().count, 1, "没有种子，只有我录入的 1 件")
+        XCTAssertEqual(repo.allItems().count, 1, "只有我录入的 1 件，没有内置兜底")
         XCTAssertEqual(repo.stats.garments, 1)
-        XCTAssertFalse(repo.stats.seeded, "没播种时种子作为兜底参与查询")
 
         let mine = try XCTUnwrap(repo.item(id: "user:AAA"))
         XCTAssertTrue(mine.isFrontOnly)
@@ -567,9 +566,9 @@ final class EmptyLibraryTests: XCTestCase {
         }
     }
 
-    func testPlaceholderIsUsableForEmptyWardrobe() {
-        XCTAssertTrue(GarmentCatalog.placeholder.id.isEmpty)
-        XCTAssertFalse(GarmentCatalog.placeholder.name.isEmpty)
+    func testNoFakePlaceholderThumbnail() {
+        XCTAssertNil(ItemRepository.shared.thumbnail(legacyID: "not-an-item"),
+                     "没有真实录入时不能返回假缩略图")
     }
 
     func testDefaultSelectionsOnlyPointToExistingItems() {

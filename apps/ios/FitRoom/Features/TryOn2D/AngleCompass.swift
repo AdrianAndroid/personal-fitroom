@@ -50,14 +50,9 @@ struct AngleCompass: View {
                 if let folder, let image = TryOn2DLibrary.image(folder: folder, angle: angle) {
                     Image(uiImage: image)
                         .resizable()
-                        .scaledToFill()
+                        .scaledToFit()
                         .frame(width: cellWidth, height: cellHeight)
-                        .clipped()
                         .opacity(angle == current ? 1 : 0.82)
-                } else {
-                    Image(systemName: "photo")
-                        .font(.system(size: 18, weight: .light))
-                        .foregroundStyle(FitRoomTheme.secondary)
                 }
 
                 VStack {

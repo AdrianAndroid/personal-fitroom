@@ -4,13 +4,12 @@ import SwiftUI
 struct RailButton: Identifiable {
     let id: String
     let title: String
-    let symbolName: String
-    /// 当前穿的那件的缩略图，没有就用图标
-    let thumbnailTextureID: String?
+    /// 真实录入的单品图；没有就不画图标、不占位
+    let thumbnail: UIImage?
     var enabled: Bool = true
 }
 
-/// 右侧固定窄栏：只占固定宽度，不随状态变宽
+/// 右侧固定窄栏：只列真实录入过的槽位，不画任何假图标
 struct TryOnRail: View {
     let rows: [RailButton]
     var width: CGFloat = 62
@@ -24,16 +23,13 @@ struct TryOnRail: View {
                     onTap(row)
                 } label: {
                     VStack(spacing: 5) {
-                        if let textureID = row.thumbnailTextureID,
-                           let thumb = GarmentTextures.thumbnail(textureID) {
+                        if let thumb = row.thumbnail {
                             Image(uiImage: thumb)
                                 .resizable()
                                 .scaledToFit()
-                                .frame(height: 26)
+                                .frame(height: 32)
                                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                        } else {
-                            Image(systemName: row.symbolName)
-                                .font(.system(size: 18, weight: .regular))
+                                .accessibilityIdentifier("realThumbnail")
                         }
 
                         Text(row.title)
@@ -166,26 +162,23 @@ struct PickerSection<Content: View>: View {
     }
 }
 
-/// 单品卡：2D 与 3D 共用同一尺寸与选中表现
+/// 单品卡：只显示真实录入的缩略图，没图就不画假图标
 struct GarmentTile: View {
-    let asset: GarmentAsset?
     let title: String
-    let symbolName: String
+    let thumbnail: UIImage?
     let isSelected: Bool
     var removalStyle: Bool = false
 
     init(asset: GarmentAsset, isSelected: Bool) {
-        self.asset = asset
         self.title = asset.name
-        self.symbolName = asset.slot.symbolName
+        self.thumbnail = ItemRepository.shared.thumbnail(legacyID: asset.id)
         self.isSelected = isSelected
     }
 
-    /// 「不穿 / 拍照录入」这类特殊格
-    init(title: String, symbolName: String, isSelected: Bool = false, removalStyle: Bool = false) {
-        self.asset = nil
+    /// 「不背 / 不戴」这类操作格，不画任何假图标
+    init(title: String, isSelected: Bool = false, removalStyle: Bool = false) {
         self.title = title
-        self.symbolName = symbolName
+        self.thumbnail = nil
         self.isSelected = isSelected
         self.removalStyle = removalStyle
     }
@@ -195,15 +188,16 @@ struct GarmentTile: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(FitRoomTheme.background)
-                if let asset, let thumb = GarmentTextures.thumbnail(asset.textureID) {
-                    Image(uiImage: thumb)
+                if removalStyle {
+                    Text(title)
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(FitRoomTheme.warning)
+                } else if let thumbnail {
+                    Image(uiImage: thumbnail)
                         .resizable()
                         .scaledToFit()
                         .padding(4)
-                } else {
-                    Image(systemName: symbolName)
-                        .font(.system(size: 19, weight: .light))
-                        .foregroundStyle(removalStyle ? FitRoomTheme.warning : FitRoomTheme.accent)
+                        .accessibilityIdentifier("realThumbnail")
                 }
             }
             .frame(height: 74)
@@ -212,10 +206,12 @@ struct GarmentTile: View {
                     .stroke(isSelected ? FitRoomTheme.ink : Color.clear, lineWidth: 2)
             )
 
-            Text(title)
-                .font(.system(size: 10.5, weight: isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? FitRoomTheme.ink : FitRoomTheme.secondary)
-                .lineLimit(1)
+            if !removalStyle {
+                Text(title)
+                    .font(.system(size: 10.5, weight: isSelected ? .semibold : .regular))
+                    .foregroundStyle(isSelected ? FitRoomTheme.ink : FitRoomTheme.secondary)
+                    .lineLimit(1)
+            }
         }
     }
 }

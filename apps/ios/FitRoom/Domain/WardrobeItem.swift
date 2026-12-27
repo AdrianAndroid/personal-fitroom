@@ -32,10 +32,7 @@ enum WardrobeSource: String, Codable {
     case user
 }
 
-/// 衣服、配件、人像统一的资源模型。
-///
-/// 包内示例素材在首次启动时被物化进我的库（见 `SeedBootstrap`），此后与用户导入完全同构；
-/// 区别只剩 `source` 与它当初落在哪个根目录。
+/// 衣服、配件、人像统一的资源模型。所有条目都来自用户相册录入，落在 `Application Support/Library/`。
 struct WardrobeItem: Codable, Equatable, Identifiable {
     var schemaVersion: Int = 1
     var id: String

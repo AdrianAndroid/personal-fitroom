@@ -13,7 +13,7 @@ struct SettingsView: View {
 
     private var repoStats: ItemRepository.Stats { ItemRepository.shared.stats }
 
-    /// 我的库：衣服几件、人像几个（示例素材也在里面，它们就是首启代填的一次录入）
+    /// 我的库：衣服几件、人像几个，全部来自相册录入
     private var myLibrarySummary: String {
         let garments = repoStats.garments
         let avatars = repoStats.avatars
@@ -174,7 +174,7 @@ struct SettingsView: View {
                     }
                 )) {
                     ForEach(ItemRepository.shared.avatars()) { avatar in
-                        Text(avatar.source == .seed ? avatar.name : "我 · \(avatar.name)").tag(avatar.id)
+                        Text(avatar.name).tag(avatar.id)
                     }
                 }
                 .pickerStyle(.menu)

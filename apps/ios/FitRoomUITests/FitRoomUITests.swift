@@ -162,7 +162,8 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["录入衣服"].waitForExistence(timeout: 5))
         let frontSlot = app.buttons["importSlot_front"]
         XCTAssertTrue(frontSlot.exists)
-        XCTAssertTrue(frontSlot.label.contains("示例已就位"), "空槽要有方位示例，不能只有一个加号")
+        XCTAssertTrue(frontSlot.label.contains("正面图"), "空槽应标注真实方位，不再画模拟示例图")
+        XCTAssertFalse(frontSlot.label.contains("示例"), "空槽不该出现模拟示例")
         // 衣服只要正面 + 背面两张平铺图，不该出现 45°/侧面槽
         XCTAssertTrue(app.buttons["importSlot_back"].exists)
         XCTAssertFalse(app.buttons["importSlot_bl45"].exists, "衣服录入不该要求 8 个方位")
@@ -190,6 +191,29 @@ final class FitRoomUITests: XCTestCase {
             XCTAssertTrue(app.buttons["importSlot_\(angle)"].exists, "人像缺 \(angle) 槽")
         }
         XCTAssertFalse(app.buttons["importGarmentSlot"].exists, "人像不该有类别分段")
+    }
+
+    /// 侧边栏与单品卡只显示真实录入的缩略图，不画 SF Symbol 假图标
+    @MainActor
+    func testRailAndPickerUseRealThumbnails() throws {
+        resetTestData()
+        let app = XCUIApplication()
+        app.launchArguments = ["-fitroom.ui-tests"]
+        app.launch()
+        dismissSystemAlerts()
+
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["2D 试穿"].tap()
+
+        let rail = app.buttons["rail-top"]
+        XCTAssertTrue(rail.waitForExistence(timeout: 5))
+        XCTAssertTrue(rail.images["realThumbnail"].exists, "侧边栏应显示真实录入的缩略图")
+
+        rail.tap()
+        XCTAssertTrue(app.buttons["pickerClose"].waitForExistence(timeout: 5))
+        let tile = app.buttons["tryOn2DItem-17-gray-tshirt-360"]
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        XCTAssertTrue(tile.images["realThumbnail"].exists, "单品卡应显示真实录入的缩略图")
     }
 
     @MainActor

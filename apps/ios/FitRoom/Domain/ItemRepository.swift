@@ -1,31 +1,11 @@
 import Foundation
+import UIKit
 
-/// 一个资源来源。包内示例素材（`Seed`）与我的库（`Library/`）都实现这套接口，
-/// 上层不区分「内置」还是「我的」，可写性不同而已。
+/// 一个资源来源。所有条目都在 `Library/` 里，读写路径一致。
 protocol ItemSource {
     var isWritable: Bool { get }
     func items() -> [WardrobeItem]
     func url(for item: WardrobeItem, relativePath: String) -> URL?
-}
-
-/// 包内示例素材源。条目从 `seed-items.json` 读，图指向包内资源。
-/// 它只在「还没把示例素材物化进我的库」时参与查询，正常使用后不再被读到。
-struct SeedItemSource: ItemSource {
-    let root: URL?
-    let stored: [WardrobeItem]
-
-    var isWritable: Bool { false }
-
-    init(root: URL?, items: [WardrobeItem]) {
-        self.root = root
-        self.stored = items
-    }
-
-    func items() -> [WardrobeItem] { stored }
-
-    func url(for item: WardrobeItem, relativePath: String) -> URL? {
-        root?.appendingPathComponent(relativePath)
-    }
 }
 
 /// 我的库：`Application Support/Library/{items,avatars}/<id 去掉前缀>/item.json`
@@ -78,49 +58,29 @@ struct LibraryItemSource: ItemSource {
     }
 }
 
-/// 统一仓库：我的库是唯一真源，包内示例素材只用来做首启播种。
-///
-/// 规矩：
-/// - 首次启动把示例素材物化进 `Library/`（见 `SeedBootstrap`），之后与用户录入完全同构；
-/// - 播种完成后不再读种子，所以删掉的示例素材不会自己回来；
-/// - 删掉整个 `Library/` 等于回到「刚装好」的状态，下次启动会重新播种。
+/// 统一仓库：我的库是唯一真源，包内没有任何素材、也没有内置兜底。
 final class ItemRepository {
     struct Stats: Equatable {
         var garments: Int
         var avatars: Int
-        var seeded: Bool
 
         var total: Int { garments + avatars }
     }
 
     static let shared = ItemRepository()
 
-    let seed: SeedItemSource
     let library: LibraryItemSource
 
     init(bundle: Bundle = .main, libraryRoot: URL? = nil) {
-        let root = libraryRoot ?? Self.defaultLibraryRoot()
-        seed = SeedItemSource(
-            root: bundle.resourceURL,
-            items: Self.loadSeedItems(bundle: bundle)
-        )
-        library = LibraryItemSource(root: root)
+        _ = bundle
+        library = LibraryItemSource(root: libraryRoot ?? Self.defaultLibraryRoot())
     }
 
     var libraryRoot: URL { library.root }
 
-    /// 示例素材是否已经物化进我的库
-    var isSeeded: Bool {
-        FileManager.default.fileExists(atPath: library.root.appendingPathComponent(SeedBootstrap.markerName).path)
-    }
-
     // MARK: - 查询
 
-    func allItems() -> [WardrobeItem] {
-        let mine = library.items()
-        // 还没播种时把种子接上，避免首帧空列表；播种后种子彻底退出
-        return isSeeded ? mine : (mine + seed.items())
-    }
+    func allItems() -> [WardrobeItem] { library.items() }
 
     func items(slot: GarmentSlot) -> [WardrobeItem] {
         allItems().filter { $0.slot == slot }
@@ -130,7 +90,7 @@ final class ItemRepository {
         allItems().filter { $0.isAvatar }
     }
 
-    /// 按 UI 用的短代号（去掉 `user:`/`seed:` 前缀）反查条目
+    /// 按 UI 用的短代号（去掉 `user:` 前缀）反查条目
     func item(legacyID: String) -> WardrobeItem? {
         allItems().first { Self.legacyID($0.id) == legacyID || $0.id == legacyID }
     }
@@ -140,20 +100,17 @@ final class ItemRepository {
         return allItems().first { $0.id == normalized }
     }
 
-    func source(of item: WardrobeItem) -> ItemSource {
-        item.source == .user ? library : seed
-    }
+    func source(of item: WardrobeItem) -> ItemSource { library }
 
     var stats: Stats {
         let all = library.items()
         return Stats(
             garments: all.filter { !$0.isAvatar }.count,
-            avatars: all.filter { $0.isAvatar }.count,
-            seeded: isSeeded
+            avatars: all.filter { $0.isAvatar }.count
         )
     }
 
-    // MARK: - 取图
+    // MARK: - 取图（全部来自沙盒里的真实录入）
 
     /// 取某个方位的图；缺方位时退到最接近的已有方位，并告诉调用方实际用的是哪一面
     func imageURL(for item: WardrobeItem, angle: TryOn2DViewAngle) -> (url: URL, angle: TryOn2DViewAngle)? {
@@ -166,9 +123,21 @@ final class ItemRepository {
         source(of: item).url(for: item, relativePath: relativePath)
     }
 
+    /// 单品真实缩略图：正面优先，缺正面退到最近方位；没有录入图就返回 nil，不画假图标
+    func thumbnail(for item: WardrobeItem, angle: TryOn2DViewAngle = .front) -> UIImage? {
+        guard let hit = imageURL(for: item, angle: angle) else { return nil }
+        return UIImage(contentsOfFile: hit.url.path)
+    }
+
+    /// 按 UI 短代号取真实缩略图
+    func thumbnail(legacyID: String) -> UIImage? {
+        guard let item = item(legacyID: legacyID) else { return nil }
+        return thumbnail(for: item)
+    }
+
     // MARK: - 写
 
-    /// 删除一件单品或一个人像。只删 `Library/` 里的目录，`items` 与示例素材无关。
+    /// 删除一件单品或一个人像。只删 `Library/` 里的目录。
     @discardableResult
     func delete(_ item: WardrobeItem) -> Bool {
         guard item.source == .user else { return false }
@@ -210,7 +179,7 @@ final class ItemRepository {
         }
     }
 
-    /// 去掉 `seed:` / `user:` 前缀，只留短代号（`user:top_gray_tshirt` → `top_gray_tshirt`）
+    /// 去掉 `user:` 前缀，只留短代号（`user:top_gray_tshirt` → `top_gray_tshirt`）
     static func legacyID(_ id: String) -> String {
         guard let colon = id.firstIndex(of: ":") else { return id }
         return String(id[id.index(after: colon)...])
@@ -223,80 +192,6 @@ final class ItemRepository {
         let dir = base.appendingPathComponent("Library", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
-    }
-
-    /// 包内零示例素材：不再读取 `seed-items.json`。
-    /// 素材唯一来源是用户相册录入（见 openspec/changes/app-no-bundled-assets）。
-    private static func loadSeedItems(bundle: Bundle) -> [WardrobeItem] {
-        []
-    }
-}
-
-/// 示例素材播种：把包里的示例素材「当作用户导入」写进我的库。
-///
-/// 这是新用户第一次打开 App 时被代填的一次录入——此后它们就是普通条目：
-/// 能改名、能删、能补方位；删了不会自己回来。想恢复就点设置里的「重新导入示例素材」。
-enum SeedBootstrap {
-    static let markerName = ".seeded"
-
-    /// 已停用：App 不再内置任何示例素材，首次启动就是空库。
-    @discardableResult
-    static func runIfNeeded(repo: ItemRepository = .shared) -> Int { 0 }
-
-    /// 已停用：没有示例素材可恢复。
-    @discardableResult
-    static func reimport(repo: ItemRepository = .shared) -> Int { 0 }
-
-    private static func markSeeded(repo: ItemRepository) {
-        let url = repo.libraryRoot.appendingPathComponent(markerName)
-        try? Data("1".utf8).write(to: url, options: .atomic)
-    }
-
-    private static func write(items: [WardrobeItem], repo: ItemRepository, skippingExisting: Bool) -> Int {
-        let fm = FileManager.default
-        var written = 0
-        for seedItem in items {
-            // 用稳定的 id，补缺时才认得出来：「user:top_gray_tshirt」
-            let legacy = ItemRepository.legacyID(seedItem.id)
-            let id = "user:" + legacy
-            var probe = WardrobeItem(id: id, source: .user, kind: seedItem.kind, slot: seedItem.slot, name: seedItem.name)
-            let dir = repo.library.folderURL(for: probe)
-            let jsonURL = dir.appendingPathComponent("item.json")
-            if skippingExisting, fm.fileExists(atPath: jsonURL.path) { continue }
-
-            // 逐方位把包里的图拷一份进库：之后删条目就是真删，不再依赖包内资源
-            var copied: [String: ItemView] = [:]
-            for (rawAngle, view) in seedItem.views {
-                guard let angle = TryOn2DViewAngle(rawValue: rawAngle),
-                      repo.seed.url(for: seedItem, relativePath: view.path) != nil else { continue }
-                copied[angle.fileName] = ItemView(path: "views/\(angle.fileName).jpg", crop: view.crop)
-            }
-            guard !copied.isEmpty else { continue }
-
-            probe.views = copied
-            probe.detail = seedItem.detail
-            probe.style = seedItem.style
-            probe.colorID = seedItem.colorID
-            probe.textureID = seedItem.textureID
-            probe.createdAt = seedItem.createdAt ?? Date()
-
-            do {
-                try fm.createDirectory(at: dir.appendingPathComponent("views"), withIntermediateDirectories: true)
-                for (rawAngle, view) in seedItem.views {
-                    guard let angle = TryOn2DViewAngle(rawValue: rawAngle),
-                          let source = repo.seed.url(for: seedItem, relativePath: view.path) else { continue }
-                    let target = dir.appendingPathComponent("views/\(angle.fileName).jpg")
-                    if !fm.fileExists(atPath: target.path) {
-                        try fm.copyItem(at: source, to: target)
-                    }
-                }
-                try JSONEncoder.fitRoom.encode(probe).write(to: jsonURL, options: .atomic)
-                written += 1
-            } catch {
-                print("[FitRoom] 示例素材播种失败 \(probe.name)：\(error)")
-            }
-        }
-        return written
     }
 }
 
@@ -320,6 +215,6 @@ extension JSONEncoder {
 }
 
 extension Notification.Name {
-    /// 我的库被改动（重导示例、外部写入），衣橱等页面据此重算
+    /// 我的库被改动（外部写入），衣橱等页面据此重算
     static let fitRoomLibraryChanged = Notification.Name("fitRoom.libraryChanged")
 }

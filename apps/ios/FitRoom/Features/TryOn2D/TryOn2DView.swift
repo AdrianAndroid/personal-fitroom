@@ -374,21 +374,28 @@ struct TryOn2DView: View {
 
     // MARK: - 右侧窄栏
 
+    /// 只列真实录入过的槽位；缩略图取真实录入图，没有就不占位
     private var railRows: [RailButton] {
-        [
-            RailButton(id: TryOn2DSlot.top.rawValue, title: "上衣", symbolName: "tshirt.fill", thumbnailTextureID: thumb(currentTopID)),
-            RailButton(id: TryOn2DSlot.bottom.rawValue, title: "下装", symbolName: "figure.stand", thumbnailTextureID: thumb(bottomID)),
-            RailButton(id: TryOn2DSlot.shoes.rawValue, title: "鞋", symbolName: "shoe.fill", thumbnailTextureID: thumb(shoesID)),
-            RailButton(id: TryOn2DSlot.bag.rawValue, title: "包", symbolName: "bag.fill", thumbnailTextureID: bagID.flatMap(thumb)),
-            RailButton(id: TryOn2DSlot.eyewear.rawValue, title: "眼镜", symbolName: "eyeglasses", thumbnailTextureID: eyewearID.flatMap(thumb))
-        ]
+        [TryOn2DSlot.top, .bottom, .shoes, .bag, .eyewear].compactMap { slot in
+            let options = TryOn2DLibrary.options(for: slot)
+            guard !options.isEmpty else { return nil }
+            guard let assetID = selectedID(for: slot) ?? options.first?.id else { return nil }
+            return RailButton(
+                id: slot.rawValue,
+                title: slot.title,
+                thumbnail: ItemRepository.shared.thumbnail(legacyID: assetID)
+            )
+        }
     }
 
-    /// 选了外套时，上衣栏的缩略图仍然显示外套那件（用户看到的就是身上这件）
-    private var currentTopID: String { topID }
-
-    private func thumb(_ assetID: String) -> String? {
-        GarmentCatalog.asset(id: assetID)?.textureID
+    private func selectedID(for slot: TryOn2DSlot) -> String? {
+        switch slot {
+        case .top, .outerwear: topID.isEmpty ? nil : topID
+        case .bottom: bottomID.isEmpty ? nil : bottomID
+        case .shoes: shoesID.isEmpty ? nil : shoesID
+        case .bag: bagID
+        case .eyewear: eyewearID
+        }
     }
 
     // MARK: - 浮层内容：全部栏目
@@ -401,7 +408,7 @@ struct TryOn2DView: View {
             .padding(.bottom, 2)
 
         section(title: "上衣", slot: .top)
-        section(title: "外套（内搭固定浅灰短袖）", slot: .outerwear)
+        section(title: "外套", slot: .outerwear)
         section(title: "下装", slot: .bottom)
         section(title: "鞋", slot: .shoes)
         section(title: "包", slot: .bag, clear: { clear(.bag) }, clearSelected: bagID == nil)
@@ -451,7 +458,6 @@ struct TryOn2DView: View {
         } label: {
             GarmentTile(
                 title: slot.clearTitle ?? "不选",
-                symbolName: slot.clearSymbol,
                 isSelected: isSelected,
                 removalStyle: true
             )
