@@ -1,127 +1,291 @@
 import SwiftUI
 
+/// 我的衣橱：和「试穿」同一套骨架——左边一张全幅单品大图，右边一条固定窄栏；
+/// 点窄栏任一格 → 从右向左滑出「全部栏目」浮层，选中即穿上并换成大图。
+///
+/// 衣服也有全视图：大图取商品图集的整幅（左正右背），正面/背面可切。
 struct WardrobeView: View {
     @Bindable var model: StudioViewModel
-    @State private var selectedSlot: GarmentSlot?
+    @State private var focusedID: String?
+    @State private var showingBack = false
+    @State private var showingPicker = false
     @State private var showingAddOptions = false
 
-    private var filteredAssets: [GarmentAsset] {
-        guard let selectedSlot else { return GarmentCatalog.all }
-        return GarmentCatalog.assets(for: selectedSlot)
+    private var focusedAsset: GarmentAsset {
+        if let focusedID, let asset = GarmentCatalog.asset(id: focusedID) { return asset }
+        if let worn = model.selection(for: .top), let asset = GarmentCatalog.asset(id: worn.assetID) {
+            return asset
+        }
+        return GarmentCatalog.assets(for: .top).first ?? GarmentCatalog.all[0]
+    }
+
+    private var image: UIImage? {
+        GarmentTextures.side(focusedAsset.textureID, back: showingBack)
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    filterBar
-                    Text("所有衣服均为内置占位资产；2D 搭配用的是预生成成片，不是实时渲染。")
-                        .font(.footnote)
-                        .foregroundStyle(FitRoomTheme.secondary)
-                        .padding(.horizontal, 16)
+        VStack(spacing: 10) {
+            header
+            HStack(spacing: 10) {
+                VStack(spacing: 8) {
+                    canvasCard
+                    sideBar
+                }
+                TryOnRail(rows: railRows, width: 62) { row in
+                    openPicker()
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 4)
+        .padding(.bottom, 6)
+        .background(FitRoomTheme.background.ignoresSafeArea())
+        .overlay {
+            SlideInPicker(isPresented: $showingPicker, title: "我的衣橱") {
+                pickerSections
+            }
+        }
+        .confirmationDialog("添加衣服", isPresented: $showingAddOptions, titleVisibility: .visible) {
+            Button("从内置服装选择") { openPicker() }
+            Button("拍照录入衣服（后续开放）") {}
+                .disabled(true)
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("当前所有可穿衣服已内置。拍照录入衣服尚未实现。")
+        }
+    }
 
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 14)], spacing: 16) {
-                        ForEach(filteredAssets) { asset in
-                            garmentCard(asset)
-                        }
+    // MARK: - 顶部状态
+
+    private var header: some View {
+        HStack(spacing: 8) {
+            Button {
+                showingAddOptions = true
+            } label: {
+                badge("plus")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("添加衣服")
+
+            if let worn = model.selection(for: focusedAsset.slot)?.assetID, worn == focusedAsset.id {
+                Text("当前穿着")
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .foregroundStyle(FitRoomTheme.accent)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(FitRoomTheme.accentSoft, in: Capsule())
+            }
+
+            Spacer(minLength: 8)
+
+            Text("\(focusedAsset.name) · \(focusedAsset.slot.displayName)")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(FitRoomTheme.ink)
+                .lineLimit(1)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(FitRoomTheme.surface, in: Capsule())
+        }
+        .frame(height: 34)
+    }
+
+    private func badge(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(FitRoomTheme.ink)
+            .frame(width: 34, height: 34)
+            .background(FitRoomTheme.surface, in: Circle())
+            .overlay(Circle().stroke(FitRoomTheme.ink.opacity(0.08)))
+    }
+
+    // MARK: - 大图
+
+    private var canvasCard: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.white
+                if let image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
+                        .accessibilityIdentifier("wardrobeImage")
+                } else {
+                    VStack(spacing: 6) {
+                        Image(systemName: focusedAsset.slot.symbolName)
+                            .font(.system(size: 30, weight: .ultraLight))
+                        Text("这件还没有商品图")
+                            .font(.footnote.weight(.medium))
                     }
-                    .padding(.horizontal, 16)
+                    .foregroundStyle(FitRoomTheme.secondary)
                 }
-                .padding(.vertical, 12)
-            }
-            .background(FitRoomTheme.background)
-            .navigationTitle("我的衣橱")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showingAddOptions = true
-                    } label: {
-                        Image(systemName: "plus")
+
+                VStack {
+                    Spacer()
+                    HStack {
+                        Text(focusedAsset.detail)
+                            .font(.system(size: 10.5, weight: .medium))
+                            .foregroundStyle(FitRoomTheme.ink.opacity(0.7))
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 5)
+                            .background(.white.opacity(0.9), in: Capsule())
+                        Spacer(minLength: 0)
                     }
-                    .accessibilityLabel("添加衣服")
+                    .padding(10)
                 }
             }
-            .confirmationDialog("添加衣服", isPresented: $showingAddOptions, titleVisibility: .visible) {
-                Button("从内置服装选择") {}
-                Button("拍照录入衣服（后续开放）") {}
-                    .disabled(true)
-                Button("取消", role: .cancel) {}
-            } message: {
-                Text("当前所有可穿衣服已内置。拍照录入衣服尚未实现。")
-            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            .contentShape(Rectangle())
+            .gesture(swipeGesture)
         }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(FitRoomTheme.ink.opacity(0.06))
+        )
     }
 
-    private var filterBar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                filterButton(title: "全部", slot: nil)
-                ForEach(GarmentSlot.allCases) { slot in
-                    filterButton(title: slot.displayName, slot: slot)
+    /// 图上横滑切正面/背面
+    private var swipeGesture: some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onEnded { value in
+                guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                if abs(value.translation.width) > 34 {
+                    withAnimation(.easeInOut(duration: 0.16)) { showingBack.toggle() }
                 }
             }
-            .padding(.horizontal, 16)
-        }
     }
 
-    private func filterButton(title: String, slot: GarmentSlot?) -> some View {
-        let selected = selectedSlot == slot
-        return Button {
-            withAnimation { selectedSlot = slot }
+    // MARK: - 正面 / 背面
+
+    private var sideBar: some View {
+        HStack(spacing: 8) {
+            sideStepButton(forward: false)
+            sideCenterButton
+            sideStepButton(forward: true)
+        }
+        .frame(height: 52)
+    }
+
+    private func sideStepButton(forward: Bool) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.16)) { showingBack.toggle() }
         } label: {
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .foregroundStyle(selected ? FitRoomTheme.surface : FitRoomTheme.secondary)
-                .background(selected ? FitRoomTheme.accent : FitRoomTheme.surface, in: Capsule())
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func garmentCard(_ asset: GarmentAsset) -> some View {
-        let isWearing = model.selection(for: asset.slot)?.assetID == asset.id
-        return Button {
-            model.select(asset)
-        } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                ZStack(alignment: .topTrailing) {
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(FitRoomTheme.surface)
-                        .frame(height: 145)
-                    Image(systemName: asset.slot.symbolName)
-                        .font(.system(size: 48, weight: .ultraLight))
-                        .foregroundStyle(FitRoomTheme.accent)
-                    Text("已入库")
-                        .font(.caption2.weight(.medium))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(FitRoomTheme.accentSoft, in: Capsule())
-                        .padding(10)
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(asset.name)
-                        .font(.subheadline.weight(.semibold))
-                    Text(asset.detail)
-                        .font(.caption)
+            HStack(spacing: 3) {
+                if !forward {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(FitRoomTheme.secondary)
-                    Text(isWearing ? "当前穿着" : "点击穿上")
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(isWearing ? FitRoomTheme.accent : FitRoomTheme.secondary)
-                        .padding(.top, 3)
                 }
-                .padding(12)
+                Text(forward ? "右切换" : "左切换")
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .lineLimit(1)
+                if forward {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
             }
             .foregroundStyle(FitRoomTheme.ink)
-            .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 20))
-            .overlay {
-                if isWearing {
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(FitRoomTheme.accent, lineWidth: 2)
+            .frame(width: 74, height: 52)
+            .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(FitRoomTheme.ink.opacity(0.08))
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(forward ? "wardrobeSideNext" : "wardrobeSidePrev")
+        .accessibilityLabel(forward ? "切到另一面" : "切到另一面")
+    }
+
+    private var sideCenterButton: some View {
+        VStack(spacing: 1) {
+            Text(showingBack ? "背面" : "正面")
+                .font(.system(size: 13.5, weight: .semibold))
+            Text("点击切正/背面")
+                .font(.system(size: 9.5))
+                .foregroundStyle(FitRoomTheme.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(FitRoomTheme.ink)
+        .frame(maxWidth: .infinity)
+        .frame(height: 52)
+        .background(FitRoomTheme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(FitRoomTheme.ink.opacity(0.08))
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .onTapGesture {
+            withAnimation(.easeInOut(duration: 0.16)) { showingBack.toggle() }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("wardrobeSideCenter")
+        .accessibilityLabel("当前\(showingBack ? "背面" : "正面")，点击切换")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    // MARK: - 右侧窄栏
+
+    private var railRows: [RailButton] {
+        GarmentSlot.allCases.map { slot in
+            let assetID = model.selection(for: slot)?.assetID ?? GarmentCatalog.assets(for: slot).first?.id
+            let textureID = assetID.flatMap { GarmentCatalog.asset(id: $0)?.textureID }
+            return RailButton(
+                id: slot.rawValue,
+                title: slot.displayName,
+                symbolName: slot.symbolName,
+                thumbnailTextureID: textureID
+            )
+        }
+    }
+
+    // MARK: - 浮层内容：全部栏目
+
+    @ViewBuilder
+    private var pickerSections: some View {
+        ForEach(GarmentSlot.allCases) { slot in
+            PickerSection(title: slot.displayName) {
+                ForEach(GarmentCatalog.assets(for: slot)) { asset in
+                    pickerTile(asset, isSelected: focusedAsset.id == asset.id)
                 }
             }
         }
+    }
+
+    private func pickerTile(_ asset: GarmentAsset, isSelected: Bool) -> some View {
+        Button {
+            focus(asset)
+            closePicker()
+        } label: {
+            GarmentTile(asset: asset, isSelected: isSelected)
+        }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("wardrobeItem-\(asset.id)")
+        .accessibilityLabel(asset.name)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    // MARK: - 动作
+
+    private func focus(_ asset: GarmentAsset) {
+        focusedID = asset.id
+        showingBack = false
+        model.select(asset)
+    }
+
+    private func openPicker() {
+        withAnimation(.spring(response: 0.34, dampingFraction: 0.88)) {
+            showingPicker = true
+        }
+    }
+
+    private func closePicker() {
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.9)) {
+            showingPicker = false
+        }
     }
 }

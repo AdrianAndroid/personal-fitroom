@@ -9,6 +9,7 @@ import UIKit
 enum GarmentTextures {
     private static var thumbnails: [String: UIImage] = [:]
     private static var atlases: [String: TextureResource] = [:]
+    private static var atlasImages: [String: UIImage] = [:]
 
     /// 单品列表用的缩略图（正面）
     static func thumbnail(_ textureID: String) -> UIImage? {
@@ -32,6 +33,26 @@ enum GarmentTextures {
         }
         atlases[textureID] = texture
         return texture
+    }
+
+    /// 单品大图：图集左半是正面、右半是背面，UI 里按需要裁一半铺满
+    static func side(_ textureID: String, back: Bool = false) -> UIImage? {
+        guard let atlas = atlasImage(textureID), let source = atlas.cgImage else { return nil }
+        let halfWidth = source.width / 2
+        let rect = CGRect(x: back ? halfWidth : 0, y: 0, width: halfWidth, height: source.height)
+        guard let cropped = source.cropping(to: rect) else { return nil }
+        return UIImage(cgImage: cropped, scale: atlas.scale, orientation: atlas.imageOrientation)
+    }
+
+    private static func atlasImage(_ textureID: String) -> UIImage? {
+        if let hit = atlasImages[textureID] { return hit }
+        guard let url = url(textureID, suffix: "atlas"),
+              let image = UIImage(contentsOfFile: url.path) else {
+            print("[FitRoom] 缺少图集 \(textureID)-atlas.jpg")
+            return nil
+        }
+        atlasImages[textureID] = image
+        return image
     }
 
     private static func url(_ textureID: String, suffix: String) -> URL? {
