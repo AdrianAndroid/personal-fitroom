@@ -80,9 +80,9 @@ F0078,full-gt-tt-am90-swing-zip-wayfarer,浅灰短袖,黑紧身裤,灰AM90,黑Sw
 F0079,full-gt-tt-am90-swing-zip-aviator,浅灰短袖,黑紧身裤,灰AM90,黑SwingZip,飞行员,done,ai,8,assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator
 F0080,full-gt-tt-am90-swing-zip-clubmaster,浅灰短袖,黑紧身裤,灰AM90,黑SwingZip,Clubmaster,done,ai,8,assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster
 F0081,full-gt-tt-dk-nb-ng,浅灰短袖,黑紧身裤,黑短靴,不背包,不戴镜,existing,existing,8,assets/tryon2d-views/gt-tt-dk
-F0082,full-gt-tt-dk-nb-wayfarer,浅灰短袖,黑紧身裤,黑短靴,不背包,Wayfarer,pending,ai,0,
-F0083,full-gt-tt-dk-nb-aviator,浅灰短袖,黑紧身裤,黑短靴,不背包,飞行员,pending,ai,0,
-F0084,full-gt-tt-dk-nb-clubmaster,浅灰短袖,黑紧身裤,黑短靴,不背包,Clubmaster,pending,ai,0,
+F0082,full-gt-tt-dk-nb-wayfarer,浅灰短袖,黑紧身裤,黑短靴,不背包,Wayfarer,done,ai,8,assets/tryon2d-full-matrix/F0082__gt-tt-dk-nb-wayfarer
+F0083,full-gt-tt-dk-nb-aviator,浅灰短袖,黑紧身裤,黑短靴,不背包,飞行员,done,ai,8,assets/tryon2d-full-matrix/F0083__gt-tt-dk-nb-aviator
+F0084,full-gt-tt-dk-nb-clubmaster,浅灰短袖,黑紧身裤,黑短靴,不背包,Clubmaster,done,ai,8,assets/tryon2d-full-matrix/F0084__gt-tt-dk-nb-clubmaster
 F0085,full-gt-tt-dk-tabby26-ng,浅灰短袖,黑紧身裤,黑短靴,黑Tabby26,不戴镜,pending,ai,0,
 F0086,full-gt-tt-dk-tabby26-wayfarer,浅灰短袖,黑紧身裤,黑短靴,黑Tabby26,Wayfarer,pending,ai,0,
 F0087,full-gt-tt-dk-tabby26-aviator,浅灰短袖,黑紧身裤,黑短靴,黑Tabby26,飞行员,pending,ai,0,
@@ -96,7 +96,7 @@ F0094,full-gt-tt-dk-swing-zip-wayfarer,浅灰短袖,黑紧身裤,黑短靴,黑Sw
 F0095,full-gt-tt-dk-swing-zip-aviator,浅灰短袖,黑紧身裤,黑短靴,黑SwingZip,飞行员,pending,ai,0,
 F0096,full-gt-tt-dk-swing-zip-clubmaster,浅灰短袖,黑紧身裤,黑短靴,黑SwingZip,Clubmaster,pending,ai,0,
 F0097,full-gt-os-af1-nb-ng,浅灰短袖,卡其短裤,白空军一号,不背包,不戴镜,existing,existing,8,assets/tryon2d-views/gt-os-af1
-F0098,full-gt-os-af1-nb-wayfarer,浅灰短袖,卡其短裤,白空军一号,不背包,Wayfarer,pending,ai,0,
+F0098,full-gt-os-af1-nb-wayfarer,浅灰短袖,卡其短裤,白空军一号,不背包,Wayfarer,done,ai,8,assets/tryon2d-full-matrix/F0098__gt-os-af1-nb-wayfarer
 F0099,full-gt-os-af1-nb-aviator,浅灰短袖,卡其短裤,白空军一号,不背包,飞行员,pending,ai,0,
 F0100,full-gt-os-af1-nb-clubmaster,浅灰短袖,卡其短裤,白空军一号,不背包,Clubmaster,pending,ai,0,
 F0101,full-gt-os-af1-tabby26-ng,浅灰短袖,卡其短裤,白空军一号,黑Tabby26,不戴镜,pending,ai,0,

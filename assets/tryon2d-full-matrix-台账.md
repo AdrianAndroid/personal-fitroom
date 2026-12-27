@@ -96,3 +96,7 @@
 | 12-27 18:26 | full-gt-tt-am90-swing-zip-wayfarer | 8 张 |
 | 12-27 18:27 | full-gt-tt-am90-swing-zip-aviator | 8 张 |
 | 12-27 18:27 | full-gt-tt-am90-swing-zip-clubmaster | 8 张 |
+| 12-27 18:28 | full-gt-tt-dk-nb-wayfarer | 8 张 |
+| 12-27 18:29 | full-gt-os-af1-nb-wayfarer | 8 张 |
+| 12-27 18:30 | full-gt-tt-dk-nb-aviator | 8 张 |
+| 12-27 18:30 | full-gt-tt-dk-nb-clubmaster | 8 张 |
