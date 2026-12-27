@@ -512,7 +512,7 @@ struct ImportWizardView: View {
 
     private func save() {
         let images = slots.values.compactMap { image -> ImportImage? in
-            guard let angle = image.angle else { return nil }
+            guard image.angle != nil else { return nil }
             return image
         }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)

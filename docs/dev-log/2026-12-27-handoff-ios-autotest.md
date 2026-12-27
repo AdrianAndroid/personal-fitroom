@@ -4,7 +4,10 @@
 
 ## 一、现在是什么状态（一句话）
 
-App 已是「包内零素材」形态（素材只从相册录入、成品只来自本地 mock 服务并落 Caches），本地模拟出图服务 `tools/mock-tryon-api/` 常驻 8787 端口可用；**自动化测试刚修完并全绿**（单元 36 条 + UI 5 条）。剩下：**App 图标没做**、**真机全流程人工验收**、两个编译 warning。
+App 已是「包内零素材」形态（素材只从相册录入、成品只来自本地 mock 服务并落 Caches），本地模拟出图服务 `tools/mock-tryon-api/` 常驻 8787 端口可用；**自动化测试刚修完并全绿**（单元 36 条 + UI 5 条）。
+
+> 2026-12-27 后续收尾已完成：App 图标、两个编译 warning、README 与 dev-log 过时口径（见
+> `docs/dev-log/2026-12-27-app-icon-and-docs-cleanup.md`）。**当前仅剩真机全流程人工验收 `6.1`。**
 
 ## 二、本轮刚做完的事（测试从失败到全绿）
 
@@ -54,9 +57,9 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 
 ## 四、下一步该干的（按优先级）
 
-### 1. App 图标（用户明确提过「应用也没图标」）
+### 1. App 图标（已完成，见 `2026-12-27-app-icon-and-docs-cleanup.md`）
 
-现状：`apps/ios` 下**没有任何 `.xcassets`**，`FitRoom/Resources/` 只有 `Info.plist`；`project.yml` 没引用 asset catalog。
+~~现状：`apps/ios` 下**没有任何 `.xcassets`**，`FitRoom/Resources/` 只有 `Info.plist`；`project.yml` 没引用 asset catalog。~~
 
 做法：
 
@@ -73,11 +76,11 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 - 真机联调要点：手机和 Mac 同一 WiFi；App 设置页填 `http://<Mac 局域网 IP>:8787`（当前 Mac 是 `192.168.18.180`，可能变，用 `ipconfig getifaddr en0` 确认）；`Info.plist` 已加 `NSLocalNetworkUsageDescription` 与 `NSAllowsLocalNetworking`。
 - 验收素材在 `test-assets/`：人像 `avatars/model-001/views/03-front.png`，衣服 `garment-multiview/{09-green-hoodie,01-jeans,03-sneakers,04-leather-bag,05-sunglasses}/front.jpg`。先手动存进相册，再从衣橱 ＋ 录入。
 
-### 3. 收尾
+### 3. 收尾（已完成）
 
-- 两个 warning：`ItemRepository.swift:62`（`folder` 未使用）、`ImportWizardView.swift:515`（`angle` 未使用）。
-- `openspec/changes/tryon-mock-api/tasks.md` 已全勾；`app-no-bundled-assets/tasks.md` 只差 6.1。
-- 提交推送：`git push origin main`（用户要求每轮改动后立即推）。
+- 两个 warning 已清：`ItemRepository.swift:62`（`folder`）、`ImportWizardView.swift:515`（`angle`）。
+- `openspec/changes/tryon-mock-api/tasks.md` 已全勾；`app-no-bundled-assets/tasks.md` 只差 6.1（真机验收）。
+- README 已刷新为当前「零内置素材 + mock 服务」形态；提交推送：`git push origin main`。
 
 ## 五、不能踩的线（口径，改了就是返工）
 
@@ -93,7 +96,8 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 | --- | --- |
 | 仓库 | `/Users/zhaojian/code/personal-fitroom`（main，`git@github.com:AdrianAndroid/personal-fitroom.git`） |
 | 模拟器 | `iPhone15Pro-26` / `389C497D-FE38-4F10-A8B1-97F3B68601BB`（另有 iPhone 17 系列可用） |
-| 构建 | `xcodebuild ... -sdk iphoneos -derivedDataPath /tmp/fr-dd CODE_SIGNING_ALLOWED=NO build` |
+| 构建 | `xcodebuild ... -sdk iphoneos -derivedDataPath /tmp/fr-dd CODE_SIGNING_ALLOWED=NO OTHER_SWIFT_FLAGS="-disable-sandbox" build`（Xcode 26.3 宏插件需禁插件沙盒） |
+| 图标 | `python3 tools/generate-app-icon.py`（1024×1024 RGB，无 alpha） |
 | 生成工程 | `./scripts/generate-project.sh`（依赖 `./scripts/bootstrap-tools.sh`，XcodeGen 在 `tools/xcodegen/bin/xcodegen`） |
 | 服务启动 | `python3 tools/mock-tryon-api/server.py --port 8787`（零第三方依赖）；Web 面板同端口 |
 | 服务健康 | `curl -s localhost:8787/healthz` → `{"ok":true,"served":209,"total":864}` |

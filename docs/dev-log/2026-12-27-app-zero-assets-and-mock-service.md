@@ -26,8 +26,13 @@ xcodebuild -project apps/ios/FitRoom.xcodeproj -scheme FitRoom -configuration De
   -sdk iphoneos -derivedDataPath /tmp/fr-dd CODE_SIGNING_ALLOWED=NO build
 du -sh /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app        # 5.8 MB
 find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app \
-  -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.usdz' -o -name '*.json' \) | wc -l   # 0
+  -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.usdz' -o -name '*.json' \) \
+  ! -name 'AppIcon*.png' | wc -l                                   # 0
 ```
+
+> 2026-12-27 补图标后：actool 会从 `Assets.car` 里的 AppIcon 额外导出两张系统图标兼容 png
+> （`AppIcon60x60@2x.png` 120×120、`AppIcon76x76@2x~ipad.png` 152×152），不是试衣素材；
+> 零素材校验需排除 `AppIcon*.png`。另外 Xcode 26.3 下宏插件沙盒需 `OTHER_SWIFT_FLAGS="-disable-sandbox"`。
 
 ## 2. 示意图与真实照片的界线
 
@@ -77,7 +82,8 @@ replay.py   读 pool/manifest.json 建成品索引 + 替换阶梯（exact→mapp
 store.py    jobs / uploads / mapping / rule_log
 items.json  编号词表（中文名可改，不影响推导）
 rules.json  延迟区间、无编号兜底、兜底套、自动替换、默认五维
-pool/       134 套服务专用套图（244 MB，gitignore）+ manifest/queue 元数据
+pool/       134 套服务专用套图（244 MB，gitignore）+ manifest/queue 元数据；
+            连同 assets/tryon2d-views/ 的 75 套老素材，服务当前共可回放 209 / 864 套
 web/        单页观测台（概览/编号/任务/详情/规则/映射/图库/文档）
 ```
 
@@ -103,9 +109,9 @@ web/        单页观测台（概览/编号/任务/详情/规则/映射/图库/�
 
 ## 7. 真机验收（待用户）
 
-1. 服务已起：`http://127.0.0.1:8787`（局域网 `http://192.168.18.180:8787`）；
+1. 服务已起：`http://127.0.0.1:8787`（局域网 `http://<Mac 局域网 IP>:8787`，用 `ipconfig getifaddr en0` 查，IP 会变）；
 2. 手机与 Mac 同一 WiFi，Xcode 装 `FitRoom.app`，首次需信任开发者证书；
-3. App 设置 → 试穿服务 → 填 `http://192.168.18.180:8787`；
+3. App 设置 → 试穿服务 → 填 `http://<Mac 局域网 IP>:8787`（勿填 `127.0.0.1`）；
 4. 衣橱左上角 ＋ → 录入人像（至少正面全身）、录入衣服（至少正面平铺）；
 5. 试穿页选好三件 → 点「生成试穿图」→ 2–5 秒出 8 方位图 → 重启 App 仍能看到（缓存在 Caches）。
 

@@ -59,7 +59,6 @@ struct LibraryItemSource: ItemSource {
 
     func url(for item: WardrobeItem, relativePath: String) -> URL? {
         guard item.source == .user else { return nil }
-        let folder = Self.folderName(for: item)
         return folderURL(for: item).appendingPathComponent(relativePath)
     }
 
