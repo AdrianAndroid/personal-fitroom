@@ -358,6 +358,43 @@ enum TryOn2DLibrary {
 
     // MARK: - 取图
 
+    // MARK: - 录入示例
+
+    /// 录入空槽的方位示例：复用包内同姿势八方位（灰短袖 + 牛仔裤 + 白 AF1），不新增素材
+    static let guideFolderName = "gt-jn-af1"
+
+    private static var guideImages: [String: UIImage] = [:]
+    private static var missingGuides: Set<String> = []
+
+    /// 长边压到 600 的示例缩略图；缺图时返回 nil，调用方降级为纯色空槽
+    static func guideImage(_ angle: TryOn2DViewAngle, maxPixel: CGFloat = 600) -> UIImage? {
+        let key = "guide#\(angle.fileName)#\(Int(maxPixel))"
+        if let hit = guideImages[key] { return hit }
+        guard !missingGuides.contains(key),
+              let url = angleURL(folder: guideFolderName, angle: angle) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        guard let data = try? Data(contentsOf: url),
+              let source = CGImageSourceCreateWithData(data as CFData, nil) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel,
+            kCGImageSourceShouldCacheImmediately: true
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        let image = UIImage(cgImage: cgImage)
+        guideImages[key] = image
+        return image
+    }
+
     static func image(folder: String, angle: TryOn2DViewAngle) -> UIImage? {
         let key = "\(folder)#\(angle.fileName)"
         if let hit = images[key] { return hit }

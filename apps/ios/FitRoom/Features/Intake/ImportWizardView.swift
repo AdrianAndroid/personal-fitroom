@@ -21,6 +21,14 @@ struct ImportWizardView: View {
                 : "这件衣服的平铺 / 商品图。有背面就放上，没有也行。"
         }
         var defaultName: String { self == .avatar ? "我的人像" : "我的衣服" }
+
+        /// 空槽底下的那行字：告诉用户照着示例怎么拍
+        var guideLine: String {
+            self == .avatar ? "照这个站位，拍到全身" : "穿在身上，同姿势拍这面"
+        }
+
+        /// 示例底图的浓度：人像浅一点，衣服更浅（避免盖住「这是衣服入口」的直觉）
+        var guideOpacity: Double { self == .avatar ? 0.35 : 0.22 }
     }
 
     var mode: Mode
@@ -44,6 +52,7 @@ struct ImportWizardView: View {
     @State private var batchItems: [PhotosPickerItem] = []
 
     @State private var previewAngle: TryOn2DViewAngle?
+    @State private var guidePreview: TryOn2DViewAngle?
     @State private var didSetDefaultName = false
 
     init(mode: Mode, onImported: @escaping (WardrobeItem) -> Void = { _ in }) {
@@ -59,10 +68,7 @@ struct ImportWizardView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(mode.hint)
-                        .font(.system(size: 11.5))
-                        .foregroundStyle(FitRoomTheme.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    quickGuide
 
                     grid
 
@@ -136,6 +142,9 @@ struct ImportWizardView: View {
             .sheet(item: $previewAngle) { angle in
                 previewSheet(angle)
             }
+            .sheet(item: $guidePreview) { angle in
+                guideSheet(angle)
+            }
         }
     }
 
@@ -150,34 +159,59 @@ struct ImportWizardView: View {
     }
 
     private func cell(_ angle: TryOn2DViewAngle) -> some View {
-        let image = slots[angle]
-        return Button {
-            if image != nil {
-                previewAngle = angle
+        Group {
+            if let image = slots[angle] {
+                filledCell(angle, image: image)
             } else {
-                openPicker(for: angle)
+                emptyCell(angle)
             }
+        }
+    }
+
+    /// 空槽：叠一层该方位的示例图，让人一眼知道「拍成什么样」
+    private func emptyCell(_ angle: TryOn2DViewAngle) -> some View {
+        Button {
+            openPicker(for: angle)
         } label: {
             ZStack {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(FitRoomTheme.surface)
 
-                if let ui = image.flatMap({ UIImage(data: $0.data) }) {
-                    Image(uiImage: ui)
+                if let guide = TryOn2DLibrary.guideImage(angle) {
+                    Image(uiImage: guide)
                         .resizable()
                         .scaledToFill()
+                        .saturation(0)
+                        .opacity(mode.guideOpacity)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .clipped()
-                } else {
-                    VStack(spacing: 6) {
-                        Image(systemName: "plus")
-                            .font(.system(size: 22, weight: .light))
-                            .foregroundStyle(FitRoomTheme.accent)
-                        Text(angle == .front ? "\(angle.title) · 必填" : angle.title)
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(FitRoomTheme.secondary)
-                    }
                 }
+
+                Circle()
+                    .strokeBorder(FitRoomTheme.ink.opacity(0.26), lineWidth: 1)
+                    .frame(width: 34, height: 34)
+                    .overlay(
+                        Image(systemName: "plus")
+                            .font(.system(size: 13, weight: .ultraLight))
+                            .foregroundStyle(FitRoomTheme.ink.opacity(0.65))
+                    )
+                    .offset(y: -8)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(angle == .front ? "\(angle.title) · 必填" : angle.title)
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(FitRoomTheme.ink)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 2.5)
+                        .background(.white.opacity(0.75), in: Capsule())
+                    Text(mode.guideLine)
+                        .font(.system(size: 9.5))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                .padding(7)
 
                 if loadingAngle == angle {
                     Color.black.opacity(0.25)
@@ -189,41 +223,101 @@ struct ImportWizardView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(
-                        image == nil ? FitRoomTheme.ink.opacity(0.15) : .clear,
-                        style: StrokeStyle(lineWidth: 1.5, dash: image == nil ? [5, 4] : [])
+                        FitRoomTheme.ink.opacity(0.15),
+                        style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])
                     )
             )
-            .overlay(alignment: .topLeading) {
-                if image != nil {
-                    Text(angle.title)
-                        .font(.system(size: 9.5, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 3)
-                        .background(.black.opacity(0.45), in: Capsule())
-                        .padding(6)
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button {
+                guidePreview = angle
+            } label: {
+                Label("查看这个方位的示例", systemImage: "person.crop.rectangle")
+            }
+        }
+        .accessibilityIdentifier("importSlot_\(angle.fileName)")
+        .accessibilityLabel("\(angle.title)方位，示例已就位，点击选图")
+    }
+
+    /// 已填槽：全彩预览，不再叠示例底图
+    private func filledCell(_ angle: TryOn2DViewAngle, image: ImportImage) -> some View {
+        Button {
+            previewAngle = angle
+        } label: {
+            ZStack {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(FitRoomTheme.surface)
+
+                if let ui = UIImage(data: image.data) {
+                    Image(uiImage: ui)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipped()
+                }
+
+                if loadingAngle == angle {
+                    Color.black.opacity(0.25)
+                    ProgressView().tint(.white)
                 }
             }
-            .overlay(alignment: .topTrailing) {
-                if image != nil {
-                    Button {
-                        slots[angle] = nil
-                        if angle == .front { /* 正面清掉后「完成」自动置灰 */ }
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 24, height: 24)
-                            .background(.black.opacity(0.45), in: Circle())
-                    }
-                    .buttonStyle(.plain)
+            .frame(height: 168)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(alignment: .topLeading) {
+                Text(angle.title)
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(.black.opacity(0.45), in: Capsule())
                     .padding(6)
-                    .accessibilityLabel("清除\(angle.title)")
+            }
+            .overlay(alignment: .topTrailing) {
+                Button {
+                    slots[angle] = nil
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 24, height: 24)
+                        .background(.black.opacity(0.45), in: Circle())
                 }
+                .buttonStyle(.plain)
+                .padding(6)
+                .accessibilityLabel("清除\(angle.title)")
+            }
+            .overlay(alignment: .bottomTrailing) {
+                Text("点开可换")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.white.opacity(0.85))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(.black.opacity(0.35), in: Capsule())
+                    .padding(6)
             }
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("importSlot_\(angle.fileName)")
+    }
+
+    private var quickGuide: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 6) {
+                guideChip("① 纯色墙前，全身入画")
+                guideChip("② 8 个方位同一姿势")
+            }
+            guideChip("③ 只填正面也能先用，其余可后补")
+        }
+    }
+
+    private func guideChip(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 10.5))
+            .foregroundStyle(FitRoomTheme.secondary)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(FitRoomTheme.surface, in: Capsule())
     }
 
     private var headerRow: some View {
@@ -267,6 +361,36 @@ struct ImportWizardView: View {
     }
 
     // MARK: - 预览
+
+    private func guideSheet(_ angle: TryOn2DViewAngle) -> some View {
+        NavigationStack {
+            VStack(spacing: 14) {
+                if let guide = TryOn2DLibrary.guideImage(angle, maxPixel: 1400) {
+                    Image(uiImage: guide)
+                        .resizable()
+                        .scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                } else {
+                    Text("这一面还没有示例图")
+                        .font(.system(size: 13))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+                Text(mode.guideLine)
+                    .font(.system(size: 12))
+                    .foregroundStyle(FitRoomTheme.secondary)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(FitRoomTheme.background.ignoresSafeArea())
+            .navigationTitle("\(angle.title)示例")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("关闭") { guidePreview = nil }
+                }
+            }
+        }
+    }
 
     private func previewSheet(_ angle: TryOn2DViewAngle) -> some View {
         NavigationStack {

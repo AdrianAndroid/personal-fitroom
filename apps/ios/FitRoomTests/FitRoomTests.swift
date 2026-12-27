@@ -849,3 +849,29 @@ final class SeedBootstrapTests: XCTestCase {
         XCTAssertLessThan(small.count, data.count)
     }
 }
+
+// MARK: - 录入空槽的方位示例
+
+@MainActor
+final class GuideThumbnailTests: XCTestCase {
+    func testEveryAngleHasGuideImage() {
+        for angle in TryOn2DViewAngle.allCases {
+            let image = try? XCTUnwrap(TryOn2DLibrary.guideImage(angle))
+            XCTAssertNotNil(image, "缺 \(angle.fileName) 的示例图")
+            guard let image else { continue }
+            XCTAssertLessThanOrEqual(max(image.size.width, image.size.height), 601, "示例图要压到长边 600")
+            XCTAssertGreaterThan(min(image.size.width, image.size.height), 0)
+        }
+    }
+
+    func testGuideImageHonoursMaxPixel() throws {
+        let image = try XCTUnwrap(TryOn2DLibrary.guideImage(.front, maxPixel: 200))
+        XCTAssertLessThanOrEqual(max(image.size.width, image.size.height), 201)
+    }
+
+    /// 资源没同步 / 目录不存在时要返回 nil，让槽位降级成纯色空槽而不是崩掉
+    func testMissingGuideFallsBackToNil() {
+        XCTAssertNil(TryOn2DLibrary.image(folder: "no-such-folder-xyz", angle: .front))
+    }
+}
+

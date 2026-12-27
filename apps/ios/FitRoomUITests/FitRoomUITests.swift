@@ -94,7 +94,9 @@ final class FitRoomUITests: XCTestCase {
 
         // 直接进录入页：8 个方位槽、正面必填、底部完成
         XCTAssertTrue(app.navigationBars["录入衣服"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["importSlot_front"].exists)
+        let frontSlot = app.buttons["importSlot_front"]
+        XCTAssertTrue(frontSlot.exists)
+        XCTAssertTrue(frontSlot.label.contains("示例已就位"), "空槽要有方位示例，不能只有一个加号")
         XCTAssertTrue(app.buttons["importSlot_bl45"].exists)
         XCTAssertTrue(app.segmentedControls["importGarmentSlot"].exists, "衣服录入要能选类别")
         XCTAssertTrue(app.textFields["importName"].exists)
