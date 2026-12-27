@@ -433,3 +433,37 @@ final class OutfitShotTests: XCTestCase {
         XCTAssertNil(migrated.storageWarning, "迁移不该触发存储告警")
     }
 }
+
+/// 「只有一个选项」的回归：配件不该锁死衣服槽位
+@MainActor
+final class PickerAvailabilityTests: XCTestCase {
+    func testGarmentComboIsExactWithoutAccessories() {
+        XCTAssertTrue(
+            TryOn2DLibrary.isExact(top: "top_green_hoodie", bottom: "bottom_tan_trousers", shoes: "shoes_dunk_low", bag: nil, eyewear: nil),
+            "净搭配存在就该能直接出图"
+        )
+    }
+
+    /// 这条记录的是「为什么选择器过滤时必须把配件剥掉」：
+    /// 一旦带上眼镜，同一套净搭配就不再算精确命中，衣服槽位会被全部过滤掉
+    func testEyewearTurnsSameComboInexact() {
+        XCTAssertFalse(
+            TryOn2DLibrary.isExact(
+                top: "top_green_hoodie",
+                bottom: "bottom_tan_trousers",
+                shoes: "shoes_dunk_low",
+                bag: nil,
+                eyewear: "eyewear_wayfarer"
+            )
+        )
+    }
+
+    func testAccessoryAvailabilityIgnoresCurrentGarments() {
+        XCTAssertTrue(TryOn2DLibrary.hasAnyImage(bag: "bag_tabby26"))
+        XCTAssertTrue(TryOn2DLibrary.hasAnyImage(bag: "bag_swing_zip"))
+        XCTAssertTrue(TryOn2DLibrary.hasAnyImage(eyewear: "eyewear_wayfarer"))
+        XCTAssertTrue(TryOn2DLibrary.hasAnyImage(eyewear: "eyewear_clubmaster"))
+        XCTAssertFalse(TryOn2DLibrary.hasAnyImage(bag: "top_gray_tshirt"))
+        XCTAssertFalse(TryOn2DLibrary.hasAnyImage(eyewear: "bottom_jeans"))
+    }
+}

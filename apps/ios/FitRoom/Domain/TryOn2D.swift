@@ -180,6 +180,8 @@ enum TryOn2DLibrary {
     private static var images: [String: UIImage] = [:]
     /// 已知缺图的「目录#方位」
     private static var missingAngles: Set<String> = Set()
+    /// Views 下一级目录名（懒加载一次，供「这个包/镜有没有图」判断）
+    private static var cachedTopLevelFolders: [String] = []
 
     static var isEmpty: Bool { allCombos.isEmpty }
 
@@ -285,6 +287,30 @@ enum TryOn2DLibrary {
     /// 有没有图（含替身图）
     static func hasImage(top: String, bottom: String, shoes: String, bag: String?, eyewear: String?) -> Bool {
         resolve(top: top, bottom: bottom, shoes: shoes, bag: bag, eyewear: eyewear).isAvailable
+    }
+
+    /// 这个包有没有任意一张效果图（`bagfit-<包>-*` 只管上装，与下装/鞋无关）
+    static func hasAnyImage(bag id: String) -> Bool {
+        ensureLoaded()
+        guard let code = codes[id] else { return false }
+        return topLevelFolders.contains { $0.hasPrefix("bagfit-\(code)-") }
+    }
+
+    /// 这个眼镜有没有效果图（`accessories/eyewear-<镜>`）
+    static func hasAnyImage(eyewear id: String) -> Bool {
+        ensureLoaded()
+        guard let code = codes[id] else { return false }
+        return hasFolder("accessories/eyewear-\(code)")
+    }
+
+    /// Views 下一级目录名（真机上直接从 bundle 列一次，不依赖 hasFolder 的惰性缓存）
+    private static var topLevelFolders: [String] {
+        if !cachedTopLevelFolders.isEmpty { return cachedTopLevelFolders }
+        guard let base = Bundle.main.resourceURL else { return [] }
+        let dir = base.appendingPathComponent("Views").path
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []
+        cachedTopLevelFolders = names.filter { !$0.contains(".") }
+        return cachedTopLevelFolders
     }
 
     // MARK: - 取图

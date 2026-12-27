@@ -17,7 +17,8 @@ struct TryOn2DView: View {
     @State private var showingPicker = false
     @State private var showingCompass = false
     /// 选择器默认只列「当前搭配下能直接出图」的单品，关掉才显示会退回替身图的
-    @State private var onlyCompatible = true
+    /// 默认给全部单品：这个 App 的核心是「随便搭」，过滤只作为可选的辅助
+    @State private var onlyCompatible = false
     @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
 
@@ -340,8 +341,8 @@ struct TryOn2DView: View {
             .accessibilityIdentifier("tryOn2DOnlyCompatible")
 
             Text(onlyCompatible
-                 ? "已按当前选择过滤；灰掉的是这套搭配里出不了实拍的单品。"
-                 : "全部展示，选中会退回最接近的一张图，并在画布上标注哪部分是替身。")
+                 ? "只列在这套搭配下能实拍出图的；包和眼镜单独算，不会锁死衣服。"
+                 : "全部单品都在，随便选；没有这套的实拍时会退回最接近的一张，并在画布上标注替身。")
                 .font(.system(size: 10.5))
                 .foregroundStyle(FitRoomTheme.secondary)
         }
@@ -362,7 +363,9 @@ struct TryOn2DView: View {
         clearSelected: Bool = false
     ) -> some View {
         let options = visibleOptions(for: slot)
-        return PickerSection(title: title) {
+        let all = TryOn2DLibrary.options(for: slot)
+        let header = onlyCompatible && options.count != all.count ? "\(title) \(options.count)/\(all.count)" : "\(title) \(all.count)"
+        return PickerSection(title: header) {
             if let clear {
                 optionalTile(slot: slot, isSelected: clearSelected, action: clear)
             }
@@ -400,18 +403,22 @@ struct TryOn2DView: View {
     }
 
     /// 把候选代进当前搭配，看能不能直接出图（没有任何替身）
+    ///
+    /// 判断衣服类槽位时刻意忽略已选的包/眼镜：配件的实拍本来就少（只在 牛仔裤 + 白 AF1 上有），
+    /// 如果算进去，戴一副眼镜就会把上衣、下装、鞋全部锁成只剩当前这一件——那正是「只有一个选项」的成因。
+    /// 包和眼镜则各自只看「自己有没有图」，不因为对方被选上而消失。
     private func isExact(choosing id: String, in slot: TryOn2DSlot) -> Bool {
         switch slot {
         case .top, .outerwear:
-            TryOn2DLibrary.isExact(top: id, bottom: bottomID, shoes: shoesID, bag: bagID, eyewear: eyewearID)
+            TryOn2DLibrary.isExact(top: id, bottom: bottomID, shoes: shoesID, bag: nil, eyewear: nil)
         case .bottom:
-            TryOn2DLibrary.isExact(top: topID, bottom: id, shoes: shoesID, bag: bagID, eyewear: eyewearID)
+            TryOn2DLibrary.isExact(top: topID, bottom: id, shoes: shoesID, bag: nil, eyewear: nil)
         case .shoes:
-            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: id, bag: bagID, eyewear: eyewearID)
+            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: id, bag: nil, eyewear: nil)
         case .bag:
-            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: shoesID, bag: id, eyewear: eyewearID)
+            TryOn2DLibrary.hasAnyImage(bag: id)
         case .eyewear:
-            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: shoesID, bag: bagID, eyewear: id)
+            TryOn2DLibrary.hasAnyImage(eyewear: id)
         }
     }
 
