@@ -37,6 +37,16 @@
 - 服务 SHALL NOT 通过图片内容推测单品编号。
 - 上传的图片 SHALL 仅作为日志证据保存，不影响成品推导。
 
+## 延迟模拟
+
+- 服务 SHALL 在创建任务时从可配置区间中随机抽取一个延迟值，并固定给该任务。
+- 延迟值 SHALL 只抽取一次，同一任务多次轮询 SHALL NOT 重新抽取或改变。
+- 任务 SHALL 在 `created_at + delay` 之前返回 `processing`，之后返回 `succeeded`。
+- 延迟区间 SHALL 可在 Web 上设置下限与上限，范围为 0–60000 ms；上下限相等 SHALL 视为固定延迟；`0–0` SHALL 视为关闭延迟。
+- 区间修改 SHALL 只影响此后创建的任务，SHALL NOT 改变已存在任务的延迟。
+- 响应 SHALL 在 `mock.simulated_delay_ms` 中回报该任务的实际延迟值。
+- `processing` 期间 SHALL 提供 0–99 的线性 `progress`，便于调用方展示进度。
+
 ## 缺图替换
 
 - 推导出的成品套尚无图片时，服务 SHALL 依次尝试：人工映射 → 同基底已完成套 → 同上装已完成套 → 默认套 `F0001`。

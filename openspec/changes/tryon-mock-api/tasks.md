@@ -21,6 +21,7 @@
 
 - [ ] 3.1 `replay.py`：磁盘扫描 8 方位是否齐全，结果缓存 30 s
 - [ ] 3.2 替换裁决：人工映射 → 同基底 → 同上装 → 默认套；写 `requested_code / served_code / substitute_reason / mapping_hit`
+- [ ] 3.2b 延迟抽取：建任务时 `uniform(min,max)` 抽一次写入 job，轮询按 `created_at + delay` 切换状态，`progress` 线性 0–99，响应回报 `simulated_delay_ms`
 - [ ] 3.3 `mapping.json` 与 `rules.json`（延迟、自动替换开关、token、默认五维）
 - [ ] 3.4 关闭自动替换后缺图 → 404 `not_generated`
 
@@ -38,7 +39,7 @@
 - [ ] 5.2 `/items` 编号表：1 人像 + 20 单品，缩略图、编号、类别、中文名、被请求次数；可改中文名与别名
 - [ ] 5.3 `/jobs` 列表：`requested → served`、色标、耗时、缩略图、IP；筛选分页
 - [ ] 5.4 `/jobs/{id}` 详情：请求参数与上传图、解析过程（编号来源 vs 默认补全）、返回 8 图；改映射、重放
-- [ ] 5.5 `/rules` 编辑延迟、替换开关、token、默认五维；保存即生效并写 `rule_log`
+- [ ] 5.5 `/rules` 编辑**随机延迟下限/上限（0–60000 ms，等值即固定、0–0 关闭）**、替换开关、token、默认五维；保存即生效并写 `rule_log`，页面上显示当前生效值
 - [ ] 5.6 `/mapping` 映射表增删改停用 + 备注
 - [ ] 5.7 `/gallery` 按上装浏览已完成套，点开 8 方位（仅核对用，非请求入口）
 - [ ] 5.8 `/docs` 字段表、状态码、四类 curl、切真实服务三处
@@ -47,6 +48,7 @@
 
 - [ ] 6.1 `scripts/test-mock-api.sh`：起服务 → 打 6 条请求（人+一件单品 / 人+整套 / 未生成套替换 / 未知单品 / 重复类别 / 只有图片）→ 断言状态码与 `served_code` → 退出码 0/1
 - [ ] 6.2 断言图片可取：返回的每个 url HEAD 200 且 Content-Length > 0
+- [ ] 6.2b 断言延迟：把区间设成 3000–3000 → 建任务后 1 s 内仍 `processing`、4 s 内变 `succeeded`，且 `simulated_delay_ms` 为 3000；再设 0–0 → 立刻 `succeeded`
 - [ ] 6.3 断言确定性：同输入连打 3 次 `served_code` 完全一致
 - [ ] 6.4 断言映射生效：加映射 → 重放 → 结果变化符合预期
 - [ ] 6.5 重启后历史日志仍在
