@@ -24,7 +24,6 @@ final class StudioViewModel {
     var selections: [GarmentSlot: GarmentSelection]
     var camera: CameraState
     var outfits: [Outfit]
-    var shots: [Shot]
     var settings: AppSettings
     var currentOutfitID: UUID?
     private(set) var saveState: SaveState = .idle
@@ -44,7 +43,6 @@ final class StudioViewModel {
                 camera = snapshot.draft.camera
                 currentOutfitID = snapshot.draft.currentOutfitID
                 outfits = snapshot.outfits
-                shots = snapshot.shots
                 settings = snapshot.settings
             } else {
                 profile = .default
@@ -52,7 +50,6 @@ final class StudioViewModel {
                 camera = .default
                 currentOutfitID = nil
                 outfits = []
-                shots = []
                 settings = .default
             }
         } catch {
@@ -61,7 +58,6 @@ final class StudioViewModel {
             camera = .default
             currentOutfitID = nil
             outfits = []
-            shots = []
             settings = .default
             storageWarning = error.localizedDescription
         }
@@ -91,9 +87,6 @@ final class StudioViewModel {
         outfits.sorted { $0.updatedAt > $1.updatedAt }
     }
 
-    var sortedShots: [Shot] {
-        shots.sorted { $0.createdAt > $1.createdAt }
-    }
 
     /// 当前选中的单品拼成的默认名字：「灰短袖 · 牛仔裤 · 白 AF1」，没有就「未命名搭配」
     var currentSelectionSummary: String {
@@ -122,15 +115,7 @@ final class StudioViewModel {
         return outfit.id
     }
 
-    func addShot(name: String, folder: String, angle: TryOn2DViewAngle) {
-        shots.insert(Shot(name: name, folder: folder, angle: angle.rawValue), at: 0)
-        persistNow()
-    }
 
-    func deleteShot(_ shot: Shot) {
-        shots.removeAll { $0.id == shot.id }
-        persistNow()
-    }
 
     func selection(for slot: GarmentSlot) -> GarmentSelection? {
         selections[slot]
@@ -305,7 +290,7 @@ final class StudioViewModel {
             camera: camera,
             currentOutfitID: currentOutfitID
         )
-        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, shots: shots, settings: settings)
+        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, settings: settings)
 
         do {
             try store.save(snapshot)

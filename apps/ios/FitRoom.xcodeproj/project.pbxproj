@@ -15,7 +15,6 @@
 		0A279861CD9A94B60749E4EE /* look-01-gray-tee.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8490269AC64884644E10F46F /* look-01-gray-tee.jpg */; };
 		0A297F924EA5F55E5D8889CD /* TryOn2DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E6550BED1170AB52E60966 /* TryOn2DView.swift */; };
 		124D87370F04A80B165056CE /* blue-jacket-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0F0FF3168A1943D4C123A772 /* blue-jacket-thumb.jpg */; };
-		1442EBB9CCCFB6EA13F553C0 /* LooksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284DDC7666FAAA78C4C7419A /* LooksView.swift */; };
 		160702F86E4B40DF1C30DFA4 /* dh-tt-dk.jpg in Resources */ = {isa = PBXBuildFile; fileRef = EACAB9650F88DBB6D554D2EB /* dh-tt-dk.jpg */; };
 		20810F60DF1BDE4E2796FF2C /* dh-tt-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0B59A3055F83B1508B1F2B8F /* dh-tt-af1.jpg */; };
 		210B9DEB334F661952E0BB20 /* ve-tt-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3711A9C117EEF0A03ADB1F96 /* ve-tt-am90.jpg */; };
@@ -36,7 +35,6 @@
 		4E4A921380A61EF0A14CF270 /* look-02-green-hoodie.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F45DEDE166E7002E66D7A679 /* look-02-green-hoodie.jpg */; };
 		4EC749267F21276C36565626 /* jeans-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A06A5C66DCA7BE6599C5231D /* jeans-atlas.jpg */; };
 		4F4F5F82858BFEC85BAEDD3A /* af1-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 37531814A364EFEB303B74A7 /* af1-atlas.jpg */; };
-		50E170DED6B93473AB31CF51 /* OutfitLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D978C1AA610461E27A90838 /* OutfitLook.swift */; };
 		519DC0E93D12FE6DF96381AE /* Views in Resources */ = {isa = PBXBuildFile; fileRef = 2D0AC0298DCF31FBD5B17D58 /* Views */; };
 		54F7DE79E6FB02BBE8FD9C17 /* tan-trousers-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 96C168B483FE79F2FBF81D25 /* tan-trousers-atlas.jpg */; };
 		5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 078FF9214371309482B1E9C7 /* af1-thumb.jpg */; };
@@ -74,7 +72,6 @@
 		99D330E555D1549EAC066CB5 /* clubmaster-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 9C2C0C1C4B15A70C76C80C97 /* clubmaster-thumb.jpg */; };
 		9B0F978E9BEBA6D2FC0A420D /* gt-tt-dk.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 946A6ACE996AD97686D7B6C6 /* gt-tt-dk.jpg */; };
 		9BD8552F61850925AC13EB6E /* GarmentTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B91BDE1B3106A56DB7E5925 /* GarmentTextures.swift */; };
-		9DF9BB56B436C383B44FAD1B /* MyLookDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E15EB32E36CD99D3D35B3BA /* MyLookDetailView.swift */; };
 		A81720EDC4D5D65605AF17D0 /* TryOn2D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575E29999F6C80E8B0E7FCEF /* TryOn2D.swift */; };
 		ABA88F5162BC54AFBF33E31D /* olive-trench-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B6ECEA86C383001795BA156 /* olive-trench-atlas.jpg */; };
 		ABAD38F6E8B9D4D450BA589D /* gt-os-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 608F7DD14A08BFB98E3E69B0 /* gt-os-af1.jpg */; };
@@ -110,7 +107,6 @@
 		ED34818D20D6D2C5928825B3 /* ve-tt-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4BD86FAE06AD5D317A663E5E /* ve-tt-af1.jpg */; };
 		ED825F390AA343FF40E27870 /* gt-os-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 24F9FAD02AC6C1A0549644D0 /* gt-os-am90.jpg */; };
 		EDB097CC5D162ED90148FC71 /* gt-tt-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6B575EB71705EED4A352370D /* gt-tt-am90.jpg */; };
-		EE92BD7FD7578918537E3B48 /* Shot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A501AD23EDAA5210BCD350 /* Shot.swift */; };
 		EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */; };
 		F17446A1C07728F0AFAB82E3 /* airmax90-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B708633E80E8CA83492B545 /* airmax90-atlas.jpg */; };
 		F30AFCD1617E4E8D2B649F0F /* gt-tt-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FEDD044C948BADFC9B8A435F /* gt-tt-af1.jpg */; };
@@ -152,15 +148,12 @@
 		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
 		1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dunk-low-atlas.jpg"; sourceTree = "<group>"; };
 		1947708D6BBB63EF918695A2 /* ImportWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWizardView.swift; sourceTree = "<group>"; };
-		19A501AD23EDAA5210BCD350 /* Shot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shot.swift; sourceTree = "<group>"; };
 		1B3BB7766564C89665855DD7 /* gt-jn-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-jn-dk.jpg"; sourceTree = "<group>"; };
-		1D978C1AA610461E27A90838 /* OutfitLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitLook.swift; sourceTree = "<group>"; };
 		1E9BFBABCF0D2FB377C04ED5 /* gh-os-af1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-os-af1.jpg"; sourceTree = "<group>"; };
 		1FF38C116EB9A654A02BBF21 /* look-05-vest.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "look-05-vest.jpg"; sourceTree = "<group>"; };
 		20EC0D3B346FA405BFA78542 /* gt-jn-am90.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-jn-am90.jpg"; sourceTree = "<group>"; };
 		23213A8A829C68D4DFE22741 /* brooklyn28-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "brooklyn28-thumb.jpg"; sourceTree = "<group>"; };
 		24F9FAD02AC6C1A0549644D0 /* gt-os-am90.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-os-am90.jpg"; sourceTree = "<group>"; };
-		284DDC7666FAAA78C4C7419A /* LooksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LooksView.swift; sourceTree = "<group>"; };
 		2C7162548303549602E01176 /* orange-shorts-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-thumb.jpg"; sourceTree = "<group>"; };
 		2D0AC0298DCF31FBD5B17D58 /* Views */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Views; path = FitRoom/Resources/TryOn2D/Views; sourceTree = SOURCE_ROOT; };
 		3021719D20D7FE41F96ED9F5 /* combos.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = combos.json; sourceTree = "<group>"; };
@@ -208,7 +201,6 @@
 		9B91BDE1B3106A56DB7E5925 /* GarmentTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentTextures.swift; sourceTree = "<group>"; };
 		9C2C0C1C4B15A70C76C80C97 /* clubmaster-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "clubmaster-thumb.jpg"; sourceTree = "<group>"; };
 		9E0FEAD4F3790627E3ED4503 /* swing-zip-thumb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "swing-zip-thumb.jpg"; sourceTree = "<group>"; };
-		9E15EB32E36CD99D3D35B3BA /* MyLookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyLookDetailView.swift; sourceTree = "<group>"; };
 		A06A5C66DCA7BE6599C5231D /* jeans-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "jeans-atlas.jpg"; sourceTree = "<group>"; };
 		A0DA796BBBCF0BB0CC21C903 /* clubmaster-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "clubmaster-atlas.jpg"; sourceTree = "<group>"; };
 		A151CAC5AFF45F130C3D0125 /* dh-os-af1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dh-os-af1.jpg"; sourceTree = "<group>"; };
@@ -270,8 +262,6 @@
 				CADEE49A506113CFCEDA0663 /* ItemImporter.swift */,
 				6808DC0E4114F6F5C33A49A3 /* ItemRepository.swift */,
 				BB3021E4830F0288CAC0C0BB /* Outfit.swift */,
-				1D978C1AA610461E27A90838 /* OutfitLook.swift */,
-				19A501AD23EDAA5210BCD350 /* Shot.swift */,
 				575E29999F6C80E8B0E7FCEF /* TryOn2D.swift */,
 				08ECAA5740F898EAE6F266CF /* WardrobeItem.swift */,
 			);
@@ -350,7 +340,6 @@
 		3CE9298E5961F1CC68A576EC /* Looks */ = {
 			isa = PBXGroup;
 			children = (
-				284DDC7666FAAA78C4C7419A /* LooksView.swift */,
 			);
 			path = Looks;
 			sourceTree = "<group>";
@@ -425,7 +414,6 @@
 		4B79E17B9BC733DAC084E159 /* Outfits */ = {
 			isa = PBXGroup;
 			children = (
-				9E15EB32E36CD99D3D35B3BA /* MyLookDetailView.swift */,
 				629B2E68B00B29196D3441C1 /* OutfitsView.swift */,
 			);
 			path = Outfits;
@@ -797,14 +785,10 @@
 				5C607ECCF3EBEFEA071B35BA /* ItemImporter.swift in Sources */,
 				BE8B32AF6A32E417CBF2B2DE /* ItemRepository.swift in Sources */,
 				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
-				1442EBB9CCCFB6EA13F553C0 /* LooksView.swift in Sources */,
-				9DF9BB56B436C383B44FAD1B /* MyLookDetailView.swift in Sources */,
 				BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */,
-				50E170DED6B93473AB31CF51 /* OutfitLook.swift in Sources */,
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
 				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
 				BC6DBFE1F7D946019464C4B1 /* SettingsView.swift in Sources */,
-				EE92BD7FD7578918537E3B48 /* Shot.swift in Sources */,
 				01A55687DC43A2099C3BE223 /* SlotRail.swift in Sources */,
 				79C47D2D3E670C9B537AEA15 /* StudioViewModel.swift in Sources */,
 				5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */,

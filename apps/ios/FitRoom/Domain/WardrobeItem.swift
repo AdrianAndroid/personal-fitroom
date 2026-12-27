@@ -23,8 +23,6 @@ enum WardrobeKind: String, Codable {
     case garment
     case accessory
     case avatar
-    /// 一整套造型（整人效果图，多个方位），只展示不反推配方
-    case look
 }
 
 enum WardrobeSource: String, Codable {
@@ -36,8 +34,8 @@ enum WardrobeSource: String, Codable {
 
 /// 衣服、配件、人像统一的资源模型。
 ///
-/// 内置素材是「一批种子数据」，与用户导入的东西用同一份 schema、同一条读取路径；
-/// 区别只在 `source` 与它落在哪个根目录。
+/// 包内示例素材在首次启动时被物化进我的库（见 `SeedBootstrap`），此后与用户导入完全同构；
+/// 区别只剩 `source` 与它当初落在哪个根目录。
 struct WardrobeItem: Codable, Equatable, Identifiable {
     var schemaVersion: Int = 1
     var id: String
@@ -82,7 +80,6 @@ struct WardrobeItem: Codable, Equatable, Identifiable {
     }
 
     var isAvatar: Bool { kind == .avatar }
-    var isLook: Bool { kind == .look }
 
     /// 只有正面一张，UI 上要标「仅正面」
     var isFrontOnly: Bool {

@@ -89,20 +89,6 @@ final class GarmentDomainTests: XCTestCase {
         }
     }
 
-    @MainActor
-    func testEveryLookHasBundledImage() {
-        let looks = OutfitLookLibrary.all()
-        XCTAssertFalse(looks.isEmpty, "成片清单为空，成片页会显示空态")
-        for look in looks {
-            XCTAssertNotNil(
-                OutfitLookImages.image(look.image),
-                "成片缺图或无法解码：\(look.image)"
-            )
-            for id in look.garments {
-                XCTAssertNotNil(GarmentCatalog.asset(id: id), "成片引用了不存在的单品 \(id)")
-            }
-        }
-    }
 
     @MainActor
     func testEveryTryOn2DComboIsBundled() {
@@ -394,43 +380,22 @@ final class OutfitShotTests: XCTestCase {
         XCTAssertEqual(reloaded.sortedOutfits.first?.name, "灰色短袖 · 牛仔裤 · 白色 AF1")
     }
 
-    @MainActor
-    func testShotsPersistAndDelete() throws {
-        let store = try makeTemporaryStore()
-        let model = StudioViewModel(store: store)
-        model.addShot(name: "灰T 牛仔裤", folder: "gt-jn-af1", angle: .front)
-        model.addShot(name: "包×上装", folder: "bagfit-tabby26-gh", angle: .frontLeft45)
-        XCTAssertEqual(model.sortedShots.count, 2)
-        XCTAssertEqual(model.sortedShots.first?.folder, "bagfit-tabby26-gh")
-
-        let reloaded = StudioViewModel(store: store)
-        XCTAssertEqual(reloaded.shots.count, 2)
-        XCTAssertEqual(reloaded.shots.last?.folder, "gt-jn-af1")
-        XCTAssertEqual(reloaded.shots.last?.angle, "front")
-
-        let first = try XCTUnwrap(reloaded.shots.first)
-        reloaded.deleteShot(first)
-        XCTAssertEqual(reloaded.shots.count, 1)
-        XCTAssertEqual(StudioViewModel(store: store).shots.count, 1)
-    }
 
     @MainActor
-    func testSchemaV1SnapshotMigratesWithEmptyShots() throws {
+    func testLegacySnapshotWithShotsStillLoads() throws {
         let store = try makeTemporaryStore()
         let model = StudioViewModel(store: store)
-        model.addShot(name: "会被丢掉", folder: "gt-jn-af1", angle: .front)
         model.flush()
 
-        // 把落盘文件改回 v1 形状（没有 shots 字段），模拟老用户升级
+        // 老版本文件里带 shots 段（以及 v1 的 schemaVersion），成片层撤掉后要能静默忽略
         var json = try JSONSerialization.jsonObject(with: Data(contentsOf: store.fileURL)) as! [String: Any]
-        json["schemaVersion"] = 1
-        json.removeValue(forKey: "shots")
-        let downgraded = try JSONSerialization.data(withJSONObject: json)
-        try downgraded.write(to: store.fileURL)
+        json["shots"] = [["id": "X", "name": "老成片", "folder": "gt-jn-af1", "angle": "front"]]
+        let legacy = try JSONSerialization.data(withJSONObject: json)
+        try legacy.write(to: store.fileURL)
 
-        let migrated = StudioViewModel(store: store)
-        XCTAssertTrue(migrated.shots.isEmpty, "v1 文件迁移过来应该是 0 条成片")
-        XCTAssertNil(migrated.storageWarning, "迁移不该触发存储告警")
+        let reloaded = StudioViewModel(store: store)
+        XCTAssertNil(reloaded.storageWarning, "老文件带 shots 也要能读，不报警")
+        XCTAssertEqual(reloaded.outfits.count, model.outfits.count)
     }
 }
 
@@ -551,8 +516,9 @@ final class ItemRepositoryTests: XCTestCase {
         try data.write(to: folder.appendingPathComponent("item.json"))
     }
 
-    func testSeedItemsComeFromJSONNotHardcoded() {
-        let repo = ItemRepository()
+    func testSeedItemsComeFromJSONNotHardcoded() throws {
+        // 干净 root：未播种时才走种子兜底（真机沙盒已播种，不能用默认 root）
+        let repo = ItemRepository(libraryRoot: try temporaryLibrary())
         XCTAssertEqual(repo.seed.items().count, 19, "18 件单品 + 1 个内置人像")
         XCTAssertEqual(repo.avatars().count, 1)
         XCTAssertEqual(GarmentCatalog.all.count, 18)
@@ -561,7 +527,7 @@ final class ItemRepositoryTests: XCTestCase {
     }
 
     func testSeedImageURLsResolve() throws {
-        let repo = ItemRepository()
+        let repo = ItemRepository(libraryRoot: try temporaryLibrary())
         let avatar = try XCTUnwrap(repo.avatars().first)
         let front = try XCTUnwrap(repo.imageURL(for: avatar, angle: .front))
         XCTAssertTrue(FileManager.default.fileExists(atPath: front.url.path))
@@ -579,15 +545,15 @@ final class ItemRepositoryTests: XCTestCase {
         let repo = ItemRepository(libraryRoot: root)
 
         XCTAssertEqual(repo.allItems().count, 20, "种子 19 + 我的 1")
-        XCTAssertEqual(repo.stats.userGarments, 1)
-        XCTAssertEqual(repo.stats.seedTotal, 19)
+        XCTAssertEqual(repo.stats.garments, 1)
+        XCTAssertFalse(repo.stats.seeded, "没播种时种子作为兜底参与查询")
 
         let mine = try XCTUnwrap(repo.item(id: "user:AAA"))
         XCTAssertTrue(mine.isFrontOnly)
         XCTAssertEqual(repo.source(of: mine).isWritable, true)
 
-        // UI 桥：我的单品也要能被旧页面看到，且 id 带前缀，不会顶掉种子
-        XCTAssertTrue(repo.garments.contains { $0.id == "user:AAA" })
+        // UI 桥：我的单品也要能被旧页面看到（桥用去前缀的 legacy id）
+        XCTAssertTrue(repo.garments.contains { $0.id == "AAA" })
         XCTAssertNotNil(repo.imageURL(for: mine, angle: .front))
     }
 
@@ -605,7 +571,7 @@ final class ItemRepositoryTests: XCTestCase {
         let root = try temporaryLibrary()
         let repo = ItemRepository(libraryRoot: root)
         XCTAssertEqual(repo.allItems().count, 19, "删掉 Library/ 就是纯内置测试版")
-        XCTAssertEqual(repo.stats.userTotal, 0)
+        XCTAssertEqual(repo.stats.total, 0)
     }
 }
 
@@ -756,7 +722,7 @@ final class ImportPipelineTests: XCTestCase {
         let reloaded = try XCTUnwrap(repo.item(id: item.id))
         XCTAssertEqual(reloaded.name, "我的蓝衬衫")
         XCTAssertEqual(reloaded.slot, .top)
-        XCTAssertEqual(repo.stats.userGarments, 1)
+        XCTAssertEqual(repo.stats.garments, 1)
 
         let front = try XCTUnwrap(repo.imageURL(for: reloaded, angle: .front))
         XCTAssertTrue(FileManager.default.fileExists(atPath: front.url.path))
@@ -769,29 +735,6 @@ final class ImportPipelineTests: XCTestCase {
         XCTAssertThrowsError(try importer.save(ImportDraft(kind: .garment, slot: .top, name: "x", images: [])))
         XCTAssertThrowsError(try importer.save(ImportDraft(kind: .garment, slot: nil, name: "x",
                                                           images: [ImportImage(fileName: "a.jpg", data: jpegStub, angle: .front)])))
-    }
-
-    // 造型：落 looks/，只算造型不算衣服，不打进衣橱
-    func testImportLookGoesToLooksFolder() throws {
-        let root = try temporaryLibrary()
-        let item = try ItemImporter(root: root).save(ImportDraft(
-            kind: .look,
-            slot: nil,
-            name: "我的周末造型",
-            images: [
-                ImportImage(fileName: "front.jpg", data: jpegStub, angle: .front),
-                ImportImage(fileName: "side.jpg", data: jpegStub, angle: .left)
-            ]
-        ))
-        let repo = ItemRepository(libraryRoot: root)
-        XCTAssertEqual(repo.looks().map(\.id), [item.id], "造型单独归到 looks")
-        XCTAssertEqual(repo.stats.userGarments, 0, "造型不进衣橱计数")
-        XCTAssertEqual(repo.allItems().filter { $0.source == .user }.map(\.kind), [.look])
-        XCTAssertNil(item.slot)
-        XCTAssertEqual(repo.stats.userLooks, 1)
-        XCTAssertEqual(repo.stats.userTotal, 1)
-        XCTAssertTrue(FileManager.default.fileExists(atPath:
-            root.appendingPathComponent("looks/\(item.id.dropFirst(5))/views/front.jpg").path))
     }
 
     // 人像：设置里切换后要持久，且缺方位能退
@@ -815,5 +758,94 @@ final class ImportPipelineTests: XCTestCase {
                                     views: avatar.views, createdAt: Date()))
         XCTAssertEqual(model.settings.avatarIDRaw, avatar.id)
         XCTAssertEqual(StudioViewModel(store: store).settings.avatarIDRaw, avatar.id)
+    }
+}
+
+// MARK: - 示例素材＝首次启动代填的一次录入
+
+final class SeedBootstrapTests: XCTestCase {
+    private func temporaryLibrary() throws -> URL {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("fitroom-seed-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    func testFirstLaunchMaterializesSeedsIntoMyLibrary() throws {
+        let root = try temporaryLibrary()
+        let repo = ItemRepository(libraryRoot: root)
+        XCTAssertFalse(repo.isSeeded)
+
+        let written = SeedBootstrap.runIfNeeded(repo: repo)
+        XCTAssertEqual(written, 19, "18 件单品 + 1 个人像")
+        XCTAssertTrue(repo.isSeeded)
+
+        // 播种后只读我的库，不再叠加种子
+        XCTAssertEqual(repo.allItems().count, 19)
+        XCTAssertTrue(repo.allItems().allSatisfy { $0.source == .user })
+        XCTAssertEqual(repo.stats.garments, 18)
+        XCTAssertEqual(repo.stats.avatars, 1)
+
+        // 图真的拷进来了
+        let top = try XCTUnwrap(repo.item(id: "user:top_gray_tshirt"))
+        let url = try XCTUnwrap(repo.imageURL(for: top, angle: .front))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.url.path))
+        XCTAssertTrue(url.url.path.contains("/Library/") || url.url.path.contains(root.lastPathComponent))
+
+        // 再跑一次不会重复播种
+        XCTAssertEqual(SeedBootstrap.runIfNeeded(repo: repo), 0)
+    }
+
+    func testDeletedSeedItemDoesNotComeBack() throws {
+        let root = try temporaryLibrary()
+        let repo = ItemRepository(libraryRoot: root)
+        SeedBootstrap.runIfNeeded(repo: repo)
+
+        let top = try XCTUnwrap(repo.item(id: "user:top_gray_tshirt"))
+        XCTAssertTrue(repo.delete(top))
+
+        let reopened = ItemRepository(libraryRoot: root)
+        XCTAssertNil(reopened.item(id: "user:top_gray_tshirt"), "删掉的示例素材不能自己回来")
+        XCTAssertEqual(reopened.allItems().count, 18)
+        XCTAssertEqual(SeedBootstrap.runIfNeeded(repo: reopened), 0, "已播种过就不再补")
+    }
+
+    func testReimportFillsOnlyTheGaps() throws {
+        let root = try temporaryLibrary()
+        let repo = ItemRepository(libraryRoot: root)
+        SeedBootstrap.runIfNeeded(repo: repo)
+
+        let top = try XCTUnwrap(repo.item(id: "user:top_gray_tshirt"))
+        repo.delete(top)
+        XCTAssertEqual(SeedBootstrap.reimport(repo: repo), 1, "只补回删掉的那一件")
+        XCTAssertNotNil(repo.item(id: "user:top_gray_tshirt"))
+        XCTAssertEqual(repo.allItems().count, 19)
+    }
+
+    func testRenamedSeedItemKeepsItsId() throws {
+        let root = try temporaryLibrary()
+        let repo = ItemRepository(libraryRoot: root)
+        SeedBootstrap.runIfNeeded(repo: repo)
+
+        let top = try XCTUnwrap(repo.item(id: "user:top_gray_tshirt"))
+        let renamed = try XCTUnwrap(repo.rename(top, to: "我的灰短袖"))
+        XCTAssertEqual(renamed.name, "我的灰短袖")
+        XCTAssertEqual(repo.item(id: "user:top_gray_tshirt")?.name, "我的灰短袖")
+    }
+
+    /// 降采样：12MP 级别的原图进库前要压到长边 2048
+    func testDownsampleCapsLongEdge() throws {
+        let size = CGSize(width: 4000, height: 3000)
+        let renderer = UIGraphicsImageRenderer(size: size)
+        let big = renderer.image { ctx in
+            UIColor.orange.setFill()
+            ctx.fill(CGRect(origin: .zero, size: size))
+        }
+        let data = try XCTUnwrap(big.jpegData(compressionQuality: 0.95))
+
+        let small = ImportWizardView.downsampled(data)
+        let image = try XCTUnwrap(UIImage(data: small))
+        XCTAssertLessThanOrEqual(max(image.size.width, image.size.height), 2048)
+        XCTAssertLessThan(small.count, data.count)
     }
 }

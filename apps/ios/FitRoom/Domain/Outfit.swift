@@ -63,16 +63,13 @@ struct LocalSnapshot: Codable, Equatable {
     var schemaVersion: Int
     var draft: StudioDraft
     var outfits: [Outfit]
-    /// v2 新增：成片记录。v1 老文件读进来是空数组。
-    var shots: [Shot]
     /// 本机偏好。老文件没有这一段时回落默认值，所以不占 schemaVersion。
     var settings: AppSettings
 
-    init(draft: StudioDraft, outfits: [Outfit], shots: [Shot] = [], settings: AppSettings = .default) {
+    init(draft: StudioDraft, outfits: [Outfit], settings: AppSettings = .default) {
         schemaVersion = Self.supportedSchemaVersion
         self.draft = draft
         self.outfits = outfits
-        self.shots = shots
         self.settings = settings
     }
 
@@ -85,9 +82,7 @@ struct LocalSnapshot: Codable, Equatable {
         }
         draft = try container.decode(StudioDraft.self, forKey: .draft)
         outfits = try container.decode([Outfit].self, forKey: .outfits)
-        shots = schemaVersion >= 2
-            ? (try container.decodeIfPresent([Shot].self, forKey: .shots) ?? [])
-            : []
+        // 成片层已撤掉：老文件里若还有 shots 段，解码时直接忽略
         settings = try container.decodeIfPresent(AppSettings.self, forKey: .settings) ?? .default
     }
 }

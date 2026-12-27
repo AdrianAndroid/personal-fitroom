@@ -1,14 +1,15 @@
 import Foundation
 
-/// 一个资源来源。内置（`Bundle/Seed`）与用户库（`Library/`）都实现这套接口，
-/// 上层不区分「内置」还是「我的」，只有可写性不同。
+/// 一个资源来源。包内示例素材（`Seed`）与我的库（`Library/`）都实现这套接口，
+/// 上层不区分「内置」还是「我的」，可写性不同而已。
 protocol ItemSource {
     var isWritable: Bool { get }
     func items() -> [WardrobeItem]
     func url(for item: WardrobeItem, relativePath: String) -> URL?
 }
 
-/// 包内只读种子。条目从 `seed-items.json` 读，图直接指向包内资源。
+/// 包内示例素材源。条目从 `seed-items.json` 读，图指向包内资源。
+/// 它只在「还没把示例素材物化进我的库」时参与查询，正常使用后不再被读到。
 struct SeedItemSource: ItemSource {
     let root: URL?
     let stored: [WardrobeItem]
@@ -27,7 +28,7 @@ struct SeedItemSource: ItemSource {
     }
 }
 
-/// 用户库：`Application Support/Library/{items,avatars}/<id 去掉前缀>/item.json`
+/// 我的库：`Application Support/Library/{items,avatars}/<id 去掉前缀>/item.json`
 struct LibraryItemSource: ItemSource {
     let root: URL
 
@@ -38,7 +39,7 @@ struct LibraryItemSource: ItemSource {
     }
 
     private var searchDirectories: [URL] {
-        ["items", "avatars", "looks"].map { root.appendingPathComponent($0) }
+        ["items", "avatars"].map { root.appendingPathComponent($0) }
     }
 
     func items() -> [WardrobeItem] {
@@ -59,17 +60,17 @@ struct LibraryItemSource: ItemSource {
     func url(for item: WardrobeItem, relativePath: String) -> URL? {
         guard item.source == .user else { return nil }
         let folder = Self.folderName(for: item)
-        let base = Self.folderBase(for: item)
-        return root.appendingPathComponent(base).appendingPathComponent(folder).appendingPathComponent(relativePath)
+        return folderURL(for: item).appendingPathComponent(relativePath)
     }
 
-    /// 按类型决定目录：人像 / 造型 / 普通单品
+    func folderURL(for item: WardrobeItem) -> URL {
+        root.appendingPathComponent(Self.folderBase(for: item))
+            .appendingPathComponent(Self.folderName(for: item))
+    }
+
+    /// 按类型决定目录：人像 / 普通单品
     static func folderBase(for item: WardrobeItem) -> String {
-        switch item.kind {
-        case .avatar: "avatars"
-        case .look: "looks"
-        case .garment, .accessory: "items"
-        }
+        item.isAvatar ? "avatars" : "items"
     }
 
     /// 目录名用 id 去掉 `user:` 前缀
@@ -78,22 +79,19 @@ struct LibraryItemSource: ItemSource {
     }
 }
 
-/// 统一仓库：内置种子 + 用户库。
+/// 统一仓库：我的库是唯一真源，包内示例素材只用来做首启播种。
 ///
 /// 规矩：
-/// - 用户库在上、种子在下，但两者 id 互不相同（`user:` / `seed:` 前缀），不做合并覆盖；
-/// - 不做首次启动复制，`Library/` 为空时天然回落到种子；
-/// - 删掉 `Library/` 等于回到「纯内置测试版」。
+/// - 首次启动把示例素材物化进 `Library/`（见 `SeedBootstrap`），之后与用户录入完全同构；
+/// - 播种完成后不再读种子，所以删掉的示例素材不会自己回来；
+/// - 删掉整个 `Library/` 等于回到「刚装好」的状态，下次启动会重新播种。
 final class ItemRepository {
     struct Stats: Equatable {
-        var seedGarments: Int
-        var seedAvatars: Int
-        var userGarments: Int
-        var userAvatars: Int
-        var userLooks: Int = 0
+        var garments: Int
+        var avatars: Int
+        var seeded: Bool
 
-        var seedTotal: Int { seedGarments + seedAvatars }
-        var userTotal: Int { userGarments + userAvatars + userLooks }
+        var total: Int { garments + avatars }
     }
 
     static let shared = ItemRepository()
@@ -110,10 +108,19 @@ final class ItemRepository {
         library = LibraryItemSource(root: root)
     }
 
+    var libraryRoot: URL { library.root }
+
+    /// 示例素材是否已经物化进我的库
+    var isSeeded: Bool {
+        FileManager.default.fileExists(atPath: library.root.appendingPathComponent(SeedBootstrap.markerName).path)
+    }
+
     // MARK: - 查询
 
     func allItems() -> [WardrobeItem] {
-        library.items() + seed.items()
+        let mine = library.items()
+        // 还没播种时把种子接上，避免首帧空列表；播种后种子彻底退出
+        return isSeeded ? mine : (mine + seed.items())
     }
 
     func items(slot: GarmentSlot) -> [WardrobeItem] {
@@ -124,10 +131,6 @@ final class ItemRepository {
         allItems().filter { $0.isAvatar }
     }
 
-    func looks() -> [WardrobeItem] {
-        allItems().filter { $0.isLook }
-    }
-
     func item(id: String) -> WardrobeItem? {
         let normalized = WardrobeItem.normalizedID(id)
         return allItems().first { $0.id == normalized }
@@ -135,6 +138,15 @@ final class ItemRepository {
 
     func source(of item: WardrobeItem) -> ItemSource {
         item.source == .user ? library : seed
+    }
+
+    var stats: Stats {
+        let all = library.items()
+        return Stats(
+            garments: all.filter { !$0.isAvatar }.count,
+            avatars: all.filter { $0.isAvatar }.count,
+            seeded: isSeeded
+        )
     }
 
     // MARK: - 取图
@@ -150,9 +162,35 @@ final class ItemRepository {
         source(of: item).url(for: item, relativePath: relativePath)
     }
 
+    // MARK: - 写
+
+    /// 删除一件单品或一个人像。只删 `Library/` 里的目录，`items` 与示例素材无关。
+    @discardableResult
+    func delete(_ item: WardrobeItem) -> Bool {
+        guard item.source == .user else { return false }
+        let fm = FileManager.default
+        let dir = library.folderURL(for: item)
+        guard (try? fm.removeItem(at: dir)) != nil else { return false }
+        return true
+    }
+
+    /// 改名：写回 item.json，图片与方位不动
+    @discardableResult
+    func rename(_ item: WardrobeItem, to newName: String) -> WardrobeItem? {
+        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard item.source == .user, !trimmed.isEmpty else { return nil }
+        var updated = item
+        updated.name = trimmed
+        let dir = library.folderURL(for: item)
+        let json = dir.appendingPathComponent("item.json")
+        guard let data = try? JSONEncoder.fitRoom.encode(updated),
+              (try? data.write(to: json, options: .atomic)) != nil else { return nil }
+        return updated
+    }
+
     // MARK: - 旧 UI 桥
 
-    /// 给现有 UI 用的单品视图。id 去掉 `seed:` 前缀，保证旧快照与 `combos.json` 的短代号仍对得上。
+    /// 给现有 UI 用的单品视图。id 去掉前缀，保证旧快照与 `combos.json` 的短代号仍对得上。
     var garments: [GarmentAsset] {
         allItems().compactMap { item -> GarmentAsset? in
             guard item.kind == .garment || item.kind == .accessory, let slot = item.slot else { return nil }
@@ -168,19 +206,10 @@ final class ItemRepository {
         }
     }
 
-    var stats: Stats {
-        let all = allItems()
-        return Stats(
-            seedGarments: all.filter { $0.source == .seed && !$0.isAvatar && !$0.isLook }.count,
-            seedAvatars: all.filter { $0.source == .seed && $0.isAvatar }.count,
-            userGarments: all.filter { $0.source == .user && !$0.isAvatar && !$0.isLook }.count,
-            userAvatars: all.filter { $0.source == .user && $0.isAvatar }.count,
-            userLooks: all.filter { $0.source == .user && $0.isLook }.count
-        )
-    }
-
+    /// 去掉 `seed:` / `user:` 前缀，只留短代号（`user:top_gray_tshirt` → `top_gray_tshirt`）
     static func legacyID(_ id: String) -> String {
-        id.hasPrefix("seed:") ? String(id.dropFirst(5)) : id
+        guard let colon = id.firstIndex(of: ":") else { return id }
+        return String(id[id.index(after: colon)...])
     }
 
     // MARK: - 内部
@@ -211,6 +240,83 @@ final class ItemRepository {
     }
 }
 
+/// 示例素材播种：把包里的示例素材「当作用户导入」写进我的库。
+///
+/// 这是新用户第一次打开 App 时被代填的一次录入——此后它们就是普通条目：
+/// 能改名、能删、能补方位；删了不会自己回来。想恢复就点设置里的「重新导入示例素材」。
+enum SeedBootstrap {
+    static let markerName = ".seeded"
+
+    /// 首次启动跑一次。已经播种过就直接返回。
+    @discardableResult
+    static func runIfNeeded(repo: ItemRepository = .shared) -> Int {
+        guard !repo.isSeeded else { return 0 }
+        let count = write(items: repo.seed.items(), repo: repo, skippingExisting: false)
+        markSeeded(repo: repo)
+        return count
+    }
+
+    /// 手动恢复：只补缺，不动用户自己导入的东西，也不覆盖已改过名的示例条目
+    @discardableResult
+    static func reimport(repo: ItemRepository = .shared) -> Int {
+        let count = write(items: repo.seed.items(), repo: repo, skippingExisting: true)
+        markSeeded(repo: repo)
+        return count
+    }
+
+    private static func markSeeded(repo: ItemRepository) {
+        let url = repo.libraryRoot.appendingPathComponent(markerName)
+        try? Data("1".utf8).write(to: url, options: .atomic)
+    }
+
+    private static func write(items: [WardrobeItem], repo: ItemRepository, skippingExisting: Bool) -> Int {
+        let fm = FileManager.default
+        var written = 0
+        for seedItem in items {
+            // 用稳定的 id，补缺时才认得出来：「user:top_gray_tshirt」
+            let legacy = ItemRepository.legacyID(seedItem.id)
+            let id = "user:" + legacy
+            var probe = WardrobeItem(id: id, source: .user, kind: seedItem.kind, slot: seedItem.slot, name: seedItem.name)
+            let dir = repo.library.folderURL(for: probe)
+            let jsonURL = dir.appendingPathComponent("item.json")
+            if skippingExisting, fm.fileExists(atPath: jsonURL.path) { continue }
+
+            // 逐方位把包里的图拷一份进库：之后删条目就是真删，不再依赖包内资源
+            var copied: [String: ItemView] = [:]
+            for (rawAngle, view) in seedItem.views {
+                guard let angle = TryOn2DViewAngle(rawValue: rawAngle),
+                      repo.seed.url(for: seedItem, relativePath: view.path) != nil else { continue }
+                copied[angle.fileName] = ItemView(path: "views/\(angle.fileName).jpg", crop: view.crop)
+            }
+            guard !copied.isEmpty else { continue }
+
+            probe.views = copied
+            probe.detail = seedItem.detail
+            probe.style = seedItem.style
+            probe.colorID = seedItem.colorID
+            probe.textureID = seedItem.textureID
+            probe.createdAt = seedItem.createdAt ?? Date()
+
+            do {
+                try fm.createDirectory(at: dir.appendingPathComponent("views"), withIntermediateDirectories: true)
+                for (rawAngle, view) in seedItem.views {
+                    guard let angle = TryOn2DViewAngle(rawValue: rawAngle),
+                          let source = repo.seed.url(for: seedItem, relativePath: view.path) else { continue }
+                    let target = dir.appendingPathComponent("views/\(angle.fileName).jpg")
+                    if !fm.fileExists(atPath: target.path) {
+                        try fm.copyItem(at: source, to: target)
+                    }
+                }
+                try JSONEncoder.fitRoom.encode(probe).write(to: jsonURL, options: .atomic)
+                written += 1
+            } catch {
+                print("[FitRoom] 示例素材播种失败 \(probe.name)：\(error)")
+            }
+        }
+        return written
+    }
+}
+
 extension JSONDecoder {
     /// 仓库统一的时间解码（ISO8601，带与不带宽毫秒都吃）
     static var fitRoom: JSONDecoder {
@@ -228,4 +334,9 @@ extension JSONEncoder {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         return encoder
     }
+}
+
+extension Notification.Name {
+    /// 我的库被改动（重导示例、外部写入），衣橱等页面据此重算
+    static let fitRoomLibraryChanged = Notification.Name("fitRoom.libraryChanged")
 }

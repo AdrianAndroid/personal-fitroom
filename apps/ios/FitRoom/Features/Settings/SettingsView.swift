@@ -6,19 +6,22 @@ import SwiftUI
 /// 批量导出相册和清空本地数据涉及系统权限与破坏性操作，留给下一版单独做。
 struct SettingsView: View {
     @Bindable var model: StudioViewModel
-    /// 点「我的搭配 / 我的成片」→ 收起设置、切到搭配 Tab 的对应分段
-    let onOpenOutfits: (OutfitsView.Mode) -> Void
+    /// 点「我的搭配」→ 收起设置、切到搭配 Tab
+    let onOpenOutfits: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+
+    @State private var libraryVersion = 0
+    @State private var reimportNotice: String?
 
     private var stats: TryOn2DLibrary.BundleStats { TryOn2DLibrary.bundleStats }
     private var repoStats: ItemRepository.Stats { ItemRepository.shared.stats }
 
-    /// 我的录入：衣服几件、人像几个；一件都没有时说清楚现在就是内置测试版
+    /// 我的库：衣服几件、人像几个（示例素材也在里面，它们就是首启代填的一次录入）
     private var myLibrarySummary: String {
-        let garments = repoStats.userGarments
-        let avatars = repoStats.userAvatars
-        if garments == 0 && avatars == 0 { return "还没有导入" }
+        let garments = repoStats.garments
+        let avatars = repoStats.avatars
+        if garments == 0 && avatars == 0 { return "空的" }
         return "衣服 \(garments) 件 · 人像 \(avatars) 个"
     }
 
@@ -42,6 +45,14 @@ struct SettingsView: View {
                 .padding(.bottom, 28)
             }
             .background(FitRoomTheme.background.ignoresSafeArea())
+            .alert("示例素材", isPresented: Binding(
+                get: { reimportNotice != nil },
+                set: { if !$0 { reimportNotice = nil } }
+            )) {
+                Button("好", role: .cancel) { reimportNotice = nil }
+            } message: {
+                Text(reimportNotice ?? "")
+            }
             .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -145,17 +156,20 @@ struct SettingsView: View {
                 value: "\(model.outfits.count) 套",
                 identifier: "settingsOutfitsCount"
             ) {
-                onOpenOutfits(.outfits)
+                onOpenOutfits()
             }
 
             divider
 
             linkRow(
-                title: "我的成片",
-                value: "\(model.shots.count) 张",
-                identifier: "settingsShotsCount"
+                title: "重新导入示例素材",
+                value: "\(repoStats.seeded ? "补缺" : "未播种")",
+                identifier: "settingsReimportSeeds"
             ) {
-                onOpenOutfits(.shots)
+                let added = SeedBootstrap.reimport()
+                reimportNotice = added > 0 ? "已补回 \(added) 件示例素材" : "示例素材都在，没缺"
+                libraryVersion += 1
+                NotificationCenter.default.post(name: .fitRoomLibraryChanged, object: nil)
             }
 
             divider
@@ -172,7 +186,7 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         card("关于") {
-            infoRow(title: "内置素材", value: "\(stats.images) 张 · \(stats.folders) 组 · \(repoStats.seedTotal) 件")
+            infoRow(title: "素材包", value: "\(stats.images) 张 · \(stats.folders) 组（随 App，可删）")
             divider
             infoRow(title: "我的库", value: myLibrarySummary)
             divider

@@ -10,10 +10,13 @@ struct WardrobeView: View {
     @State private var showingBack = false
     @State private var showingPicker = false
     @State private var showingAddOptions = false
-    @State private var showingImport = false
-    @State private var importKind: WardrobeKind = .garment
-    /// 导入完成后 +1，用来触发整页重算（仓库每次都读磁盘）
+    @State private var importMode: ImportWizardView.Mode?
+    /// 录入完成后 +1，用来触发整页重算（仓库每次都读磁盘）
     @State private var libraryVersion = 0
+    @State private var itemToDelete: GarmentAsset?
+    @State private var itemToRename: GarmentAsset?
+    @State private var renameText = ""
+    @State private var firstAppear = true
 
     private var focusedAsset: GarmentAsset {
         if let focusedID, let asset = GarmentCatalog.asset(id: focusedID) { return asset }
@@ -60,25 +63,112 @@ struct WardrobeView: View {
                 pickerSections
             }
         }
-        .confirmationDialog("添加衣服", isPresented: $showingAddOptions, titleVisibility: .visible) {
-            Button("从内置服装选择") { openPicker() }
-            Button("导入图片（我的衣服）") {
-                importKind = .garment
-                showingImport = true
-            }
-            Button("导入我的人像") {
-                importKind = .avatar
-                showingImport = true
-            }
-            Button("取消", role: .cancel) {}
-        } message: {
-            Text("内置单品只是测试种子；导入的图片会存进「我的库」。")
+        .popover(isPresented: $showingAddOptions, attachmentAnchor: .rect(.bounds), arrowEdge: .bottom) {
+            addMenu
+                .presentationCompactAdaptation(.popover)
         }
-        .sheet(isPresented: $showingImport) {
-            ImportWizardView(initialKind: importKind) { _ in
+        .sheet(item: $importMode) { mode in
+            ImportWizardView(mode: mode) { _ in
                 libraryVersion += 1
             }
         }
+        .alert("重命名", isPresented: Binding(
+            get: { itemToRename != nil },
+            set: { if !$0 { itemToRename = nil } }
+        )) {
+            TextField("名称", text: $renameText)
+            Button("取消", role: .cancel) { itemToRename = nil }
+            Button("保存") {
+                if let asset = itemToRename,
+                   let item = ItemRepository.shared.item(id: "user:" + asset.id) {
+                    if let updated = ItemRepository.shared.rename(item, to: renameText),
+                       model.selection(for: updated.slot ?? asset.slot)?.assetID == asset.id {
+                        // 名字变了，选择里存的是 id，不用动
+                    }
+                    libraryVersion += 1
+                }
+                itemToRename = nil
+            }
+        }
+        .confirmationDialog("删除「\(itemToDelete?.name ?? "")」？", isPresented: Binding(
+            get: { itemToDelete != nil },
+            set: { if !$0 { itemToDelete = nil } }
+        ), titleVisibility: .visible) {
+            Button("删除", role: .destructive) { deleteFocused() }
+            Button("取消", role: .cancel) { itemToDelete = nil }
+        } message: {
+            Text("会从我的库删掉这张图和它的所有方位；想找回来可以在设置里重新导入示例素材。")
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .fitRoomLibraryChanged)) { _ in
+            libraryVersion += 1
+        }
+        .task {
+            guard firstAppear else { return }
+            firstAppear = false
+            // 首次启动把示例素材当作用户导入写进我的库；已有标记就跳过
+            if SeedBootstrap.runIfNeeded() > 0 { libraryVersion += 1 }
+        }
+    }
+
+    // MARK: - 左上角 ＋ 的弹层
+
+    private var addMenu: some View {
+        VStack(spacing: 0) {
+            addMenuRow(
+                symbol: "person.crop.rectangle",
+                title: "录入人像",
+                subtitle: "这个人 1–8 个方位",
+                identifier: "wardrobeAddAvatar"
+            ) {
+                startImport(.avatar)
+            }
+            Rectangle().fill(FitRoomTheme.ink.opacity(0.06)).frame(height: 1)
+            addMenuRow(
+                symbol: "tshirt.fill",
+                title: "录入衣服",
+                subtitle: "这件衣服 1–8 个方位",
+                identifier: "wardrobeAddGarment"
+            ) {
+                startImport(.garment)
+            }
+        }
+        .frame(width: 248)
+        .background(FitRoomTheme.surface)
+    }
+
+    private func addMenuRow(
+        symbol: String,
+        title: String,
+        subtitle: String,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            showingAddOptions = false
+            // 等 popover 收完再弹全屏录入，避免两层同时呈现被系统丢掉
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { action() }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: symbol)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(FitRoomTheme.ink)
+                    .frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(FitRoomTheme.ink)
+                    Text(subtitle)
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
     }
 
     // MARK: - 顶部状态
@@ -92,7 +182,7 @@ struct WardrobeView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("wardrobeAdd")
-            .accessibilityLabel("添加衣服")
+            .accessibilityLabel("录入")
 
             if let worn = model.selection(for: focusedAsset.slot)?.assetID, worn == focusedAsset.id {
                 Text("当前穿着")
@@ -275,17 +365,12 @@ struct WardrobeView: View {
     @ViewBuilder
     private var pickerSections: some View {
         ForEach(GarmentSlot.allCases) { slot in
-            let mine = GarmentCatalog.myAssets(for: slot)
-            if !mine.isEmpty {
-                PickerSection(title: "我的 · \(slot.displayName) \(mine.count)") {
-                    ForEach(mine) { asset in
+            let items = GarmentCatalog.assets(for: slot)
+            if !items.isEmpty {
+                PickerSection(title: "\(slot.displayName) \(items.count)") {
+                    ForEach(items) { asset in
                         pickerTile(asset, isSelected: focusedAsset.id == asset.id)
                     }
-                }
-            }
-            PickerSection(title: "内置 · \(slot.displayName)") {
-                ForEach(GarmentCatalog.builtinAssets(for: slot)) { asset in
-                    pickerTile(asset, isSelected: focusedAsset.id == asset.id)
                 }
             }
         }
@@ -299,12 +384,50 @@ struct WardrobeView: View {
             GarmentTile(asset: asset, isSelected: isSelected)
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            if isUserItem(asset) {
+                Button {
+                    renameText = asset.name
+                    itemToRename = asset
+                } label: {
+                    Label("重命名", systemImage: "pencil")
+                }
+                Button(role: .destructive) {
+                    itemToDelete = asset
+                } label: {
+                    Label("删除", systemImage: "trash")
+                }
+            } else {
+                Text("示例素材，可直接删除（设置里可恢复）")
+            }
+        }
         .accessibilityIdentifier("wardrobeItem-\(asset.id)")
         .accessibilityLabel(asset.name)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // MARK: - 动作
+
+    private func isUserItem(_ asset: GarmentAsset) -> Bool {
+        ItemRepository.shared.item(id: "user:" + asset.id) != nil
+    }
+
+    private func deleteFocused() {
+        guard let asset = itemToDelete else { return }
+        itemToDelete = nil
+        if let item = ItemRepository.shared.item(id: "user:" + asset.id) {
+            ItemRepository.shared.delete(item)
+        }
+        if model.selection(for: asset.slot)?.assetID == asset.id {
+            model.remove(asset.slot)
+        }
+        focusedID = nil
+        libraryVersion += 1
+    }
+
+    private func startImport(_ mode: ImportWizardView.Mode) {
+        importMode = mode
+    }
 
     private func focus(_ asset: GarmentAsset) {
         focusedID = asset.id

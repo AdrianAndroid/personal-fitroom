@@ -5,7 +5,7 @@ final class FitRoomUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// 3D 已归档，Tab 只剩 2D 试穿 / 衣橱 / 搭配 / 成片
+    /// 3D 已归档，Tab 只剩 2D 试穿 / 衣橱 / 搭配（成品层已撤）
     @MainActor
     func testTabsExposeOnlyTwoDTryOn() throws {
         resetTestData()
@@ -47,9 +47,9 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.buttons["angleCenter"].label.contains("左前45"))
     }
 
-    /// 设置页：齿轮能打开、能改开关、能跳去成片分段
+    /// 设置页：齿轮能打开、能改开关、能跳去「我的搭配」
     @MainActor
-    func testSettingsSheetOpensAndJumpsToShots() throws {
+    func testSettingsSheetOpensAndJumpsToOutfits() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
@@ -63,13 +63,15 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["我的东西"].exists)
         XCTAssertTrue(app.switches["settingsOnlyCompatible"].exists)
 
-        // 点「我的成片」→ 设置收起、落到搭配 Tab 的成片分段
-        app.buttons["settingsShotsCount"].tap()
-        XCTAssertTrue(app.buttons["成片"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["成片"].isSelected)
+        XCTAssertFalse(app.buttons["settingsShotsCount"].exists, "成片行应当已经撤掉")
+
+        // 点「我的搭配」→ 设置收起、落到搭配 Tab
+        app.buttons["settingsOutfitsCount"].tap()
+        XCTAssertTrue(app.navigationBars["搭配"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["成片"].exists, "搭配页不该再有分段")
     }
 
-    /// 衣橱能打开导入向导
+    /// 衣橱左上角 ＋ 弹 popover，两项直达录入页（8 个方位槽）
     @MainActor
     func testWardrobeOpensImportWizard() throws {
         resetTestData()
@@ -84,16 +86,19 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         add.tap()
 
-        let entry = app.buttons["导入图片（我的衣服）"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 5))
-        entry.tap()
+        // popover 里只有两项
+        XCTAssertTrue(app.buttons["wardrobeAddAvatar"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["wardrobeAddGarment"].exists)
 
-        XCTAssertTrue(app.staticTexts["导入什么"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["importTypeAvatar"].exists)
-        XCTAssertTrue(app.buttons["importTypeGarment"].exists)
-        // 造型卡在第三张，可能要往下滑才进无障碍树
-        if !app.buttons["importTypeLook"].exists { app.swipeUp() }
-        XCTAssertTrue(app.buttons["importTypeLook"].waitForExistence(timeout: 3), "造型入口应该已开放")
+        app.buttons["wardrobeAddGarment"].tap()
+
+        // 直接进录入页：8 个方位槽、正面必填、底部完成
+        XCTAssertTrue(app.navigationBars["录入衣服"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["importSlot_front"].exists)
+        XCTAssertTrue(app.buttons["importSlot_bl45"].exists)
+        XCTAssertTrue(app.segmentedControls["importGarmentSlot"].exists, "衣服录入要能选类别")
+        XCTAssertTrue(app.textFields["importName"].exists)
+        XCTAssertFalse(app.buttons["importDone"].isEnabled, "正面没图时完成应置灰")
     }
 
     @MainActor

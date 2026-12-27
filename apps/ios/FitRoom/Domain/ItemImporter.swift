@@ -105,7 +105,7 @@ final class ItemImporter {
     func save(_ draft: ImportDraft) throws -> WardrobeItem {
         let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { throw ImportError.missingName }
-        if draft.kind == .garment || draft.kind == .accessory, draft.slot == nil { throw ImportError.missingSlot }
+        if draft.kind == .garment, draft.slot == nil { throw ImportError.missingSlot }
         let picked = draft.images.compactMap { image -> (TryOn2DViewAngle, ImportImage)? in
             guard let angle = image.angle else { return nil }
             return (angle, image)
