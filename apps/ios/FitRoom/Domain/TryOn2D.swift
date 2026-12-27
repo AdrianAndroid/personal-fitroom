@@ -182,6 +182,8 @@ enum TryOn2DLibrary {
     private static var missingAngles: Set<String> = Set()
     /// Views 下一级目录名（懒加载一次，供「这个包/镜有没有图」判断）
     private static var cachedTopLevelFolders: [String] = []
+    /// 包内素材统计（设置页「关于」用）
+    private static var cachedBundleStats: BundleStats?
 
     static var isEmpty: Bool { allCombos.isEmpty }
 
@@ -301,6 +303,43 @@ enum TryOn2DLibrary {
         ensureLoaded()
         guard let code = codes[id] else { return false }
         return hasFolder("accessories/eyewear-\(code)")
+    }
+
+    /// 包内素材规模：多少个组合目录、多少张图
+    struct BundleStats: Equatable {
+        var folders: Int
+        var images: Int
+    }
+
+    static var bundleStats: BundleStats {
+        if let cachedBundleStats { return cachedBundleStats }
+        var stats = BundleStats(folders: 0, images: 0)
+        guard let base = Bundle.main.resourceURL else { return stats }
+        let root = base.appendingPathComponent("Views").path
+        func scan(_ dir: String) {
+            guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return }
+            let jpgs = names.filter { $0.hasSuffix(".jpg") }
+            if !jpgs.isEmpty {
+                stats.folders += 1
+                stats.images += jpgs.count
+            }
+            for name in names where !name.contains(".") {
+                scan(dir + "/" + name)
+            }
+        }
+        scan(root)
+        cachedBundleStats = stats
+        return stats
+    }
+
+    /// 配件层基座组合的可读名字，例如「灰色短袖 + 牛仔裤 + 白色 AF1」
+    static var baseComboTitle: String {
+        ensureLoaded()
+        let names = accessoryBase.split(separator: "-").compactMap { piece -> String? in
+            guard let assetID = codes.first(where: { $0.value == String(piece) })?.key else { return nil }
+            return GarmentCatalog.asset(id: assetID)?.name
+        }
+        return names.isEmpty ? accessoryBase : names.joined(separator: " + ")
     }
 
     /// Views 下一级目录名（真机上直接从 bundle 列一次，不依赖 hasFolder 的惰性缓存）

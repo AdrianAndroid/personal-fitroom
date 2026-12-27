@@ -47,6 +47,28 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.buttons["angleCenter"].label.contains("左前45"))
     }
 
+    /// 设置页：齿轮能打开、能改开关、能跳去成片分段
+    @MainActor
+    func testSettingsSheetOpensAndJumpsToShots() throws {
+        resetTestData()
+        let app = XCUIApplication()
+        app.launchArguments = ["-fitroom.ui-tests"]
+        app.launch()
+
+        let gear = app.buttons["openSettings"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 10))
+        gear.tap()
+
+        XCTAssertTrue(app.staticTexts["浏览与出图"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["我的东西"].exists)
+        XCTAssertTrue(app.switches["settingsOnlyCompatible"].exists)
+
+        // 点「我的成片」→ 设置收起、落到搭配 Tab 的成片分段
+        app.buttons["settingsShotsCount"].tap()
+        XCTAssertTrue(app.buttons["成片"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["成片"].isSelected)
+    }
+
     @MainActor
     private func resetTestData() {
         let app = XCUIApplication()

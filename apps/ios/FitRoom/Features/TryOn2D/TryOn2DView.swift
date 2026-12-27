@@ -6,6 +6,8 @@ import SwiftUI
 /// 两个浮层（换衣、方位罗盘）都悬浮在界面上、互斥、点外部即收起。
 struct TryOn2DView: View {
     @Bindable var model: StudioViewModel
+    /// 交给 RootView 弹设置页：入口就在这条顶部状态栏的最右侧
+    var onOpenSettings: () -> Void = {}
 
     @State private var topID = "top_gray_tshirt"
     @State private var bottomID = "bottom_jeans"
@@ -16,9 +18,9 @@ struct TryOn2DView: View {
     @State private var angle: TryOn2DViewAngle = .front
     @State private var showingPicker = false
     @State private var showingCompass = false
-    /// 选择器默认只列「当前搭配下能直接出图」的单品，关掉才显示会退回替身图的
-    /// 默认给全部单品：这个 App 的核心是「随便搭」，过滤只作为可选的辅助
-    @State private var onlyCompatible = false
+    /// 选择器是否只列「能直接出图」的单品。改成读写设置：在设置页和浮层里改的是同一个值，
+    /// 关掉之后会记住，不再每次进 App 都回到默认。
+    private var onlyCompatible: Bool { model.settings.onlyCompatibleByDefault }
     @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
 
@@ -73,7 +75,10 @@ struct TryOn2DView: View {
         .overlay {
             compassLayer
         }
-        .onAppear { syncFromModel() }
+        .onAppear {
+            angle = model.settings.defaultAngle
+            syncFromModel()
+        }
         .onChange(of: model.currentOutfitID) { _, _ in syncFromModel() }
         .alert("已保存", isPresented: Binding(
             get: { savedNotice != nil },
@@ -123,6 +128,15 @@ struct TryOn2DView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(FitRoomTheme.surface, in: Capsule())
+
+            Button {
+                onOpenSettings()
+            } label: {
+                badge("gearshape.fill")
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("openSettings")
+            .accessibilityLabel("设置")
         }
         .frame(height: 34)
     }
@@ -161,7 +175,7 @@ struct TryOn2DView: View {
                     .accessibilityIdentifier("tryOn2DMissing")
                 }
 
-                if let note = resolution.note, !note.isEmpty {
+                if model.settings.showStandInHints, let note = resolution.note, !note.isEmpty {
                     VStack {
                         Spacer()
                         HStack {
@@ -331,7 +345,10 @@ struct TryOn2DView: View {
     @ViewBuilder
     private var pickerSections: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Toggle(isOn: $onlyCompatible) {
+            Toggle(isOn: Binding(
+                get: { model.settings.onlyCompatibleByDefault },
+                set: { model.setOnlyCompatibleByDefault($0) }
+            )) {
                 Text("只看能直接出图的搭配")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(FitRoomTheme.ink)

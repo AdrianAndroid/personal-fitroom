@@ -19,7 +19,8 @@ struct OutfitsView: View {
 
     @Bindable var model: StudioViewModel
     @Binding var selectedTab: Int
-    @State private var mode: Mode = .outfits
+    /// 由 RootView 持有：设置页点「我的搭配 / 我的成片」要能直接落到对应分段
+    @Binding var mode: Mode
     @State private var outfitToRename: Outfit?
     @State private var renameText = ""
     @State private var outfitToDelete: Outfit?

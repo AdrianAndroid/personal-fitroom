@@ -25,6 +25,7 @@ final class StudioViewModel {
     var camera: CameraState
     var outfits: [Outfit]
     var shots: [Shot]
+    var settings: AppSettings
     var currentOutfitID: UUID?
     private(set) var saveState: SaveState = .idle
     var storageWarning: String?
@@ -44,6 +45,7 @@ final class StudioViewModel {
                 currentOutfitID = snapshot.draft.currentOutfitID
                 outfits = snapshot.outfits
                 shots = snapshot.shots
+                settings = snapshot.settings
             } else {
                 profile = .default
                 selections = GarmentCatalog.defaultSelections
@@ -51,6 +53,7 @@ final class StudioViewModel {
                 currentOutfitID = nil
                 outfits = []
                 shots = []
+                settings = .default
             }
         } catch {
             profile = .default
@@ -59,6 +62,7 @@ final class StudioViewModel {
             currentOutfitID = nil
             outfits = []
             shots = []
+            settings = .default
             storageWarning = error.localizedDescription
         }
     }
@@ -232,6 +236,28 @@ final class StudioViewModel {
         persistNow()
     }
 
+    // MARK: - 设置
+
+    /// 设置项的写入统一走这里。设置改得很少，直接落盘，不走 500ms 的节流：
+    /// 用户改完立刻杀进程也不该丢
+    func setOnlyCompatibleByDefault(_ value: Bool) {
+        guard settings.onlyCompatibleByDefault != value else { return }
+        settings.onlyCompatibleByDefault = value
+        persistNow()
+    }
+
+    func setShowStandInHints(_ value: Bool) {
+        guard settings.showStandInHints != value else { return }
+        settings.showStandInHints = value
+        persistNow()
+    }
+
+    func setDefaultAngle(_ angle: TryOn2DViewAngle) {
+        guard settings.defaultAngleRaw != angle.fileName else { return }
+        settings.defaultAngleRaw = angle.fileName
+        persistNow()
+    }
+
     func startNewLook() {
         currentOutfitID = nil
         scheduleSave()
@@ -268,7 +294,7 @@ final class StudioViewModel {
             camera: camera,
             currentOutfitID: currentOutfitID
         )
-        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, shots: shots)
+        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, shots: shots, settings: settings)
 
         do {
             try store.save(snapshot)

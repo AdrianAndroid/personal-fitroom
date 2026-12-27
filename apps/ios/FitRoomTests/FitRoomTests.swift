@@ -467,3 +467,51 @@ final class PickerAvailabilityTests: XCTestCase {
         XCTAssertFalse(TryOn2DLibrary.hasAnyImage(eyewear: "bottom_jeans"))
     }
 }
+
+/// 设置：写进快照、缺字段回落、老文件没有 settings 段也能读
+@MainActor
+final class SettingsPersistenceTests: XCTestCase {
+    func testSettingsPersistAcrossReload() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        XCTAssertFalse(model.settings.onlyCompatibleByDefault, "默认不套过滤")
+        XCTAssertTrue(model.settings.showStandInHints)
+
+        model.setOnlyCompatibleByDefault(true)
+        model.setShowStandInHints(false)
+        model.setDefaultAngle(.left)
+
+        let reloaded = StudioViewModel(store: store)
+        XCTAssertTrue(reloaded.settings.onlyCompatibleByDefault)
+        XCTAssertFalse(reloaded.settings.showStandInHints)
+        XCTAssertEqual(reloaded.settings.defaultAngle, .left)
+    }
+
+    func testMissingSettingsSectionFallsBackToDefaults() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        model.setDefaultAngle(.back)
+        model.flush()
+
+        var json = try JSONSerialization.jsonObject(with: Data(contentsOf: store.fileURL)) as! [String: Any]
+        json.removeValue(forKey: "settings")
+        try JSONSerialization.data(withJSONObject: json).write(to: store.fileURL)
+
+        let reloaded = StudioViewModel(store: store)
+        XCTAssertNil(reloaded.storageWarning, "缺 settings 段不该报错")
+        XCTAssertEqual(reloaded.settings, .default)
+    }
+
+    func testAppSettingsDecodesPartialObject() throws {
+        let settings = try JSONDecoder().decode(AppSettings.self, from: Data("{\"showStandInHints\":false}".utf8))
+        XCTAssertFalse(settings.showStandInHints)
+        XCTAssertFalse(settings.onlyCompatibleByDefault)
+        XCTAssertEqual(settings.defaultAngle, .front)
+    }
+
+    func testBundleStatsAreReal() {
+        let stats = TryOn2DLibrary.bundleStats
+        XCTAssertGreaterThan(stats.images, 600, "包内应带上 648 张八方位图")
+        XCTAssertGreaterThan(stats.folders, 60)
+    }
+}
