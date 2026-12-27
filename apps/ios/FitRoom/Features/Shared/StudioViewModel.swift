@@ -24,6 +24,8 @@ final class StudioViewModel {
     var selections: [GarmentSlot: GarmentSelection]
     var camera: CameraState
     var outfits: [Outfit]
+    /// 服务返回后持久保存的成品，按更新时间倒序在「成品」Tab 展示
+    var results: [SavedResult]
     var settings: AppSettings
     var currentOutfitID: UUID?
     private(set) var saveState: SaveState = .idle
@@ -43,6 +45,7 @@ final class StudioViewModel {
                 camera = snapshot.draft.camera
                 currentOutfitID = snapshot.draft.currentOutfitID
                 outfits = snapshot.outfits
+                results = snapshot.results
                 settings = snapshot.settings
             } else {
                 profile = .default
@@ -50,6 +53,7 @@ final class StudioViewModel {
                 camera = .default
                 currentOutfitID = nil
                 outfits = []
+                results = []
                 settings = .default
             }
         } catch {
@@ -58,6 +62,7 @@ final class StudioViewModel {
             camera = .default
             currentOutfitID = nil
             outfits = []
+            results = []
             settings = .default
             storageWarning = error.localizedDescription
         }
@@ -85,6 +90,42 @@ final class StudioViewModel {
 
     var sortedOutfits: [Outfit] {
         outfits.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    var sortedResults: [SavedResult] {
+        results.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    // MARK: - 成品（服务返回后持久保存）
+
+    /// 把一次成功的出图存成持久成品：先复制 8 方位图进 Application Support，再落元数据
+    @discardableResult
+    func addResult(
+        title: String,
+        avatarID: String,
+        garmentIDs: [String],
+        from signature: String
+    ) -> UUID? {
+        let result = SavedResult(title: title, avatarID: avatarID, garmentIDs: garmentIDs)
+        guard TryOn2DCache.copyCacheToResult(signature: signature, id: result.id) > 0 else {
+            return nil
+        }
+        results.append(result)
+        persistNow()
+        return result.id
+    }
+
+    /// 强制更新成功后只刷新时间戳，id 与历史位置保持稳定
+    func touchResult(_ id: UUID) {
+        guard let index = results.firstIndex(where: { $0.id == id }) else { return }
+        results[index].updatedAt = .now
+        persistNow()
+    }
+
+    func deleteResult(_ id: UUID) {
+        results.removeAll { $0.id == id }
+        TryOn2DCache.deleteResult(id)
+        persistNow()
     }
 
 
@@ -298,7 +339,7 @@ final class StudioViewModel {
             camera: camera,
             currentOutfitID: currentOutfitID
         )
-        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, settings: settings)
+        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, results: results, settings: settings)
 
         do {
             try store.save(snapshot)

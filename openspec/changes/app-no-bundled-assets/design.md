@@ -2,7 +2,7 @@
 
 ## 1. 一句话
 
-App 里不再有任何测试图片；素材只从相册进来，成品只从服务回来，两者都只落在沙盒，不进 bundle、不进库。
+App 里不再有任何测试图片；素材只从相册进来，成品只从服务回来，两者都只落在沙盒，不进 bundle。素材进本地库，成品持久保存在独立成品目录。
 
 ## 2. 要删的东西（bundle 清零）
 
@@ -20,15 +20,18 @@ App 里不再有任何测试图片；素材只从相册进来，成品只从服�
 ## 3. 存储（全部在沙盒）
 
 ```
-Documents/wardrobe/
-  avatars/<uuid>/            # 人像：{front,fr45,…,fl45}.jpg + meta.json
-  garments/<uuid>/           # 单品：同上
-Caches/tryon/<served_code>/  # 成品：服务返回的 8 张（可被系统清）
+Application Support/Library/
+  avatars/<uuid>/            # 人像：{front,fr45,…,fl45}.jpg + item.json
+  items/<uuid>/              # 单品：同上
+Caches/tryon/<本地签名>/      # 临时成品缓存：可被系统清、设置页可一键清
+Application Support/FitRoom/
+  Results/<成品 id>/          # 持久成品：服务返回的 8 张，重启仍在
+  fitroom-local-state.json   # 草稿、搭配、settings 与 results 元数据
 ```
 
-- `meta.json`：`{id, kind, slot, name, mockCode?, createdAt, angles:[…]}`
+- `item.json`：素材元数据，全部来自用户相册录入。
 - 素材是**用户的**：改名字、删素材都不影响服务；删了就再也取不到（无内置兜底）。
-- 成品目录只按 `served_code` 建，同一套重复请求直接命中缓存。
+- 临时缓存按「人像 + 五件单品」本地签名，App 不出现服务端编号；清缓存不影响已保存成品。
 
 ## 4. 录入（相册 → 方位槽）
 
@@ -48,8 +51,10 @@ Caches/tryon/<served_code>/  # 成品：服务返回的 8 张（可被系统清�
   → POST /v1/tryon/jobs   multipart: model_image(人像front) + garment_image*(各单品front)
                           + model_id? / garment_ids?  （录入选了 mockCode 才带）
   → 202 {id}  → 轮询 GET /v1/tryon/jobs/{id}
-  → succeeded → 下载 8 张 → Caches/tryon/<served_code>/
-  → 显示：主图先 front 淡入 0.25s，右窄栏 8 格逐张填
+  → succeeded → 下载 8 张 → Caches/tryon/<本地签名>/
+  → 复制进 Application Support/FitRoom/Results/<成品 id>/ + 快照登记
+  → 自动切到「成品」Tab 直接显示；重启后首屏仍是这套成品
+  → 点「强制更新」用保存的人像 + 单品重新请求，覆写 8 张图
 ```
 
 页面状态机与 loading 设计沿用 `openspec/changes/tryon-mock-api/design.md` 6.5 节（主图模糊 + 确定型进度环 + 取消 + 90 s 超时 + jobId 续传 + 长按对比人像原图）。
@@ -76,7 +81,7 @@ App 是真实客户端，**任何界面、任何请求字段里都没有编号**
 | `ItemRepository` | 去掉 seed 载入，改为只扫 `Documents/wardrobe` |
 | `ImportWizardView` | 选图改为 `PhotosPicker`；不再读 bundle 文件名 |
 | `WardrobeView` | 空态（零条目）引导「＋ 录入人像 / 录入衣服」 |
-| `SettingsView` | 删「示例素材占用/清理」类条目，改为「清除成品缓存」 |
+| `SettingsView` | 删「示例素材占用/清理」类条目，改为「清除临时缓存（不影响已保存成品）」与已保存成品套数 |
 | 3D 页（`Avatar/*.usdz`） | 本轮直接下线入口；3D 重建后续若恢复，也走"用户上传的多视角图 → 服务返回 usdz" |
 | Xcode 工程 | 删资源引用，`project.yml` 同步 |
 
@@ -88,5 +93,5 @@ App 是真实客户端，**任何界面、任何请求字段里都没有编号**
 2. 相册录一套衣服（front+back）→ 衣橱出现该条目 → 改名 → 重启仍在。
 3. 录一个人像 → 选该人像 + 该衣服 → 试穿 → 出现生成态 → 8 张返回并显示。
 4. 断开服务再试穿 → 失败态 + 可重试 + 明确提示"服务不可达"。
-5. 清除成品缓存后再打开 → 不再有旧成品，重新请求可再取。
+5. 清除临时缓存后再打开 → 「成品」Tab 仍直接显示已保存成品；点「强制更新」重新请求覆盖。
 6. 删除该衣服 → 衣橱空 → 试穿页无可选单品，回到引导态。

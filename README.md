@@ -11,7 +11,7 @@
 |---|---|
 | App 包 | 零内置试衣素材：无示例衣服、无预置 8 方位成品图、无内置 3D 人像、无种子清单 |
 | 素材 | 唯一入口是系统相册 → 8 方位录入槽 → 沙盒 `Library/`；首装为空衣橱 |
-| 成品 | 唯一来源是服务返回 → `Caches/tryon/<本地签名>/`，不进库、可一键清 |
+| 成品 | 唯一来源是服务返回 → 复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存，重启直接在「成品」Tab 显示；临时缓存可清，不影响已保存成品 |
 | 编号 | App 侧完全不出现编号；请求只发图片，编号只属于服务、测试脚本与 Web 面板 |
 | 空槽 | `TryOn2DGuideGlyph` 用代码画矢量示意图，不是真实照片 |
 
@@ -43,8 +43,9 @@ open apps/ios/FitRoom.xcodeproj
 
 验收素材在 `test-assets/`：人像 `avatars/model-001/views/03-front.png`，衣服
 `garment-multiview/{09-green-hoodie,01-jeans,03-sneakers,04-leather-bag,05-sunglasses}/front.jpg`，
-先存进相册再在衣橱左上角 `＋` 录入（人像至少正面、衣服至少正面）。选好三件后点「生成试穿图」，
-约 2–5 秒出 8 方位图，重启 App 后从缓存直接显示。
+先存进相册再在衣橱左上角 `＋` 录入（人像至少正面、衣服至少正面）。在「2D 试穿」选好三件后点「生成试穿图」，
+约 2–5 秒出 8 方位图，自动存为成品并切回「成品」Tab；重启 App 后首屏直接显示已保存成品，
+点「强制更新」可用同一套人像与单品重新向服务请求覆盖，没有成品时点「去试穿」才进试穿页。
 
 ### 3. 切到真实出图服务
 
@@ -66,7 +67,7 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
   \( -name '*.jpg' -o -name '*.png' -o -name '*.usdz' -o -name '*.json' \) \
   ! -name 'AppIcon*.png' | wc -l                 # 0
 
-# 自动化测试（单元 36 + UI 5 + 服务端 24）
+# 自动化测试（单元 38 + UI 6 + 服务端 24）
 ./scripts/test-mock-api.sh
 xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
   -destination 'platform=iOS Simulator,id=389C497D-FE38-4F10-A8B1-97F3B68601BB' \
@@ -81,11 +82,11 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 
 完整需求与技术方案使用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 管理：
 
-- [P0–P4 开发计划](openspec/changes/app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/tryon-mock-api/tasks.md)；当前只剩真机全流程验收 `6.1` 未勾
+- [P0–P4 开发计划](openspec/changes/app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/tryon-mock-api/tasks.md)；P0–P4 与 `6.1` 真机验收均已勾选
 - [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
 - [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
-- [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [逐日开发日志](docs/dev-log/)
+- [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [逐日开发日志](docs/dev-log/)
 
 > 历史脚本 `scripts/fetch-assets.sh` 与 `assets/manifest.json` 服务于已归档的 3D 写真模型，
 > 当前 App 运行不需要它们；离线分发整套 2D 图池时另走 Release。

@@ -502,6 +502,42 @@ final class TryOn2DCacheTests: XCTestCase {
         XCTAssertEqual(TryOn2DCache.stats.sets, 0)
         XCTAssertEqual(TryOn2DCache.stats.images, 0)
     }
+
+    func testSavedResultSurvivesCacheClearAndDelete() {
+        let signature = "stestresult01"
+        let id = UUID()
+        defer { TryOn2DCache.deleteResult(id) }
+
+        XCTAssertTrue(TryOn2DCache.store(signature, angle: .front, data: jpeg()))
+        XCTAssertTrue(TryOn2DCache.store(signature, angle: .back, data: jpeg()))
+        XCTAssertEqual(TryOn2DCache.copyCacheToResult(signature: signature, id: id), 2)
+
+        // 清掉临时缓存，持久成品仍在
+        XCTAssertEqual(TryOn2DCache.clear(), 1)
+        XCTAssertTrue(TryOn2DCache.hasResultSet(id))
+        XCTAssertNotNil(TryOn2DCache.resultImage(id, angle: .front))
+        XCTAssertNotNil(TryOn2DCache.resultImage(id, angle: .back))
+
+        TryOn2DCache.deleteResult(id)
+        XCTAssertFalse(TryOn2DCache.hasResultSet(id))
+        XCTAssertNil(TryOn2DCache.resultImage(id, angle: .front))
+    }
+
+    func testSnapshotRoundTripsResultsAndOldSnapshotDefaultsEmpty() throws {
+        let result = SavedResult(title: "绿卫衣 · 牛仔裤", avatarID: "user:a", garmentIDs: ["t1", "b1", "s1"])
+        let snapshot = LocalSnapshot(draft: .default, outfits: [], results: [result])
+        let data = try JSONEncoder().encode(snapshot)
+        let decoded = try JSONDecoder().decode(LocalSnapshot.self, from: data)
+        XCTAssertEqual(decoded.results, [result])
+
+        let legacy = """
+        {"schemaVersion": 2, "draft": \(String(data: try JSONEncoder().encode(StudioDraft.default), encoding: .utf8)!),
+         "outfits": [], "settings": {"onlyCompatibleByDefault": true, "showStandInHints": false,
+         "avatarIDRaw": "", "serviceBaseURLRaw": "", "defaultAngleRaw": "front"}}
+        """.data(using: .utf8)!
+        let old = try JSONDecoder().decode(LocalSnapshot.self, from: legacy)
+        XCTAssertTrue(old.results.isEmpty, "旧快照没有 results 字段时应回落空数组")
+    }
 }
 
 // MARK: - 出图服务的地址解析

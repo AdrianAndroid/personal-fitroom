@@ -4,11 +4,7 @@ import XCTest
 ///
 /// 依赖预先注入真机 App 沙盒的 1 人像 + 上衣/下装/鞋（见
 /// `docs/dev-log/2026-12-27-device-acceptance.md`）；未注入时安静跳过，
-/// 不影响模拟器或常规测试套件。走真实 App 沙盒、真实服务与真实缓存。
-///
-/// 注意：画布里 `tryOn2DImage` 在只有人像时也会显示人像照片，因此本用例只负责
-/// 真实点选与触发生成；「服务收到真机请求 + 缓存落 8 张 + 重启后仍在」由外部
-/// 核验服务日志与真机 `Caches/tryon/` 完成。
+/// 不影响模拟器或常规测试套件。走真实 App 沙盒、真实服务与真实持久化成品。
 @MainActor
 final class DeviceAcceptanceTests: XCTestCase {
     override func setUpWithError() throws {
@@ -19,6 +15,10 @@ final class DeviceAcceptanceTests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         dismissSystemAlerts()
+
+        // 启动落在「成品」Tab，先切到 2D 试穿
+        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 8))
+        app.tabBars.buttons["2D 试穿"].tap()
 
         // 没注入验收单品时跳过（常规测试环境：rail-top 空库也在，必须看选择器里有没有注入项）
         guard app.buttons["rail-top"].waitForExistence(timeout: 8),
@@ -35,6 +35,7 @@ final class DeviceAcceptanceTests: XCTestCase {
         app.terminate()
         app.launch()
         dismissSystemAlerts()
+        app.tabBars.buttons["2D 试穿"].tap()
 
         // 3) 顶部生成按钮可用，点击触发真实网络请求
         let generateTop = app.buttons["tryOn2DGenerateTop"]
@@ -47,15 +48,17 @@ final class DeviceAcceptanceTests: XCTestCase {
         dismissSystemAlerts()
         Thread.sleep(forTimeInterval: 8)
 
-        // 5) 杀进程重开，从缓存显示成品；8 方位可切换
+        // 5) 生成成功后自动切回「成品」Tab；杀进程重开仍直接显示成品，8 方位可切换
+        XCTAssertTrue(app.images["resultImage"].waitForExistence(timeout: 15),
+                      "生成成功后应自动回到成品 Tab 并显示成品")
         app.terminate()
         app.launch()
         dismissSystemAlerts()
-        XCTAssertTrue(app.images["tryOn2DImage"].waitForExistence(timeout: 15),
-                      "重启后画布应有图")
-        XCTAssertTrue(app.buttons["angleNext"].waitForExistence(timeout: 5))
-        app.buttons["angleNext"].tap()
-        XCTAssertTrue(app.buttons["angleCenter"].label.contains("右前45"))
+        XCTAssertTrue(app.images["resultImage"].waitForExistence(timeout: 15),
+                      "重启后成品 Tab 应直接显示已保存的成品")
+        XCTAssertTrue(app.buttons["resultForceUpdate"].waitForExistence(timeout: 5))
+        app.buttons["resultAngle-fr45"].tap()
+        XCTAssertTrue(app.buttons["resultAngle-fr45"].exists)
     }
 
     @discardableResult

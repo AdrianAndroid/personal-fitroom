@@ -24,7 +24,7 @@
 | 0.1 | 删 `Bundle.main/Views` 取图：`BundleStats`、`bundleRoot`、`viewsDir`、`missingGuides`、`hasFolder` 等 | `Domain/TryOn2D.swift` | 编译通过；文件里 `grep "Bundle.main.resourceURL"` 为 0 |
 | 0.2 | 删设置页「重新导入示例素材」入口与其动作 | `Features/Settings/SettingsView.swift` | 入口消失 |
 | 0.3 | `avatarIDRaw` 默认值从 `seed:avatar_default` 改为空串（无内置人像） | `Domain/AppSettings.swift` | 首启无人像选中 |
-| 0.4 | 成品层入口下线（主 Tab 不再有「成片/成品」页），`sortedOutfits` 保留代码但不入口 | `Features/RootView.swift`、`Features/Outfits/OutfitsView.swift` | 首屏只有衣橱 + 试穿 |
+| 0.4 | 下线旧「成片/搭配」层，保留「成品」Tab 作为首屏；服务返回的成品持久保存，重启直接显示，支持强制更新 | `Features/RootView.swift`、`Features/Results/ResultsView.swift`、`Domain/SavedResult.swift`、`Domain/TryOn2DCache.swift` | 首屏为成品 / 2D 试穿 / 衣橱；重启后成品仍在 |
 | 0.5 | 校验 | — | `xcodebuild` 成功；`find FitRoom.app -name '*.jpg' -o -name '*.usdz' -o -name '*.json' \| wc -l` = 0 |
 
 ## P1 素材与录入（App）

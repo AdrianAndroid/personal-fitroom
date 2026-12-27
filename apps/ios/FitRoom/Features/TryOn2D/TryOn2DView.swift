@@ -8,6 +8,8 @@ struct TryOn2DView: View {
     @Bindable var model: StudioViewModel
     /// 交给 RootView 弹设置页：入口就在这条顶部状态栏的最右侧
     var onOpenSettings: () -> Void = {}
+    /// 生成成功后切到「成品」Tab 直接显示刚保存的成品
+    var onGenerated: (() -> Void)? = nil
 
     @State private var topID = ""
     @State private var bottomID = ""
@@ -581,7 +583,7 @@ struct TryOn2DView: View {
         phase = .generating(0.02)
         Task {
             do {
-                _ = try await TryOn2DService.shared.generate(
+                let generated = try await TryOn2DService.shared.generate(
                     avatar: avatar,
                     garments: items,
                     baseURL: base
@@ -590,9 +592,18 @@ struct TryOn2DView: View {
                         if case .generating = phase { phase = .generating(value) }
                     }
                 }
+                // 服务返回的 8 张图持久保存为成品，下次打开「成品」Tab 直接显示
+                let title = comboTitleBase.isEmpty ? "未命名成品" : comboTitleBase
+                _ = model.addResult(
+                    title: title,
+                    avatarID: avatar.id,
+                    garmentIDs: items.map(\.id),
+                    from: generated.signature
+                )
                 cacheVersion += 1
                 phase = .idle
                 angle = .front
+                onGenerated?()
             } catch {
                 phase = .failed(error.localizedDescription)
             }
@@ -677,7 +688,7 @@ struct TryOn2DView: View {
         let name = comboTitle
         guard !name.isEmpty else { return }
         model.saveSelectionAsOutfit(name: name)
-        savedNotice = "已存为搭配「\(name)」，到「搭配」页就能看到。"
+        savedNotice = "已存为搭配「\(name)」。"
     }
 
     private func save() {

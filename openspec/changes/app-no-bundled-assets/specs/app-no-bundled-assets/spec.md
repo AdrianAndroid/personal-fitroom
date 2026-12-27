@@ -20,12 +20,24 @@ App 构建产物 SHALL NOT 包含任何示例图片、示例清单或内置 3D �
 - **WHEN** 用户删除某件素材
 - **THEN** 该素材从沙盒移除，衣橱不再显示，不出现任何内置兜底
 
-### Requirement: 成品只来自服务返回
-试穿成品 MUST 由服务响应提供，并只落在 `Caches/tryon/<served_code>/`；App MUST NOT 在 bundle 或库内保存成品，也 MUST NOT 把成品做成可长期管理的层级。
+### Requirement: 成品只来自服务返回并持久保留
+试穿成品 MUST 由服务响应提供，8 方位图先落临时缓存 `Caches/tryon/<本地签名>/`，再复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存；元数据随 `LocalSnapshot.results` 落盘。App MUST NOT 在 bundle 内预置成品，也 MUST NOT 自行合成成品。
 
 #### Scenario: 正常试穿
 - **WHEN** 用户选中人像与单品并发起试穿
-- **THEN** App 上传图片到服务、显示生成进度、下载 8 张并显示；再次试听同一组合时直接命中缓存
+- **THEN** App 上传图片到服务、显示生成进度、下载 8 张、存为持久成品并切回「成品」Tab 直接显示
+
+#### Scenario: 下次打开直接显示成品
+- **WHEN** 用户杀进程重开 App，且已有保存的成品
+- **THEN** 首屏「成品」Tab 直接显示最近一套成品，可切换 8 方位与历史成品；没有成品时才显示「去试穿」引导
+
+#### Scenario: 强制更新
+- **WHEN** 用户在「成品」Tab 点「强制更新」
+- **THEN** App 用该成品保存的人像与单品重新请求服务，成功后覆写 8 张图并刷新时间；失败时给出明确提示，不删除原成品
+
+#### Scenario: 清除临时缓存
+- **WHEN** 用户在设置页点「清除临时缓存」
+- **THEN** 仅 `Caches/tryon/` 被清空，已保存成品仍在「成品」Tab 正常显示
 
 #### Scenario: 服务不可达
 - **WHEN** 服务未启动或超时

@@ -84,14 +84,14 @@ struct SettingsView: View {
 
             divider
 
-            infoRow(title: "成品缓存", value: cacheSummary)
+            infoRow(title: "临时成品缓存", value: cacheSummary)
 
             divider
 
-            linkRow(title: "清除成品缓存", value: "可随时清", identifier: "settingsClearTryOnCache") {
+            linkRow(title: "清除临时缓存", value: "不影响已保存成品", identifier: "settingsClearTryOnCache") {
                 let removed = TryOn2DLibrary.clearCache()
                 refreshCacheStats()
-                cacheNotice = "已清掉 \(removed) 套成品"
+                cacheNotice = "已清掉 \(removed) 套临时缓存，已保存的成品不受影响"
             }
             .alert("已清理", isPresented: Binding(
                 get: { cacheNotice != nil },
@@ -209,9 +209,11 @@ struct SettingsView: View {
             divider
             infoRow(title: "我的库", value: myLibrarySummary)
             divider
+            infoRow(title: "已保存成品", value: "\(model.results.count) 套")
+            divider
             infoRow(title: "版本", value: appVersion)
             divider
-            infoRow(title: "数据", value: "全部离线，不出设备")
+            infoRow(title: "数据", value: "照片只发往你设置的试穿服务")
         }
     }
 

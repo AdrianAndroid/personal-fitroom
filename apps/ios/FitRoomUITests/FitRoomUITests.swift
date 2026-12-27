@@ -32,23 +32,31 @@ final class FitRoomUITests: XCTestCase {
         return false
     }
 
-    /// 3D 已归档、搭配 Tab 已撤：只剩 2D 试穿 / 衣橱，空库时画布给「生成试穿图」入口
+    /// 成品 Tab 为首屏，另有 2D 试穿 / 衣橱；空库时成品页给「去试穿」，试穿页给生成入口
     @MainActor
-    func testTabsExposeOnlyTwoDTryOn() throws {
+    func testTabsExposeResultsTryOnAndWardrobe() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
         dismissSystemAlerts()
 
-        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].exists)
         XCTAssertTrue(app.tabBars.buttons["衣橱"].exists)
         XCTAssertFalse(app.tabBars.buttons["3D 试穿"].exists)
-        XCTAssertFalse(app.tabBars.buttons["搭配"].exists, "成品层撤掉后不该再有搭配 Tab")
-        // 包里零素材：没有缓存就没有图，画布应给生成入口而不是一张别人的成品
-        XCTAssertTrue(app.descendants(matching: .any)["tryOn2DMissing"].waitForExistence(timeout: 10),
-                      "空库时画布应给「先在衣橱选好单品」的空态")
-        XCTAssertFalse(app.images["tryOn2DImage"].exists, "空库不该预置成品图")
+        XCTAssertFalse(app.tabBars.buttons["搭配"].exists)
+
+        // 没有成品时先停在成品空态，点「去试穿」才进试穿页
+        XCTAssertTrue(app.descendants(matching: .any)["resultEmpty"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.images["resultImage"].exists, "空库不该预置成品图")
+        app.buttons["resultGoTryOn"].tap()
+        XCTAssertTrue(app.buttons["angleCenter"].waitForExistence(timeout: 10),
+                      "点「去试穿」应进入 2D 试穿页")
+        // 真机验收会注入用户人像与单品：空库给「先在衣橱选好单品」，有录入素材时画布显示人像
+        if app.descendants(matching: .any)["tryOn2DMissing"].exists {
+            XCTAssertFalse(app.images["tryOn2DImage"].exists, "空库不该预置成品图")
+        }
     }
 
     @MainActor
@@ -58,6 +66,9 @@ final class FitRoomUITests: XCTestCase {
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
         dismissSystemAlerts()
+
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["2D 试穿"].tap()
 
         let center = app.buttons["angleCenter"]
         XCTAssertTrue(center.waitForExistence(timeout: 10))
@@ -89,6 +100,11 @@ final class FitRoomUITests: XCTestCase {
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
         dismissSystemAlerts()
+
+        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["resultOpenSettings"].exists, "成品首屏也要能打开设置")
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].exists)
+        app.tabBars.buttons["2D 试穿"].tap()
 
         let gear = app.buttons["openSettings"]
         XCTAssertTrue(gear.waitForExistence(timeout: 10))

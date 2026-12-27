@@ -2,19 +2,29 @@ import SwiftUI
 
 struct RootView: View {
     @Bindable var model: StudioViewModel
-    /// 启动落在 2D 试穿：本阶段以「选衣服、看搭配」为主入口（3D 已归档，见 archive/3d-studio）
+    /// 启动落在「成品」：有成品直接显示，没有成品再点去试穿（3D 已归档，见 archive/3d-studio）
     @State private var selectedTab = 0
     @State private var showingSettings = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            TryOn2DView(model: model, onOpenSettings: { showingSettings = true })
-                .tabItem { Label("2D 试穿", systemImage: "square.grid.2x2.fill") }
-                .tag(0)
+            ResultsView(model: model, selectedTab: $selectedTab) {
+                showingSettings = true
+            }
+            .tabItem { Label("成品", systemImage: "sparkles.rectangle.stack") }
+            .tag(0)
+
+            TryOn2DView(
+                model: model,
+                onOpenSettings: { showingSettings = true },
+                onGenerated: { selectedTab = 0 }
+            )
+            .tabItem { Label("2D 试穿", systemImage: "square.grid.2x2.fill") }
+            .tag(1)
 
             WardrobeView(model: model)
                 .tabItem { Label("衣橱", systemImage: "tshirt.fill") }
-                .tag(1)
+                .tag(2)
         }
         .tint(FitRoomTheme.accent)
         .sheet(isPresented: $showingSettings) {
