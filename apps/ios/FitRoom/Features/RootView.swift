@@ -15,17 +15,10 @@ struct RootView: View {
             WardrobeView(model: model)
                 .tabItem { Label("衣橱", systemImage: "tshirt.fill") }
                 .tag(1)
-
-            OutfitsView(model: model, selectedTab: $selectedTab)
-                .tabItem { Label("搭配", systemImage: "square.stack.fill") }
-                .tag(2)
         }
         .tint(FitRoomTheme.accent)
         .sheet(isPresented: $showingSettings) {
-            SettingsView(model: model) {
-                selectedTab = 2
-                showingSettings = false
-            }
+            SettingsView(model: model)
         }
         .alert("本地数据提示", isPresented: Binding(
             get: { model.storageWarning != nil },

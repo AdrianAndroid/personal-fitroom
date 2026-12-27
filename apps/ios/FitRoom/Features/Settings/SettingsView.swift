@@ -6,15 +6,11 @@ import SwiftUI
 /// 批量导出相册和清空本地数据涉及系统权限与破坏性操作，留给下一版单独做。
 struct SettingsView: View {
     @Bindable var model: StudioViewModel
-    /// 点「我的搭配」→ 收起设置、切到搭配 Tab
-    let onOpenOutfits: () -> Void
 
     @Environment(\.dismiss) private var dismiss
 
     @State private var libraryVersion = 0
-    @State private var reimportNotice: String?
 
-    private var stats: TryOn2DLibrary.BundleStats { TryOn2DLibrary.bundleStats }
     private var repoStats: ItemRepository.Stats { ItemRepository.shared.stats }
 
     /// 我的库：衣服几件、人像几个（示例素材也在里面，它们就是首启代填的一次录入）
@@ -45,14 +41,6 @@ struct SettingsView: View {
                 .padding(.bottom, 28)
             }
             .background(FitRoomTheme.background.ignoresSafeArea())
-            .alert("示例素材", isPresented: Binding(
-                get: { reimportNotice != nil },
-                set: { if !$0 { reimportNotice = nil } }
-            )) {
-                Button("好", role: .cancel) { reimportNotice = nil }
-            } message: {
-                Text(reimportNotice ?? "")
-            }
             .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -151,30 +139,11 @@ struct SettingsView: View {
 
     private var mineSection: some View {
         card("我的东西") {
-            linkRow(
-                title: "我的搭配",
-                value: "\(model.outfits.count) 套",
-                identifier: "settingsOutfitsCount"
-            ) {
-                onOpenOutfits()
-            }
+            infoRow(title: "我的库", value: myLibrarySummary)
 
             divider
 
-            linkRow(
-                title: "重新导入示例素材",
-                value: "\(repoStats.seeded ? "补缺" : "未播种")",
-                identifier: "settingsReimportSeeds"
-            ) {
-                let added = SeedBootstrap.reimport()
-                reimportNotice = added > 0 ? "已补回 \(added) 件示例素材" : "示例素材都在，没缺"
-                libraryVersion += 1
-                NotificationCenter.default.post(name: .fitRoomLibraryChanged, object: nil)
-            }
-
-            divider
-
-            Text("批量导出相册、清空本地数据在下一版接上。")
+            Text("素材全部来自你的相册录入，包内不带任何示例。批量导出相册、清空本地数据在下一版接上。")
                 .font(.system(size: 11))
                 .foregroundStyle(FitRoomTheme.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -186,11 +155,9 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         card("关于") {
-            infoRow(title: "素材包", value: "\(stats.images) 张 · \(stats.folders) 组（随 App，可删）")
+            infoRow(title: "包内素材", value: "0（无内置，全部来自相册）")
             divider
             infoRow(title: "我的库", value: myLibrarySummary)
-            divider
-            infoRow(title: "配件基座", value: TryOn2DLibrary.baseComboTitle)
             divider
             infoRow(title: "版本", value: appVersion)
             divider
