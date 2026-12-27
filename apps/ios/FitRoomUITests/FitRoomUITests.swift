@@ -5,7 +5,7 @@ final class FitRoomUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// 3D 已归档，Tab 只剩 2D 试穿 / 衣橱 / 搭配（成品层已撤）
+    /// 3D 已归档、搭配 Tab 已撤：只剩 2D 试穿 / 衣橱，空库时画布给「生成试穿图」入口
     @MainActor
     func testTabsExposeOnlyTwoDTryOn() throws {
         resetTestData()
@@ -14,8 +14,13 @@ final class FitRoomUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.tabBars.buttons["衣橱"].exists)
         XCTAssertFalse(app.tabBars.buttons["3D 试穿"].exists)
-        XCTAssertTrue(app.images["tryOn2DImage"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.tabBars.buttons["搭配"].exists, "成品层撤掉后不该再有搭配 Tab")
+        // 包里零素材：没有缓存就没有图，画布应给生成入口而不是一张别人的成品
+        XCTAssertTrue(app.descendants(matching: .any)["tryOn2DMissing"].waitForExistence(timeout: 10),
+                      "空库时画布应给「先在衣橱选好单品」的空态")
+        XCTAssertFalse(app.images["tryOn2DImage"].exists, "空库不该预置成品图")
     }
 
     @MainActor
@@ -47,9 +52,9 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.buttons["angleCenter"].label.contains("左前45"))
     }
 
-    /// 设置页：齿轮能打开、能改开关、能跳去「我的搭配」
+    /// 设置页：齿轮能打开、能填服务地址并跨重启留存、过时的行都不在了
     @MainActor
-    func testSettingsSheetOpensAndJumpsToOutfits() throws {
+    func testSettingsSheetOpensAndSavesServiceURL() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
@@ -59,16 +64,23 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(gear.waitForExistence(timeout: 10))
         gear.tap()
 
-        XCTAssertTrue(app.staticTexts["浏览与出图"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["我的东西"].exists)
-        XCTAssertTrue(app.switches["settingsOnlyCompatible"].exists)
-
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["服务地址"].exists)
+        XCTAssertFalse(app.switches["settingsOnlyCompatible"].exists, "「只看能出图」开关已撤")
         XCTAssertFalse(app.buttons["settingsShotsCount"].exists, "成片行应当已经撤掉")
+        XCTAssertFalse(app.buttons["settingsOutfitsCount"].exists, "搭配入口已撤")
 
-        // 点「我的搭配」→ 设置收起、落到搭配 Tab
-        app.buttons["settingsOutfitsCount"].tap()
-        XCTAssertTrue(app.navigationBars["搭配"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["成片"].exists, "搭配页不该再有分段")
+        let field = app.textFields["settingsBaseURL"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("http://192.168.1.8:8787")
+        app.buttons["完成"].tap()
+
+        // 重开设置，地址还在（写进了本地快照）
+        XCTAssertTrue(gear.waitForExistence(timeout: 5))
+        gear.tap()
+        XCTAssertTrue(app.textFields["settingsBaseURL"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["settingsBaseURL"].value as? String, "http://192.168.1.8:8787")
     }
 
     /// 衣橱左上角 ＋ 弹 popover，两项直达录入页（8 个方位槽）
