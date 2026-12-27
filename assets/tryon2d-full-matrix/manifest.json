@@ -17,9 +17,9 @@
  ],
  "totals": {
   "groups": 864,
-  "complete": 141,
+  "complete": 145,
   "partial": 0,
-  "empty": 723
+  "empty": 719
  },
  "items": [
   {
@@ -2087,18 +2087,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": null,
    "eyewear_name": "不戴镜",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0077__gt-tt-am90-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -2114,18 +2114,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0078__gt-tt-am90-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
@@ -2141,18 +2141,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": "aviator",
    "eyewear_name": "飞行员",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0079__gt-tt-am90-swing-zip-aviator/fl45.jpg"
    }
   },
   {
@@ -2168,18 +2168,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": "clubmaster",
    "eyewear_name": "Clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0080__gt-tt-am90-swing-zip-clubmaster/fl45.jpg"
    }
   },
   {
