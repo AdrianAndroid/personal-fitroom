@@ -32,6 +32,7 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
+                    serviceSection
                     browseSection
                     mineSection
                     aboutSection
@@ -52,22 +53,71 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - 试穿服务
+
+    @State private var baseURLText = ""
+    @State private var cacheStats = TryOn2DCache.Stats(sets: 0, images: 0, megabytes: 0)
+    @State private var cacheNotice: String?
+
+    private var serviceSection: some View {
+        card("试穿服务") {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("服务地址")
+                    .font(.system(size: 13.5, weight: .medium))
+                    .foregroundStyle(FitRoomTheme.ink)
+                TextField("http://192.168.1.8:8787", text: $baseURLText)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 13, design: .monospaced))
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                    .padding(9)
+                    .background(FitRoomTheme.background, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityIdentifier("settingsBaseURL")
+                Text("真机与运行服务的电脑要在同一 WiFi。留空则无法出图。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(FitRoomTheme.secondary)
+            }
+            .padding(.vertical, 10)
+            .onAppear { baseURLText = model.settings.serviceBaseURLRaw }
+            .onChange(of: baseURLText) { _, value in model.setServiceBaseURL(value) }
+
+            divider
+
+            infoRow(title: "成品缓存", value: cacheSummary)
+
+            divider
+
+            linkRow(title: "清除成品缓存", value: "可随时清", identifier: "settingsClearTryOnCache") {
+                let removed = TryOn2DLibrary.clearCache()
+                refreshCacheStats()
+                cacheNotice = "已清掉 \(removed) 套成品"
+            }
+            .alert("已清理", isPresented: Binding(
+                get: { cacheNotice != nil },
+                set: { if !$0 { cacheNotice = nil } }
+            )) {
+                Button("好", role: .cancel) { cacheNotice = nil }
+            } message: {
+                Text(cacheNotice ?? "")
+            }
+        }
+        .onAppear { refreshCacheStats() }
+    }
+
+    private var cacheSummary: String {
+        if cacheStats.sets == 0 { return "空的" }
+        return "\(cacheStats.sets) 套 · \(cacheStats.images) 张 · \(String(format: "%.1f", cacheStats.megabytes)) MB"
+    }
+
+    private func refreshCacheStats() {
+        cacheStats = TryOn2DCache.stats
+    }
+
     // MARK: - 浏览与出图
 
     private var browseSection: some View {
         card("浏览与出图") {
-            toggleRow(
-                title: "只看能直接出图的搭配",
-                subtitle: "打开后选择器只列这套搭配下有实拍的单品；关掉就是全部单品随便搭。",
-                isOn: Binding(
-                    get: { model.settings.onlyCompatibleByDefault },
-                    set: { model.setOnlyCompatibleByDefault($0) }
-                ),
-                identifier: "settingsOnlyCompatible"
-            )
-
-            divider
-
             toggleRow(
                 title: "显示替身提示",
                 subtitle: "当前组合没有实拍时，图上标出哪部分是借用最接近的那套。",
@@ -118,7 +168,7 @@ struct SettingsView: View {
                 }
                 Spacer(minLength: 8)
                 Picker("当前人像", selection: Binding(
-                    get: { model.selectedAvatar?.id ?? "seed:avatar_default" },
+                    get: { model.selectedAvatar?.id ?? "" },
                     set: { id in
                         if let item = ItemRepository.shared.item(id: id) { model.setAvatar(item) }
                     }

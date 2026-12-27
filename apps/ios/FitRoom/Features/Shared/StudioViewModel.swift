@@ -248,6 +248,14 @@ final class StudioViewModel {
         persistNow()
     }
 
+    /// 试穿服务地址（空串 = 没配）
+    func setServiceBaseURL(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard settings.serviceBaseURLRaw != trimmed else { return }
+        settings.serviceBaseURLRaw = trimmed
+        persistNow()
+    }
+
     func setDefaultAngle(_ angle: TryOn2DViewAngle) {
         guard settings.defaultAngleRaw != angle.fileName else { return }
         settings.defaultAngleRaw = angle.fileName

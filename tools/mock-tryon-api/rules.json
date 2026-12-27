@@ -1,0 +1,16 @@
+{
+ "delay_ms": {
+  "min": 0,
+  "max": 0
+ },
+ "fallback_on_missing_code": true,
+ "fallback_code": "F0001",
+ "auto_substitute": true,
+ "defaults": {
+  "top": "gt",
+  "bottom": "jn",
+  "shoes": "af1",
+  "bag": null,
+  "eyewear": null
+ }
+}

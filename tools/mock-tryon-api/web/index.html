@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mock tryon api · 观测台</title>
+<style>
+  :root{--ink:#1b1b1f;--sub:#71717a;--line:#e6e6ea;--bg:#fafafa;--card:#fff;--accent:#2f6df6;--ok:#128c4a;--warn:#c0670b;--bad:#c23131;--map:#7b3fd1}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:9}
+  .bar{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{font-weight:650;letter-spacing:.2px}
+  nav{display:flex;gap:2px;flex-wrap:wrap}
+  nav a{padding:6px 10px;border-radius:8px;color:var(--sub);text-decoration:none;font-size:13px}
+  nav a.on{background:#eef3ff;color:var(--accent);font-weight:600}
+  main{max-width:1180px;margin:0 auto;padding:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:13px;letter-spacing:.4px;color:var(--sub);text-transform:uppercase}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .g8{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .kpi{font-size:26px;font-weight:700;line-height:1.1}
+  .kpi small{font-size:12px;color:var(--sub);font-weight:400;display:block;margin-top:3px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--sub);font-weight:600;font-size:12px}
+  tr:hover td{background:#fbfbfd}
+  .tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600}
+  .t-ok{background:#e9f7ef;color:var(--ok)} .t-warn{background:#fff4e5;color:var(--warn)}
+  .t-bad{background:#fdecec;color:var(--bad)} .t-map{background:#f1e9fd;color:var(--map)}
+  .muted{color:var(--sub)} .mono{font:12px/1.5 ui-monospace,Menlo,monospace}
+  img.thumb{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#eee}
+  .item{font-size:12px} .item b{display:block;font-size:12px;margin-top:4px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  input,select,button{font:13px inherit;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  button{cursor:pointer}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  pre{background:#0f1117;color:#d7dae0;padding:12px;border-radius:10px;overflow:auto;font-size:12px}
+  .banner{background:#fff8e6;border:1px solid #f0dcae;color:#7a5300;padding:9px 12px;border-radius:10px;margin-bottom:12px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .empty{color:var(--sub);padding:18px 0;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">mock tryon api</div>
+  <nav id="nav"></nav>
+  <div style="margin-left:auto" class="muted" id="lan"></div>
+</div></header>
+<main id="app"></main>
+<script>
+const PAGES = [["overview","概览"],["items","编号"],["jobs","任务"],["rules","规则"],["mapping","映射"],["gallery","图库"],["docs","文档"]];
+const REASON = {exact:["原样回放","t-ok"],mapping:["人工映射","t-map"],same_base:["同基底替换","t-warn"],same_top:["同上装替换","t-warn"],default:["默认兜底","t-warn"],no_code_default:["无编号兜底","t-warn"],not_generated:["未生成","t-bad"]};
+const $ = (s,r=document)=>r.querySelector(s);
+const h = (html)=>{const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild};
+const esc = s => (s??"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtTime = t => t?new Date(t*1000).toLocaleString("zh-CN",{hour12:false}):"—";
+const reasonTag = r => {const [txt,cls]=REASON[r]||[r||"—",""];return `<span class="tag ${cls}">${esc(txt)}</span>`};
+
+function renderNav(page){
+  $("#nav").innerHTML = PAGES.map(([k,t])=>`<a href="#${k}" class="${k===page?"on":""}">${t}</a>`).join("");
+}
+async function api(path, opt){
+  const r = await fetch(path, opt);
+  const ct = r.headers.get("content-type")||"";
+  if(!r.ok){ let msg = r.status; try{ msg = (await r.json()).message || (await r.json()).error; }catch(e){} throw new Error(msg); }
+  return ct.includes("json") ? r.json() : r.text();
+}
+
+/* ---------------- 概览 ---------------- */
+async function pageOverview(){
+  const d = await api("/api/overview");
+  const p = d.pool||{};
+  const rate = d.total? Math.round(d.served/d.total*100):0;
+  $("#app").innerHTML = `
+  <div class="card"><h3>状态</h3><div class="grid g4">
+    <div><div class="kpi">${d.served}<small>可用套数 / ${d.total}</small></div></div>
+    <div><div class="kpi">${rate}%<small>完成度</small></div></div>
+    <div><div class="kpi">${d.jobs.all}<small>请求数（成功 ${d.jobs.succeeded} / 取消 ${d.jobs.cancelled}）</small></div></div>
+    <div><div class="kpi">${d.rules.delay_ms.min}–${d.rules.delay_ms.max}<small>模拟延迟 ms</small></div></div>
+  </div></div>
+
+  <div class="card"><h3>无编号时怎么回</h3>
+    <div class="row">
+      <span class="tag ${d.rules.fallback_on_missing_code?"t-ok":"t-bad"}">${d.rules.fallback_on_missing_code?"兜底开启":"已关闭（返回 422）"}</span>
+      <span>兜底套 <b class="mono">${esc(d.rules.fallback_code)}</b></span>
+      <span class="muted">App 只发图片、不带编号；这里决定它拿到哪一套</span>
+      <a href="#rules"><button>去改规则</button></a>
+    </div>
+    <div class="muted" style="margin-top:8px">局域网地址：<span class="mono">${esc(d.lan||"—")}</span>　真机填到 App 的 baseURL</div>
+  </div>
+
+  <div class="card"><h3>三条 curl（复制即用）</h3>
+  <pre># 1) 只发图片（模拟 App 行为）→ 兜底套
+curl -F model_image=@me.jpg -F garment_image=@tee.jpg -F category=top \\
+  ${location.origin}/v1/tryon/jobs
+
+# 2) 指定单品（测试方专用）→ 绿卫衣那套
+curl -F model_image=@me.jpg -F garment_image=@tee.jpg -F category=top \\
+  -F 'garment_ids=I0002' ${location.origin}/v1/tryon/jobs
+
+# 3) OpenAI 兼容层（编号放 metadata）
+curl -X POST ${location.origin}/v1/images/generations \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"tryon","metadata":{"garment_ids":["I0002"]}}'
+
+# 4) 轮询
+curl ${location.origin}/v1/tryon/jobs/&lt;job_id&gt;</pre></div>`;
+}
+
+/* ---------------- 编号 ---------------- */
+async function pageItems(){
+  const d = await api("/api/items");
+  const card = g => `<div class="item">${g.thumb?`<img class="thumb" src="${esc(g.thumb)}" loading="lazy">`:`<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:#aaa">无图</div>`}
+    <b>${esc(g.code)} · ${esc(g.name)}</b><span class="muted">${esc(d.categories[g.category]||g.category)}${g.short?" · "+esc(g.short):""}</span>
+    ${g.hits?`<span class="tag t-ok">被请求 ${g.hits}</span>`:""}</div>`;
+  $("#app").innerHTML = `
+  <div class="card"><h3>人像</h3><div class="grid g8">${d.people.map(card).join("")}</div></div>
+  ${["top","bottom","shoes","bag","eyewear"].map(c=>`
+    <div class="card"><h3>${esc(d.categories[c])}（${esc(c)}）</h3>
+      <div class="grid g8">${d.garments.filter(g=>g.category===c).map(card).join("")}</div></div>`).join("")}`;
+}
+
+/* ---------------- 任务 ---------------- */
+async function pageJobs(){
+  const d = await api("/api/jobs?limit=60");
+  const rows = d.jobs.map(j=>{
+    const el = j.elapsed_ms ?? ((Date.now()/1000 - j.created_at)*1000|0);
+    const st = j.status==="succeeded"?`<span class="tag t-ok">成功</span>`:j.status==="processing"?`<span class="tag t-warn">进行中</span>`:`<span class="tag t-bad">${esc(j.status)}</span>`;
+    return `<tr>
+      <td class="mono">${esc(j.id)}</td>
+      <td>${st}</td>
+      <td class="mono">${esc(j.requested_code||"—")}</td>
+      <td class="mono">${esc(j.served_code||"—")}</td>
+      <td>${reasonTag(j.substitute_reason)}</td>
+      <td class="mono">${(el/1000).toFixed(1)}s</td>
+      <td class="muted">${fmtTime(j.created_at)}</td>
+      <td><a href="#job/${esc(j.id)}">查看</a></td>
+    </tr>`}).join("");
+  $("#app").innerHTML = `<div class="card"><h3>最近 ${d.jobs.length} / ${d.total} 条请求</h3>
+    <table><thead><tr><th>job</th><th>状态</th><th>请求</th><th>实返</th><th>原因</th><th>耗时</th><th>时间</th><th></th></tr></thead>
+    <tbody>${rows||`<tr><td colspan="8" class="empty">还没有请求</td></tr>`}</tbody></table></div>`;
+}
+
+/* ---------------- 任务详情 ---------------- */
+async function pageJob(id){
+  const d = await api("/api/jobs/"+encodeURIComponent(id));
+  const v = d.view, m = v.mock||{};
+  const imgs = (v.result?.images||[]).map(i=>`<div class="item"><a href="${esc(i.url)}" target="_blank"><img class="thumb" src="${esc(i.url)}"></a><b>${esc(i.angle)}</b></div>`).join("");
+  const ups = (d.uploads||[]).map(u=>`<tr><td>${esc(u.role)}</td><td class="mono">${esc(u.filename)}</td><td>${(u.bytes/1024).toFixed(0)} KB</td></tr>`).join("");
+  const sub = m.substitute_reason ? `<div class="banner">请求 <b class="mono">${esc(m.requested_code)}</b> → 实返 <b class="mono">${esc(m.served_code)}</b>（${reasonTag(m.substitute_reason)}）</div>`:"";
+  $("#app").innerHTML = `
+  <div class="card"><h3>请求 ${esc(id)}</h3>${sub}
+    <div class="grid g4">
+      <div><small class="muted">状态</small><div>${esc(v.status)}</div></div>
+      <div><small class="muted">人像编号</small><div class="mono">${esc(m.requested?.model_id||"—")}</div></div>
+      <div><small class="muted">单品编号</small><div class="mono">${esc((m.requested?.garment_ids||"—").toString())}</div></div>
+      <div><small class="muted">模拟延迟</small><div>${m.simulated_delay_ms} ms</div></div>
+    </div>
+    <div style="margin-top:10px"><small class="muted">推导</small>
+      <div class="mono">slots=${esc(JSON.stringify(m.resolved))}<br>combo=${esc(m.combo_id)}<br>默认补全=${esc(JSON.stringify(m.filled_by_default))}</div></div>
+  </div>
+  <div class="split">
+    <div class="card"><h3>上传的图（${(d.uploads||[]).length}）</h3>
+      <table><tbody>${ups||`<tr><td class="empty">没有图片（脚本只传了编号）</td></tr>`}</tbody></table>
+      <div class="row" style="margin-top:10px">
+        <input id="replayIds" placeholder="重放时改编号，如 I0002,I0009">
+        <button class="primary" id="btnReplay">重放</button>
+      </div>
+    </div>
+    <div class="card"><h3>返回的图（${(v.result?.images||[]).length}）</h3>
+      <div class="grid g8">${imgs||`<div class="empty">未完成，暂无图</div>`}</div></div>
+  </div>
+  <div class="card"><h3>把这次请求绑到别的套</h3>
+    <div class="row">
+      <input id="mapTo" placeholder="目标编号 F0145">
+      <button id="btnMap">绑定 ${esc(m.requested_code||"")} → 目标</button>
+      <span class="muted">绑定后所有请求这一套都会回放目标套</span>
+    </div>
+  </div>`;
+  $("#btnReplay")?.addEventListener("click", async ()=>{
+    const ids = $("#replayIds").value.trim();
+    const r = await api(`/api/jobs/${encodeURIComponent(id)}/replay`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({garment_ids:ids})});
+    location.hash = "#job/"+r.id;
+  });
+  $("#btnMap")?.addEventListener("click", async ()=>{
+    const to = $("#mapTo").value.trim().toUpperCase();
+    if(!to) return;
+    await api("/api/mapping",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:m.requested_code,target_code:to,note:"from job "+id})});
+    alert("已绑定 "+m.requested_code+" → "+to);
+  });
+}
+
+/* ---------------- 规则 ---------------- */
+async function pageRules(){
+  const d = await api("/api/rules");
+  const r = d.rules;
+  const logs = d.logs.map(l=>`<tr><td class="muted">${fmtTime(l.at)}</td><td class="mono">${esc(l.key)}</td><td class="mono">${esc(l.old_value)}</td><td class="mono">${esc(l.new_value)}</td></tr>`).join("");
+  $("#app").innerHTML = `
+  <div class="card"><h3>延迟与兜底</h3>
+    <div class="grid g4">
+      <label>最小延迟 ms<input id="min" type="number" value="${r.delay_ms.min}"></label>
+      <label>最大延迟 ms<input id="max" type="number" value="${r.delay_ms.max}"></label>
+      <label>兜底套<input id="fb" value="${esc(r.fallback_code)}"></label>
+      <label>无编号兜底<select id="onfb"><option value="1" ${r.fallback_on_missing_code?"selected":""}>开启</option><option value="0" ${!r.fallback_on_missing_code?"selected":""}>关闭（422）</option></select></label>
+      <label>缺图自动替换<select id="sub"><option value="1" ${r.auto_substitute?"selected":""}>开启</option><option value="0" ${!r.auto_substitute?"selected":""}>关闭（404）</option></select></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="save">保存</button><span class="muted">上下限相等=固定延迟；0–0=关闭延迟</span></div>
+  </div>
+  <div class="card"><h3>默认五维（无编号时用它推导）</h3><div class="mono">${esc(JSON.stringify(r.defaults))}</div></div>
+  <div class="card"><h3>规则变更记录</h3><table><thead><tr><th>时间</th><th>键</th><th>旧值</th><th>新值</th></tr></thead><tbody>${logs||`<tr><td colspan="4" class="empty">无</td></tr>`}</tbody></table></div>`;
+  $("#save").onclick = async ()=>{
+    const body = {
+      delay_ms:{min:+$("#min").value,max:+$("#max").value},
+      fallback_code:$("#fb").value.trim().toUpperCase(),
+      fallback_on_missing_code:$("#onfb").value==="1",
+      auto_substitute:$("#sub").value==="1",
+    };
+    await api("/api/rules",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    pageRules();
+  };
+}
+
+/* ---------------- 映射 ---------------- */
+async function pageMapping(){
+  const d = await api("/api/mapping");
+  const rows = d.mapping.map(m=>`<tr><td class="mono">${esc(m.code)}</td><td class="mono">${esc(m.target_code)}</td><td>${esc(m.note||"")}</td><td><button data-del="${esc(m.code)}">删除</button></td></tr>`).join("");
+  $("#app").innerHTML = `<div class="card"><h3>人工映射（优先级高于自动替换）</h3>
+    <div class="row"><input id="c" placeholder="源编号 F0123"><input id="t" placeholder="目标编号 F0145"><input id="n" placeholder="备注"><button class="primary" id="add">添加</button></div>
+    <table style="margin-top:12px"><thead><tr><th>源</th><th>目标</th><th>备注</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">还没有映射</td></tr>`}</tbody></table></div>`;
+  $("#add").onclick = async ()=>{
+    await api("/api/mapping",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:$("#c").value,target_code:$("#t").value,note:$("#n").value})});
+    pageMapping();
+  };
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{await api("/api/mapping/"+b.dataset.del,{method:"DELETE"});pageMapping();});
+}
+
+/* ---------------- 图库 ---------------- */
+async function pageGallery(){
+  const d = await api("/api/gallery");
+  const groups = {};
+  d.items.forEach(i=>{(groups[i.top]||(groups[i.top]=[])).push(i)});
+  $("#app").innerHTML = `<div class="card"><h3>可用套图 ${d.items.length} 套（只作核对，不是请求入口）</h3>
+    ${Object.entries(groups).map(([top,arr])=>`<div style="margin-bottom:14px"><div class="muted">上装 ${esc(top)}（${arr.length}）</div>
+      <div class="grid g8">${arr.slice(0,40).map(i=>`<div class="item"><img class="thumb" src="${esc(i.thumb)}" loading="lazy"><b class="mono">${esc(i.code)}</b><span class="muted">${esc(i.bag_name)} · ${esc(i.eyewear_name)}</span></div>`).join("")}</div></div>`).join("")}
+    </div>`;
+}
+
+/* ---------------- 文档 ---------------- */
+function pageDocs(){
+  $("#app").innerHTML = `<div class="card"><h3>字段表</h3>
+  <table><thead><tr><th>字段</th><th>位置</th><th>说明</th></tr></thead><tbody>
+    <tr><td class="mono">model_image / garment_image*</td><td>multipart</td><td>真实接口字段，图片照传；服务不看内容</td></tr>
+    <tr><td class="mono">category / views</td><td>multipart</td><td>真实接口字段，原样接受</td></tr>
+    <tr><td class="mono">model_id</td><td>multipart（可选）</td><td>人像编号，测试方用；App 不传</td></tr>
+    <tr><td class="mono">garment_ids</td><td>multipart（可选）</td><td>单品编号 1–5 个，逗号分隔；App 不传</td></tr>
+    <tr><td class="mono">status / progress</td><td>响应</td><td>processing / succeeded / cancelled / failed</td></tr>
+    <tr><td class="mono">result.images[].url</td><td>响应</td><td>8 方位图片地址，App 只认这个</td></tr>
+    <tr><td class="mono">mock.*</td><td>响应（附加）</td><td>请求/解析/实返编号与原因，App 不依赖</td></tr>
+  </tbody></table></div>
+  <div class="card"><h3>状态码</h3><div class="mono">202 建任务成功　200 查询成功　204 取消成功
+400 item_not_found / model_not_found / duplicate_category
+404 job_not_found / not_generated　413 图片过大
+422 mock_requires_code（仅关闭兜底时）</div></div>
+  <div class="card"><h3>切真实服务</h3><div class="mono">1) 改 baseURL　2) 加鉴权头　3) 不带 model_id / garment_ids</div></div>`;
+}
+
+/* ---------------- 路由 ---------------- */
+async function route(){
+  const raw = (location.hash||"#overview").slice(1);
+  const [page, arg] = raw.split("/");
+  renderNav(page);
+  try{
+    if(page==="job") return pageJob(arg);
+    if(page==="items") return pageItems();
+    if(page==="jobs") return pageJobs();
+    if(page==="rules") return pageRules();
+    if(page==="mapping") return pageMapping();
+    if(page==="gallery") return pageGallery();
+    if(page==="docs") return pageDocs();
+    return pageOverview();
+  }catch(e){ $("#app").innerHTML = `<div class="card"><h3>出错了</h3><div class="muted">${esc(e.message)}</div></div>`; }
+}
+window.addEventListener("hashchange", route);
+api("/healthz").then(d=>{$("#lan").textContent = `服务可用 ${d.served}/${d.total}`;});
+route();
+</script>
+</body>
+</html>

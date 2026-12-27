@@ -47,18 +47,6 @@ struct ImportWizardView: View {
             }
         }
 
-        /// 示例底图的浓度：人像浅一点，衣服更浅（避免盖住「这是衣服入口」的直觉）
-        var guideOpacity: Double { self == .avatar ? 0.4 : 0.3 }
-
-        /// 衣服是平铺图集裁半，不需要灰度化
-        var guideSaturation: Double { self == .avatar ? 0 : 1 }
-
-        @MainActor
-        func guideImage(_ angle: TryOn2DViewAngle, maxPixel: CGFloat = 600) -> UIImage? {
-            self == .avatar
-                ? TryOn2DLibrary.guideImage(angle, maxPixel: maxPixel)
-                : TryOn2DLibrary.garmentGuideImage(angle, maxPixel: maxPixel)
-        }
     }
 
     var mode: Mode
@@ -207,15 +195,9 @@ struct ImportWizardView: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(FitRoomTheme.surface)
 
-                if let guide = mode.guideImage(angle) {
-                    Image(uiImage: guide)
-                        .resizable()
-                        .scaledToFit()
-                        .saturation(mode.guideSaturation)
-                        .opacity(mode.guideOpacity)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.vertical, 14)
-                }
+                TryOn2DGuideGlyph(isAvatar: mode == .avatar, slot: slot, angle: angle)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.vertical, 12)
 
                 Circle()
                     .strokeBorder(FitRoomTheme.ink.opacity(0.26), lineWidth: 1)
@@ -406,16 +388,10 @@ struct ImportWizardView: View {
     private func guideSheet(_ angle: TryOn2DViewAngle) -> some View {
         NavigationStack {
             VStack(spacing: 14) {
-                if let guide = mode.guideImage(angle, maxPixel: 1400) {
-                    Image(uiImage: guide)
-                        .resizable()
-                        .scaledToFit()
-                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                } else {
-                    Text("这一面还没有示例图")
-                        .font(.system(size: 13))
-                        .foregroundStyle(FitRoomTheme.secondary)
-                }
+                TryOn2DGuideGlyph(isAvatar: mode == .avatar, slot: slot, angle: angle, tint: FitRoomTheme.ink)
+                    .aspectRatio(0.78, contentMode: .fit)
+                    .frame(maxWidth: 280)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 Text(mode.guideLine(angle))
                     .font(.system(size: 12))
                     .foregroundStyle(FitRoomTheme.secondary)

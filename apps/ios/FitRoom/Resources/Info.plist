@@ -23,7 +23,14 @@
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>用于将当前 3D 搭配图片保存到相册。</string>
+    <string>用于把当前试穿成品图保存到相册。</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>连接同一 WiFi 下的试穿服务：把照片发给它，取回成品图。</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
     <key>UIApplicationSceneManifest</key>
     <dict>
         <key>UIApplicationSupportsMultipleScenes</key>

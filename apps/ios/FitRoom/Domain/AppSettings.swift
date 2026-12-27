@@ -14,6 +14,8 @@ struct AppSettings: Codable, Equatable {
     var defaultAngleRaw: String = "front"
     /// 当前用于试穿的人像 item id；空串表示还没录入人像（App 无内置人偶）
     var avatarIDRaw: String = ""
+    /// 试穿服务地址（含端口，例如 http://192.168.1.8:8787）；空串表示还没配
+    var serviceBaseURLRaw: String = ""
 
     static let `default` = AppSettings()
 
@@ -34,5 +36,7 @@ struct AppSettings: Codable, Equatable {
             ?? fallback.defaultAngleRaw
         avatarIDRaw = try container.decodeIfPresent(String.self, forKey: .avatarIDRaw)
             ?? fallback.avatarIDRaw
+        serviceBaseURLRaw = try container.decodeIfPresent(String.self, forKey: .serviceBaseURLRaw)
+            ?? fallback.serviceBaseURLRaw
     }
 }

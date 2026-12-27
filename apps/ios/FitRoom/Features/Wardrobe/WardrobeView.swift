@@ -23,7 +23,7 @@ struct WardrobeView: View {
         if let worn = model.selection(for: .top), let asset = GarmentCatalog.asset(id: worn.assetID) {
             return asset
         }
-        return GarmentCatalog.assets(for: .top).first ?? GarmentCatalog.all[0]
+        return GarmentCatalog.assets(for: .top).first ?? GarmentCatalog.placeholder
     }
 
     private var image: UIImage? {
@@ -97,7 +97,7 @@ struct WardrobeView: View {
             Button("删除", role: .destructive) { deleteFocused() }
             Button("取消", role: .cancel) { itemToDelete = nil }
         } message: {
-            Text("会从我的库删掉这张图和它的所有方位；想找回来可以在设置里重新导入示例素材。")
+            Text("会从我的库删掉这张图和它的所有方位，删了不会自己回来。")
         }
         .onReceive(NotificationCenter.default.publisher(for: .fitRoomLibraryChanged)) { _ in
             libraryVersion += 1
@@ -105,8 +105,8 @@ struct WardrobeView: View {
         .task {
             guard firstAppear else { return }
             firstAppear = false
-            // 首次启动把示例素材当作用户导入写进我的库；已有标记就跳过
-            if SeedBootstrap.runIfNeeded() > 0 { libraryVersion += 1 }
+            // 包内零素材：不再播种任何示例
+
         }
     }
 
@@ -230,10 +230,12 @@ struct WardrobeView: View {
                         .accessibilityIdentifier("wardrobeImage")
                 } else {
                     VStack(spacing: 6) {
-                        Image(systemName: focusedAsset.slot.symbolName)
+                        Image(systemName: focusedAsset.id.isEmpty ? "plus.rectangle.on.rectangle" : focusedAsset.slot.symbolName)
                             .font(.system(size: 30, weight: .ultraLight))
-                        Text("这件还没有商品图")
+                        Text(focusedAsset.id.isEmpty ? "衣橱还是空的，点左上角 ＋ 从相册录入" : "这件还没有商品图")
                             .font(.footnote.weight(.medium))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
                     }
                     .foregroundStyle(FitRoomTheme.secondary)
                 }

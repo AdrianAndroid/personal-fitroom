@@ -9,20 +9,27 @@ struct TryOn2DView: View {
     /// 交给 RootView 弹设置页：入口就在这条顶部状态栏的最右侧
     var onOpenSettings: () -> Void = {}
 
-    @State private var topID = "top_gray_tshirt"
-    @State private var bottomID = "bottom_jeans"
-    @State private var shoesID = "shoes_af1"
+    @State private var topID = ""
+    @State private var bottomID = ""
+    @State private var shoesID = ""
     /// 包 / 眼镜是可选项，nil 表示「不背 / 不戴」
     @State private var bagID: String?
     @State private var eyewearID: String?
     @State private var angle: TryOn2DViewAngle = .front
     @State private var showingPicker = false
     @State private var showingCompass = false
-    /// 选择器是否只列「能直接出图」的单品。改成读写设置：在设置页和浮层里改的是同一个值，
-    /// 关掉之后会记住，不再每次进 App 都回到默认。
-    private var onlyCompatible: Bool { model.settings.onlyCompatibleByDefault }
     @State private var dragOffset: CGFloat = 0
     @State private var savedNotice: String?
+    /// 出图流程：空闲 / 生成中（进度 0–1）/ 失败
+    @State private var phase: Phase = .idle
+    /// 成品缓存写完 +1，用来触发画布重读磁盘
+    @State private var cacheVersion = 0
+
+    enum Phase: Equatable {
+        case idle
+        case generating(Double)
+        case failed(String)
+    }
 
     private var resolution: TryOn2DResolution {
         TryOn2DLibrary.resolve(
@@ -30,7 +37,8 @@ struct TryOn2DView: View {
             bottom: bottomID,
             shoes: shoesID,
             bag: bagID,
-            eyewear: eyewearID
+            eyewear: eyewearID,
+            avatar: model.selectedAvatar?.id
         )
     }
 
@@ -47,6 +55,7 @@ struct TryOn2DView: View {
     }
 
     private var image: UIImage? {
+        _ = cacheVersion
         if let avatarImage { return avatarImage }
         guard let folder = resolution.folder else { return nil }
         return TryOn2DLibrary.image(folder: folder, angle: angle)
@@ -58,13 +67,15 @@ struct TryOn2DView: View {
     }
 
     private var comboTitleBase: String {
-        ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
+        let names = ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
+            .filter { !$0.isEmpty }
             .compactMap { GarmentCatalog.asset(id: $0)?.name }
-            .joined(separator: " · ")
+        return names.isEmpty ? "还没选单品" : names.joined(separator: " · ")
     }
 
     private var angleSubtitle: String {
-        if !TryOn2DLibrary.hasAngleImages { return "未同步八方位图" }
+        if case .generating = phase { return "生成中…" }
+        if image == nil { return "点「生成」出图" }
         return angle.isFront ? "当前为正面" : "点击回正 · 长按选方位"
     }
 
@@ -112,6 +123,16 @@ struct TryOn2DView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
+            Button {
+                generate()
+            } label: {
+                badge("sparkles")
+            }
+            .buttonStyle(.plain)
+            .disabled(!canGenerate || isGenerating)
+            .accessibilityIdentifier("tryOn2DGenerateTop")
+            .accessibilityLabel("生成这套试穿图")
+
             Button {
                 save()
             } label: {
@@ -183,14 +204,7 @@ struct TryOn2DView: View {
                         .offset(x: dragOffset * 0.28)
                         .accessibilityIdentifier("tryOn2DImage")
                 } else {
-                    VStack(spacing: 6) {
-                        Image(systemName: "photo.badge.exclamationmark")
-                            .font(.system(size: 26, weight: .light))
-                        Text("这套组合还没有生成")
-                            .font(.footnote.weight(.medium))
-                    }
-                    .foregroundStyle(FitRoomTheme.secondary)
-                    .accessibilityIdentifier("tryOn2DMissing")
+                    canvasPlaceholder
                 }
 
                 if userAvatar != nil {
@@ -379,26 +393,10 @@ struct TryOn2DView: View {
 
     @ViewBuilder
     private var pickerSections: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Toggle(isOn: Binding(
-                get: { model.settings.onlyCompatibleByDefault },
-                set: { model.setOnlyCompatibleByDefault($0) }
-            )) {
-                Text("只看能直接出图的搭配")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(FitRoomTheme.ink)
-            }
-            .toggleStyle(.switch)
-            .tint(FitRoomTheme.accent)
-            .accessibilityIdentifier("tryOn2DOnlyCompatible")
-
-            Text(onlyCompatible
-                 ? "只列在这套搭配下能实拍出图的；包和眼镜单独算，不会锁死衣服。"
-                 : "全部单品都在，随便选；没有这套的实拍时会退回最接近的一张，并在画布上标注替身。")
-                .font(.system(size: 10.5))
-                .foregroundStyle(FitRoomTheme.secondary)
-        }
-        .padding(.bottom, 2)
+        Text("单品都来自我的相册录入；缺的先去衣橱左上角 ＋ 录入。选好后点画布上的「生成试穿图」。")
+            .font(.system(size: 10.5))
+            .foregroundStyle(FitRoomTheme.secondary)
+            .padding(.bottom, 2)
 
         section(title: "上衣", slot: .top)
         section(title: "外套（内搭固定浅灰短袖）", slot: .outerwear)
@@ -414,15 +412,13 @@ struct TryOn2DView: View {
         clear: (() -> Void)? = nil,
         clearSelected: Bool = false
     ) -> some View {
-        let options = visibleOptions(for: slot)
-        let all = TryOn2DLibrary.options(for: slot)
-        let header = onlyCompatible && options.count != all.count ? "\(title) \(options.count)/\(all.count)" : "\(title) \(all.count)"
-        return PickerSection(title: header) {
+        let options = TryOn2DLibrary.options(for: slot)
+        return PickerSection(title: "\(title) \(options.count)") {
             if let clear {
                 optionalTile(slot: slot, isSelected: clearSelected, action: clear)
             }
             if options.isEmpty {
-                Text("这套搭配下没有能直接出图的\(slot.title)，关掉上面的开关可以看到替身图。")
+                Text("还没有录入\(slot.title)，去衣橱左上角 ＋ 加一件。")
                     .font(.system(size: 11))
                     .foregroundStyle(FitRoomTheme.secondary.opacity(0.85))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -435,15 +431,6 @@ struct TryOn2DView: View {
         }
     }
 
-    /// 关掉过滤时全部给；开着时只留「选中后能直接出图」的，外加当前已选的那件（避免看不见自己的选择）
-    private func visibleOptions(for slot: TryOn2DSlot) -> [GarmentAsset] {
-        let all = TryOn2DLibrary.options(for: slot)
-        guard onlyCompatible else { return all }
-        return all.filter { asset in
-            isSelected(asset.id, in: slot) || isExact(choosing: asset.id, in: slot)
-        }
-    }
-
     private func isSelected(_ id: String, in slot: TryOn2DSlot) -> Bool {
         switch slot {
         case .top, .outerwear: topID == id
@@ -451,26 +438,6 @@ struct TryOn2DView: View {
         case .shoes: shoesID == id
         case .bag: bagID == id
         case .eyewear: eyewearID == id
-        }
-    }
-
-    /// 把候选代进当前搭配，看能不能直接出图（没有任何替身）
-    ///
-    /// 判断衣服类槽位时刻意忽略已选的包/眼镜：配件的实拍本来就少（只在 牛仔裤 + 白 AF1 上有），
-    /// 如果算进去，戴一副眼镜就会把上衣、下装、鞋全部锁成只剩当前这一件——那正是「只有一个选项」的成因。
-    /// 包和眼镜则各自只看「自己有没有图」，不因为对方被选上而消失。
-    private func isExact(choosing id: String, in slot: TryOn2DSlot) -> Bool {
-        switch slot {
-        case .top, .outerwear:
-            TryOn2DLibrary.isExact(top: id, bottom: bottomID, shoes: shoesID, bag: nil, eyewear: nil)
-        case .bottom:
-            TryOn2DLibrary.isExact(top: topID, bottom: id, shoes: shoesID, bag: nil, eyewear: nil)
-        case .shoes:
-            TryOn2DLibrary.isExact(top: topID, bottom: bottomID, shoes: id, bag: nil, eyewear: nil)
-        case .bag:
-            TryOn2DLibrary.hasAnyImage(bag: id)
-        case .eyewear:
-            TryOn2DLibrary.hasAnyImage(eyewear: id)
         }
     }
 
@@ -505,7 +472,137 @@ struct TryOn2DView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    // MARK: - 空态：给动作，不给一句干话
+
+    @ViewBuilder
+    private var canvasPlaceholder: some View {
+        switch phase {
+        case .generating(let value):
+            VStack(spacing: 10) {
+                ProgressView(value: max(0.02, min(1, value)))
+                    .progressViewStyle(.linear)
+                    .tint(FitRoomTheme.accent)
+                    .frame(width: 150)
+                Text("正在出图 \(Int(max(0.02, value) * 100))%")
+                    .font(.footnote.weight(.medium))
+                Text("服务按编号回放，通常 2–5 秒")
+                    .font(.system(size: 10.5))
+                Button("取消") { cancelGeneration() }
+                    .font(.footnote)
+                    .padding(.top, 2)
+            }
+            .foregroundStyle(FitRoomTheme.secondary)
+            .accessibilityIdentifier("tryOn2DGenerating")
+
+        case .failed(let message):
+            VStack(spacing: 9) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: 24, weight: .light))
+                Text(message)
+                    .font(.footnote)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+                    .padding(.horizontal, 22)
+                Button {
+                    generate()
+                } label: {
+                    Text("重试")
+                        .font(.system(size: 13, weight: .semibold))
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .background(FitRoomTheme.accentSoft, in: Capsule())
+                        .foregroundStyle(FitRoomTheme.accent)
+                }
+                .buttonStyle(.plain)
+            }
+            .foregroundStyle(FitRoomTheme.secondary)
+            .accessibilityIdentifier("tryOn2DFailed")
+
+        case .idle:
+            VStack(spacing: 10) {
+                Image(systemName: canGenerate ? "sparkles" : "tshirt")
+                    .font(.system(size: 26, weight: .light))
+                Text(canGenerate ? "这套还没生成" : "先在衣橱选好上衣、下装和鞋")
+                    .font(.footnote.weight(.medium))
+                if canGenerate {
+                    Button {
+                        generate()
+                    } label: {
+                        Text("生成试穿图")
+                            .font(.system(size: 13.5, weight: .semibold))
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 9)
+                            .background(FitRoomTheme.accent, in: Capsule())
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("tryOn2DGenerate")
+                }
+            }
+            .foregroundStyle(FitRoomTheme.secondary)
+            .accessibilityIdentifier("tryOn2DMissing")
+        }
+    }
+
     // MARK: - 动作
+
+    // MARK: - 生成
+
+    private var isGenerating: Bool {
+        if case .generating = phase { return true }
+        return false
+    }
+
+    /// 请求里要发的三件必选 + 两件可选，全部换成沙盒里的真实条目
+    private var selectedItems: [WardrobeItem] {
+        let ids = [topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 }
+        return ids.filter { !$0.isEmpty }.compactMap { ItemRepository.shared.item(legacyID: $0) }
+    }
+
+    private var canGenerate: Bool {
+        model.selectedAvatar != nil && !topID.isEmpty && !bottomID.isEmpty && !shoesID.isEmpty
+    }
+
+    private func generate() {
+        guard let avatar = model.selectedAvatar else {
+            phase = .failed("先在衣橱里录入人像")
+            return
+        }
+        guard !topID.isEmpty, !bottomID.isEmpty, !shoesID.isEmpty else {
+            phase = .failed("上衣、下装、鞋都要先选一件")
+            return
+        }
+        let items = selectedItems
+        guard items.count >= 3 else {
+            phase = .failed("选中的单品在库里找不到了，重新选一次")
+            return
+        }
+        let base = model.settings.serviceBaseURLRaw
+        phase = .generating(0.02)
+        Task {
+            do {
+                _ = try await TryOn2DService.shared.generate(
+                    avatar: avatar,
+                    garments: items,
+                    baseURL: base
+                ) { value in
+                    Task { @MainActor in
+                        if case .generating = phase { phase = .generating(value) }
+                    }
+                }
+                cacheVersion += 1
+                phase = .idle
+                angle = .front
+            } catch {
+                phase = .failed(error.localizedDescription)
+            }
+        }
+    }
+
+    private func cancelGeneration() {
+        TryOn2DService.shared.cancel()
+        phase = .idle
+    }
 
     private func openPicker() {
         withAnimation(.spring(response: 0.34, dampingFraction: 0.88)) {

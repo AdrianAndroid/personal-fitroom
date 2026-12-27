@@ -1,0 +1,33 @@
+{
+ "schemaVersion": 1,
+ "people": [
+  {
+   "code": "P0001",
+   "name": "默认模特",
+   "note": "当前 864 套图都是她；P0002 起预留",
+   "thumb": "/asset/test-assets/avatars/model-001/views/03-front.png"
+  }
+ ],
+ "garments": [
+  {"code": "I0001", "category": "top", "short": "gt", "name": "浅灰短袖", "thumb": "/asset/test-assets/garment-multiview/17-gray-tshirt-360/front.jpg"},
+  {"code": "I0002", "category": "top", "short": "gh", "name": "绿卫衣", "thumb": "/asset/test-assets/garment-multiview/09-green-hoodie/front.jpg"},
+  {"code": "I0003", "category": "top", "short": "dh", "name": "深灰亨利衫", "thumb": "/asset/test-assets/garment-multiview/18-dark-henley-360/front.jpg"},
+  {"code": "I0004", "category": "top", "short": "ve", "name": "米白针织", "note": "无同款素材，代表图为示例", "thumb": "/asset/test-assets/garment-multiview/06-vest-360/front.jpg"},
+  {"code": "I0005", "category": "top", "short": "bj", "name": "蓝牛仔外套", "thumb": "/asset/test-assets/garment-multiview/02-blue-jacket/front.jpg"},
+  {"code": "I0006", "category": "top", "short": "ot", "name": "橄榄风衣", "thumb": "/asset/test-assets/garment-multiview/10-olive-trench-coat/front.jpg"},
+  {"code": "I0007", "category": "bottom", "short": "jn", "name": "蓝直筒牛仔", "thumb": "/asset/test-assets/garment-multiview/01-jeans/front.jpg"},
+  {"code": "I0008", "category": "bottom", "short": "tt", "name": "黑紧身裤", "note": "无同款素材，代表图为示例", "thumb": "/asset/test-assets/garment-multiview/07-tan-trousers/front.jpg"},
+  {"code": "I0009", "category": "bottom", "short": "os", "name": "卡其工装短裤", "note": "无同款素材，代表图为示例", "thumb": "/asset/test-assets/garment-multiview/08-orange-shorts/front.jpg"},
+  {"code": "I0010", "category": "shoes", "short": "af1", "name": "白空军一号", "thumb": "/asset/test-assets/garment-multiview/03-sneakers/front.jpg"},
+  {"code": "I0011", "category": "shoes", "short": "am90", "name": "灰 AM90", "thumb": "/asset/test-assets/garment-multiview/13-air-max-90/front.jpg"},
+  {"code": "I0012", "category": "shoes", "short": "dk", "name": "黑短靴", "note": "无同款素材，代表图为示例", "thumb": "/asset/test-assets/garment-multiview/14-dunk-low/front.jpg"},
+  {"code": "I0013", "category": "bag", "short": null, "name": "不背包", "thumb": null},
+  {"code": "I0014", "category": "bag", "short": "tabby26", "name": "黑 Tabby26", "thumb": "/asset/test-assets/garment-multiview/04-leather-bag/front.jpg"},
+  {"code": "I0015", "category": "bag", "short": "brooklyn28", "name": "棕 Brooklyn28", "thumb": "/asset/test-assets/garment-multiview/15-brooklyn-bag/front.jpg"},
+  {"code": "I0016", "category": "bag", "short": "swing-zip", "name": "黑 SwingZip", "thumb": "/asset/test-assets/garment-multiview/16-swing-zip-bag/front.jpg"},
+  {"code": "I0017", "category": "eyewear", "short": null, "name": "不戴镜", "thumb": null},
+  {"code": "I0018", "category": "eyewear", "short": "wayfarer", "name": "Wayfarer", "thumb": "/asset/test-assets/garment-multiview/05-sunglasses/front.jpg"},
+  {"code": "I0019", "category": "eyewear", "short": "aviator", "name": "飞行员", "thumb": "/asset/test-assets/garment-multiview/11-aviator-sunglasses/front.jpg"},
+  {"code": "I0020", "category": "eyewear", "short": "clubmaster", "name": "Clubmaster", "thumb": "/asset/test-assets/garment-multiview/12-clubmaster-sunglasses/front.jpg"}
+ ]
+}

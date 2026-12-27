@@ -131,6 +131,11 @@ final class ItemRepository {
         allItems().filter { $0.isAvatar }
     }
 
+    /// 按 UI 用的短代号（去掉 `user:`/`seed:` 前缀）反查条目
+    func item(legacyID: String) -> WardrobeItem? {
+        allItems().first { Self.legacyID($0.id) == legacyID || $0.id == legacyID }
+    }
+
     func item(id: String) -> WardrobeItem? {
         let normalized = WardrobeItem.normalizedID(id)
         return allItems().first { $0.id == normalized }

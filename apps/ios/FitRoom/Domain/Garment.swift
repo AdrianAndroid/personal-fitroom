@@ -108,187 +108,22 @@ extension GarmentAsset {
     }
 }
 
-/// 衣橱内容全部来自 `test-assets/garment-multiview` 的真实单品照，
-/// 由 `scripts/prepare-garment-textures.swift` 生成为图集与缩略图。
+/// 衣橱内容只来自我的录入：包里没有内置单品，也没有内置图集。
 enum GarmentCatalog {
-    /// 仓库化之后的唯一入口：单品来自 `ItemRepository`（内置种子 + 我的录入）。
-    /// 只有仓库完全为空（种子文件缺失）时才回落到下面这份历史硬编码清单。
-    static var all: [GarmentAsset] {
-        let fromRepository = ItemRepository.shared.garments
-        return fromRepository.isEmpty ? legacyAll : fromRepository
-    }
+    /// 单品唯一来源是我的录入（`ItemRepository`）；包里没有任何内置单品，空库就是空选择器。
+    static var all: [GarmentAsset] { ItemRepository.shared.garments }
 
-    /// 历史硬编码清单，仅作兜底
-    private static let legacyAll: [GarmentAsset] = [
-        // 上衣
-        GarmentAsset(
-            id: "top_green_hoodie",
-            name: "绿连帽衫",
-            detail: "平铺实拍 · 正面+背面",
-            slot: .top,
-            style: .hoodie,
-            textureID: "green-hoodie",
-            defaultColorID: "sage"
-        ),
-        GarmentAsset(
-            id: "top_gray_tshirt",
-            name: "灰色短袖",
-            detail: "转台实拍 · 正面+背面",
-            slot: .top,
-            style: .basicTee,
-            textureID: "gray-tshirt",
-            defaultColorID: "paper"
-        ),
-        GarmentAsset(
-            id: "top_dark_henley",
-            name: "深色长袖",
-            detail: "转台实拍 · 正面+背面",
-            slot: .top,
-            style: .longSleeve,
-            textureID: "dark-henley",
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "top_vest",
-            name: "荧光背心",
-            detail: "转台实拍 · 无袖",
-            slot: .top,
-            style: .vest,
-            textureID: "vest",
-            defaultColorID: "paper"
-        ),
-        // 外套
-        GarmentAsset(
-            id: "outer_blue_jacket",
-            name: "蓝色夹克",
-            detail: "平铺实拍 · 正面+背面",
-            slot: .outerwear,
-            style: .jacket,
-            textureID: "blue-jacket",
-            defaultColorID: "denim"
-        ),
-        GarmentAsset(
-            id: "outer_olive_trench",
-            name: "橄榄色风衣",
-            detail: "平铺实拍 · 正面+背面",
-            slot: .outerwear,
-            style: .coat,
-            textureID: "olive-trench",
-            defaultColorID: "clay"
-        ),
-        // 下装
-        GarmentAsset(
-            id: "bottom_jeans",
-            name: "牛仔裤",
-            detail: "实拍 · 正面+背面",
-            slot: .bottom,
-            style: .straightJeans,
-            textureID: "jeans",
-            defaultColorID: "denim"
-        ),
-        GarmentAsset(
-            id: "bottom_tan_trousers",
-            name: "卡其阔腿裤",
-            detail: "平铺实拍 · 正面+背面",
-            slot: .bottom,
-            style: .straightJeans,
-            textureID: "tan-trousers",
-            defaultColorID: "paper"
-        ),
-        GarmentAsset(
-            id: "bottom_orange_shorts",
-            name: "橙色短裤",
-            detail: "平铺实拍 · 正面+背面",
-            slot: .bottom,
-            style: .shorts,
-            textureID: "orange-shorts",
-            defaultColorID: "clay"
-        ),
-        // 鞋
-        GarmentAsset(
-            id: "shoes_af1",
-            name: "白色 AF1",
-            detail: "商品实拍 · 斜前+内侧",
-            slot: .shoes,
-            style: .sneakers,
-            textureID: "af1",
-            defaultColorID: "paper"
-        ),
-        GarmentAsset(
-            id: "shoes_airmax90",
-            name: "深灰 Air Max 90",
-            detail: "商品实拍 · 斜前+内侧",
-            slot: .shoes,
-            style: .sneakers,
-            textureID: "airmax90",
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "shoes_dunk_low",
-            name: "黑白 Dunk Low",
-            detail: "商品实拍 · 斜前+内侧",
-            slot: .shoes,
-            style: .sneakers,
-            textureID: "dunk-low",
-            defaultColorID: "paper"
-        ),
-        // 包
-        GarmentAsset(
-            id: "bag_tabby26",
-            name: "黑色 Tabby 26",
-            detail: "商品实拍 · 正面+背面",
-            slot: .bag,
-            style: .crossbodyBag,
-            textureID: "tabby26",
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "bag_brooklyn28",
-            name: "焦橙 Brooklyn 28",
-            detail: "商品实拍 · 正面+背面",
-            slot: .bag,
-            style: .toteBag,
-            textureID: "brooklyn28",
-            defaultColorID: "clay"
-        ),
-        GarmentAsset(
-            id: "bag_swing_zip",
-            name: "枫糖棕 Swing Zip",
-            detail: "商品实拍 · 正面+背面",
-            slot: .bag,
-            style: .toteBag,
-            textureID: "swing-zip",
-            defaultColorID: "clay"
-        ),
-        // 眼镜
-        GarmentAsset(
-            id: "eyewear_wayfarer",
-            name: "Wayfarer 墨镜",
-            detail: "商品实拍 · 正面+背面",
-            slot: .eyewear,
-            style: .sunglasses,
-            textureID: "wayfarer",
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "eyewear_aviator",
-            name: "Aviator 墨镜",
-            detail: "商品实拍 · 正面+背面",
-            slot: .eyewear,
-            style: .sunglasses,
-            textureID: "aviator",
-            defaultColorID: "black"
-        ),
-        GarmentAsset(
-            id: "eyewear_clubmaster",
-            name: "Clubmaster 墨镜",
-            detail: "商品实拍 · 正面+背面",
-            slot: .eyewear,
-            style: .sunglasses,
-            textureID: "clubmaster",
-            defaultColorID: "black"
-        )
-    ]
+    /// 空衣橱时的占位（不给任何默认单品，避免「没录过却看见别人家的衣服」）
+    static let placeholder = GarmentAsset(
+        id: "",
+        name: "衣橱还是空的",
+        detail: "点左上角 ＋ 从相册录入",
+        slot: .top,
+        style: .basicTee,
+        textureID: "",
+        defaultColorID: "paper"
+    )
+
 
     static func assets(for slot: GarmentSlot) -> [GarmentAsset] {
         all.filter { $0.slot == slot }
@@ -307,9 +142,12 @@ enum GarmentCatalog {
         assets(for: slot).filter { !$0.id.hasPrefix("user:") }
     }
 
-    static let defaultSelections: [GarmentSlot: GarmentSelection] = [
-        .top: GarmentCatalog.asset(id: "top_gray_tshirt")!.selection,
-        .bottom: GarmentCatalog.asset(id: "bottom_jeans")!.selection,
-        .shoes: GarmentCatalog.asset(id: "shoes_af1")!.selection
-    ]
+    /// 首次启动的默认选择：从我的录入里取，每类第一件；空库就是空字典（不再硬编码内置单品）
+    static var defaultSelections: [GarmentSlot: GarmentSelection] {
+        var result: [GarmentSlot: GarmentSelection] = [:]
+        for slot in [GarmentSlot.top, .bottom, .shoes] {
+            if let first = assets(for: slot).first { result[slot] = first.selection }
+        }
+        return result
+    }
 }
