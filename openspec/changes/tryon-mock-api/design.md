@@ -256,6 +256,29 @@ mapping(code PK, target_code, note, enabled, updated_at)
 rule_log(id PK, at, key, old_value, new_value)
 ```
 
+### 7.1 图池策略：只读清单，不复制图片
+
+实测（209 套）：每套 8 张**已全部落在同一目录**（`images_ready=8`，缺图 0），1672 条引用对应 1672 个唯一文件，**零共享、零重复**，去重后 339.1 MB，逐套复制同样是 339.1 MB（膨胀 1.0x）。
+
+因此**不新建图片副本目录**。图片来源两处，仅目录命名不同：
+
+| 来源 | 目录形态 | 套数 |
+|---|---|---|
+| 老素材 | `assets/tryon2d-views/<基底或历史名>/` | 75 |
+| 新生成 | `assets/tryon2d-full-matrix/F0146__gh-jn-af1-nb-ng/` | 134（增长中） |
+
+服务靠 `assets/tryon2d-full-matrix/manifest.json` 的 `files` 字段（每套 8 张的仓库相对路径，864 条全覆盖）建内存索引：
+
+```python
+index = {it["code"]: it["files"] for it in manifest["items"] if it["images_ready"] == 8}
+# GET /img/F0146/front.jpg → asset_root / index["F0146"]["front"]
+```
+
+- 新生成的套落入原目录后，**重跑 manifest 即被服务看到**，不搬不拷、不同步。
+- manifest 陈旧时服务按「`images_ready<8` 视为未生成」处理，走缺图替换阶梯，不会返回半套。
+- 仅两种场景才物化目录，且都用零字节手段：864 套齐全打 GitHub Release → 按清单 `tar`；换机器搬整套 → `cp -c`（APFS 克隆）建临时池，用完即删。
+- **防坑**：若将来真建池目录（如 `assets/tryon2d-served/`），必须同步加 `.gitignore` 条目，否则 `git add -A` 会把 339 MB 引用当新文件塞进仓库。现有两条忽略规则已覆盖 `tryon2d-views/*/` 与 `tryon2d-full-matrix/*/*.jpg`（git 内 jpg 数实测 0）。
+
 ## 8. 运行
 
 ```bash
