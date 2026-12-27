@@ -31,6 +31,7 @@
 - [ ] 4.2 `GET /v1/tryon/jobs/{id}`：`processing` 停留延迟区间后 `succeeded`，返回 `result.images[]` + `mock` 明细
 - [ ] 4.3 错误码：400（`item_not_found` / `model_not_found` / `duplicate_category`）、404、409、413、422（`mock_requires_code`）
 - [ ] 4.4 `POST /v1/images/generations` 兼容层（`metadata` 带编号）
+- [ ] 4.4b `DELETE /v1/tryon/jobs/{id}` 取消端点：未完成标 `cancelled`，已完成仅清内存态
 - [ ] 4.5 Web API：`GET /api/jobs`、`GET /api/jobs/{id}`、`GET /api/items`、`POST /api/mapping`、`DELETE /api/mapping/{code}`、`POST /api/rules`、`POST /api/jobs/{id}/replay`
 
 ## 5. Web 观测台
@@ -56,5 +57,6 @@
 ## 7. 接入与归档
 
 - [ ] 7.1 App 侧加 `mockModelId` / `mockGarmentIds` 两个可空配置，空则只发图片；解析只读 `status` + `result.images[].url`
+- [ ] 7.1b `TryOn2DView` 加生成态状态机（idle/generating/result/failed）：主图模糊+进度环+「已就绪 n/8」+取消；进度=服务端 0–70% + 下载 70–100%；30 s 提示慢、90 s 超时、取消调 DELETE、jobId 持久化可续、按 served_code 缓存二次免等、长按对比原图
 - [ ] 7.2 `docs/dev-log/2026-12-27-tryon-mock-api.md`：为何分两层编号、为何「无包/无镜」也编号、为何不带编号报错、替换与映射的取舍
 - [ ] 7.3 README 增补：起服务、真机连、切真实服务三处
