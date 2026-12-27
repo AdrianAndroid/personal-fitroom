@@ -10,6 +10,10 @@ struct WardrobeView: View {
     @State private var showingBack = false
     @State private var showingPicker = false
     @State private var showingAddOptions = false
+    @State private var showingImport = false
+    @State private var importKind: WardrobeKind = .garment
+    /// 导入完成后 +1，用来触发整页重算（仓库每次都读磁盘）
+    @State private var libraryVersion = 0
 
     private var focusedAsset: GarmentAsset {
         if let focusedID, let asset = GarmentCatalog.asset(id: focusedID) { return asset }
@@ -20,7 +24,18 @@ struct WardrobeView: View {
     }
 
     private var image: UIImage? {
-        GarmentTextures.side(focusedAsset.textureID, back: showingBack)
+        if focusedAsset.textureID.isEmpty {
+            return userImage(focusedAsset, back: showingBack)
+        }
+        return GarmentTextures.side(focusedAsset.textureID, back: showingBack)
+    }
+
+    /// 我的录入：图在 `Library/` 里，按方位取；只有正面时背面也退到正面
+    private func userImage(_ asset: GarmentAsset, back: Bool) -> UIImage? {
+        guard let item = ItemRepository.shared.item(id: "user:" + asset.id) else { return nil }
+        let angle: TryOn2DViewAngle = back ? .back : .front
+        guard let hit = ItemRepository.shared.imageURL(for: item, angle: angle) else { return nil }
+        return UIImage(contentsOfFile: hit.url.path)
     }
 
     var body: some View {
@@ -47,11 +62,22 @@ struct WardrobeView: View {
         }
         .confirmationDialog("添加衣服", isPresented: $showingAddOptions, titleVisibility: .visible) {
             Button("从内置服装选择") { openPicker() }
-            Button("拍照录入衣服（后续开放）") {}
-                .disabled(true)
+            Button("导入图片（我的衣服）") {
+                importKind = .garment
+                showingImport = true
+            }
+            Button("导入我的人像") {
+                importKind = .avatar
+                showingImport = true
+            }
             Button("取消", role: .cancel) {}
         } message: {
-            Text("当前所有可穿衣服已内置。拍照录入衣服尚未实现。")
+            Text("内置单品只是测试种子；导入的图片会存进「我的库」。")
+        }
+        .sheet(isPresented: $showingImport) {
+            ImportWizardView(initialKind: importKind) { _ in
+                libraryVersion += 1
+            }
         }
     }
 
@@ -65,6 +91,7 @@ struct WardrobeView: View {
                 badge("plus")
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("wardrobeAdd")
             .accessibilityLabel("添加衣服")
 
             if let worn = model.selection(for: focusedAsset.slot)?.assetID, worn == focusedAsset.id {
@@ -233,7 +260,7 @@ struct WardrobeView: View {
     private var railRows: [RailButton] {
         GarmentSlot.allCases.map { slot in
             let assetID = model.selection(for: slot)?.assetID ?? GarmentCatalog.assets(for: slot).first?.id
-            let textureID = assetID.flatMap { GarmentCatalog.asset(id: $0)?.textureID }
+            let textureID = assetID.flatMap { GarmentCatalog.asset(id: $0)?.textureID }.flatMap { $0.isEmpty ? nil : $0 }
             return RailButton(
                 id: slot.rawValue,
                 title: slot.displayName,
@@ -248,8 +275,16 @@ struct WardrobeView: View {
     @ViewBuilder
     private var pickerSections: some View {
         ForEach(GarmentSlot.allCases) { slot in
-            PickerSection(title: slot.displayName) {
-                ForEach(GarmentCatalog.assets(for: slot)) { asset in
+            let mine = GarmentCatalog.myAssets(for: slot)
+            if !mine.isEmpty {
+                PickerSection(title: "我的 · \(slot.displayName) \(mine.count)") {
+                    ForEach(mine) { asset in
+                        pickerTile(asset, isSelected: focusedAsset.id == asset.id)
+                    }
+                }
+            }
+            PickerSection(title: "内置 · \(slot.displayName)") {
+                ForEach(GarmentCatalog.builtinAssets(for: slot)) { asset in
                     pickerTile(asset, isSelected: focusedAsset.id == asset.id)
                 }
             }

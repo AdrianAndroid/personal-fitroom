@@ -608,3 +608,97 @@ final class ItemRepositoryTests: XCTestCase {
         XCTAssertEqual(repo.stats.userTotal, 0)
     }
 }
+
+// MARK: - 阶段 3/4：导入与「我的人像」
+
+final class ImportPipelineTests: XCTestCase {
+    private func temporaryLibrary() throws -> URL {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("fitroom-import-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    private var jpegStub: Data { Data([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0xFF, 0xD9]) }
+
+    // 文件名猜方位
+    func testFileNameAngleHints() {
+        XCTAssertEqual(AngleAssigner.suggest(fileName: "front.jpg"), .front)
+        XCTAssertEqual(AngleAssigner.suggest(fileName: "bl45.JPG"), .backLeft45, "长词优先，不能被 back 抢走")
+        XCTAssertEqual(AngleAssigner.suggest(fileName: "IMG_1234.jpg"), nil)
+        XCTAssertEqual(AngleAssigner.suggest(fileName: "正面.png"), .front)
+        XCTAssertEqual(AngleAssigner.suggest(fileName: "左前45.jpg"), .frontLeft45)
+    }
+
+    // 名字能猜的按名字，剩下的按规范顺序补
+    func testAssignKeepsHintsAndFillsRemaining() {
+        let assigned = AngleAssigner.assign(fileNames: ["back.jpg", "IMG_1.jpg", "IMG_2.jpg"])
+        XCTAssertEqual(assigned[0], .back)
+        XCTAssertEqual(assigned[1], .front, "空位从规范顺序第一个补")
+        XCTAssertEqual(assigned[2], .frontLeft45)
+    }
+
+    // 同一个方位不能被两张图占了
+    func testAssignAvoidsDuplicateAngles() {
+        let assigned = AngleAssigner.assign(fileNames: ["front.jpg", "front2.jpg"])
+        XCTAssertEqual(assigned[0], .front)
+        XCTAssertNotEqual(assigned[1], .front)
+        XCTAssertNotNil(assigned[1])
+    }
+
+    // 导入真的落盘，并且能被仓库读回来
+    func testImporterWritesAndRepositoryReads() throws {
+        let root = try temporaryLibrary()
+        let images = [
+            ImportImage(fileName: "front.jpg", data: jpegStub, angle: .front),
+            ImportImage(fileName: "back.jpg", data: jpegStub, angle: .back),
+            ImportImage(fileName: "skip.jpg", data: jpegStub, angle: nil)
+        ]
+        let draft = ImportDraft(kind: .garment, slot: .top, name: "我的蓝衬衫", images: images)
+        let item = try ItemImporter(root: root).save(draft)
+
+        XCTAssertTrue(item.id.hasPrefix("user:"))
+        XCTAssertEqual(item.views.keys.sorted(), ["back", "front"], "「不导入」的那张不该落盘")
+
+        let repo = ItemRepository(libraryRoot: root)
+        let reloaded = try XCTUnwrap(repo.item(id: item.id))
+        XCTAssertEqual(reloaded.name, "我的蓝衬衫")
+        XCTAssertEqual(reloaded.slot, .top)
+        XCTAssertEqual(repo.stats.userGarments, 1)
+
+        let front = try XCTUnwrap(repo.imageURL(for: reloaded, angle: .front))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: front.url.path))
+    }
+
+    func testImporterRejectsBadDraft() throws {
+        let root = try temporaryLibrary()
+        let importer = ItemImporter(root: root)
+        XCTAssertThrowsError(try importer.save(ImportDraft(kind: .garment, slot: .top, name: " ", images: [])))
+        XCTAssertThrowsError(try importer.save(ImportDraft(kind: .garment, slot: .top, name: "x", images: [])))
+        XCTAssertThrowsError(try importer.save(ImportDraft(kind: .garment, slot: nil, name: "x",
+                                                          images: [ImportImage(fileName: "a.jpg", data: jpegStub, angle: .front)])))
+    }
+
+    // 人像：设置里切换后要持久，且缺方位能退
+    @MainActor
+    func testAvatarSelectionPersists() throws {
+        let root = try temporaryLibrary()
+        let avatar = try ItemImporter(root: root).save(ImportDraft(
+            kind: .avatar,
+            slot: nil,
+            name: "我",
+            images: [ImportImage(fileName: "front.jpg", data: jpegStub, angle: .front)]
+        ))
+        XCTAssertTrue(avatar.isFrontOnly)
+
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        let builtin = try XCTUnwrap(ItemRepository.shared.avatars().first)
+        XCTAssertEqual(model.selectedAvatar?.id, builtin.id, "默认是内置测试人偶")
+
+        model.setAvatar(WardrobeItem(id: avatar.id, source: .user, kind: .avatar, name: "我",
+                                    views: avatar.views, createdAt: Date()))
+        XCTAssertEqual(model.settings.avatarIDRaw, avatar.id)
+        XCTAssertEqual(StudioViewModel(store: store).settings.avatarIDRaw, avatar.id)
+    }
+}

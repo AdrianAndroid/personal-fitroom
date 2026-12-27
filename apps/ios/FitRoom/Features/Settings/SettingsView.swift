@@ -12,6 +12,15 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     private var stats: TryOn2DLibrary.BundleStats { TryOn2DLibrary.bundleStats }
+    private var repoStats: ItemRepository.Stats { ItemRepository.shared.stats }
+
+    /// 我的录入：衣服几件、人像几个；一件都没有时说清楚现在就是内置测试版
+    private var myLibrarySummary: String {
+        let garments = repoStats.userGarments
+        let avatars = repoStats.userAvatars
+        if garments == 0 && avatars == 0 { return "还没有导入" }
+        return "衣服 \(garments) 件 · 人像 \(avatars) 个"
+    }
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -95,6 +104,35 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settingsDefaultAngle")
             }
             .padding(.vertical, 10)
+
+            divider
+
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("当前人像")
+                        .font(.system(size: 13.5, weight: .medium))
+                        .foregroundStyle(FitRoomTheme.ink)
+                    Text("试穿时用谁的体型与样子。缺方位会自动退到最接近的一面。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Picker("当前人像", selection: Binding(
+                    get: { model.selectedAvatar?.id ?? "seed:avatar_default" },
+                    set: { id in
+                        if let item = ItemRepository.shared.item(id: id) { model.setAvatar(item) }
+                    }
+                )) {
+                    ForEach(ItemRepository.shared.avatars()) { avatar in
+                        Text(avatar.source == .seed ? avatar.name : "我 · \(avatar.name)").tag(avatar.id)
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(FitRoomTheme.ink)
+                .accessibilityIdentifier("settingsAvatar")
+            }
+            .padding(.vertical, 10)
         }
     }
 
@@ -134,7 +172,9 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         card("关于") {
-            infoRow(title: "素材", value: "\(stats.images) 张 · \(stats.folders) 组")
+            infoRow(title: "内置素材", value: "\(stats.images) 张 · \(stats.folders) 组 · \(repoStats.seedTotal) 件")
+            divider
+            infoRow(title: "我的库", value: myLibrarySummary)
             divider
             infoRow(title: "配件基座", value: TryOn2DLibrary.baseComboTitle)
             divider

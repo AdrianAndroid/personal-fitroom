@@ -252,6 +252,17 @@ final class StudioViewModel {
         persistNow()
     }
 
+    /// 当前人像（内置测试人偶或我自己导入的）
+    var selectedAvatar: WardrobeItem? {
+        ItemRepository.shared.item(id: settings.avatarIDRaw) ?? ItemRepository.shared.avatars().first
+    }
+
+    func setAvatar(_ item: WardrobeItem) {
+        guard settings.avatarIDRaw != item.id else { return }
+        settings.avatarIDRaw = item.id
+        persistNow()
+    }
+
     func setDefaultAngle(_ angle: TryOn2DViewAngle) {
         guard settings.defaultAngleRaw != angle.fileName else { return }
         settings.defaultAngleRaw = angle.fileName

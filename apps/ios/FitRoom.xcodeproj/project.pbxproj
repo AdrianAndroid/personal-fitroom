@@ -42,6 +42,7 @@
 		5816ACE664EA135A9A8A2FF3 /* af1-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 078FF9214371309482B1E9C7 /* af1-thumb.jpg */; };
 		5A14C170FEB2050379026823 /* dh-jn-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 998C1B78F552484C50FE6F92 /* dh-jn-am90.jpg */; };
 		5C0C670C250CE40D6957ECEE /* wayfarer-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 002E6D64FB7B41BD7186E014 /* wayfarer-thumb.jpg */; };
+		5C607ECCF3EBEFEA071B35BA /* ItemImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADEE49A506113CFCEDA0663 /* ItemImporter.swift */; };
 		5D7AF98ED5D562D8B27D3487 /* gray-tshirt-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E670514043386FD5274DD5D4 /* gray-tshirt-atlas.jpg */; };
 		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
 		5DE6CE1345CAB9BD35BBC730 /* gt-jn-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 884308C0A9F5305096BE6732 /* gt-jn-af1.jpg */; };
@@ -88,6 +89,7 @@
 		BB9A58D3222866D031CCD1F4 /* gh-tt-dk.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 76DC4057BB243BC1F4CB32D3 /* gh-tt-dk.jpg */; };
 		BC6DBFE1F7D946019464C4B1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEEB194CCDF0196CDBC13E99 /* SettingsView.swift */; };
 		BE8B32AF6A32E417CBF2B2DE /* ItemRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6808DC0E4114F6F5C33A49A3 /* ItemRepository.swift */; };
+		BF3A663904C2A0687A5D6AE3 /* ImportWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1947708D6BBB63EF918695A2 /* ImportWizardView.swift */; };
 		BF9CDFDDFFAC8DD85F93848E /* look-03-denim-jacket.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D1F6D8A75496801DD746647A /* look-03-denim-jacket.jpg */; };
 		BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB05D9053754FF81E9EFEAC4 /* RootView.swift */; };
 		C76FCF624C8EC9497CACB708 /* tan-trousers-thumb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5F2C7A4FCC311A08226596B8 /* tan-trousers-thumb.jpg */; };
@@ -148,6 +150,7 @@
 		13441D42E9B34D9E8A09E52F /* orange-shorts-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-atlas.jpg"; sourceTree = "<group>"; };
 		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
 		1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dunk-low-atlas.jpg"; sourceTree = "<group>"; };
+		1947708D6BBB63EF918695A2 /* ImportWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWizardView.swift; sourceTree = "<group>"; };
 		19A501AD23EDAA5210BCD350 /* Shot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shot.swift; sourceTree = "<group>"; };
 		1B3BB7766564C89665855DD7 /* gt-jn-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-jn-dk.jpg"; sourceTree = "<group>"; };
 		1D978C1AA610461E27A90838 /* OutfitLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitLook.swift; sourceTree = "<group>"; };
@@ -223,6 +226,7 @@
 		C1DC354B27D3439A55960F70 /* FitRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomTests.swift; sourceTree = "<group>"; };
 		C1E34CD608B5D68B93F224C7 /* wayfarer-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "wayfarer-atlas.jpg"; sourceTree = "<group>"; };
 		C62F44C74F53514F34C36819 /* hunyuan-v36-2m.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = "hunyuan-v36-2m.usdz"; sourceTree = "<group>"; };
+		CADEE49A506113CFCEDA0663 /* ItemImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemImporter.swift; sourceTree = "<group>"; };
 		D1F6D8A75496801DD746647A /* look-03-denim-jacket.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "look-03-denim-jacket.jpg"; sourceTree = "<group>"; };
 		D212957404F9ABDA6A0F3EDF /* gh-jn-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-jn-dk.jpg"; sourceTree = "<group>"; };
 		D92279C2C3D7B030C22B1F2D /* gh-os-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-os-dk.jpg"; sourceTree = "<group>"; };
@@ -261,6 +265,7 @@
 				7FB3C7FA04A63D69DBA9F174 /* AppSettings.swift */,
 				135FEFAF760376FFD161DB1F /* AvatarProfile.swift */,
 				BE923E582D091CCEDC862E44 /* Garment.swift */,
+				CADEE49A506113CFCEDA0663 /* ItemImporter.swift */,
 				6808DC0E4114F6F5C33A49A3 /* ItemRepository.swift */,
 				BB3021E4830F0288CAC0C0BB /* Outfit.swift */,
 				1D978C1AA610461E27A90838 /* OutfitLook.swift */,
@@ -275,6 +280,7 @@
 			isa = PBXGroup;
 			children = (
 				DB05D9053754FF81E9EFEAC4 /* RootView.swift */,
+				8C7011FCA05AE11DD899A271 /* Intake */,
 				3CE9298E5961F1CC68A576EC /* Looks */,
 				4B79E17B9BC733DAC084E159 /* Outfits */,
 				5E59683B247F21A00DD1178B /* Settings */,
@@ -436,6 +442,14 @@
 				AEEB194CCDF0196CDBC13E99 /* SettingsView.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		8C7011FCA05AE11DD899A271 /* Intake */ = {
+			isa = PBXGroup;
+			children = (
+				1947708D6BBB63EF918695A2 /* ImportWizardView.swift */,
+			);
+			path = Intake;
 			sourceTree = "<group>";
 		};
 		90290B7410A738FA9582D280 /* TryOn2D */ = {
@@ -776,6 +790,8 @@
 				B435339FA8D0E6BF86C87153 /* FitRoomApp.swift in Sources */,
 				B5949D1448A5FF87AEF17880 /* Garment.swift in Sources */,
 				9BD8552F61850925AC13EB6E /* GarmentTextures.swift in Sources */,
+				BF3A663904C2A0687A5D6AE3 /* ImportWizardView.swift in Sources */,
+				5C607ECCF3EBEFEA071B35BA /* ItemImporter.swift in Sources */,
 				BE8B32AF6A32E417CBF2B2DE /* ItemRepository.swift in Sources */,
 				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
 				1442EBB9CCCFB6EA13F553C0 /* LooksView.swift in Sources */,

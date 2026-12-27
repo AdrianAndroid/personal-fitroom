@@ -298,6 +298,15 @@ enum GarmentCatalog {
         all.first { $0.id == id }
     }
 
+    /// 「我的」= 用户录入（id 带 `user:` 前缀）。衣橱里要跟内置分开显示。
+    static func myAssets(for slot: GarmentSlot) -> [GarmentAsset] {
+        assets(for: slot).filter { $0.id.hasPrefix("user:") }
+    }
+
+    static func builtinAssets(for slot: GarmentSlot) -> [GarmentAsset] {
+        assets(for: slot).filter { !$0.id.hasPrefix("user:") }
+    }
+
     static let defaultSelections: [GarmentSlot: GarmentSelection] = [
         .top: GarmentCatalog.asset(id: "top_gray_tshirt")!.selection,
         .bottom: GarmentCatalog.asset(id: "bottom_jeans")!.selection,

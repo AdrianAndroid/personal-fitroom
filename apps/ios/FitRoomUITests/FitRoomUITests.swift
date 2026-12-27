@@ -69,6 +69,30 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.buttons["成片"].isSelected)
     }
 
+    /// 衣橱能打开导入向导
+    @MainActor
+    func testWardrobeOpensImportWizard() throws {
+        resetTestData()
+        let app = XCUIApplication()
+        app.launchArguments = ["-fitroom.ui-tests"]
+        app.launch()
+
+        XCTAssertTrue(app.tabBars.buttons["衣橱"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["衣橱"].tap()
+
+        let add = app.buttons["wardrobeAdd"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+
+        let entry = app.buttons["导入图片（我的衣服）"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        entry.tap()
+
+        XCTAssertTrue(app.staticTexts["导入什么"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["importTypeAvatar"].exists)
+        XCTAssertTrue(app.buttons["importTypeGarment"].exists)
+    }
+
     @MainActor
     private func resetTestData() {
         let app = XCUIApplication()

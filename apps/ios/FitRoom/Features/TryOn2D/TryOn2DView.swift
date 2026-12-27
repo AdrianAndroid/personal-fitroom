@@ -34,12 +34,30 @@ struct TryOn2DView: View {
         )
     }
 
+    /// 选了「我的人像」时，画布先显示这个人自己的照片——此时不叠任何衣服
+    private var userAvatar: WardrobeItem? {
+        guard let avatar = model.selectedAvatar, avatar.source == .user else { return nil }
+        return avatar
+    }
+
+    private var avatarImage: UIImage? {
+        guard let userAvatar,
+              let hit = ItemRepository.shared.imageURL(for: userAvatar, angle: angle) else { return nil }
+        return UIImage(contentsOfFile: hit.url.path)
+    }
+
     private var image: UIImage? {
+        if let avatarImage { return avatarImage }
         guard let folder = resolution.folder else { return nil }
         return TryOn2DLibrary.image(folder: folder, angle: angle)
     }
 
     private var comboTitle: String {
+        if let userAvatar { return "\(userAvatar.name) · 未换装" }
+        return comboTitleBase
+    }
+
+    private var comboTitleBase: String {
         ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
             .compactMap { GarmentCatalog.asset(id: $0)?.name }
             .joined(separator: " · ")
@@ -173,6 +191,23 @@ struct TryOn2DView: View {
                     }
                     .foregroundStyle(FitRoomTheme.secondary)
                     .accessibilityIdentifier("tryOn2DMissing")
+                }
+
+                if userAvatar != nil {
+                    VStack {
+                        HStack {
+                            Text("我的人像 · 还没换装")
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(FitRoomTheme.ink.opacity(0.75))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 5)
+                                .background(.white.opacity(0.9), in: Capsule())
+                                .accessibilityIdentifier("tryOn2DAvatarBadge")
+                            Spacer(minLength: 0)
+                        }
+                        Spacer()
+                    }
+                    .padding(10)
                 }
 
                 if model.settings.showStandInHints, let note = resolution.note, !note.isEmpty {

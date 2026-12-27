@@ -12,6 +12,8 @@ struct AppSettings: Codable, Equatable {
     var showStandInHints: Bool = true
     /// 进试穿页默认停在哪个方位（存 `TryOn2DViewAngle.fileName`，如 `front`）
     var defaultAngleRaw: String = "front"
+    /// 当前用于试穿的人像 item id（`seed:avatar_default` 是内置测试人偶）
+    var avatarIDRaw: String = "seed:avatar_default"
 
     static let `default` = AppSettings()
 
@@ -30,5 +32,7 @@ struct AppSettings: Codable, Equatable {
             ?? fallback.showStandInHints
         defaultAngleRaw = try container.decodeIfPresent(String.self, forKey: .defaultAngleRaw)
             ?? fallback.defaultAngleRaw
+        avatarIDRaw = try container.decodeIfPresent(String.self, forKey: .avatarIDRaw)
+            ?? fallback.avatarIDRaw
     }
 }
