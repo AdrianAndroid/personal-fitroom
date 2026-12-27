@@ -91,6 +91,9 @@ final class FitRoomUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["导入什么"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["importTypeAvatar"].exists)
         XCTAssertTrue(app.buttons["importTypeGarment"].exists)
+        // 造型卡在第三张，可能要往下滑才进无障碍树
+        if !app.buttons["importTypeLook"].exists { app.swipeUp() }
+        XCTAssertTrue(app.buttons["importTypeLook"].waitForExistence(timeout: 3), "造型入口应该已开放")
     }
 
     @MainActor

@@ -679,6 +679,29 @@ final class ImportPipelineTests: XCTestCase {
                                                           images: [ImportImage(fileName: "a.jpg", data: jpegStub, angle: .front)])))
     }
 
+    // 造型：落 looks/，只算造型不算衣服，不打进衣橱
+    func testImportLookGoesToLooksFolder() throws {
+        let root = try temporaryLibrary()
+        let item = try ItemImporter(root: root).save(ImportDraft(
+            kind: .look,
+            slot: nil,
+            name: "我的周末造型",
+            images: [
+                ImportImage(fileName: "front.jpg", data: jpegStub, angle: .front),
+                ImportImage(fileName: "side.jpg", data: jpegStub, angle: .left)
+            ]
+        ))
+        let repo = ItemRepository(libraryRoot: root)
+        XCTAssertEqual(repo.looks().map(\.id), [item.id], "造型单独归到 looks")
+        XCTAssertEqual(repo.stats.userGarments, 0, "造型不进衣橱计数")
+        XCTAssertEqual(repo.allItems().filter { $0.source == .user }.map(\.kind), [.look])
+        XCTAssertNil(item.slot)
+        XCTAssertEqual(repo.stats.userLooks, 1)
+        XCTAssertEqual(repo.stats.userTotal, 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath:
+            root.appendingPathComponent("looks/\(item.id.dropFirst(5))/views/front.jpg").path))
+    }
+
     // 人像：设置里切换后要持久，且缺方位能退
     @MainActor
     func testAvatarSelectionPersists() throws {

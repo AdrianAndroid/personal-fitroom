@@ -23,6 +23,8 @@ enum WardrobeKind: String, Codable {
     case garment
     case accessory
     case avatar
+    /// 一整套造型（整人效果图，多个方位），只展示不反推配方
+    case look
 }
 
 enum WardrobeSource: String, Codable {
@@ -80,6 +82,7 @@ struct WardrobeItem: Codable, Equatable, Identifiable {
     }
 
     var isAvatar: Bool { kind == .avatar }
+    var isLook: Bool { kind == .look }
 
     /// 只有正面一张，UI 上要标「仅正面」
     var isFrontOnly: Bool {

@@ -38,7 +38,7 @@ struct LibraryItemSource: ItemSource {
     }
 
     private var searchDirectories: [URL] {
-        ["items", "avatars"].map { root.appendingPathComponent($0) }
+        ["items", "avatars", "looks"].map { root.appendingPathComponent($0) }
     }
 
     func items() -> [WardrobeItem] {
@@ -59,8 +59,17 @@ struct LibraryItemSource: ItemSource {
     func url(for item: WardrobeItem, relativePath: String) -> URL? {
         guard item.source == .user else { return nil }
         let folder = Self.folderName(for: item)
-        let base = item.isAvatar ? "avatars" : "items"
+        let base = Self.folderBase(for: item)
         return root.appendingPathComponent(base).appendingPathComponent(folder).appendingPathComponent(relativePath)
+    }
+
+    /// 按类型决定目录：人像 / 造型 / 普通单品
+    static func folderBase(for item: WardrobeItem) -> String {
+        switch item.kind {
+        case .avatar: "avatars"
+        case .look: "looks"
+        case .garment, .accessory: "items"
+        }
     }
 
     /// 目录名用 id 去掉 `user:` 前缀
@@ -81,9 +90,10 @@ final class ItemRepository {
         var seedAvatars: Int
         var userGarments: Int
         var userAvatars: Int
+        var userLooks: Int = 0
 
         var seedTotal: Int { seedGarments + seedAvatars }
-        var userTotal: Int { userGarments + userAvatars }
+        var userTotal: Int { userGarments + userAvatars + userLooks }
     }
 
     static let shared = ItemRepository()
@@ -114,6 +124,10 @@ final class ItemRepository {
         allItems().filter { $0.isAvatar }
     }
 
+    func looks() -> [WardrobeItem] {
+        allItems().filter { $0.isLook }
+    }
+
     func item(id: String) -> WardrobeItem? {
         let normalized = WardrobeItem.normalizedID(id)
         return allItems().first { $0.id == normalized }
@@ -141,7 +155,7 @@ final class ItemRepository {
     /// 给现有 UI 用的单品视图。id 去掉 `seed:` 前缀，保证旧快照与 `combos.json` 的短代号仍对得上。
     var garments: [GarmentAsset] {
         allItems().compactMap { item -> GarmentAsset? in
-            guard item.kind != .avatar, let slot = item.slot else { return nil }
+            guard item.kind == .garment || item.kind == .accessory, let slot = item.slot else { return nil }
             return GarmentAsset(
                 id: Self.legacyID(item.id),
                 name: item.name,
@@ -157,10 +171,11 @@ final class ItemRepository {
     var stats: Stats {
         let all = allItems()
         return Stats(
-            seedGarments: all.filter { $0.source == .seed && !$0.isAvatar }.count,
+            seedGarments: all.filter { $0.source == .seed && !$0.isAvatar && !$0.isLook }.count,
             seedAvatars: all.filter { $0.source == .seed && $0.isAvatar }.count,
-            userGarments: all.filter { $0.source == .user && !$0.isAvatar }.count,
-            userAvatars: all.filter { $0.source == .user && $0.isAvatar }.count
+            userGarments: all.filter { $0.source == .user && !$0.isAvatar && !$0.isLook }.count,
+            userAvatars: all.filter { $0.source == .user && $0.isAvatar }.count,
+            userLooks: all.filter { $0.source == .user && $0.isLook }.count
         )
     }
 

@@ -26,6 +26,7 @@ struct OutfitsView: View {
     @State private var outfitToDelete: Outfit?
     @State private var previewShot: Shot?
     @State private var previewLook: OutfitLook?
+    @State private var previewMine: WardrobeItem?
     @State private var actionNotice: String?
 
     private var sampleLooks: [OutfitLook] { OutfitLookLibrary.all() }
@@ -77,6 +78,9 @@ struct OutfitsView: View {
             }
             .sheet(item: $previewShot) { shot in
                 ShotDetailView(shot: shot) { model.deleteShot(shot) }
+            }
+            .sheet(item: $previewMine) { look in
+                MyLookDetailView(look: look)
             }
             .sheet(item: $previewLook) { look in
                 SampleLookView(look: look)
@@ -239,6 +243,19 @@ struct OutfitsView: View {
     private var shotList: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if !myLooks.isEmpty {
+                    sectionTitle("我的造型（\(myLooks.count)）", hint: "自己导入的整套效果图，可以逐方位翻看、存相册")
+                    LazyVGrid(columns: shotColumns, spacing: 14) {
+                        ForEach(myLooks) { look in
+                            Button { previewMine = look } label: {
+                                myLookCard(look)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+
                 if !model.sortedShots.isEmpty {
                     sectionTitle("我的成片（\(model.shots.count)）", hint: "在「我的搭配」里长按或左滑可以存成片")
                     LazyVGrid(columns: shotColumns, spacing: 14) {
@@ -269,6 +286,44 @@ struct OutfitsView: View {
             }
             .padding(.top, 4)
         }
+    }
+
+    private var myLooks: [WardrobeItem] {
+        ItemRepository.shared.looks().filter { $0.source == .user }
+    }
+
+    private func myLookCard(_ look: WardrobeItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(FitRoomTheme.surface)
+                if let image = myLookImage(look, angle: .front) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(systemName: "square.stack.3d.up.slash")
+                        .font(.system(size: 22, weight: .light))
+                        .foregroundStyle(FitRoomTheme.secondary)
+                }
+            }
+            .frame(height: 168)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            Text(look.name)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(FitRoomTheme.ink)
+                .lineLimit(1)
+            Text("我的造型 · \(look.views.count) 个方位")
+                .font(.system(size: 10))
+                .foregroundStyle(FitRoomTheme.secondary)
+        }
+        .accessibilityIdentifier("myLookCard")
+    }
+
+    private func myLookImage(_ look: WardrobeItem, angle: TryOn2DViewAngle) -> UIImage? {
+        guard let hit = ItemRepository.shared.imageURL(for: look, angle: angle) else { return nil }
+        return UIImage(contentsOfFile: hit.url.path)
     }
 
     private var shotColumns: [GridItem] {

@@ -105,16 +105,15 @@ final class ItemImporter {
     func save(_ draft: ImportDraft) throws -> WardrobeItem {
         let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { throw ImportError.missingName }
-        if draft.kind != .avatar, draft.slot == nil { throw ImportError.missingSlot }
+        if draft.kind == .garment || draft.kind == .accessory, draft.slot == nil { throw ImportError.missingSlot }
         let picked = draft.images.compactMap { image -> (TryOn2DViewAngle, ImportImage)? in
             guard let angle = image.angle else { return nil }
             return (angle, image)
         }
         guard !picked.isEmpty else { throw ImportError.noImages }
 
-        let isAvatar = draft.kind == .avatar
         let id = "user:\(UUID().uuidString)"
-        let folder = itemFolder(for: id, isAvatar: isAvatar)
+        let folder = itemFolder(for: id, kind: draft.kind)
         let viewsFolder = folder.appendingPathComponent("views", isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: viewsFolder, withIntermediateDirectories: true)
@@ -140,7 +139,7 @@ final class ItemImporter {
             id: id,
             source: .user,
             kind: draft.kind,
-            slot: isAvatar ? nil : draft.slot,
+            slot: draft.kind == .garment || draft.kind == .accessory ? draft.slot : nil,
             name: name,
             detail: draft.detail,
             style: nil,
@@ -158,8 +157,10 @@ final class ItemImporter {
         return item
     }
 
-    private func itemFolder(for id: String, isAvatar: Bool) -> URL {
-        let base = root.appendingPathComponent(isAvatar ? "avatars" : "items", isDirectory: true)
+    private func itemFolder(for id: String, kind: WardrobeKind) -> URL {
+        let base = root.appendingPathComponent(LibraryItemSource.folderBase(for: WardrobeItem(
+            id: id, source: .user, kind: kind, name: ""
+        )), isDirectory: true)
         let name = id.hasPrefix("user:") ? String(id.dropFirst(5)) : id
         return base.appendingPathComponent(name, isDirectory: true)
     }

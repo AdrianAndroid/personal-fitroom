@@ -94,10 +94,7 @@ struct ImportWizardView: View {
             typeCard(kind: .avatar, title: "我的人像", subtitle: "同一个人的整人图，1–8 个方位。会成为「穿衣服的底」", symbol: "person.crop.rectangle")
             typeCard(kind: .garment, title: "我的衣服", subtitle: "平铺 / 商品图，一般正面 + 背面。进衣橱，暂不能穿到身上", symbol: "tshirt.fill")
 
-            Text("造型（整套效果图）在下一版开放。")
-                .font(.system(size: 11))
-                .foregroundStyle(FitRoomTheme.secondary)
-                .padding(.top, 2)
+            typeCard(kind: .look, title: "一套造型", subtitle: "已经穿好的一整套整人图，1–8 个方位。进「搭配 · 我的造型」", symbol: "square.stack.3d.up.fill")
         }
     }
 
@@ -135,14 +132,22 @@ struct ImportWizardView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier(target == .avatar ? "importTypeAvatar" : "importTypeGarment")
+        .accessibilityIdentifier(typeIdentifier(target))
+    }
+
+    private func typeIdentifier(_ kind: WardrobeKind) -> String {
+        switch kind {
+        case .avatar: "importTypeAvatar"
+        case .look: "importTypeLook"
+        case .garment, .accessory: "importTypeGarment"
+        }
     }
 
     // MARK: - 第 2 步：选图
 
     private var pickStep: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(kind == .avatar ? "选这个人的整人图" : "选这件衣服的平铺图")
+            Text(pickTitle)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(FitRoomTheme.ink)
             Text("最多 8 张：正面、左前45、正左、后左45、正背、后右45、正右、右前45。\n只有一张也能导，之后可以再补方位。")
@@ -213,6 +218,14 @@ struct ImportWizardView: View {
             Text(image.angle?.shortTitle ?? "未使用")
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(image.angle == nil ? FitRoomTheme.secondary : FitRoomTheme.ink)
+        }
+    }
+
+    private var pickTitle: String {
+        switch kind {
+        case .avatar: "选这个人的整人图"
+        case .look: "选这套造型的整人图"
+        case .garment, .accessory: "选这件衣服的平铺图"
         }
     }
 
@@ -303,7 +316,7 @@ struct ImportWizardView: View {
                     .accessibilityIdentifier("importName")
             }
 
-            if kind != .avatar {
+            if kind == .garment || kind == .accessory {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("类别").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(FitRoomTheme.secondary)
                     Picker("类别", selection: $slot) {
@@ -320,11 +333,17 @@ struct ImportWizardView: View {
                 Text(errorText).font(.system(size: 11.5)).foregroundStyle(.red)
             }
 
-            Text(kind == .avatar
-                 ? "导入后会出现在「我的人像」里，可以在试穿页切换成自己。"
-                 : "导入后进衣橱，能和内置单品一起被选中；穿着效果还要等分层合成或生成。")
+            Text(detailHint)
                 .font(.system(size: 11))
                 .foregroundStyle(FitRoomTheme.secondary)
+        }
+    }
+
+    private var detailHint: String {
+        switch kind {
+        case .avatar: "导入后会出现在「我的人像」里，可以在试穿页切换成自己。"
+        case .look: "导入后进「搭配 · 我的造型」，8 个方位可翻看、存相册；暂不反推单品配方。"
+        case .garment, .accessory: "导入后进衣橱，能和内置单品一起被选中；穿着效果还要等分层合成或生成。"
         }
     }
 
@@ -450,9 +469,9 @@ struct ImportWizardView: View {
         do {
             let draft = ImportDraft(
                 kind: kind,
-                slot: kind == .avatar ? nil : slot,
+                slot: kind == .garment || kind == .accessory ? slot : nil,
                 name: name,
-                detail: kind == .avatar ? "我的录入 · 整人" : "我的录入 · 单品",
+                detail: kind == .look ? "我的录入 · 造型" : (kind == .avatar ? "我的录入 · 整人" : "我的录入 · 单品"),
                 colorID: colorID,
                 images: images
             )
