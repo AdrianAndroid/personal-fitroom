@@ -6,7 +6,7 @@
 
 - [ ] 1.1 `items.json`：人像 `P0001`（指向 `test-assets/avatars/model-001`）+ 20 个单品 `I0001`–`I0020`（编号/类别/矩阵 id/中文名/别名/代表图路径）
 - [ ] 1.2 代表图选取：有 `test-assets/garment-multiview` 对应目录的用其 `front.jpg`；`ve` / `tt` 等无对应素材的，用矩阵里该单品首次出现的套的 front，并标「示例」
-- [ ] 1.3 `ids.py`：编号校验、类别归位、五维补全、拼组合 id、查 manifest 得 `F` 编号；重复类别/未知编号给明确错误码
+- [ ] 1.3 `ids.py`：编号校验、类别归位、五维补全、拼组合 id、查 manifest 得成品编号；重复类别/未知编号给明确错误码；成品编号只能由这里算出，不接受外部传入
 - [ ] 1.4 单测：`I0002` → F0145、`I0002+I0009` → 对应 F 套、`I0002,I0002` → 400、`I0099` → 400、`P0002` → 400
 
 ## 2. 骨架（可启动、可探活）
@@ -26,26 +26,26 @@
 
 ## 4. 接口
 
-- [ ] 4.1 `POST /v1/tryon/jobs`：解析 multipart（图片 + `model_id` + `garment_ids` + `code` + `category` + `views`）→ 202
+- [ ] 4.1 `POST /v1/tryon/jobs`：解析 multipart（图片 + `model_id` + `garment_ids` + `category` + `views`）→ 202；**不提供成品编号入参**
 - [ ] 4.2 `GET /v1/tryon/jobs/{id}`：`processing` 停留延迟区间后 `succeeded`，返回 `result.images[]` + `mock` 明细
-- [ ] 4.3 错误码：400（`code_not_found` / `item_not_found` / `model_not_found` / `duplicate_category`）、404、409、413、422（`mock_requires_code`）
+- [ ] 4.3 错误码：400（`item_not_found` / `model_not_found` / `duplicate_category`）、404、409、413、422（`mock_requires_code`）
 - [ ] 4.4 `POST /v1/images/generations` 兼容层（`metadata` 带编号）
 - [ ] 4.5 Web API：`GET /api/jobs`、`GET /api/jobs/{id}`、`GET /api/items`、`POST /api/mapping`、`DELETE /api/mapping/{code}`、`POST /api/rules`、`POST /api/jobs/{id}/replay`
 
 ## 5. Web 观测台
 
-- [ ] 5.1 `/` 概览：套数进度、请求数、原样/替换/失败比例、地址、四条 curl（code / 人+一件衣 / 人+整套 / OpenAI）
+- [ ] 5.1 `/` 概览：套数进度、请求数、原样/替换/失败比例、地址、三条 curl（人+一件单品 / 人+整套 / OpenAI）
 - [ ] 5.2 `/items` 编号表：1 人像 + 20 单品，缩略图、编号、类别、中文名、被请求次数；可改中文名与别名
 - [ ] 5.3 `/jobs` 列表：`requested → served`、色标、耗时、缩略图、IP；筛选分页
 - [ ] 5.4 `/jobs/{id}` 详情：请求参数与上传图、解析过程（编号来源 vs 默认补全）、返回 8 图；改映射、重放
 - [ ] 5.5 `/rules` 编辑延迟、替换开关、token、默认五维；保存即生效并写 `rule_log`
 - [ ] 5.6 `/mapping` 映射表增删改停用 + 备注
-- [ ] 5.7 `/gallery` 按上装浏览已完成套，点开 8 方位
+- [ ] 5.7 `/gallery` 按上装浏览已完成套，点开 8 方位（仅核对用，非请求入口）
 - [ ] 5.8 `/docs` 字段表、状态码、四类 curl、切真实服务三处
 
 ## 6. 验收（脚本化）
 
-- [ ] 6.1 `scripts/test-mock-api.sh`：起服务 → 打 7 条请求（人+一件衣 / 人+整套 / code 直取 / 未生成 code 替换 / 不存在 code / 重复类别 / 只有图片）→ 断言状态码与 `served_code` → 退出码 0/1
+- [ ] 6.1 `scripts/test-mock-api.sh`：起服务 → 打 6 条请求（人+一件单品 / 人+整套 / 未生成套替换 / 未知单品 / 重复类别 / 只有图片）→ 断言状态码与 `served_code` → 退出码 0/1
 - [ ] 6.2 断言图片可取：返回的每个 url HEAD 200 且 Content-Length > 0
 - [ ] 6.3 断言确定性：同输入连打 3 次 `served_code` 完全一致
 - [ ] 6.4 断言映射生效：加映射 → 重放 → 结果变化符合预期
@@ -53,6 +53,6 @@
 
 ## 7. 接入与归档
 
-- [ ] 7.1 App 侧加 `mockModelId` / `mockGarmentIds` / `mockCode` 三个可空配置，空则只发图片；解析只读 `status` + `result.images[].url`
+- [ ] 7.1 App 侧加 `mockModelId` / `mockGarmentIds` 两个可空配置，空则只发图片；解析只读 `status` + `result.images[].url`
 - [ ] 7.2 `docs/dev-log/2026-12-27-tryon-mock-api.md`：为何分两层编号、为何「无包/无镜」也编号、为何不带编号报错、替换与映射的取舍
 - [ ] 7.3 README 增补：起服务、真机连、切真实服务三处
