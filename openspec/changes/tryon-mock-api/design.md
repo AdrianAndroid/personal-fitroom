@@ -264,6 +264,10 @@ python3 tools/mock-tryon-api/server.py --host 0.0.0.0 --port 8787
 # 打印：本机 http://127.0.0.1:8787 · 局域网 http://192.168.x.x:8787 · 待服务 209/864
 ```
 
+- 服务目录 `tools/mock-tryon-api/` 与 `apps/`、`assets/` 并列，**不是 App 工程的一部分**；删掉整个目录即可移除该设施，不影响 App 与素材。
+- 仓库根由 `Path(__file__).parents[2]` 推导，支持 `--assets` 覆盖，便于目录搬迁或指向别处的资产副本。
+- 只读 `assets/`，运行时数据只写自己的 `data/`；`.gitignore` 只排除 `tools/mock-tryon-api/data/`。
+
 依赖：Python 3.11+ 标准库（`ThreadingHTTPServer` + `sqlite3` WAL）+ Pillow（仅缩略图）。无第三方包。
 
 ## 9. App 侧接入：只多两个可空配置
