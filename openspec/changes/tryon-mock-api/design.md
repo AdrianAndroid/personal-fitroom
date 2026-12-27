@@ -2,11 +2,79 @@
 
 ## 0. 一句话
 
-**接口就是真实接口，一个字段都不改；只在它上面多一个扩展参数 `code`。** 带上 `code=F0137` → 直接回放这套编号对应的 8 张真图；不带 `code` → 本地没有生成能力，明确报错（不猜、不瞎配）。
+**接口就是真实接口，一个字段都不改；只在它上面多一组「编号」参数。** 真实形态传 `model_image` + `garment_image` 两张图；模拟形态传 `model_id` + `garment_ids`——**人像有编号、每件单品有编号**。服务器把「人 + 衣服」这组编号解析成一套搭配（F 编号），回放那 8 张真图。
 
-## 1. 接口：真实形状 + 一个扩展参数
+## 1. 为什么人和衣服也要编号
 
-### 1.1 建任务
+真实接口的语义是「这个人 + 这件衣服 → 出穿上的样子」。要模拟这件事，光有一个 `F0137` 是不够的——`F0137` 是**五件单品的完整搭配**，而调用方手里只有「一个人 + 一件衣服」。
+
+所以需要两层编号：
+
+| 层 | 编号 | 表达什么 | 谁用 |
+| --- | --- | --- | --- |
+| 素材层 | `P0001` 人像、`I0001`–`I0020` 单品 | 「哪张人像」「哪件衣服」 | 请求入参（模拟形态） |
+| 结果层 | `F0001`–`F0864` | 「这套完整搭配的 8 张图」 | 响应结果、资产目录 |
+
+请求传素材层编号 → 服务端解析（补全）→ 得到结果层编号 → 回放图。这就是真实接口里「输入图 → 推理 → 输出图」的模拟版。
+
+`F` 编号仍然可以**直接**传（`code=F0137`），那是跳过解析的快捷方式，给「我就想测这一套」的场景用。
+
+## 2. 编号体系
+
+### 2.1 人像 `P`
+
+| 编号 | 素材 | 说明 |
+| --- | --- | --- |
+| `P0001` | `test-assets/avatars/model-001`（六视图） | 目前唯一模特；864 套图全是她 |
+
+预留 `P0002+` 给将来多人像。当前传除了 `P0001` 以外的编号 → 400（没有对应资产，不假装）。
+
+### 2.2 单品 `I`（20 个，与矩阵单品一一对应）
+
+| 编号 | 类别 | 矩阵 id | 中文名 |
+| --- | --- | --- | --- |
+| `I0001` | 上装 top | `gt` | 浅灰短袖 |
+| `I0002` | 上装 top | `gh` | 绿色连帽卫衣 |
+| `I0003` | 上装 top | `dh` | 深灰亨利衫 |
+| `I0004` | 上装 top | `ve` | 米白针织衫 |
+| `I0005` | 上装 top | `bj` | 蓝牛仔外套 |
+| `I0006` | 上装 top | `ot` | 橄榄风衣 |
+| `I0007` | 下装 bottom | `jn` | 蓝直筒牛仔 |
+| `I0008` | 下装 bottom | `tt` | 黑色紧身裤 |
+| `I0009` | 下装 bottom | `os` | 卡其工装短裤 |
+| `I0010` | 鞋 shoes | `af1` | 白色空军一号 |
+| `I0011` | 鞋 shoes | `am90` | 灰 Air Max 90 |
+| `I0012` | 鞋 shoes | `dk` | 黑色短靴 |
+| `I0013` | 包 bag | `nb` | 不背包 |
+| `I0014` | 包 bag | `tabby26` | 黑色 Tabby 26 手提 |
+| `I0015` | 包 bag | `brooklyn28` | 棕色 Brooklyn 28 单肩 |
+| `I0016` | 包 bag | `swing-zip` | 黑色方型手袋 |
+| `I0017` | 眼镜 eyewear | `ng` | 不戴眼镜 |
+| `I0018` | 眼镜 eyewear | `wayfarer` | 黑框 Wayfarer |
+| `I0019` | 眼镜 eyewear | `aviator` | 飞行员 |
+| `I0020` | 眼镜 eyewear | `clubmaster` | 半框 Clubmaster |
+
+- 编号**按类别顺序固定**、永不变动；新增单品只能追加 `I0021+`；
+- `I0013` / `I0017`（不背包 / 不戴眼镜）是**真实可取的值**，因为矩阵里确实有这两类「无」态，请求需要能表达它；
+- 词表落 `items.json`，Web 上可改中文名与别名（如 `gh`、`green-hoodie` 都能认），但编号本身不可改。
+
+### 2.3 解析算法（素材层 → 结果层）
+
+```
+1. 收集请求给的编号：model_id（默认 P0001）+ garment_ids（1..5 个）
+2. 按每个 I 编号的类别，落到 top / bottom / shoes / bag / eyewear 五个槽
+   - 同一类别给了两个 → 400 duplicate_category（不静默取一个）
+3. 空槽用默认值补：top=gt(I0001) · bottom=jn(I0007) · shoes=af1(I0010)
+                   · bag=nb(I0013) · eyewear=ng(I0017)
+4. 五段拼成组合 id → 查 manifest 得 F 编号
+5. 该 F 套有图 → 直接回放；没图 → 按第 4 节替换
+```
+
+「只传一件绿卫衣」`garment_ids=I0002` → 补全成 `gh-jn-af1-nb-ng` → `F0145`。这就是「上传人 + 一件衣服，拿到穿上的样子」的模拟版。
+
+## 3. 接口：真实字段全部保留 + 编号参数
+
+### 3.1 建任务
 
 ```
 POST /v1/tryon/jobs
@@ -15,102 +83,103 @@ Content-Type: multipart/form-data
 # —— 真实接口原有字段，原样保留 ——
 model_image    = <file>   人像参考图
 garment_image  = <file>   衣服参考图
-category       = top|bottom|shoes|bag|eyewear   可选
-views          = 8                              可选
+garment_image_2..N = <file>  其它单品图（可选）
+category       = top|bottom|shoes|bag|eyewear
+views          = 8
 
-# —— 唯一新增的扩展参数 ——
-code           = F0137                          可选，模拟用；带它就回放这套
+# —— 新增的编号参数（模拟用，与上面一一对应）——
+model_id       = P0001              人像编号
+garment_ids    = I0002,I0007        单品编号，逗号分隔，1..5 个
+code           = F0137              可选，直接指定整套结果（跳过解析）
 ```
 
-`code` 是**本服务唯一多出来的东西**。其余字段名、类型、语义全部按真实接口，将来直连真服务时把 `code` 去掉即可，请求代码不用重写。
+优先级：`code` > `model_id + garment_ids` > 报错。传了 `code` 就完全不看编号与图片。
 
-### 1.2 取结果（结构与真实一致）
+### 3.2 取结果（结构与真实一致）
 
 ```
 GET /v1/tryon/jobs/{id}
 
-{ "id": "job_20261227_0001", "status": "processing", "progress": 60 }     // 处理中
-{ "id": "job_...", "status": "succeeded", "elapsed_ms": 1420,
+{ "id":"job_...", "status":"succeeded", "elapsed_ms":1420,
   "result": {
-    "code": "F0141",
-    "name": "浅灰短袖 + 蓝直筒牛仔 + 黑短靴 + 黑方型手袋 + 无眼镜",
-    "angle_order": ["front","fr45","right","br45","back","bl45","left","fl45"],
-    "images": [ { "angle":"front", "url":"http://192.168.1.20:8787/img/F0141/front.jpg",
-                  "width":1254, "height":1881 }, ... ]
+    "code":"F0145",
+    "name":"绿色连帽卫衣 + 蓝直筒牛仔 + 白色空军一号 + 不背包 + 不戴眼镜",
+    "angle_order":["front","fr45","right","br45","back","bl45","left","fl45"],
+    "images":[ {"angle":"front","url":"http://192.168.1.20:8787/img/F0145/front.jpg",
+                "width":1254,"height":1881}, ... ]
   },
-  "mock": { "requested_code":"F0137", "served_code":"F0141",
-            "substitute_reason":"not_generated", "mode":"code" } }
+  "mock": {
+    "requested": { "model_id":"P0001", "garment_ids":["I0002"] },
+    "resolved":  { "top":"gh","bottom":"jn","shoes":"af1","bag":"nb","eyewear":"ng" },
+    "filled_by_default":["bottom","shoes","bag","eyewear"],
+    "requested_code":"F0145", "served_code":"F0145", "substitute_reason":null }
+}
 ```
 
-`mock` 段是**附加**的：真实服务没有它，App 只读 `status` 与 `result.images[].url`，因此有没有 `mock` 都不影响解析。
+`mock` 段是附加信息：真实服务没有它，App 只读 `status` 与 `result.images[].url`，所以有没有它都不影响解析。
 
-### 1.3 兼容层（可选，为了能用 OpenAI SDK 探活）
+### 3.3 兼容层（可选，给 OpenAI SDK 探活）
 
 ```
-POST /v1/images/generations   { "model":"tryon-mock", "prompt":"…", "n":8,
-                                "metadata": { "code": "F0137" } }
+POST /v1/images/generations
+{ "model":"tryon-mock", "prompt":"…", "n":8, "size":"1254x1881",
+  "metadata": { "model_id":"P0001", "garment_ids":["I0002"], "code":null } }
 → { "created":…, "data":[{"url":"…","angle":"front"}, …], "mock":{…} }
 ```
 
-同样是 `metadata.code` 一个扩展参数。
+## 4. 行为矩阵
 
-## 2. 服务端行为：两条路，没有第三条
-
-| 请求 | 行为 |
+| 请求 | 结果 |
 | --- | --- |
-| 带 `code`（合法） | 回放该编号那套 8 张图。`processing` 停留 0.8–2.5 s 模拟真实耗时（可调） |
-| 带 `code`（不存在 / 越界） | `400`，错误体写「编号不存在，有效范围 F0001–F0864」；**不降级**（这是调用方写错了，掩盖没有好处） |
-| 带 `code`，但该套还没生成 | 按第 3 节规则替换一套，并把 `requested_code ≠ served_code` 显式写进响应和日志 |
-| 不带 `code` | `422 mock_requires_code`，错误体："本地模拟服务不做真实生成，请传 `code` 参数（或改用真实服务地址）" |
+| `code=F0137`（合法） | 回放 F0137 的 8 张图 |
+| `code=F9999`（不存在） | `400 code_not_found`，写明 `F0001–F0864`；不换一个 |
+| `garment_ids=I0002` | 解析成 F0145 回放，`filled_by_default` 列出补的四个维度 |
+| `garment_ids=I0002,I0002` | `400 duplicate_category`（同一槽两个值） |
+| `garment_ids=I0099` | `400 item_not_found` |
+| `model_id=P0002` | `400 model_not_found`（当前只有 P0001） |
+| 解析出的套还没生成图 | 按顺序替换：同基底已完成套 → 同上装已完成套 → 默认套 `F0001`；写 `requested_code / served_code / substitute_reason` |
+| 只有图片、没有任何编号 | `422 mock_requires_code`：「本地模拟服务不做真实生成，请传 `model_id`/`garment_ids` 或 `code`」 |
 
-**为什么不带 code 时不做「图片识别猜一套」**：猜错比报错更坏——App 会以为换装成功，实际拿到别的衣服，测试结论直接废掉。图片照传不误，但只作为日志留档。
+**只有图片时为什么报错而不是猜**：猜错会让 App 以为换装成功、实际拿到别的衣服，测试结论作废。图片照传不误，只存为日志证据。
 
-## 3. 缺图替换：现有 209/864
+## 5. 缺图替换（现状 209/864）
 
-命中一个还没生成图的编号时，按顺序替换：**同基底已完成套 → 同上装已完成套 → 默认套 `gt-jn-af1-nb-ng`**，写 `requested_code / served_code / substitute_reason`。Web 详情页顶部橙色横幅：「请求 F0137，实返 F0141（该套未生成）」。
-
-替换规则可在 Web 上改（`rules.json > substitute`）：可以关掉自动替换，改成「缺图直接 404」——如果你更希望测试时立刻发现缺口。
-
-## 4. 编号即主键，映射可编辑
-
-- 编号 `F0001`–`F0864`，来源 `manifest.json`（上装-下装-鞋-包-眼镜 五段）；
-- **Web 上有一张可编辑映射表**：`编号 → 实际回放哪个编号`。用途：某套还没生成、或某套出图不满意，直接把它指到另一套，不改代码不改资产；
-- 映射优先级：**人工映射 > 扫描磁盘结果 > 默认套**。三者都写进 `mock` 段，一眼看出这次为什么是这套。
-
-## 5. 图片怎么处理
-
-上传的 `model_image` / `garment_image` 存到 `data/uploads/<job>/`，只在 Web 详情页当日志证据展示，**不做内容识别**。返回的 8 张图由 `GET /img/{code}/{angle}.jpg` 直接从 `assets/` 读原文件，不复制、不重编码。
+替换阶梯：**人工映射 → 同基底已完成套 → 同上装已完成套 → 默认套 F0001**。每一跳都写进 `mock`。Web 详情页顶部橙色横幅：「请求 F0145，实返 F0147（该套未生成）」。自动替换可在 `/rules` 关掉，关掉后缺图直接 `404 not_generated`。
 
 ## 6. Web 观测台
 
-单页多视图，纯 HTML/CSS/JS，无框架。颜色：绿=原样回放、橙=缺图替换、紫=人工映射、红=失败。
+单页多视图，纯 HTML/CSS/JS。颜色：绿=原样回放、橙=缺图替换、紫=人工映射、红=失败。
 
 | 页面 | 内容 |
 | --- | --- |
-| `/` 概览 | 已生成套数/总数、请求总数、今日调用次数、「原样 vs 替换 vs 报错」比例、局域网地址、三条可复制 `curl`（带 code / 不带 code / OpenAI 兼容） |
-| `/jobs` 日志 | 每行：时间、`requested → served`、结果色标、耗时、上传图缩略图、客户端 IP |
-| `/jobs/{id}` | 左：请求参数原文 + 上传图（可点开大图）；右：返回的 8 张图网格 + 每张编号方位；底部：**改映射**、**重放同一输入** |
-| `/rules` | 延迟区间、是否允许自动替换、token 开关、默认套；保存即生效并记改动日志 |
-| `/mapping` | 编号 → 实际回放 编号的映射表（异常/未生成/人工），可增删改，附「为什么」字段 |
-| `/gallery` | 按上装分组浏览已完成套，点开 8 方位，用来挑一个编号填进请求 |
-| `/docs` | 接口文档：字段表、状态码、三种 `curl`、**切真实服务要改哪三处** |
+| `/` 概览 | 已生成套数/总数、请求总数、今日次数、原样/替换/失败比例、局域网地址、四条可复制 `curl`（code / 人+一件衣 / 人+整套 / OpenAI 兼容） |
+| `/items` 素材编号表 | 1 个人像 + 20 个单品：编号、类别、中文名、代表缩略图、该单品被请求次数；点开看该单品出现在哪些 F 套里。**这是「人和衣服的编号」的可见入口** |
+| `/jobs` 日志 | 时间、`requested`（编号或 code）→ `served`、色标、耗时、缩略图、IP；按状态/替换/时间筛选分页 |
+| `/jobs/{id}` 详情 | 左：请求参数 + 上传图（可点开原图）+ **解析过程**（哪几维来自编号、哪几维默认补、最终组合 id）；右：返回的 8 张图网格。底部：**改映射**、**重放同一输入** |
+| `/rules` | 延迟区间、自动替换开关、token、默认五维（可改，改完所有「补全」随之变化） |
+| `/mapping` | 编号 → 实际回放编号的人工映射表（未生成 / 出图不满意时用），含备注 |
+| `/gallery` | 按上装分组浏览已完成套，点开 8 方位，用来挑 `code` |
+| `/docs` | 字段表、状态码、四类 `curl`、**切真实服务要改哪三处** |
 
 ## 7. 数据落盘
 
 ```
 tools/mock-tryon-api/
-  server.py        # 路由、静态文件、启停参数
-  replay.py        # 编号解析、磁盘扫描、映射与替换裁决
+  server.py        # 路由、静态文件、启停
+  ids.py           # 编号词表与解析（P/I/F → 组合 → 可用图）
+  replay.py        # 磁盘扫描、替换裁决、映射
   store.py         # SQLite：jobs / uploads / mapping / rule_log
-  rules.json       # 延迟、替换策略、token、默认套
-  mapping.json     # 编号 → 实际回放编号（Web 可编辑）
+  items.json       # 人像 + 20 单品编号表（中文名/别名可改）
+  rules.json       # 延迟、替换开关、token、默认五维
+  mapping.json     # 编号 → 实际回放编号
   web/index.html · app.js · style.css
   data/            # mock.sqlite3、uploads/<job>/
 ```
 
 ```sql
 jobs(id PK, created_at, finished_at, status, client_ip, user_agent,
-     requested_code, served_code, substitute_reason, mapping_hit, elapsed_ms, error, raw_form)
+     model_id, garment_ids, requested_code, served_code, resolved_json,
+     filled_by_default_json, substitute_reason, mapping_hit, elapsed_ms, error, raw_form)
 uploads(id PK, job_id, role, filename, thumb)
 mapping(code PK, target_code, note, enabled, updated_at)
 rule_log(id PK, at, key, old_value, new_value)
@@ -124,22 +193,24 @@ python3 tools/mock-tryon-api/server.py --host 0.0.0.0 --port 8787
 # 打印：本机 http://127.0.0.1:8787 · 局域网 http://192.168.x.x:8787 · 待服务 209/864
 ```
 
-依赖：Python 3.11+ 标准库 `ThreadingHTTPServer` + `sqlite3`（WAL）+ Pillow（只用于生成缩略图，可省）。无第三方包。
+依赖：Python 3.11+ 标准库（`ThreadingHTTPServer` + `sqlite3` WAL）+ Pillow（仅缩略图）。无第三方包。
 
-## 9. App 侧接入：只多一个参数
+## 9. App 侧接入：只多两个可空配置
 
-- 现有出图调用加一个 debug 配置 `mockCode: String?`（默认 `nil`）；
-- `nil` → 不发 `code`（真实形态，直连真服务时行为一致）；
-- 非 `nil` → 同一个请求，多带 `code` 字段；
+- `mockModelId: String?`（默认 `nil`）、`mockGarmentIds: [String]`（默认空）、`mockCode: String?`（默认 `nil`）；
+- 三者都空 → 只发图片（真实形态，直连真服务时行为一致）；
+- 有值 → 同一个请求多带对应字段；
 - 解析只读 `status` + `result.images[].url`，**不依赖 `mock` 段**；
-- 切真实服务：换 `baseURL`、加鉴权头、`mockCode` 置 `nil`。三处。
+- 切真实服务：换 `baseURL`、加鉴权头、三个 mock 配置清空。三处。
 
 ## 10. 取舍
 
 | 取舍 | 理由 |
 | --- | --- |
-| `code` 做成真实接口的扩展参数，不另开 `/mock/` 端点 | 一套契约两用；App 不用写两套分支 |
-| 不带 `code` 直接报错，不做图片猜编号 | 猜错会让测试结论失真；报错至少是显式的 |
-| 编号映射可在 Web 上改 | 素材没补齐时用它兜住；也不用改资产就能换一套图 |
-| 缺图替换显式标注 | `requested ≠ served` 必须在响应里可见，否则测出来的结果没法解释 |
-| 上传图只留档不解析 | 省掉一整条识别链的计算与误判风险；识别是真实服务的事 |
+| 编号分两层（P/I 素材层、F 结果层） | 请求方手里只有「一个人 + 一件衣服」，不知道完整搭配编号；两层才对应真实接口的输入输出语义 |
+| `I0013`/`I0017` 把「无包」「无镜」也编成号 | 矩阵里确实存在这两种状态，请求必须能表达；否则「不背包」无法指定 |
+| `code` 保留为快捷方式 | 只想测某一套时不用拼五段编号 |
+| 同类别重复编号报 400 | 静默取一个会让测试结果不可解释 |
+| 只有图片时 422 而不是猜 | 猜错比报错更坏；图片仅当日志证据 |
+| 编号词表可改中文名、不可改编号 | 编号是主键，改名只是展示层 |
+| 缺图替换显式标注、且可关闭 | `requested ≠ served` 必须可见；不想被替换就让它 404 |
