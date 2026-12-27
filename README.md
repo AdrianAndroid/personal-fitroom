@@ -14,6 +14,7 @@
 | 成品 | 唯一来源是服务返回 → 复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存，重启直接在「成品」Tab 显示；临时缓存可清，不影响已保存成品 |
 | 编号 | App 侧完全不出现编号；请求只发图片，编号只属于服务、测试脚本与 Web 面板 |
 | 空槽 | `TryOn2DGuideGlyph` 用代码画矢量示意图，不是真实照片 |
+| 自动化测试后 | 不恢复空库：由 `scripts/seed-test-data.py` 往沙盒注入 1 人像 + 18 件单品（6 槽位各 3 件）+ 3 套搭配，成品清空；详见 [CLAUDE.md](CLAUDE.md) |
 
 ## 运行
 
@@ -67,13 +68,15 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
   \( -name '*.jpg' -o -name '*.png' -o -name '*.usdz' -o -name '*.json' \) \
   ! -name 'AppIcon*.png' | wc -l                 # 0
 
-# 自动化测试（单元 38 + UI 6 + 服务端 24）
-./scripts/test-mock-api.sh
-xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
-  -destination 'platform=iOS Simulator,id=389C497D-FE38-4F10-A8B1-97F3B68601BB' \
-  -derivedDataPath /tmp/fr-test CODE_SIGNING_ALLOWED=NO \
-  OTHER_SWIFT_FLAGS="-disable-sandbox"
+# 自动化测试（单元 38 + UI 6 + 服务端 24），结束后自动保留完整测试数据、清空成品
+./scripts/run-autotest.sh                       # 服务端 + 模拟器 + 真机
+./scripts/run-autotest.sh --simulator-only      # 只跑模拟器
+# 单独跑 xcodebuild test 后，需补一次：python3 scripts/seed-test-data.py --device <UDID>
 ```
+
+测试数据由 `scripts/seed-test-data.py` 从 `test-assets/` 生成并注入设备沙盒
+（1 个 8 方位人像 + 6 槽位各 3 件单品 + 3 套搭配，服务地址自动填当前局域网 IP），
+成品 `results` 清空；不进 App bundle，零内置素材口径不变。
 
 图标由 `tools/generate-app-icon.py` 纯代码生成（1024×1024 无 alpha，配色跟随 `FitRoomTheme`），
 落在 `Assets.xcassets/AppIcon.appiconset/`，不引入任何照片素材。
@@ -86,7 +89,7 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 - [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
 - [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
-- [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [逐日开发日志](docs/dev-log/)
+- [项目规则](CLAUDE.md) · [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [测后保留测试数据](docs/dev-log/2026-12-27-autotest-keep-data.md) · [逐日开发日志](docs/dev-log/)
 
 > 历史脚本 `scripts/fetch-assets.sh` 与 `assets/manifest.json` 服务于已归档的 3D 写真模型，
 > 当前 App 运行不需要它们；离线分发整套 2D 图池时另走 Release。
