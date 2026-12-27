@@ -3,6 +3,33 @@ import XCTest
 final class FitRoomUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
+        addUIInterruptionMonitor(withDescription: "系统权限弹窗") { alert in
+            Self.tapAllowedButton(in: alert)
+        }
+    }
+
+    /// 真机首次启动可能弹 SpringBoard 权限框，拦住后续 tap；先记录文案再放行
+    private func dismissSystemAlerts() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let alert = springboard.alerts.firstMatch
+        guard alert.exists else { return }
+        let texts = alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")
+        let buttons = alert.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | ")
+        NSLog("[UITest] 系统弹窗: %@ ; 按钮: %@", texts, buttons)
+        if Self.tapAllowedButton(in: alert) {
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+    }
+
+    private static func tapAllowedButton(in alert: XCUIElement) -> Bool {
+        for label in ["无线局域网与蜂窝网络", "仅限无线局域网", "允许", "好", "Allow", "OK", "继续"] {
+            let button = alert.buttons[label]
+            if button.exists {
+                button.tap()
+                return true
+            }
+        }
+        return false
     }
 
     /// 3D 已归档、搭配 Tab 已撤：只剩 2D 试穿 / 衣橱，空库时画布给「生成试穿图」入口
@@ -12,6 +39,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+        dismissSystemAlerts()
 
         XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.tabBars.buttons["衣橱"].exists)
@@ -29,6 +57,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+        dismissSystemAlerts()
 
         let center = app.buttons["angleCenter"]
         XCTAssertTrue(center.waitForExistence(timeout: 10))
@@ -59,6 +88,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+        dismissSystemAlerts()
 
         let gear = app.buttons["openSettings"]
         XCTAssertTrue(gear.waitForExistence(timeout: 10))
@@ -72,7 +102,14 @@ final class FitRoomUITests: XCTestCase {
 
         let field = app.textFields["settingsBaseURL"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
+        dismissSystemAlerts()
+        // 真机键盘唤起比模拟器慢，等键盘出现再输入，避免 "Neither element nor any descendant has keyboard focus"
+        for _ in 0..<3 {
+            field.tap()
+            dismissSystemAlerts()
+            Thread.sleep(forTimeInterval: 0.5)
+            if app.keyboards.firstMatch.exists { break }
+        }
         field.typeText("http://192.168.1.8:8787")
         app.buttons["完成"].tap()
 
@@ -90,6 +127,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+        dismissSystemAlerts()
 
         XCTAssertTrue(app.tabBars.buttons["衣橱"].waitForExistence(timeout: 10))
         app.tabBars.buttons["衣橱"].tap()
@@ -124,6 +162,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
+        dismissSystemAlerts()
 
         XCTAssertTrue(app.tabBars.buttons["衣橱"].waitForExistence(timeout: 10))
         app.tabBars.buttons["衣橱"].tap()
@@ -142,6 +181,7 @@ final class FitRoomUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests", "-fitroom.reset"]
         app.launch()
+        dismissSystemAlerts()
         app.terminate()
     }
 }

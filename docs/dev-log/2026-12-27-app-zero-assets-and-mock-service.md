@@ -109,7 +109,7 @@ web/        单页观测台（概览/编号/任务/详情/规则/映射/图库/�
 
 ## 7. 真机验收（待用户）
 
-1. 服务已起：`http://127.0.0.1:8787`（局域网 `http://<Mac 局域网 IP>:8787`，用 `ipconfig getifaddr en0` 查，IP 会变）；
+1. 服务已起：`http://127.0.0.1:8787`（局域网 `http://<Mac 局域网 IP>:8787`，用 `route -n get default | awk '/interface:/{print $2}' | xargs ipconfig getifaddr` 查，本机可能在 `en1` 而非 `en0`）；
 2. 手机与 Mac 同一 WiFi，Xcode 装 `FitRoom.app`，首次需信任开发者证书；
 3. App 设置 → 试穿服务 → 填 `http://<Mac 局域网 IP>:8787`（勿填 `127.0.0.1`）；
 4. 衣橱左上角 ＋ → 录入人像（至少正面全身）、录入衣服（至少正面平铺）；

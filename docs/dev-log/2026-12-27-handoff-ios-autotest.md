@@ -73,7 +73,7 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 `openspec/changes/app-no-bundled-assets/tasks.md` 6.1：空库 → 录一件衣服 → 录人像 → 试穿出 8 图 → 重启仍在。
 
 - `xcrun devicectl list devices` 能看到 `zhaojian的iPhone / iPhone 11`，但 `xcodebuild -showdestinations` 只列模拟器 → 需要用户先在 Xcode 里手动点一次运行，建立信任/描述文件；之后才能脚本化 `devicectl install`。
-- 真机联调要点：手机和 Mac 同一 WiFi；App 设置页填 `http://<Mac 局域网 IP>:8787`（当前 Mac 是 `192.168.18.180`，可能变，用 `ipconfig getifaddr en0` 确认）；`Info.plist` 已加 `NSLocalNetworkUsageDescription` 与 `NSAllowsLocalNetworking`。
+- 真机联调要点：手机和 Mac 同一 WiFi；App 设置页填 `http://<Mac 局域网 IP>:8787`（当前 Mac 是 `192.168.18.180`，可能变，用 `route -n get default | awk '/interface:/{print $2}' | xargs ipconfig getifaddr` 确认）；`Info.plist` 已加 `NSLocalNetworkUsageDescription` 与 `NSAllowsLocalNetworking`，首次联网需点系统「允许 FitRoom 使用无线数据？」。
 - 验收素材在 `test-assets/`：人像 `avatars/model-001/views/03-front.png`，衣服 `garment-multiview/{09-green-hoodie,01-jeans,03-sneakers,04-leather-bag,05-sunglasses}/front.jpg`。先手动存进相册，再从衣橱 ＋ 录入。
 
 ### 3. 收尾（已完成）

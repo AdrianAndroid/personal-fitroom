@@ -39,7 +39,7 @@ open apps/ios/FitRoom.xcodeproj
 ```
 
 真机联调：手机与 Mac 同一 WiFi，App 设置 → 试穿服务 → 填 `http://<Mac 局域网 IP>:8787`
-（用 `ipconfig getifaddr en0` 查 IP；`127.0.0.1` 在手机上指手机自己）。`Info.plist` 已放行本地网络 ATS。
+（用 `route -n get default | awk '/interface:/{print $2}' | xargs ipconfig getifaddr` 查当前默认网卡的局域网 IP，勿写死 `en0`；`127.0.0.1` 在手机上指手机自己）。`Info.plist` 已放行本地网络 ATS，首次联网时 iOS 会弹「允许 FitRoom 使用无线数据？」，需点允许。
 
 验收素材在 `test-assets/`：人像 `avatars/model-001/views/03-front.png`，衣服
 `garment-multiview/{09-green-hoodie,01-jeans,03-sneakers,04-leather-bag,05-sunglasses}/front.jpg`，
@@ -85,7 +85,7 @@ xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
 - [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
 - [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
-- [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [逐日开发日志](docs/dev-log/)
+- [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [逐日开发日志](docs/dev-log/)
 
 > 历史脚本 `scripts/fetch-assets.sh` 与 `assets/manifest.json` 服务于已归档的 3D 写真模型，
 > 当前 App 运行不需要它们；离线分发整套 2D 图池时另走 Release。
