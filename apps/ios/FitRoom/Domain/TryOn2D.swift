@@ -226,17 +226,12 @@ enum TryOn2DLibrary {
         let bagCode = bag.flatMap { codes[$0] }
         let eyewearCode = eyewear.flatMap { codes[$0] }
 
-        // 1. 包 × 上装：基座就是 牛仔裤 + 白 AF1，完全命中
-        if let bagCode, bottomCode == "jn", shoesCode == "af1",
-           hasFolder("bagfit-\(bagCode)-\(topCode)") {
-            if eyewearCode != nil {
-                return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: "这张图没戴墨镜", exact: false)
-            }
-            return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: nil)
-        }
-
-        // 2. 长背带包 × 下装：基座是 灰色短袖 + 白 AF1，下装能精确命中（裤型比上衣更影响判断）
+        // 1. 长背带包 × 下装：只有上装正好是灰色短袖时（b28 的基座）才用这张，下装能精确命中
+        //    上装换成别的，包×上装那张上衣更准，交给下面的分支
+        // 下装不是牛仔裤时 b28 的下装是精确的、bagfit 的下装是替身，优先 b28；
+        // 牛仔裤时两者下装都准，就比上装：只有灰短袖时 b28 才精确，否则让 bagfit 上（上衣精确）
         if let bagCode, bagCode == "brooklyn28", shoesCode == "af1",
+           bottomCode != "jn" || topCode == "gt",
            hasFolder("b28-\(bottomCode)-\(shoesCode)") {
             var notes: [String] = []
             if topCode != "gt" { notes.append("长背带包的效果图基于灰色短袖，上装是替身") }
@@ -246,6 +241,15 @@ enum TryOn2DLibrary {
                 note: notes.isEmpty ? nil : notes.joined(separator: "，"),
                 exact: topCode == "gt" && eyewearCode == nil
             )
+        }
+
+        // 2. 包 × 上装：基座就是 牛仔裤 + 白 AF1，完全命中
+        if let bagCode, bottomCode == "jn", shoesCode == "af1",
+           hasFolder("bagfit-\(bagCode)-\(topCode)") {
+            if eyewearCode != nil {
+                return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: "这张图没戴墨镜", exact: false)
+            }
+            return TryOn2DResolution(folder: "bagfit-\(bagCode)-\(topCode)", note: nil)
         }
 
         // 3. 包 × 上装但下装/鞋对不上：仍给包的效果图，提示替身

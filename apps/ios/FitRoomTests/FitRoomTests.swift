@@ -609,6 +609,98 @@ final class ItemRepositoryTests: XCTestCase {
     }
 }
 
+// MARK: - 阶段 5 前置：解析基线（864 组合全覆盖，改解析逻辑前先跑这条）
+
+@MainActor
+final class ResolveBaselineTests: XCTestCase {
+    private var tops: [String] { ids(.top) }
+    private var bottoms: [String] { ids(.bottom) }
+    private var shoes: [String] { ids(.shoes) }
+    private var bags: [String?] { [nil] + ids(.bag).map { $0 } }
+    private var eyewears: [String?] { [nil] + ids(.eyewear).map { $0 } }
+
+    private func ids(_ slot: GarmentSlot) -> [String] {
+        GarmentCatalog.assets(for: slot).map { ItemRepository.legacyID($0.id) }
+    }
+
+    /// 1) 没有任何配件时，54 个净搭配必须都精确命中自己的目录
+    func testPlainCombosAllExact() {
+        var checked = 0
+        for top in tops { for bottom in bottoms { for shoe in shoes {
+            let r = TryOn2DLibrary.resolve(top: top, bottom: bottom, shoes: shoe, bag: nil, eyewear: nil)
+            let expected = [top, bottom, shoe].compactMap { TryOn2DLibrary.code(for: $0) }.joined(separator: "-")
+            XCTAssertEqual(r.folder, expected)
+            XCTAssertTrue(r.exact, "\(expected) 应当精确命中")
+            checked += 1
+        } } }
+        XCTAssertEqual(checked, 36, "4 上装 × 3 下装 × 3 鞋；外套另算")
+    }
+
+    /// 2) 眼镜只在「灰短袖+牛仔裤+白 AF1」基座上有图
+    func testEyewearOnlyOnBaseOutfit() {
+        for eyewear in ids(.eyewear) {
+            let onBase = TryOn2DLibrary.resolve(top: "top_gray_tshirt", bottom: "bottom_jeans",
+                                                shoes: "shoes_af1", bag: nil, eyewear: eyewear)
+            XCTAssertEqual(onBase.folder, "accessories/eyewear-\(TryOn2DLibrary.code(for: eyewear) ?? "")")
+            XCTAssertNotNil(TryOn2DLibrary.code(for: eyewear))
+            XCTAssertTrue(onBase.exact)
+
+            let elsewhere = TryOn2DLibrary.resolve(top: "top_green_hoodie", bottom: "bottom_jeans",
+                                                   shoes: "shoes_af1", bag: nil, eyewear: eyewear)
+            XCTAssertEqual(elsewhere.folder, "gh-jn-af1")
+            XCTAssertFalse(elsewhere.exact, "别的上装戴眼镜只能给净搭配，并提示替身")
+            XCTAssertNotNil(elsewhere.note)
+        }
+    }
+
+    /// 3) 包：牛仔裤+AF1 走 bagfit 精确；长背带包走 b28；其它下装仍给 bagfit 但要提示
+    func testBagRules() {
+        for bag in ids(.bag) {
+            let precise = TryOn2DLibrary.resolve(top: "top_gray_tshirt", bottom: "bottom_jeans",
+                                                 shoes: "shoes_af1", bag: bag, eyewear: nil)
+            if bag == "bag_brooklyn28" {
+                XCTAssertEqual(precise.folder, "b28-jn-af1", "长背带包在上装为灰短袖时用自己的图")
+            } else {
+                XCTAssertTrue(precise.folder?.hasPrefix("bagfit-") == true)
+            }
+            XCTAssertTrue(precise.exact, "\(bag) 在基座下装应当精确")
+        }
+
+        // 长背带包：只在「下装不是牛仔裤」时才轮到 b28；牛仔裤会被上面的 bagfit 抢先
+        let strap = TryOn2DLibrary.resolve(top: "top_gray_tshirt", bottom: "bottom_tan_trousers",
+                                           shoes: "shoes_af1", bag: "bag_brooklyn28", eyewear: nil)
+        XCTAssertTrue(strap.folder?.hasPrefix("b28-") == true)
+        XCTAssertEqual(strap.folder, "b28-tt-af1")
+
+        // 牛仔裤：长背带包有自己的 b28-jn-af1，应当优先于 bagfit（原来被 bagfit 抢先，8 张图闲置）
+        let strapOnJeans = TryOn2DLibrary.resolve(top: "top_gray_tshirt", bottom: "bottom_jeans",
+                                                   shoes: "shoes_af1", bag: "bag_brooklyn28", eyewear: nil)
+        XCTAssertEqual(strapOnJeans.folder, "b28-jn-af1")
+        XCTAssertTrue(strapOnJeans.exact)
+
+        let offBase = TryOn2DLibrary.resolve(top: "top_gray_tshirt", bottom: "bottom_tan_trousers",
+                                            shoes: "shoes_af1", bag: "bag_tabby26", eyewear: nil)
+        XCTAssertNotNil(offBase.folder)
+        XCTAssertFalse(offBase.exact)
+        XCTAssertNotNil(offBase.note)
+    }
+
+    /// 4) 全组合扫一遍：不允许出现 missing，也不允许「包+镜」被判成精确
+    func testNoMissingAcrossAllCombos() {
+        var missing = 0
+        var exactWithBagAndEyewear = 0
+        for top in tops { for bottom in bottoms { for shoe in shoes {
+            for bag in bags { for eyewear in eyewears {
+                let r = TryOn2DLibrary.resolve(top: top, bottom: bottom, shoes: shoe, bag: bag, eyewear: eyewear)
+                if r.folder == nil { missing += 1 }
+                if r.exact, bag != nil, eyewear != nil { exactWithBagAndEyewear += 1 }
+            } }
+        } } }
+        XCTAssertEqual(missing, 0, "864 组合里每一套都至少有图可看")
+        XCTAssertEqual(exactWithBagAndEyewear, 0, "没有「包+镜」的整图，不能标成精确")
+    }
+}
+
 // MARK: - 阶段 3/4：导入与「我的人像」
 
 final class ImportPipelineTests: XCTestCase {
