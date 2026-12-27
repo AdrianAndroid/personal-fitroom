@@ -100,3 +100,5 @@
 | 12-27 18:29 | full-gt-os-af1-nb-wayfarer | 8 张 |
 | 12-27 18:30 | full-gt-tt-dk-nb-aviator | 8 张 |
 | 12-27 18:30 | full-gt-tt-dk-nb-clubmaster | 8 张 |
+| 12-27 18:31 | full-gt-tt-dk-tabby26-ng | 8 张 |
+| 12-27 18:31 | full-gt-tt-dk-tabby26-wayfarer | 8 张 |

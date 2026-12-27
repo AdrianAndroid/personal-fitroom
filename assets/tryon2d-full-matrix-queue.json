@@ -18,8 +18,8 @@
  "totals": {
   "groups": 864,
   "existing": 77,
-  "done": 72,
-  "pending": 715,
+  "done": 74,
+  "pending": 713,
   "failed": 0,
   "images_total": 6912
  },
@@ -1461,7 +1461,7 @@
    "shoes": "dk",
    "bag": "tabby26",
    "eyewear": null,
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-tt-dk/front.jpg",
@@ -1478,7 +1478,7 @@
    "shoes": "dk",
    "bag": "tabby26",
    "eyewear": "wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-tt-dk/front.jpg",

@@ -17,9 +17,9 @@
  ],
  "totals": {
   "groups": 864,
-  "complete": 149,
+  "complete": 151,
   "partial": 0,
-  "empty": 715
+  "empty": 713
  },
  "items": [
   {
@@ -2303,18 +2303,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": null,
    "eyewear_name": "不戴镜",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0085__gt-tt-dk-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -2330,18 +2330,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0086__gt-tt-dk-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
