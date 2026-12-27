@@ -17,9 +17,9 @@
  ],
  "totals": {
   "groups": 864,
-  "complete": 87,
+  "complete": 99,
   "partial": 0,
-  "empty": 777
+  "empty": 765
  },
  "items": [
   {
@@ -521,18 +521,18 @@
    "bag_name": "不背包",
    "eyewear": "aviator",
    "eyewear_name": "飞行员",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0019__gt-jn-am90-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -548,18 +548,18 @@
    "bag_name": "不背包",
    "eyewear": "clubmaster",
    "eyewear_name": "Clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0020__gt-jn-am90-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -575,18 +575,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": null,
    "eyewear_name": "不戴镜",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0021__gt-jn-am90-tabby26-ng/fl45.jpg"
    }
   },
   {
@@ -602,18 +602,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0022__gt-jn-am90-tabby26-wayfarer/fl45.jpg"
    }
   },
   {
@@ -629,18 +629,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": "aviator",
    "eyewear_name": "飞行员",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0023__gt-jn-am90-tabby26-aviator/fl45.jpg"
    }
   },
   {
@@ -656,18 +656,18 @@
    "bag_name": "黑Tabby26",
    "eyewear": "clubmaster",
    "eyewear_name": "Clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0024__gt-jn-am90-tabby26-clubmaster/fl45.jpg"
    }
   },
   {
@@ -683,18 +683,18 @@
    "bag_name": "棕Brooklyn28",
    "eyewear": null,
    "eyewear_name": "不戴镜",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0025__gt-jn-am90-brooklyn28-ng/fl45.jpg"
    }
   },
   {
@@ -710,18 +710,18 @@
    "bag_name": "棕Brooklyn28",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0026__gt-jn-am90-brooklyn28-wayfarer/fl45.jpg"
    }
   },
   {
@@ -737,18 +737,18 @@
    "bag_name": "棕Brooklyn28",
    "eyewear": "aviator",
    "eyewear_name": "飞行员",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0027__gt-jn-am90-brooklyn28-aviator/fl45.jpg"
    }
   },
   {
@@ -764,18 +764,18 @@
    "bag_name": "棕Brooklyn28",
    "eyewear": "clubmaster",
    "eyewear_name": "Clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0028__gt-jn-am90-brooklyn28-clubmaster/fl45.jpg"
    }
   },
   {
@@ -791,18 +791,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": null,
    "eyewear_name": "不戴镜",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0029__gt-jn-am90-swing-zip-ng/fl45.jpg"
    }
   },
   {
@@ -818,18 +818,18 @@
    "bag_name": "黑SwingZip",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0030__gt-jn-am90-swing-zip-wayfarer/fl45.jpg"
    }
   },
   {
