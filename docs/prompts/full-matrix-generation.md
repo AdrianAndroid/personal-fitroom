@@ -18,7 +18,15 @@
   - 包：`nb` 不背 / `tabby26` 黑 / `brooklyn28` 棕 / `swing-zip` 黑方
   - 镜：`ng` 不戴 / `wayfarer` / `aviator` / `clubmaster`
 - 编号：`F0001`–`F0864`，按上述顺序固定分配，永不变动。编号即主键。
-- 现状：77 套老 CG 素材（`existing`，直接可用）+ 已 AI 生成 8 套（`done`）+ 779 套待做（`pending`）
+- 现状：**本文档不记录具体数字，一律以队列文件为准**。开工第一件事就是跑统计（不要相信任何写死的套数，它们随时过期）：
+  ```bash
+  cd /Users/zhaojian/code/personal-fitroom && python3 - <<'EOF'
+  import json,collections
+  q=json.load(open('assets/tryon2d-full-matrix-queue.json'))
+  print(dict(collections.Counter(g['status'] for g in q['groups'])))
+  print('完成', len([g for g in q['groups'] if g['status'] in ('done','existing')]), '/', len(q['groups']))
+  EOF
+  ```
 - 尺寸规格：**1254×1881**（3:4 竖）、纯白背景、全身入画、JPEG
 
 ### 二、文件在哪
@@ -47,7 +55,7 @@ cd /Users/zhaojian/code/personal-fitroom && python3 scripts/next-batch.py 2
 **第 2 步 — 调 `image_edit` 一次提交 2 套（共 10 个 request）**
 
 参数固定：
-- `model_version`: `seedream_5.5`
+- `model_version`: `seedream_5.0_pro`（`5.5` 亦可，本仓库实测跑通用的是 `5.0_pro`）
 - 每个 request 的 `width`: `1254`，`height`: `1881`
 - 每个 request 的 `image_name`: `<编号>正面` / `<编号>左前45` / `<编号>正侧` / `<编号>背面` / `<编号>左后45`
 - `image_reference_url_list`：第 1 张固定是 `anchor_url`（`is_first_of_base=true` 时改用 `base_ref_url`），后面按需跟 `bag_ref_url` / `eye_ref_url`
@@ -91,6 +99,15 @@ cd /Users/zhaojian/code/personal-fitroom && python3 scripts/next-batch.py 2
 ```
 
 要点：**每个 prompt 都要写全「保持不变」的清单**，不要只说「同上」。模型对省略字段会自由发挥。
+
+**已验证的必踩坑（每个 prompt 都要写死这句，否则必出错重跑）**
+
+| 现象 | 根因 | 写进 prompt 的强约束 |
+| --- | --- | --- |
+| 上装从**绿卫衣**漂成灰色 T 恤 | 正侧/背面参考信息不足，模型就近退化成主体 T | `上装必须是绿色连帽卫衣：草绿色、厚棉、背后带兜帽、长袖收口下摆，绝不能变成灰色T恤`（绿卫衣系列每个方位都写） |
+| **黑包**漂成棕色 | 同批次里有棕色 Brooklyn28 上下文污染 | `包必须是纯黑色皮面，绝不能是棕色、深棕色或黑褐色` |
+| 背面多出**白袜** | 模型补全习惯 | `不能穿白袜` |
+| 墨镜串味（该不戴的戴了） | 参考图里带镜 | 不戴镜的套：`把墨镜完全去掉，露出眼睛、不戴任何眼镜`，且**不要**在参考图里塞 `eye_ref_url` |
 
 **第 3 步 — 落盘**
 
@@ -139,7 +156,7 @@ python3 scripts/build-manifest.py
 ### 四、节奏与限流
 
 - 一批 2 套（10 个 request）是目前实测最稳的批量；不要一次塞 20 个。
-- 单批大约 1–2 分钟。779 套 ≈ 390 批。
+- 单批大约 1–2 分钟；实际瓶颈是每批 10 张 1672×2508 高清图会回到会话上下文，一个窗口大概只能装 18–20 套，装满了就换新会话，从队列续跑（状态全在文件里，不丢进度）。
 - 出现限流/超时：停 3–5 分钟再继续同一批，不要连续重试。
 - 每批发完在回复里写一行进度即可：`F0016 done，剩余 pending 777`。
 
