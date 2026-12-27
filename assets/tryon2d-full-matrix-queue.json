@@ -18,8 +18,8 @@
  "totals": {
   "groups": 864,
   "existing": 77,
-  "done": 8,
-  "pending": 779,
+  "done": 10,
+  "pending": 777,
   "failed": 0,
   "images_total": 6912
  },
@@ -288,7 +288,7 @@
    "shoes": "af1",
    "bag": "swing-zip",
    "eyewear": "clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-jn-af1/front.jpg",
@@ -322,7 +322,7 @@
    "shoes": "am90",
    "bag": null,
    "eyewear": "wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
    "existing_dir": null,
    "base_ref": "assets/tryon2d-views/gt-jn-am90/front.jpg",

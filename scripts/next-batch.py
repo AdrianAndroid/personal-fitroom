@@ -40,14 +40,14 @@ def main():
     def anchor_of(base):
         return anchors.get(base)
 
-    # 有锚点的基底优先
+    # 有锚点的基底优先；无锚点的基底每批只放 1 套（先建锚点，再串行补其余）
     ready = [b for b in by_base if anchor_of(b)]
     fresh = [b for b in by_base if not anchor_of(b)]
     order = []
     for b in ready:
         order.extend(by_base[b])
     for b in fresh:
-        order.extend(by_base[b])
+        order.append(by_base[b][0])
     batch = order[:n]
 
     out = []

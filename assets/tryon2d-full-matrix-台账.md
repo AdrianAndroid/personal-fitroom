@@ -36,3 +36,5 @@
 | 12-27 17:51 | full-gt-jn-af1-brooklyn28-clubmaster | 8 张 |
 | 12-27 17:52 | full-gt-jn-af1-swing-zip-wayfarer | 8 张 |
 | 12-27 17:52 | full-gt-jn-af1-swing-zip-aviator | 8 张 |
+| 12-27 17:54 | full-gt-jn-af1-swing-zip-clubmaster | 8 张 |
+| 12-27 17:54 | full-gt-jn-am90-nb-wayfarer | 8 张 |
