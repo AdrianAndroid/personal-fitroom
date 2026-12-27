@@ -11,7 +11,8 @@
 
 ## 2. 骨架（可启动、可探活）
 
-- [ ] 2.1 `server.py`：`ThreadingHTTPServer`，`--host/--port`，启动打印本机与局域网地址
+- [ ] 2.1 `server.py`：`ThreadingHTTPServer`，`--host/--port/--assets`，仓库根由 `__file__` 推导（可搬迁），启动打印本机与局域网地址
+- [ ] 2.1b `.gitignore` 只排除 `tools/mock-tryon-api/data/`，代码/词表/规则/Web 进仓库
 - [ ] 2.2 `store.py`：SQLite 建表（jobs / uploads / mapping / rule_log）、WAL、启动清理僵尸 `processing`
 - [ ] 2.3 `GET /healthz` → `{ok, served, total}`
 - [ ] 2.4 `GET /img/{code}/{angle}.jpg` 直读 `assets/`，Range / ETag / 长缓存
