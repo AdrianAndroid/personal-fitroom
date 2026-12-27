@@ -221,22 +221,10 @@ final class ItemRepository {
         return dir
     }
 
+    /// 包内零示例素材：不再读取 `seed-items.json`。
+    /// 素材唯一来源是用户相册录入（见 openspec/changes/app-no-bundled-assets）。
     private static func loadSeedItems(bundle: Bundle) -> [WardrobeItem] {
-        guard let url = bundle.url(forResource: "seed-items", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else {
-            print("[FitRoom] 缺少 seed-items.json，衣橱只剩硬编码兜底")
-            return []
-        }
-        struct Payload: Codable {
-            var schemaVersion: Int
-            var items: [WardrobeItem]
-        }
-        do {
-            return try JSONDecoder.fitRoom.decode(Payload.self, from: data).items
-        } catch {
-            print("[FitRoom] seed-items.json 解析失败：\(error)")
-            return []
-        }
+        []
     }
 }
 
@@ -247,22 +235,13 @@ final class ItemRepository {
 enum SeedBootstrap {
     static let markerName = ".seeded"
 
-    /// 首次启动跑一次。已经播种过就直接返回。
+    /// 已停用：App 不再内置任何示例素材，首次启动就是空库。
     @discardableResult
-    static func runIfNeeded(repo: ItemRepository = .shared) -> Int {
-        guard !repo.isSeeded else { return 0 }
-        let count = write(items: repo.seed.items(), repo: repo, skippingExisting: false)
-        markSeeded(repo: repo)
-        return count
-    }
+    static func runIfNeeded(repo: ItemRepository = .shared) -> Int { 0 }
 
-    /// 手动恢复：只补缺，不动用户自己导入的东西，也不覆盖已改过名的示例条目
+    /// 已停用：没有示例素材可恢复。
     @discardableResult
-    static func reimport(repo: ItemRepository = .shared) -> Int {
-        let count = write(items: repo.seed.items(), repo: repo, skippingExisting: true)
-        markSeeded(repo: repo)
-        return count
-    }
+    static func reimport(repo: ItemRepository = .shared) -> Int { 0 }
 
     private static func markSeeded(repo: ItemRepository) {
         let url = repo.libraryRoot.appendingPathComponent(markerName)

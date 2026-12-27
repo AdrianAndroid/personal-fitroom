@@ -90,10 +90,6 @@ tools/xcodegen/
 assets/tryon2d-views/*/
 assets/tryon2d-views/_*.jpg
 
-# 八方位试穿图同步进 App 资源的那一份（pc/手机上由 scripts/sync-8views.sh 落地）
-apps/ios/FitRoom/Resources/TryOn2D/Views/*
-!apps/ios/FitRoom/Resources/TryOn2D/Views/.gitkeep
-
 # 2D 全量矩阵 AI 生成图：只入库清单，图片走本地/远端
 # 旧路径，保留兼容
 assets/tryon2d-full-matrix/*/*.jpg

@@ -2,9 +2,9 @@
 
 ## 1. bundle 清零
 
-- [ ] 1.1 删 `Resources/TryOn2D/Views/**`、`Resources/Garments/**`、`Resources/Outfits/**`、`Resources/Avatar/*.usdz`、`Resources/seed-items.json`
-- [ ] 1.2 删 `scripts/sync-8views.sh`，清理 `.gitignore` 中只服务于它的条目
-- [ ] 1.3 `apps/ios/project.yml` 移除对应资源引用；构建后校验 `find FitRoom.app -name '*.jpg' | wc -l == 0`
+- [x] 1.1 删 `Resources/TryOn2D/Views/**`、`Resources/Garments/**`、`Resources/Outfits/**`、`Resources/Avatar/*.usdz`、`Resources/seed-items.json`
+- [x] 1.2 删 `scripts/sync-8views.sh`，清理 `.gitignore` 中只服务于它的条目
+- [x] 1.3 `apps/ios/project.yml` 移除对应资源引用；构建后校验 `find FitRoom.app -name '*.jpg' | wc -l == 0`
 - [ ] 1.4 清 `TryOn2D.swift` 的 `Bundle.main.resourceURL`/`Views`/`BundleStats` 取图逻辑；3D 人像入口下线
 
 ## 2. 素材：相册录入

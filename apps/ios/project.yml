@@ -19,29 +19,9 @@ targets:
       - path: FitRoom
         excludes:
           - Resources/Info.plist
-          - Resources/TryOn2D/Views
-      # 八方位试穿图（288 张 / 47MB，不进 git）用 folder reference 整目录打包：
-      # 换图、补图都不需要重跑 xcodegen，也不占 project.pbxproj 篇幅。
-      - path: FitRoom/Resources/TryOn2D/Views
-        type: folder
-        buildPhase: resources
-    preBuildScripts:
-      - name: "检查大体积资产"
-        basedOnDependencyAnalysis: false
-        # 3D 模块已归档（archive/3d-studio），写真模型不再是构建前置条件，缺了只警告。
-        script: |
-          set -uo pipefail
-          cd "$SRCROOT/../.."
-          if [ "${FETCH_ASSETS_ON_BUILD:-0}" = "1" ]; then
-            ./scripts/fetch-assets.sh --quiet || \
-              echo "warning: 写真模型下载失败；3D 已归档，不影响本次构建。"
-          else
-            ./scripts/fetch-assets.sh --check --quiet || {
-              echo "warning: 写真模型缺失（3D 模块已归档，不影响构建）"
-              echo "note: 只有恢复 3D 前才需要 ./scripts/fetch-assets.sh；"
-              echo "note: 或设置 FETCH_ASSETS_ON_BUILD=1 让构建自动下载。"
-            }
-          fi
+      # 包内不再打包任何测试素材：示例衣服、成品 8 方位图、内置 3D 人像全部移除
+      # （见 openspec/changes/app-no-bundled-assets）。素材只从相册录入进沙盒，
+      # 成品只从服务返回落 Caches。构建产物的 .jpg/.usdz 数必须为 0。
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local
