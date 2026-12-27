@@ -58,25 +58,32 @@ struct StudioDraft: Codable, Equatable {
 }
 
 struct LocalSnapshot: Codable, Equatable {
-    static let supportedSchemaVersion = 1
+    static let supportedSchemaVersion = 2
 
     var schemaVersion: Int
     var draft: StudioDraft
     var outfits: [Outfit]
+    /// v2 新增：成片记录。v1 老文件读进来是空数组。
+    var shots: [Shot]
 
-    init(draft: StudioDraft, outfits: [Outfit]) {
+    init(draft: StudioDraft, outfits: [Outfit], shots: [Shot] = []) {
         schemaVersion = Self.supportedSchemaVersion
         self.draft = draft
         self.outfits = outfits
+        self.shots = shots
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        guard schemaVersion == Self.supportedSchemaVersion else {
+        // v1 只有 draft + outfits，读进来按「没有成片」迁移到 v2
+        guard schemaVersion == 1 || schemaVersion == Self.supportedSchemaVersion else {
             throw LocalStoreError.unsupportedSchema(schemaVersion)
         }
         draft = try container.decode(StudioDraft.self, forKey: .draft)
         outfits = try container.decode([Outfit].self, forKey: .outfits)
+        shots = schemaVersion >= 2
+            ? (try container.decodeIfPresent([Shot].self, forKey: .shots) ?? [])
+            : []
     }
 }

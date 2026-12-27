@@ -7,7 +7,7 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            TryOn2DView()
+            TryOn2DView(model: model)
                 .tabItem { Label("2D 试穿", systemImage: "square.grid.2x2.fill") }
                 .tag(0)
 
@@ -15,13 +15,9 @@ struct RootView: View {
                 .tabItem { Label("衣橱", systemImage: "tshirt.fill") }
                 .tag(1)
 
-            OutfitsView(model: model)
+            OutfitsView(model: model, selectedTab: $selectedTab)
                 .tabItem { Label("搭配", systemImage: "square.stack.fill") }
                 .tag(2)
-
-            LooksView()
-                .tabItem { Label("成片", systemImage: "photo.stack.fill") }
-                .tag(3)
         }
         .tint(FitRoomTheme.accent)
         .alert("本地数据提示", isPresented: Binding(

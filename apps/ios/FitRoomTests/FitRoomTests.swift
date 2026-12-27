@@ -370,3 +370,66 @@ private func makeTemporaryStore() throws -> JSONLocalStore {
         .appendingPathComponent(UUID().uuidString, isDirectory: true)
     return JSONLocalStore(directory: directory)
 }
+
+/// 搭配 / 成片：自动命名、成片持久化、v1 老文件迁移
+final class OutfitShotTests: XCTestCase {
+    @MainActor
+    func testSaveSelectionAsOutfitUsesAutoName() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        XCTAssertTrue(model.outfits.isEmpty)
+
+        let id = model.saveSelectionAsOutfit()
+        XCTAssertEqual(model.outfits.count, 1)
+        XCTAssertEqual(model.currentOutfitID, id)
+        XCTAssertEqual(model.outfits[0].name, "灰色短袖 · 牛仔裤 · 白色 AF1")
+
+        // 再存一次是另开一条，不覆盖
+        model.saveSelectionAsOutfit()
+        XCTAssertEqual(model.outfits.count, 2)
+
+        model.flush()
+        let reloaded = StudioViewModel(store: store)
+        XCTAssertEqual(reloaded.outfits.count, 2)
+        XCTAssertEqual(reloaded.sortedOutfits.first?.name, "灰色短袖 · 牛仔裤 · 白色 AF1")
+    }
+
+    @MainActor
+    func testShotsPersistAndDelete() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        model.addShot(name: "灰T 牛仔裤", folder: "gt-jn-af1", angle: .front)
+        model.addShot(name: "包×上装", folder: "bagfit-tabby26-gh", angle: .frontLeft45)
+        XCTAssertEqual(model.sortedShots.count, 2)
+        XCTAssertEqual(model.sortedShots.first?.folder, "bagfit-tabby26-gh")
+
+        let reloaded = StudioViewModel(store: store)
+        XCTAssertEqual(reloaded.shots.count, 2)
+        XCTAssertEqual(reloaded.shots.last?.folder, "gt-jn-af1")
+        XCTAssertEqual(reloaded.shots.last?.angle, "front")
+
+        let first = try XCTUnwrap(reloaded.shots.first)
+        reloaded.deleteShot(first)
+        XCTAssertEqual(reloaded.shots.count, 1)
+        XCTAssertEqual(StudioViewModel(store: store).shots.count, 1)
+    }
+
+    @MainActor
+    func testSchemaV1SnapshotMigratesWithEmptyShots() throws {
+        let store = try makeTemporaryStore()
+        let model = StudioViewModel(store: store)
+        model.addShot(name: "会被丢掉", folder: "gt-jn-af1", angle: .front)
+        model.flush()
+
+        // 把落盘文件改回 v1 形状（没有 shots 字段），模拟老用户升级
+        var json = try JSONSerialization.jsonObject(with: Data(contentsOf: store.fileURL)) as! [String: Any]
+        json["schemaVersion"] = 1
+        json.removeValue(forKey: "shots")
+        let downgraded = try JSONSerialization.data(withJSONObject: json)
+        try downgraded.write(to: store.fileURL)
+
+        let migrated = StudioViewModel(store: store)
+        XCTAssertTrue(migrated.shots.isEmpty, "v1 文件迁移过来应该是 0 条成片")
+        XCTAssertNil(migrated.storageWarning, "迁移不该触发存储告警")
+    }
+}

@@ -5,6 +5,8 @@ import SwiftUI
 /// 这个页面只有四个固定块：顶部一条状态、画布卡、画布下方一排方位按钮、右侧窄栏。
 /// 两个浮层（换衣、方位罗盘）都悬浮在界面上、互斥、点外部即收起。
 struct TryOn2DView: View {
+    @Bindable var model: StudioViewModel
+
     @State private var topID = "top_gray_tshirt"
     @State private var bottomID = "bottom_jeans"
     @State private var shoesID = "shoes_af1"
@@ -70,6 +72,8 @@ struct TryOn2DView: View {
         .overlay {
             compassLayer
         }
+        .onAppear { syncFromModel() }
+        .onChange(of: model.currentOutfitID) { _, _ in syncFromModel() }
         .alert("已保存", isPresented: Binding(
             get: { savedNotice != nil },
             set: { if !$0 { savedNotice = nil } }
@@ -99,6 +103,15 @@ struct TryOn2DView: View {
                 }
                 .accessibilityLabel("分享这套搭配")
             }
+
+            Button {
+                saveOutfit()
+            } label: {
+                badge("square.stack.3d.up.fill")
+            }
+            .buttonStyle(.plain)
+            .disabled(!resolution.isAvailable)
+            .accessibilityLabel("存为搭配")
 
             Spacer(minLength: 8)
 
@@ -338,8 +351,8 @@ struct TryOn2DView: View {
         section(title: "外套（内搭固定浅灰短袖）", slot: .outerwear)
         section(title: "下装", slot: .bottom)
         section(title: "鞋", slot: .shoes)
-        section(title: "包", slot: .bag, clear: { bagID = nil }, clearSelected: bagID == nil)
-        section(title: "眼镜", slot: .eyewear, clear: { eyewearID = nil }, clearSelected: eyewearID == nil)
+        section(title: "包", slot: .bag, clear: { clear(.bag) }, clearSelected: bagID == nil)
+        section(title: "眼镜", slot: .eyewear, clear: { clear(.eyewear) }, clearSelected: eyewearID == nil)
     }
 
     private func section(
@@ -422,7 +435,7 @@ struct TryOn2DView: View {
 
     private func pickerTile(asset: GarmentAsset, isSelected: Bool, slot: TryOn2DSlot) -> some View {
         Button {
-            select(asset.id, for: slot)
+            select(asset, for: slot)
             closePicker()
         } label: {
             GarmentTile(asset: asset, isSelected: isSelected)
@@ -461,14 +474,54 @@ struct TryOn2DView: View {
         }
     }
 
-    private func select(_ id: String, for slot: TryOn2DSlot) {
+    private func select(_ asset: GarmentAsset, for slot: TryOn2DSlot) {
         switch slot {
-        case .top, .outerwear: topID = id
-        case .bottom: bottomID = id
-        case .shoes: shoesID = id
-        case .bag: bagID = id
-        case .eyewear: eyewearID = id
+        case .top, .outerwear: topID = asset.id
+        case .bottom: bottomID = asset.id
+        case .shoes: shoesID = asset.id
+        case .bag: bagID = asset.id
+        case .eyewear: eyewearID = asset.id
         }
+        // 同步给 StudioViewModel：衣橱、搭配两头看到的是同一套
+        model.select(asset)
+        // 上装和外套是同一个维度，选了一个就把另一个清掉，避免搭配里同时挂着两件
+        switch slot {
+        case .top: model.remove(.outerwear)
+        case .outerwear: model.remove(.top)
+        default: break
+        }
+    }
+
+    private func clear(_ slot: TryOn2DSlot) {
+        switch slot {
+        case .bag: bagID = nil
+        case .eyewear: eyewearID = nil
+        default: return
+        }
+        model.remove(slot.garmentSlot)
+    }
+
+    /// 从 StudioViewModel 回读当前搭配（打开「搭配」里的一条、或在衣橱里换了衣服）
+    private func syncFromModel() {
+        let wornTop = model.selection(for: .outerwear)?.assetID ?? model.selection(for: .top)?.assetID
+        if let wornTop, GarmentCatalog.asset(id: wornTop) != nil {
+            topID = wornTop
+        }
+        if let id = model.selection(for: .bottom)?.assetID, GarmentCatalog.asset(id: id) != nil {
+            bottomID = id
+        }
+        if let id = model.selection(for: .shoes)?.assetID, GarmentCatalog.asset(id: id) != nil {
+            shoesID = id
+        }
+        bagID = model.selection(for: .bag)?.assetID
+        eyewearID = model.selection(for: .eyewear)?.assetID
+    }
+
+    private func saveOutfit() {
+        let name = comboTitle
+        guard !name.isEmpty else { return }
+        model.saveSelectionAsOutfit(name: name)
+        savedNotice = "已存为搭配「\(name)」，到「搭配」页就能看到。"
     }
 
     private func save() {

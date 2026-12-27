@@ -24,6 +24,7 @@ final class StudioViewModel {
     var selections: [GarmentSlot: GarmentSelection]
     var camera: CameraState
     var outfits: [Outfit]
+    var shots: [Shot]
     var currentOutfitID: UUID?
     private(set) var saveState: SaveState = .idle
     var storageWarning: String?
@@ -42,12 +43,14 @@ final class StudioViewModel {
                 camera = snapshot.draft.camera
                 currentOutfitID = snapshot.draft.currentOutfitID
                 outfits = snapshot.outfits
+                shots = snapshot.shots
             } else {
                 profile = .default
                 selections = GarmentCatalog.defaultSelections
                 camera = .default
                 currentOutfitID = nil
                 outfits = []
+                shots = []
             }
         } catch {
             profile = .default
@@ -55,6 +58,7 @@ final class StudioViewModel {
             camera = .default
             currentOutfitID = nil
             outfits = []
+            shots = []
             storageWarning = error.localizedDescription
         }
     }
@@ -81,6 +85,47 @@ final class StudioViewModel {
 
     var sortedOutfits: [Outfit] {
         outfits.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    var sortedShots: [Shot] {
+        shots.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /// 当前选中的单品拼成的默认名字：「灰短袖 · 牛仔裤 · 白 AF1」，没有就「未命名搭配」
+    var currentSelectionSummary: String {
+        let order: [GarmentSlot] = [.top, .outerwear, .bottom, .shoes, .bag, .eyewear]
+        let names = order.compactMap { slot -> String? in
+            guard let id = selections[slot]?.assetID else { return nil }
+            return GarmentCatalog.asset(id: id)?.name
+        }
+        return names.isEmpty ? "未命名搭配" : names.joined(separator: " · ")
+    }
+
+    /// 把当前搭配另存为一条新记录（已存在当前搭配时另开一条，不覆盖）
+    @discardableResult
+    func saveSelectionAsOutfit(name: String? = nil) -> UUID {
+        let finalName = (name?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
+            ?? currentSelectionSummary
+        let outfit = Outfit(
+            name: finalName,
+            profile: profile,
+            selections: selections,
+            camera: camera
+        )
+        currentOutfitID = outfit.id
+        outfits.append(outfit)
+        persistNow()
+        return outfit.id
+    }
+
+    func addShot(name: String, folder: String, angle: TryOn2DViewAngle) {
+        shots.insert(Shot(name: name, folder: folder, angle: angle.rawValue), at: 0)
+        persistNow()
+    }
+
+    func deleteShot(_ shot: Shot) {
+        shots.removeAll { $0.id == shot.id }
+        persistNow()
     }
 
     func selection(for slot: GarmentSlot) -> GarmentSelection? {
@@ -223,7 +268,7 @@ final class StudioViewModel {
             camera: camera,
             currentOutfitID: currentOutfitID
         )
-        let snapshot = LocalSnapshot(draft: draft, outfits: outfits)
+        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, shots: shots)
 
         do {
             try store.save(snapshot)

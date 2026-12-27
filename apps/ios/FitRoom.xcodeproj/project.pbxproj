@@ -102,6 +102,7 @@
 		ED34818D20D6D2C5928825B3 /* ve-tt-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4BD86FAE06AD5D317A663E5E /* ve-tt-af1.jpg */; };
 		ED825F390AA343FF40E27870 /* gt-os-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 24F9FAD02AC6C1A0549644D0 /* gt-os-am90.jpg */; };
 		EDB097CC5D162ED90148FC71 /* gt-tt-am90.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6B575EB71705EED4A352370D /* gt-tt-am90.jpg */; };
+		EE92BD7FD7578918537E3B48 /* Shot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A501AD23EDAA5210BCD350 /* Shot.swift */; };
 		EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */; };
 		F17446A1C07728F0AFAB82E3 /* airmax90-atlas.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5B708633E80E8CA83492B545 /* airmax90-atlas.jpg */; };
 		F30AFCD1617E4E8D2B649F0F /* gt-tt-af1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FEDD044C948BADFC9B8A435F /* gt-tt-af1.jpg */; };
@@ -141,6 +142,7 @@
 		13441D42E9B34D9E8A09E52F /* orange-shorts-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "orange-shorts-atlas.jpg"; sourceTree = "<group>"; };
 		135FEFAF760376FFD161DB1F /* AvatarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfile.swift; sourceTree = "<group>"; };
 		1799222C0B5A8D9B2721507F /* dunk-low-atlas.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "dunk-low-atlas.jpg"; sourceTree = "<group>"; };
+		19A501AD23EDAA5210BCD350 /* Shot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shot.swift; sourceTree = "<group>"; };
 		1B3BB7766564C89665855DD7 /* gt-jn-dk.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gt-jn-dk.jpg"; sourceTree = "<group>"; };
 		1D978C1AA610461E27A90838 /* OutfitLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitLook.swift; sourceTree = "<group>"; };
 		1E9BFBABCF0D2FB377C04ED5 /* gh-os-af1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "gh-os-af1.jpg"; sourceTree = "<group>"; };
@@ -250,6 +252,7 @@
 				BE923E582D091CCEDC862E44 /* Garment.swift */,
 				BB3021E4830F0288CAC0C0BB /* Outfit.swift */,
 				1D978C1AA610461E27A90838 /* OutfitLook.swift */,
+				19A501AD23EDAA5210BCD350 /* Shot.swift */,
 				575E29999F6C80E8B0E7FCEF /* TryOn2D.swift */,
 			);
 			path = Domain;
@@ -754,6 +757,7 @@
 				50E170DED6B93473AB31CF51 /* OutfitLook.swift in Sources */,
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
 				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
+				EE92BD7FD7578918537E3B48 /* Shot.swift in Sources */,
 				01A55687DC43A2099C3BE223 /* SlotRail.swift in Sources */,
 				79C47D2D3E670C9B537AEA15 /* StudioViewModel.swift in Sources */,
 				5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */,
