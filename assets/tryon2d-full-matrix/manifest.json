@@ -17,9 +17,9 @@
  ],
  "totals": {
   "groups": 864,
-  "complete": 174,
+  "complete": 178,
   "partial": 0,
-  "empty": 690
+  "empty": 686
  },
  "items": [
   {
@@ -3086,18 +3086,18 @@
    "bag_name": "不背包",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0114__gt-os-am90-nb-wayfarer/fl45.jpg"
    }
   },
   {
@@ -3113,18 +3113,18 @@
    "bag_name": "不背包",
    "eyewear": "aviator",
    "eyewear_name": "飞行员",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0115__gt-os-am90-nb-aviator/fl45.jpg"
    }
   },
   {
@@ -3140,18 +3140,18 @@
    "bag_name": "不背包",
    "eyewear": "clubmaster",
    "eyewear_name": "Clubmaster",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0116__gt-os-am90-nb-clubmaster/fl45.jpg"
    }
   },
   {
@@ -3518,18 +3518,18 @@
    "bag_name": "不背包",
    "eyewear": "wayfarer",
    "eyewear_name": "Wayfarer",
-   "status": "pending",
+   "status": "done",
    "source": "ai",
-   "images_ready": 0,
+   "images_ready": 8,
    "files": {
-    "front": null,
-    "fr45": null,
-    "right": null,
-    "br45": null,
-    "back": null,
-    "bl45": null,
-    "left": null,
-    "fl45": null
+    "front": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/front.jpg",
+    "fr45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/fr45.jpg",
+    "right": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/right.jpg",
+    "br45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/br45.jpg",
+    "back": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/back.jpg",
+    "bl45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/bl45.jpg",
+    "left": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/left.jpg",
+    "fl45": "assets/tryon2d-full-matrix/F0130__gt-os-dk-nb-wayfarer/fl45.jpg"
    }
   },
   {
