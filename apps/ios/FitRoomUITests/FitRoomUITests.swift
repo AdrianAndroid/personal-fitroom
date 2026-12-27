@@ -97,10 +97,32 @@ final class FitRoomUITests: XCTestCase {
         let frontSlot = app.buttons["importSlot_front"]
         XCTAssertTrue(frontSlot.exists)
         XCTAssertTrue(frontSlot.label.contains("示例已就位"), "空槽要有方位示例，不能只有一个加号")
-        XCTAssertTrue(app.buttons["importSlot_bl45"].exists)
+        // 衣服只要正面 + 背面两张平铺图，不该出现 45°/侧面槽
+        XCTAssertTrue(app.buttons["importSlot_back"].exists)
+        XCTAssertFalse(app.buttons["importSlot_bl45"].exists, "衣服录入不该要求 8 个方位")
         XCTAssertTrue(app.segmentedControls["importGarmentSlot"].exists, "衣服录入要能选类别")
         XCTAssertTrue(app.textFields["importName"].exists)
         XCTAssertFalse(app.buttons["importDone"].isEnabled, "正面没图时完成应置灰")
+    }
+
+    /// 人像要 8 个方位：竖格、全身示例
+    @MainActor
+    func testAvatarImportHasEightAngles() throws {
+        resetTestData()
+        let app = XCUIApplication()
+        app.launchArguments = ["-fitroom.ui-tests"]
+        app.launch()
+
+        XCTAssertTrue(app.tabBars.buttons["衣橱"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["衣橱"].tap()
+        app.buttons["wardrobeAdd"].tap()
+        app.buttons["wardrobeAddAvatar"].tap()
+
+        XCTAssertTrue(app.navigationBars["录入人像"].waitForExistence(timeout: 5))
+        for angle in ["front", "fr45", "right", "br45", "back", "bl45", "left", "fl45"] {
+            XCTAssertTrue(app.buttons["importSlot_\(angle)"].exists, "人像缺 \(angle) 槽")
+        }
+        XCTAssertFalse(app.buttons["importGarmentSlot"].exists, "人像不该有类别分段")
     }
 
     @MainActor

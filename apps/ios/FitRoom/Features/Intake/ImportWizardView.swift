@@ -22,13 +22,43 @@ struct ImportWizardView: View {
         }
         var defaultName: String { self == .avatar ? "我的人像" : "我的衣服" }
 
+        /// 人像要八个方位（全身）；衣服只要正面 + 背面两张平铺图
+        var angles: [TryOn2DViewAngle] {
+            self == .avatar ? TryOn2DViewAngle.allCases : [.front, .back]
+        }
+
+        /// 槽位标题：衣服说的是「正面图 / 背面图」，不是人的朝向
+        func slotTitle(_ angle: TryOn2DViewAngle) -> String {
+            switch self {
+            case .avatar:
+                return angle == .front ? "\(angle.title) · 必填" : angle.title
+            case .garment:
+                return angle == .front ? "正面图 · 必填" : "背面图"
+            }
+        }
+
         /// 空槽底下的那行字：告诉用户照着示例怎么拍
-        var guideLine: String {
-            self == .avatar ? "照这个站位，拍到全身" : "穿在身上，同姿势拍这面"
+        func guideLine(_ angle: TryOn2DViewAngle) -> String {
+            switch self {
+            case .avatar:
+                return "照这个站位，拍全身"
+            case .garment:
+                return angle == .front ? "平铺或挂拍，拍全整件" : "拍背面，别漏下摆"
+            }
         }
 
         /// 示例底图的浓度：人像浅一点，衣服更浅（避免盖住「这是衣服入口」的直觉）
-        var guideOpacity: Double { self == .avatar ? 0.35 : 0.22 }
+        var guideOpacity: Double { self == .avatar ? 0.4 : 0.3 }
+
+        /// 衣服是平铺图集裁半，不需要灰度化
+        var guideSaturation: Double { self == .avatar ? 0 : 1 }
+
+        @MainActor
+        func guideImage(_ angle: TryOn2DViewAngle, maxPixel: CGFloat = 600) -> UIImage? {
+            self == .avatar
+                ? TryOn2DLibrary.guideImage(angle, maxPixel: maxPixel)
+                : TryOn2DLibrary.garmentGuideImage(angle, maxPixel: maxPixel)
+        }
     }
 
     var mode: Mode
@@ -129,7 +159,7 @@ struct ImportWizardView: View {
             .photosPicker(
                 isPresented: $showingBatchPicker,
                 selection: $batchItems,
-                maxSelectionCount: 8,
+                maxSelectionCount: mode.angles.count,
                 matching: .images
             )
             .onChange(of: singleItem) { _, item in
@@ -152,7 +182,7 @@ struct ImportWizardView: View {
 
     private var grid: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 12) {
-            ForEach(TryOn2DViewAngle.allCases) { angle in
+            ForEach(mode.angles) { angle in
                 cell(angle)
             }
         }
@@ -177,14 +207,14 @@ struct ImportWizardView: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(FitRoomTheme.surface)
 
-                if let guide = TryOn2DLibrary.guideImage(angle) {
+                if let guide = mode.guideImage(angle) {
                     Image(uiImage: guide)
                         .resizable()
-                        .scaledToFill()
-                        .saturation(0)
+                        .scaledToFit()
+                        .saturation(mode.guideSaturation)
                         .opacity(mode.guideOpacity)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .clipped()
+                        .padding(.vertical, 14)
                 }
 
                 Circle()
@@ -198,13 +228,13 @@ struct ImportWizardView: View {
                     .offset(y: -8)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(angle == .front ? "\(angle.title) · 必填" : angle.title)
+                    Text(mode.slotTitle(angle))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(FitRoomTheme.ink)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 2.5)
                         .background(.white.opacity(0.75), in: Capsule())
-                    Text(mode.guideLine)
+                    Text(mode.guideLine(angle))
                         .font(.system(size: 9.5))
                         .foregroundStyle(FitRoomTheme.secondary)
                         .lineLimit(1)
@@ -218,7 +248,8 @@ struct ImportWizardView: View {
                     ProgressView().tint(.white)
                 }
             }
-            .frame(height: 168)
+            .frame(maxWidth: .infinity)
+            .aspectRatio(3.0 / 4.0, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -252,9 +283,9 @@ struct ImportWizardView: View {
                 if let ui = UIImage(data: image.data) {
                     Image(uiImage: ui)
                         .resizable()
-                        .scaledToFill()
+                        .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .clipped()
+                        .padding(.vertical, 6)
                 }
 
                 if loadingAngle == angle {
@@ -262,10 +293,11 @@ struct ImportWizardView: View {
                     ProgressView().tint(.white)
                 }
             }
-            .frame(height: 168)
+            .frame(maxWidth: .infinity)
+            .aspectRatio(3.0 / 4.0, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(alignment: .topLeading) {
-                Text(angle.title)
+                Text(mode == .garment ? mode.slotTitle(angle) : angle.title)
                     .font(.system(size: 9.5, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 6)
@@ -303,11 +335,20 @@ struct ImportWizardView: View {
 
     private var quickGuide: some View {
         VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 6) {
-                guideChip("① 纯色墙前，全身入画")
-                guideChip("② 8 个方位同一姿势")
+            switch mode {
+            case .avatar:
+                HStack(spacing: 6) {
+                    guideChip("① 纯色墙前，全身入画")
+                    guideChip("② 8 个方位同一姿势")
+                }
+                guideChip("③ 只填正面也能先用，其余可后补")
+            case .garment:
+                HStack(spacing: 6) {
+                    guideChip("① 平铺或挂拍，背景干净")
+                    guideChip("② 正、背面各一张")
+                }
+                guideChip("③ 只填正面也能先用，背面可后补")
             }
-            guideChip("③ 只填正面也能先用，其余可后补")
         }
     }
 
@@ -322,7 +363,7 @@ struct ImportWizardView: View {
 
     private var headerRow: some View {
         HStack(spacing: 8) {
-            Text("已放 \(filledCount)/8，正面必填")
+            Text("已放 \(filledCount)/\(mode.angles.count)，正面必填")
                 .font(.system(size: 11))
                 .foregroundStyle(FitRoomTheme.secondary)
             Spacer(minLength: 6)
@@ -365,7 +406,7 @@ struct ImportWizardView: View {
     private func guideSheet(_ angle: TryOn2DViewAngle) -> some View {
         NavigationStack {
             VStack(spacing: 14) {
-                if let guide = TryOn2DLibrary.guideImage(angle, maxPixel: 1400) {
+                if let guide = mode.guideImage(angle, maxPixel: 1400) {
                     Image(uiImage: guide)
                         .resizable()
                         .scaledToFit()
@@ -375,7 +416,7 @@ struct ImportWizardView: View {
                         .font(.system(size: 13))
                         .foregroundStyle(FitRoomTheme.secondary)
                 }
-                Text(mode.guideLine)
+                Text(mode.guideLine(angle))
                     .font(.system(size: 12))
                     .foregroundStyle(FitRoomTheme.secondary)
             }
@@ -485,7 +526,7 @@ struct ImportWizardView: View {
                 }
                 let assigned = AngleAssigner.assign(fileNames: loaded.map(\.fileName))
                 for (index, angle) in assigned.enumerated() {
-                    guard let angle, slots[angle] == nil else { continue }
+                    guard let angle, mode.angles.contains(angle), slots[angle] == nil else { continue }
                     slots[angle] = ImportImage(fileName: loaded[index].fileName, data: loaded[index].data, angle: angle)
                 }
                 batchItems = []

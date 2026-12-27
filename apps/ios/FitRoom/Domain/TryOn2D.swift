@@ -367,6 +367,48 @@ enum TryOn2DLibrary {
     private static var missingGuides: Set<String> = []
 
     /// 长边压到 600 的示例缩略图；缺图时返回 nil，调用方降级为纯色空槽
+    /// 衣服录入只有正面 / 背面两格，示例用灰短袖平铺图集的左半（正）/ 右半（背）
+    static func garmentGuideImage(_ angle: TryOn2DViewAngle, maxPixel: CGFloat = 600) -> UIImage? {
+        guard angle == .front || angle == .back else { return nil }
+        let key = "garment-guide#\(angle.fileName)#\(Int(maxPixel))"
+        if let hit = guideImages[key] { return hit }
+        guard !missingGuides.contains(key), let base = Bundle.main.resourceURL else {
+            missingGuides.insert(key)
+            return nil
+        }
+        // 单品图集在包里是拍平到根目录的（与 seed-items.json 的 path 一致），兼容 Garments/ 子目录两种布局
+        let flat = base.appendingPathComponent("gray-tshirt-atlas.jpg")
+        let nested = base
+            .appendingPathComponent("Garments")
+            .appendingPathComponent("gray-tshirt-atlas.jpg")
+        let url = FileManager.default.fileExists(atPath: flat.path) ? flat : nested
+        guard let data = try? Data(contentsOf: url),
+              let source = CGImageSourceCreateWithData(data as CFData, nil) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel * 2,
+            kCGImageSourceShouldCacheImmediately: true
+        ]
+        guard let full = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        let halfWidth = full.width / 2
+        let rect = angle == .front
+            ? CGRect(x: 0, y: 0, width: halfWidth, height: full.height)
+            : CGRect(x: halfWidth, y: 0, width: full.width - halfWidth, height: full.height)
+        guard let half = full.cropping(to: rect) else {
+            missingGuides.insert(key)
+            return nil
+        }
+        let image = UIImage(cgImage: half)
+        guideImages[key] = image
+        return image
+    }
+
     static func guideImage(_ angle: TryOn2DViewAngle, maxPixel: CGFloat = 600) -> UIImage? {
         let key = "guide#\(angle.fileName)#\(Int(maxPixel))"
         if let hit = guideImages[key] { return hit }

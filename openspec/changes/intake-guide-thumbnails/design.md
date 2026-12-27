@@ -2,7 +2,8 @@
 
 ## 图源与加载
 
-- 唯一图源：bundle 内 `TryOn2D/Views/gt-jn-af1/<angle.fileName>.jpg`（`front/fr45/right/br45/back/bl45/left/fl45`）。
+- 人像：bundle 内 `Views/gt-jn-af1/<angle.fileName>.jpg`（`front/fr45/right/br45/back/bl45/left/fl45`）。
+- 衣服：bundle 内 `gray-tshirt-atlas.jpg`（打包后拍平在根目录）左半＝正面图、右半＝背面图，用 `CGImage.cropping` 裁半。
 - 通过 `TryOn2DLibrary` 已有的 bundle 解析取 URL（与试穿页同一条路径），不硬编码资源名以外的位置。
 - `GuideThumbnail.image(for: .front)`：`NSCache<NSString, UIImage>`，键为 `angle.fileName`，未命中时读文件 + 降采样到长边 600 后入缓存。
 

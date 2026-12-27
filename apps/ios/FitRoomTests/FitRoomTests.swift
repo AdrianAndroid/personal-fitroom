@@ -869,9 +869,16 @@ final class GuideThumbnailTests: XCTestCase {
         XCTAssertLessThanOrEqual(max(image.size.width, image.size.height), 201)
     }
 
+    func testGarmentGuideOnlyHasFrontAndBack() throws {
+        let front = try XCTUnwrap(TryOn2DLibrary.garmentGuideImage(.front))
+        let back = try XCTUnwrap(TryOn2DLibrary.garmentGuideImage(.back))
+        XCTAssertNotEqual(front.size, .zero)
+        XCTAssertNotEqual(back.size, .zero)
+        XCTAssertNil(TryOn2DLibrary.garmentGuideImage(.left), "衣服只要正、背面示例")
+    }
+
     /// 资源没同步 / 目录不存在时要返回 nil，让槽位降级成纯色空槽而不是崩掉
     func testMissingGuideFallsBackToNil() {
         XCTAssertNil(TryOn2DLibrary.image(folder: "no-such-folder-xyz", angle: .front))
     }
 }
-
