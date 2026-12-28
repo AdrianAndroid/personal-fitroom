@@ -14,6 +14,7 @@
 		27049A2EF5B9B6928B026DBD /* WardrobeItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ECAA5740F898EAE6F266CF /* WardrobeItem.swift */; };
 		3D65BC535F5381FF86542D69 /* DeviceAcceptanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586442DF4C6A82277A6ED3A5 /* DeviceAcceptanceTests.swift */; };
 		40F8C7AE532A533121C0EBAF /* AngleCompass.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB38D27FA0075C979B991A90 /* AngleCompass.swift */; };
+		417650BAF123D2ADAEB38406 /* TryOnAutoFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CCB8D43A8C5953A047BAB8 /* TryOnAutoFlowTests.swift */; };
 		5C607ECCF3EBEFEA071B35BA /* ItemImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADEE49A506113CFCEDA0663 /* ItemImporter.swift */; };
 		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
 		75B1A9E935261E0A5E3C49C9 /* TryOn2DCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BF99178AFA798C9B578F3C /* TryOn2DCache.swift */; };
@@ -79,6 +80,7 @@
 		DB05D9053754FF81E9EFEAC4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		DB38D27FA0075C979B991A90 /* AngleCompass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AngleCompass.swift; sourceTree = "<group>"; };
 		E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F0CCB8D43A8C5953A047BAB8 /* TryOnAutoFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnAutoFlowTests.swift; sourceTree = "<group>"; };
 		F3C29A6BBF8EABA47592CC6B /* StudioViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViewModel.swift; sourceTree = "<group>"; };
 		F9559E06FDA8EEFADC7E613B /* JSONLocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONLocalStore.swift; sourceTree = "<group>"; };
 		F992580143BE002EC9C6A904 /* FitRoom.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FitRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -90,6 +92,7 @@
 			children = (
 				586442DF4C6A82277A6ED3A5 /* DeviceAcceptanceTests.swift */,
 				44CA1824DEB87B65E141D19A /* FitRoomUITests.swift */,
+				F0CCB8D43A8C5953A047BAB8 /* TryOnAutoFlowTests.swift */,
 			);
 			path = FitRoomUITests;
 			sourceTree = "<group>";
@@ -392,6 +395,7 @@
 			files = (
 				3D65BC535F5381FF86542D69 /* DeviceAcceptanceTests.swift in Sources */,
 				EF266D029D8CA2C31337D8CD /* FitRoomUITests.swift in Sources */,
+				417650BAF123D2ADAEB38406 /* TryOnAutoFlowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

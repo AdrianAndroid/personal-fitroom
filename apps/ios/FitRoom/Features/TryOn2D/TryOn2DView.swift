@@ -535,6 +535,7 @@ struct TryOn2DView: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("tryOn2DItem-\(asset.id)")
         .accessibilityLabel(asset.name)
+        .accessibilityValue(slot.rawValue) // 给自动化：一眼看出这块属于上衣还是下装
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -585,16 +586,21 @@ struct TryOn2DView: View {
             .accessibilityIdentifier("tryOn2DFailed")
 
         case .idle:
-            VStack(spacing: 10) {
-                Image(systemName: canGenerate ? "sparkles" : "tshirt")
-                    .font(.system(size: 26, weight: .light))
-                Text(canGenerate ? "这套还没生成" : "先在衣橱选好上衣、下装和鞋")
-                    .font(.footnote.weight(.medium))
-                if canGenerate {
+            // 服务地址没填就别装没事发生：点单品不会发请求，只会一直看到人像原片
+            if serviceMissing {
+                VStack(spacing: 10) {
+                    Image(systemName: "wifi.exclamationmark")
+                        .font(.system(size: 26, weight: .light))
+                    Text("还没填试穿服务地址")
+                        .font(.footnote.weight(.medium))
+                    Text("填了才会把单品发给服务出图；不填就永远只有人像原片。")
+                        .font(.system(size: 10.5))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 18)
                     Button {
-                        generate()
+                        onOpenSettings()
                     } label: {
-                        Text("生成试穿图")
+                        Text("去设置里填")
                             .font(.system(size: 13.5, weight: .semibold))
                             .padding(.horizontal, 20)
                             .padding(.vertical, 9)
@@ -602,12 +608,40 @@ struct TryOn2DView: View {
                             .foregroundStyle(.white)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("tryOn2DGenerate")
+                    .accessibilityIdentifier("tryOn2DNeedService")
                 }
+                .foregroundStyle(FitRoomTheme.secondary)
+                .accessibilityIdentifier("tryOn2DMissing")
+            } else {
+                VStack(spacing: 10) {
+                    Image(systemName: canGenerate ? "sparkles" : "tshirt")
+                        .font(.system(size: 26, weight: .light))
+                    Text(canGenerate ? "这套还没生成" : "先在衣橱选好上衣、下装和鞋")
+                        .font(.footnote.weight(.medium))
+                    if canGenerate {
+                        Button {
+                            generate()
+                        } label: {
+                            Text("生成试穿图")
+                                .font(.system(size: 13.5, weight: .semibold))
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 9)
+                                .background(FitRoomTheme.accent, in: Capsule())
+                                .foregroundStyle(.white)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("tryOn2DGenerate")
+                    }
+                }
+                .foregroundStyle(FitRoomTheme.secondary)
+                .accessibilityIdentifier("tryOn2DMissing")
             }
-            .foregroundStyle(FitRoomTheme.secondary)
-            .accessibilityIdentifier("tryOn2DMissing")
         }
+    }
+
+    /// 设置里没填服务地址（空串或格式不对）
+    private var serviceMissing: Bool {
+        TryOn2DService.baseURL(from: model.settings.serviceBaseURLRaw) == nil
     }
 
     // MARK: - 动作
