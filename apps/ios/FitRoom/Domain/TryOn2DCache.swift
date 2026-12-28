@@ -10,10 +10,19 @@ enum TryOn2DCache {
     /// 8 个方位，顺序与 `TryOn2DViewAngle.allCases` 一致
     static let angles = TryOn2DViewAngle.allCases
 
+    /// 目录版本：服务端改成「按图片认单品」之前存下来的成品全是同一套默认图，
+    /// 留着会盖住新结果。换目录名让老缓存整体失效，旧目录顺手删掉。
+    private static let folderName = "tryon-v2"
+    private static let legacyFolderName = "tryon"
+
     static var root: URL {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("tryon", isDirectory: true)
+        let dir = base.appendingPathComponent(folderName, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let legacy = base.appendingPathComponent(legacyFolderName, isDirectory: true)
+        if FileManager.default.fileExists(atPath: legacy.path) {
+            try? FileManager.default.removeItem(at: legacy)
+        }
         return dir
     }
 
