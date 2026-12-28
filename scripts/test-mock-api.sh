@@ -48,12 +48,24 @@ def mp(fields, files):
     return out, "multipart/form-data; boundary=%s" % b
 
 model = os.path.join(root, "test-assets/avatars/model-001/views/03-front.png")
-garment = os.path.join(root, "test-assets/garment-multiview/09-green-hoodie/front.jpg")
+# 照 App 的传法：人像 + 上衣/下装/鞋（外加可选包、眼镜）
+gray = os.path.join(root, "test-assets/garment-multiview/17-gray-tshirt-360/front.jpg")
+green = os.path.join(root, "test-assets/garment-multiview/09-green-hoodie/front.jpg")
+jeans = os.path.join(root, "test-assets/garment-multiview/01-jeans/front.jpg")
+sneakers = os.path.join(root, "test-assets/garment-multiview/03-sneakers/three-quarter.jpg")
+bag = os.path.join(root, "test-assets/garment-multiview/04-leather-bag/front.jpg")
+shades = os.path.join(root, "test-assets/garment-multiview/05-sunglasses/front.jpg")
+outfit = [green, jeans, sneakers]
 
-def create(fields_extra):
-    fields = {"category": "top", "views": "8"}
+def create(fields_extra, garments=None):
+    garments = garments or outfit
+    fields = {"category": ",".join(["top", "bottom", "shoes", "bag", "eyewear"][:len(garments)]),
+              "views": "8"}
     fields.update(fields_extra)
-    body, ct = mp(fields, {"model_image": model, "garment_image": garment})
+    files = {"model_image": model}
+    for i, path in enumerate(garments):
+        files["garment_image" if i == 0 else "garment_image_%d" % (i + 1)] = path
+    body, ct = mp(fields, files)
     return req("/v1/tryon/jobs", body, "POST", ct)
 
 def wait(job_id, limit=8):
@@ -69,21 +81,53 @@ def check(name, cond, extra=""):
     print(("  ✅ " if cond else "  ❌ ") + name + ("   " + extra if extra and not cond else ""))
     if not cond: fails.append(name)
 
-print("1) 只发图片（App 行为）")
+print("1) 只发图片（App 行为）→ 按内容认单品")
 code, raw, _ = create({})
 check("返回 202", code == 202, str(code))
 job = json.loads(raw)
 assert "id" in job, raw
 d = wait(job["id"])
 check("状态 succeeded", d["status"] == "succeeded")
-check("兜底套 F0001", d["mock"]["served_code"] == "F0001", str(d["mock"]))
-check("原因 no_code_default", d["mock"]["substitute_reason"] == "no_code_default", str(d["mock"].get("substitute_reason")))
+check("认出上衣=绿卫衣 I0002", (d["mock"]["recognized"] or [{}])[0].get("code") == "I0002", str(d["mock"].get("recognized")))
+check("来源 images", d["mock"]["code_source"] == "images", str(d["mock"].get("code_source")))
+check("回放 F0145（绿卫衣那套）", d["mock"]["served_code"] == "F0145", str(d["mock"]["served_code"]))
+check("不是兜底", d["mock"]["substitute_reason"] != "no_code_default", str(d["mock"].get("substitute_reason")))
 check("8 张图", len(d["result"]["images"]) == 8, str(len(d["result"]["images"])))
 check("angle_order 8 项", len(d["result"]["angle_order"]) == 8)
 url = d["result"]["images"][0]["url"]
 s, body, hdrs = req(url.replace(base, ""))
 check("图可下载", s == 200 and len(body) > 10000, "%s %sB" % (s, len(body)))
 check("是 image/jpeg", (hdrs.get("Content-Type") or "").startswith("image/jpeg"), hdrs.get("Content-Type"))
+
+print("1b) 换一件上衣 → 成品真的换一套（模拟 App 里换单品）")
+front_green = body
+code, raw, _ = create({}, garments=[gray, jeans, sneakers])
+d2 = wait(json.loads(raw)["id"])
+check("认出上衣=浅灰短袖 I0001", (d2["mock"]["recognized"] or [{}])[0].get("code") == "I0001", str(d2["mock"].get("recognized")))
+check("回放 F0001（灰短袖那套）", d2["mock"]["served_code"] == "F0001", str(d2["mock"]["served_code"]))
+check("两次 served 不同", d2["mock"]["served_code"] != d["mock"]["served_code"],
+      "%s vs %s" % (d2["mock"]["served_code"], d["mock"]["served_code"]))
+s2, body2, _ = req(d2["result"]["images"][0]["url"].replace(base, ""))
+check("成品图字节不同（模特衣服真的换了）", s2 == 200 and body2 != front_green, "%s %sB" % (s2, len(body2)))
+
+print("1c) 认不出时仍走兜底")
+# 上衣换成一张纯色图（不是任何单品）→ 三件认不全 → 退回 F0001 并标注
+import struct, zlib
+def solid_png(path):
+    w = h = 64
+    raw = b"".join(b"\x00" + bytes([200, 120, 60] * w) for _ in range(h))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+    open(path, "wb").write(png)
+    return path
+solid = solid_png(os.path.join(root, "tools/mock-tryon-api/data/plain.png"))
+code, raw, _ = create({}, garments=[solid, jeans, sneakers])
+dn = wait(json.loads(raw)["id"])
+check("兜底 F0001", dn["mock"]["served_code"] == "F0001", str(dn["mock"]["served_code"]))
+check("标 no_code_default", dn["mock"]["substitute_reason"] == "no_code_default", str(dn["mock"].get("substitute_reason")))
+check("来源 default", dn["mock"]["code_source"] == "default", str(dn["mock"].get("code_source")))
 
 print("2) 指定单品 I0002 → F0145")
 code, raw, _ = create({"garment_ids": "I0002"})

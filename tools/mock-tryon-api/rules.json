@@ -1,7 +1,7 @@
 {
  "delay_ms": {
-  "min": 1500,
-  "max": 4500
+  "min": 0,
+  "max": 0
  },
  "fallback_on_missing_code": true,
  "fallback_code": "F0001",
@@ -12,5 +12,8 @@
   "shoes": "af1",
   "bag": null,
   "eyewear": null
- }
+ },
+ "recognize_from_images": true,
+ "recognition_min_distance": 12,
+ "recognition_min_margin": 20
 }

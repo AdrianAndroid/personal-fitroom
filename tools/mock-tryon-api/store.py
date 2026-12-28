@@ -24,7 +24,9 @@ CREATE TABLE IF NOT EXISTS jobs (
   delay_ms INTEGER DEFAULT 0,
   elapsed_ms INTEGER,
   error TEXT,
-  raw_form TEXT
+  raw_form TEXT,
+  code_source TEXT,
+  recognized_json TEXT
 );
 CREATE TABLE IF NOT EXISTS uploads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,6 +60,11 @@ class Store:
         self._lock = threading.Lock()
         with self._conn() as db:
             db.executescript(SCHEMA)
+            # 老库补列：CREATE TABLE IF NOT EXISTS 不会给已存在的表加字段
+            cols = {r["name"] for r in db.execute("PRAGMA table_info(jobs)").fetchall()}
+            for name, decl in (("code_source", "TEXT"), ("recognized_json", "TEXT")):
+                if name not in cols:
+                    db.execute("ALTER TABLE jobs ADD COLUMN %s %s" % (name, decl))
             db.execute("DELETE FROM jobs WHERE status='processing' AND created_at < ?",
                        (time.time() - 3600,))
 

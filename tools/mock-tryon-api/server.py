@@ -27,6 +27,7 @@ DATA = os.path.join(BASE, "data")
 WEB = os.path.join(BASE, "web")
 
 sys.path.insert(0, BASE)
+import fingerprint  # noqa: E402
 import ids        # noqa: E402
 import replay     # noqa: E402
 import store      # noqa: E402
@@ -59,6 +60,10 @@ RULES = load_json(RULES_PATH, {
     "fallback_on_missing_code": True,
     "fallback_code": "F0001",
     "auto_substitute": True,
+    # 只发图片（App 行为）时按图片内容认单品；认不出再走兜底
+    "recognize_from_images": True,
+    "recognition_min_distance": 12,
+    "recognition_min_margin": 20,
     "defaults": {"top": "gt", "bottom": "jn", "shoes": "af1", "bag": None, "eyewear": None},
 })
 
@@ -105,6 +110,13 @@ class App:
         self.pool = replay.Pool(os.path.join(POOL, "manifest.json"), self.root)
         self.store = store.Store(os.path.join(DATA, "mock.sqlite3"))
         os.makedirs(os.path.join(DATA, "uploads"), exist_ok=True)
+        # 按图片内容认单品：App 只发图，编号只留在服务端
+        self.recognizer = fingerprint.Recognizer(
+            self.root,
+            os.path.join(BASE, "items.json"),
+            os.path.join(DATA, "garment-fingerprints.json"),
+            min_distance=int(rules().get("recognition_min_distance", 12)),
+            min_margin=int(rules().get("recognition_min_margin", 20)))
 
     # ---- 任务 ----
 
@@ -116,7 +128,22 @@ class App:
         if model_id and not self.catalog.person(model_id):
             return 400, {"error": "model_not_found", "message": "没有这个人像编号：%s" % model_id}
 
+        # 先把上传图落盘：按图片内容认单品要用它
+        job_id = "job_" + uuid.uuid4().hex[:12]
+        up_dir = os.path.join(DATA, "uploads", job_id)
+        os.makedirs(up_dir, exist_ok=True)
+        saved_parts = []
+        for name, filename, data in files:
+            if not filename:
+                continue
+            ext = os.path.splitext(filename)[1] or ".jpg"
+            dst = os.path.join(up_dir, "%s%s" % (name.replace("/", "_"), ext))
+            open(dst, "wb").write(data)
+            saved_parts.append((name, filename, dst, len(data)))
+
         r = rules()
+        recognized = None
+        code_source = "garment_ids"
         if codes:
             slots, err = self.catalog.resolve(codes)
             if err:
@@ -125,12 +152,26 @@ class App:
             given = {self.catalog.garment(c)["category"] for c in codes}
             filled_by_default = [c for c in ids.CATEGORIES if c not in given]
         else:
-            if not r.get("fallback_on_missing_code", True):
-                return 422, {"error": "mock_requires_code",
-                             "message": "本地模拟服务不做真实生成：要么带 garment_ids，要么在 /rules 打开无编号兜底"}
-            slots = dict(r.get("defaults") or ids.DEFAULT_SLOTS)
-            filled_by_default = list(slots.keys())
-            reason_hint = "no_code_default"
+            recognized = self._recognize(fields, saved_parts) if r.get("recognize_from_images", True) else None
+            hits = (recognized or {}).get("slots") or {}
+            # 上衣、下装、鞋认全了才算认出这一套；只认出一两件不做猜测
+            if all(k in hits for k in ("top", "bottom", "shoes")):
+                codes_from_images = [hits[c] for c in ids.CATEGORIES if c in hits]
+                slots, err = self.catalog.resolve(codes_from_images)
+                if err:
+                    return err[0], {"error": err[1], "message": err[2]}
+                code_source = "images"
+                reason_hint = None
+                given = {self.catalog.garment(c)["category"] for c in codes_from_images}
+                filled_by_default = [c for c in ids.CATEGORIES if c not in given]
+            else:
+                if not r.get("fallback_on_missing_code", True):
+                    return 422, {"error": "mock_requires_code",
+                                 "message": "本地模拟服务不做真实生成：要么带 garment_ids，要么在 /rules 打开无编号兜底"}
+                slots = dict(r.get("defaults") or ids.DEFAULT_SLOTS)
+                filled_by_default = list(slots.keys())
+                reason_hint = "no_code_default"
+                code_source = "default"
 
         combo = self.catalog.combo_id(slots)
         target = self.pool.by_id.get(combo)
@@ -141,7 +182,8 @@ class App:
             fallback_code=r.get("fallback_code", "F0001"),
             auto_substitute=r.get("auto_substitute", True))
         if served is None:
-            return 404, {"error": "not_generated", "message": "这套还没有生成图：%s" % requested_code}
+            return 404, {"error": "not_generated",
+                         "message": "这套还没有生成图：%s" % requested_code}
 
         substitute_reason = reason_hint or (None if pick_reason == "exact" else pick_reason)
 
@@ -149,7 +191,6 @@ class App:
         lo, hi = int(d.get("min", 1500)), int(d.get("max", 4500))
         delay = lo if lo == hi else random.randint(min(lo, hi), max(lo, hi))
 
-        job_id = "job_" + uuid.uuid4().hex[:12]
         now = time.time()
         job = {
             "id": job_id, "created_at": now, "status": "processing",
@@ -163,20 +204,13 @@ class App:
             "mapping_hit": 1 if pick_reason == "mapping" else 0,
             "delay_ms": delay,
             "raw_form": json.dumps(fields, ensure_ascii=False),
+            "code_source": code_source,
+            "recognized_json": json.dumps(recognized or {}, ensure_ascii=False),
         }
         self.store.create_job(job)
 
-        saved = 0
-        up_dir = os.path.join(DATA, "uploads", job_id)
-        os.makedirs(up_dir, exist_ok=True)
-        for name, filename, data in files:
-            if not filename:
-                continue
-            ext = os.path.splitext(filename)[1] or ".jpg"
-            dst = os.path.join(up_dir, "%s%s" % (name.replace("/", "_"), ext))
-            open(dst, "wb").write(data)
-            self.store.add_upload(job_id, name, filename, len(data), os.path.relpath(dst, self.root))
-            saved += 1
+        for name, filename, dst, size in saved_parts:
+            self.store.add_upload(job_id, name, filename, size, os.path.relpath(dst, self.root))
 
         return 202, {
             "id": job_id, "status": "processing",
@@ -189,9 +223,27 @@ class App:
                 "requested_code": requested_code,
                 "served_code": served["code"],
                 "substitute_reason": substitute_reason,
-                "uploads_saved": saved,
+                "code_source": code_source,
+                "recognized": (recognized or {}).get("parts"),
+                "uploads_saved": len(saved_parts),
             },
         }
+
+    def _recognize(self, fields, saved_parts):
+        """上传的 garment_image* 逐张认单品：按上传顺序配 category，返回 {parts, slots}。"""
+        cats = [c.strip() for c in (fields.get("category") or "").split(",") if c.strip()]
+
+        def order(part):
+            m = re.search(r"_(\d+)$", part[0])
+            return int(m.group(1)) if m else 1
+
+        garments = [p for p in saved_parts if fingerprint.GARMENT_FIELD.match(p[0])]
+        garments.sort(key=order)
+        parts = [(field, path, cats[i] if i < len(cats) else None)
+                 for i, (field, _filename, path, _size) in enumerate(garments)]
+        result = fingerprint.identify_upload(parts, self.recognizer)
+        result["decoder"] = self.recognizer.decoder
+        return result
 
     def job_view(self, job, base_url):
         elapsed_ms = int((time.time() - job["created_at"]) * 1000)
@@ -214,6 +266,8 @@ class App:
                 "requested_code": job.get("requested_code"),
                 "served_code": job.get("served_code"),
                 "substitute_reason": job.get("substitute_reason"),
+                "code_source": job.get("code_source") or "garment_ids",
+                "recognized": (json.loads(job.get("recognized_json") or "{}") or {}).get("parts"),
             },
         }
         if job["status"] == "cancelled":

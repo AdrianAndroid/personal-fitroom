@@ -175,10 +175,12 @@ final class TryOn2DService {
         }
         guard !images.isEmpty else { throw TryOn2DServiceError.badResponse("没拿到任何图") }
 
-        // 目录名由本地选择推导，不使用服务端编号
+        // 目录名由本地选择推导，不使用服务端编号。
+        // 上装维度把外套算进来：选外套时 topID 存的是外套条目，画布解析也用这个 id，
+        // 两边必须一致，否则出完的图下次进页面读不到缓存。
         signature = TryOn2DCache.signature(
             avatar: avatar.id,
-            top: garments.first(where: { $0.slot == .top })?.id ?? "-",
+            top: garments.first(where: { $0.slot == .top || $0.slot == .outerwear })?.id ?? "-",
             bottom: garments.first(where: { $0.slot == .bottom })?.id ?? "-",
             shoes: garments.first(where: { $0.slot == .shoes })?.id ?? "-",
             bag: garments.first(where: { $0.slot == .bag })?.id,

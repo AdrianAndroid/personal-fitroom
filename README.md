@@ -71,6 +71,11 @@ Agent 发完命令，窗口里的状态灯、概览、请求列表、命令面�
 python3 tools/mock-tryon-api/server.py --host 0.0.0.0 --port 8787
 ```
 
+**只发图片也能回对这套**：App 不带任何编号时，服务端按图片内容认单品——每件单品的所有视图先算 256 bit
+结构指纹（dHash），上传图按 `category` 分池比对，距离 ≤ 12 且与次优拉开 ≥ 20 才认定，三件（上衣/下装/鞋）
+认全就回放那套；认不出照旧回 `F0001` 并标 `no_code_default`。任务里记 `code_source`
+（`images` / `garment_ids` / `default`）与每张图的识别明细，Web 面板与 `/api/jobs` 都能看到。
+
 或者装桌面控制台，点「启动服务」即可（推荐，日志与请求都在一个窗口里）：
 
 ```bash

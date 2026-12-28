@@ -1,0 +1,8 @@
+- [x] 1.1 `fingerprint.py`：dHash（Pillow / sips 两条路径）+ 分品类索引 + 判定阈值
+- [x] 1.2 索引落 `data/garment-fingerprints.json`（带 decoder 标记，换了自动重建）
+- [x] 1.3 `create_job`：先把上传图落盘，再按图片认单品；认全三件才用
+- [x] 1.4 任务新增 `code_source` / `recognized_json`（老库自动 ALTER TABLE 补列）
+- [x] 1.5 `/v1/tryon/jobs` 与 Web 面板展示识别明细（槽、上传图、认成、距离、次优、取自哪个视图）
+- [x] 1.6 `rules.json` 增加 `recognize_from_images` / 两个阈值
+- [x] 1.7 `scripts/test-mock-api.sh`：只发图 → 认成 I0002 → F0145；换灰短袖 → F0001 且成品字节不同；纯色图 → 兜底
+- [x] 1.8 修 App 外套缓存签名（`TryOn2DService` 上装维度含 `.outerwear`）

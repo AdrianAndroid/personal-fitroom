@@ -123,6 +123,13 @@ async function pageItems(){
       <div class="grid g8">${d.garments.filter(g=>g.category===c).map(card).join("")}</div></div>`).join("")}`;
 }
 
+function srcTag(v){
+  if(v==="images") return `<span class="tag t-ok">按图片认出</span>`;
+  if(v==="garment_ids") return `<span class="tag">按编号</span>`;
+  if(v==="default") return `<span class="tag t-warn">兜底</span>`;
+  return `<span class="muted">—</span>`;
+}
+
 /* ---------------- 任务 ---------------- */
 async function pageJobs(){
   const d = await api("/api/jobs?limit=60");
@@ -135,13 +142,14 @@ async function pageJobs(){
       <td class="mono">${esc(j.requested_code||"—")}</td>
       <td class="mono">${esc(j.served_code||"—")}</td>
       <td>${reasonTag(j.substitute_reason)}</td>
+      <td>${srcTag(j.code_source)}</td>
       <td class="mono">${(el/1000).toFixed(1)}s</td>
       <td class="muted">${fmtTime(j.created_at)}</td>
       <td><a href="#job/${esc(j.id)}">查看</a></td>
     </tr>`}).join("");
   $("#app").innerHTML = `<div class="card"><h3>最近 ${d.jobs.length} / ${d.total} 条请求</h3>
-    <table><thead><tr><th>job</th><th>状态</th><th>请求</th><th>实返</th><th>原因</th><th>耗时</th><th>时间</th><th></th></tr></thead>
-    <tbody>${rows||`<tr><td colspan="8" class="empty">还没有请求</td></tr>`}</tbody></table></div>`;
+    <table><thead><tr><th>job</th><th>状态</th><th>请求</th><th>实返</th><th>原因</th><th>来源</th><th>耗时</th><th>时间</th><th></th></tr></thead>
+    <tbody>${rows||`<tr><td colspan="9" class="empty">还没有请求</td></tr>`}</tbody></table></div>`;
 }
 
 /* ---------------- 任务详情 ---------------- */
@@ -150,6 +158,10 @@ async function pageJob(id){
   const v = d.view, m = v.mock||{};
   const imgs = (v.result?.images||[]).map(i=>`<div class="item"><a href="${esc(i.url)}" target="_blank"><img class="thumb" src="${esc(i.url)}"></a><b>${esc(i.angle)}</b></div>`).join("");
   const ups = (d.uploads||[]).map(u=>`<tr><td>${esc(u.role)}</td><td class="mono">${esc(u.filename)}</td><td>${(u.bytes/1024).toFixed(0)} KB</td></tr>`).join("");
+  const rec = m.recognized || [];
+  const recRows = rec.map(pp=>`<tr><td>${esc(pp.category||"—")}</td><td class="mono">${esc(pp.file||"")}</td>
+      <td class="mono">${esc(pp.code||"认不出")}</td><td class="mono">${pp.distance}</td>
+      <td class="mono">${pp.runner_up}</td><td class="muted">${esc(pp.view||"")}</td></tr>`).join("");
   const sub = m.substitute_reason ? `<div class="banner">请求 <b class="mono">${esc(m.requested_code)}</b> → 实返 <b class="mono">${esc(m.served_code)}</b>（${reasonTag(m.substitute_reason)}）</div>`:"";
   $("#app").innerHTML = `
   <div class="card"><h3>请求 ${esc(id)}</h3>${sub}
@@ -161,6 +173,9 @@ async function pageJob(id){
     </div>
     <div style="margin-top:10px"><small class="muted">推导</small>
       <div class="mono">slots=${esc(JSON.stringify(m.resolved))}<br>combo=${esc(m.combo_id)}<br>默认补全=${esc(JSON.stringify(m.filled_by_default))}</div></div>
+    <div style="margin-top:10px"><small class="muted">单品识别 · 来源 ${esc(srcTag(m.code_source))}</small>
+      ${rec.length?`<table><thead><tr><th>槽</th><th>上传图</th><th>认成</th><th>距离</th><th>次优</th><th>取自索引视图</th></tr></thead><tbody>${recRows}</tbody></table>`
+        :`<div class="mono muted">这次没走图片识别（带了编号，或规则里关掉了）</div>`}</div>
   </div>
   <div class="split">
     <div class="card"><h3>上传的图（${(d.uploads||[]).length}）</h3>
