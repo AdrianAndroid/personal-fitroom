@@ -39,3 +39,19 @@
 - `mockctl bogus` → `ok:false` + `未知命令`，退出码 3；`help` 列出全部命令
 - 窗口「命令」面板实时出现 `start / status / jobs / help / bogus`，红绿着色 + toast
 - 打包 `/Applications/MockConsole.app` 单副本（3.75 MB），构建目录副本已删
+
+## 追加（同一轮）：免 UI 拉起
+
+用户要的是「直接通过命令或接口启动客户端」，不要点 UI。
+
+- `scripts/mockctl` 改为 Python 实现：
+  - socket 不可用 → 自动 `open -a /Applications/MockConsole.app`，每 0.25s 探一次，默认最多等 25s
+  - 新增 `ensure`（只保证客户端在跑）、`up`（= ensure + start）、`quit`
+  - 客户端在跑但通道连不上（曾被 kill -9）→ 先让它退干净再拉起，避免陈旧 socket
+  - `MOCKCTL_NO_AUTOLAUNCH=1` 只报错不拉起，`MOCKCTL_WAIT` 调等待时长
+- 控制通道新增 `quit`：客户端先 `stop_inner`（杀 python 进程组）、删 socket、再 `app.exit(0)`
+- `start_service` spawn 前用 `lsof -ti tcp:<port>` + `ps -o command=` 清掉占端口的孤儿 `server.py`（只匹配本脚本）
+
+验证：
+- `./scripts/mockctl quit` → 无 mock-console、无 server.py、目录只剩 config.json
+- 冷启动 `./scripts/mockctl up --port 8787` → 1.6s 内客户端起来 + 服务就绪（pid 2477 / 209 套），全程没点 UI

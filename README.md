@@ -32,16 +32,19 @@
 Agent 发完命令，窗口里的状态灯、概览、请求列表、命令面板会立刻跟着变。
 
 ```bash
+./scripts/mockctl up --port 8787            # 一条命令：客户端没开就拉起，再启动出图服务
 ./scripts/mockctl status                    # 运行中? PID 多少? 回放了几套
-./scripts/mockctl start --port 8787         # 由控制台拉起 python，窗口同步变「运行中」
 ./scripts/mockctl jobs --limit 5            # 代查最近 5 条请求
 ./scripts/mockctl logs --limit 40           # 控制台自己的日志尾部
 ./scripts/mockctl stop                      # 停服务；控制台仍是唯一控制器
+./scripts/mockctl quit                      # 关闭客户端（先停服务，不留孤儿进程）
 ```
 
+- **完全不碰 UI**：客户端没开时 `mockctl` 会自己 `open -a /Applications/MockConsole.app`，
+  等控制通道就绪（约 1 秒）再发命令；也可 `./scripts/mockctl ensure` 只保证客户端在跑。
 - socket：`~/Library/Application Support/FitRoomMockConsole/control.sock`（`0600`，不占 TCP 端口、局域网不可达）
 - 协议：一行 JSON 请求 → 一行 JSON 响应，`{"cmd":"start","args":{"port":8787}}`
-- 命令集：`status / start / stop / restart / logs / jobs / job / pool / open / reveal / help`
+- 命令集：`status / start / stop / restart / logs / jobs / job / pool / open / reveal / quit / help`
 - 退出码：`0` 成功、`2` 控制台没开、`3` 命令失败、`4` 参数错
 - 不做独立 CLI / MCP 进程直连服务：那样会出现两套控制器、PID 对不上
 

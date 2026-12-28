@@ -1,50 +1,164 @@
-#!/usr/bin/env bash
-# mockctl —— 给 Agent / 本地脚本用的薄包装，只负责转发。
+#!/usr/bin/python3
+# mockctl —— 用命令/接口操作 FitRoom 模拟服务客户端（MockConsole），完全不碰 UI。
 #
-# 它自己不做任何事：把一行 JSON 发给运行中的 MockConsole，
-# 由控制台进程执行（启停 python 子进程、读它自己的日志、代查服务 API），
-# 所以 PID / 日志 / 状态只有一个真相源，控制台窗口里能实时看到变化。
+# 它自己不做业务：命令一律发给 MockConsole，由客户端进程执行
+# （启停 python 子进程、读它自己的日志、代查服务 API）。
+# 好处是 PID / 日志 / 状态只有一个真相源，窗口还能实时看到变化。
+#
+# 客户端没开？mockctl 会自己把它拉起来（open -a），等控制通道就绪后再发命令；
+# 需要完全静默不拉起时设 MOCKCTL_NO_AUTOLAUNCH=1。
 #
 # 用法：
-#   ./scripts/mockctl status
-#   ./scripts/mockctl start --port 8787
-#   ./scripts/mockctl stop
-#   ./scripts/mockctl restart --port 8787
+#   ./scripts/mockctl ensure                 # 保证客户端在跑（必要时拉起），打印 socket
+#   ./scripts/mockctl up [--port 8787]       # 保证客户端在跑 + 启动出图服务
+#   ./scripts/mockctl status | start | stop | restart
 #   ./scripts/mockctl logs --limit 40
 #   ./scripts/mockctl jobs --limit 5
 #   ./scripts/mockctl job --id job_xxxx
-#   ./scripts/mockctl pool
-#   ./scripts/mockctl open
-#   ./scripts/mockctl reveal
-#   ./scripts/mockctl help
+#   ./scripts/mockctl pool | open | reveal | help
+#   ./scripts/mockctl quit                   # 关掉客户端（顺带停服务、删 socket）
 #   ./scripts/mockctl raw '{"cmd":"status","args":{}}'
 #
-# 退出码：0 成功；2 控制台没开（socket 不存在）；3 命令失败；4 参数错误
+# 退出码：0 成功；2 客户端拉不起来；3 命令失败；4 参数错误
 
-set -u
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
 
-SOCK="${MOCKCTL_SOCK:-$HOME/Library/Application Support/FitRoomMockConsole/control.sock}"
-CMD="${1:-}"
+SOCK = os.environ.get(
+    "MOCKCTL_SOCK",
+    os.path.expanduser("~/Library/Application Support/FitRoomMockConsole/control.sock"),
+)
+AUTOLAUNCH = os.environ.get("MOCKCTL_NO_AUTOLAUNCH", "") not in ("1", "true", "yes")
+WAIT_SECONDS = float(os.environ.get("MOCKCTL_WAIT", "25"))
 
-if [ -z "$CMD" ]; then
-  sed -n '5,25p' "$0" | sed 's/^# \{0,1\}//'
-  exit 4
-fi
-shift
+APP_PATHS = [
+    os.environ.get("MOCKCTL_APP", ""),
+    "/Applications/MockConsole.app",
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "apps/mock-console/src-tauri/target/release/bundle/macos/MockConsole.app",
+    ),
+]
 
-if [ ! -S "$SOCK" ]; then
-  echo "mockctl: 控制通道不存在（$SOCK）。先打开 MockConsole.app，再重试。" >&2
-  exit 2
-fi
+USAGE = """用法：mockctl <命令> [参数]
 
-exec python3 - "$SOCK" "$CMD" "$@" <<'PY'
-import json, socket, sys
+  ensure                     保证客户端在跑（必要时拉起），打印 socket 路径
+  up [--port N]              保证客户端在跑，并启动出图服务
+  status                     运行中? PID? 回放了几套
+  start [--port N]           启动出图服务（由客户端执行）
+  stop                       停止出图服务（客户端仍开着）
+  restart [--port N]         重启出图服务
+  logs [--limit N]           客户端自己的日志尾部
+  jobs [--limit N]           代查请求列表
+  job --id job_xxx           代查某条请求详情
+  pool                       图池概览
+  open                       打开 Web 观测台
+  reveal                     在 Finder 里显示 server.py
+  quit                       关掉客户端（停服务 + 删 socket）
+  help                       命令清单
+  raw '<json>'               原样发一条 JSON
 
-sock_path, cmd, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
+环境变量：MOCKCTL_SOCK 自定义 socket；MOCKCTL_NO_AUTOLAUNCH=1 不自动拉起；MOCKCTL_WAIT 等待秒数
+"""
 
-if cmd == "raw":
-    body = rest[0] if rest else ""
-else:
+
+def can_connect(path, timeout=1.5):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    try:
+        s.connect(path)
+        return True
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
+def send(body, timeout=180):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    s.connect(SOCK)
+    s.sendall(body.encode() + b"\n")
+    buf = b""
+    while not buf.endswith(b"\n"):
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        buf += chunk
+    s.close()
+    raw = buf.decode(errors="replace").strip()
+    if not raw:
+        raise RuntimeError("客户端没有返回内容")
+    return json.loads(raw)
+
+
+def client_pids():
+    try:
+        out = subprocess.run(
+            ["/usr/bin/pgrep", "-x", "mock-console"], capture_output=True, text=True
+        )
+        return [int(x) for x in out.stdout.split()] if out.returncode == 0 else []
+    except Exception:
+        return []
+
+
+def launch_client():
+    app = next((p for p in APP_PATHS if p and os.path.exists(p)), None)
+    if app:
+        subprocess.run(["/usr/bin/open", "-a", app], check=False)
+    else:
+        # 没找到 .app 就按 bundle id 让 LaunchServices 自己找
+        r = subprocess.run(
+            ["/usr/bin/open", "-b", "com.personal.fitroom.mockconsole"], check=False
+        )
+        if r.returncode != 0:
+            return False
+    return True
+
+
+def ensure_client(quiet=False):
+    """确保控制通道可用；必要时拉起客户端。返回 True/False。"""
+    if can_connect(SOCK):
+        return True
+
+    # 有残留 socket 但连不上（上次被 kill -9）→ 先让客户端退干净再拉起
+    if client_pids():
+        if not quiet:
+            print("mockctl: 客户端在跑但控制通道不可用，重启它以重建通道…", file=sys.stderr)
+        subprocess.run(["/usr/bin/pkill", "-x", "mock-console"], check=False)
+        deadline = time.time() + 8
+        while client_pids() and time.time() < deadline:
+            time.sleep(0.2)
+        if client_pids():
+            subprocess.run(["/usr/bin/pkill", "-9", "-x", "mock-console"], check=False)
+            time.sleep(0.5)
+    try:
+        os.remove(SOCK)
+    except FileNotFoundError:
+        pass
+
+    if not AUTOLAUNCH:
+        return False
+    if not quiet:
+        print("mockctl: 客户端没开，正在拉起 MockConsole…", file=sys.stderr)
+    if not launch_client():
+        return False
+
+    deadline = time.time() + WAIT_SECONDS
+    while time.time() < deadline:
+        if can_connect(SOCK):
+            if not quiet:
+                print("mockctl: 控制通道就绪", file=sys.stderr)
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def parse_args(rest):
     args = {}
     i = 0
     while i < len(rest):
@@ -54,36 +168,92 @@ else:
                 print("mockctl: %s 缺少值" % k, file=sys.stderr)
                 sys.exit(4)
             v = rest[i + 1]
-            args[k[2:]] = v if k == "--id" else int(v)
+            args[k[2:]] = v if k == "id" else int(v)
             i += 2
         else:
             print("mockctl: 未知参数 %s" % k, file=sys.stderr)
             sys.exit(4)
-    body = json.dumps({"cmd": cmd, "args": args})
+    return args
 
-s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-s.settimeout(180)
-try:
-    s.connect(sock_path)
-except OSError as e:
-    print("mockctl: 连不上控制台（%s）。控制台可能刚退出，重开一次再试。" % e, file=sys.stderr)
-    sys.exit(3)
 
-s.sendall(body.encode() + b"\n")
-buf = b""
-while not buf.endswith(b"\n"):
-    chunk = s.recv(65536)
-    if not chunk:
-        break
-    buf += chunk
-raw = buf.decode(errors="replace").strip()
+def main():
+    argv = sys.argv[1:]
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(USAGE)
+        if argv and argv[0] != "help":
+            return 0
+        if not argv:
+            return 4
+        # help 也走客户端，让面板记一笔
+        argv = ["help"]
 
-try:
-    v = json.loads(raw)
-except Exception:
-    print(raw or "mockctl: 控制台没有返回内容")
-    sys.exit(3)
+    cmd, rest = argv[0], argv[1:]
 
-print(json.dumps(v, ensure_ascii=False, indent=2))
-sys.exit(0 if v.get("ok") else 3)
-PY
+    if cmd == "ensure":
+        ok = ensure_client()
+        if not ok:
+            print("mockctl: 客户端拉不起来（socket: %s）" % SOCK, file=sys.stderr)
+            return 2
+        print(SOCK)
+        return 0
+
+    if cmd == "quit":
+        if not client_pids():
+            print("mockctl: 客户端没在跑")
+            return 0
+        # 优先走通道里的 quit：客户端先停服务、删 socket，再自己退出（不留孤儿进程）
+        if can_connect(SOCK):
+            try:
+                send(json.dumps({"cmd": "quit", "args": {}}))
+            except (OSError, RuntimeError):
+                pass
+        deadline = time.time() + 12
+        while client_pids() and time.time() < deadline:
+            time.sleep(0.2)
+        if client_pids():
+            subprocess.run(["/usr/bin/pkill", "-9", "-x", "mock-console"], check=False)
+            time.sleep(0.5)
+        print("mockctl: 客户端已关闭")
+        return 0
+
+    # up = 先保证客户端在跑，再让它启动服务
+    if cmd == "up":
+        args = parse_args(rest)
+        if not ensure_client():
+            print("mockctl: 控制通道不可用（%s）" % SOCK, file=sys.stderr)
+            return 2
+        try:
+            resp = send(json.dumps({"cmd": "start", "args": args}))
+        except (OSError, RuntimeError) as e:
+            print("mockctl: 启动服务失败（%s）" % e, file=sys.stderr)
+            return 3
+        print(json.dumps(resp, ensure_ascii=False, indent=2))
+        return 0 if resp.get("ok") else 3
+
+    if cmd == "raw":
+        body = rest[0] if rest else ""
+        if not body:
+            print("mockctl: raw 需要一个 JSON 参数", file=sys.stderr)
+            return 4
+    else:
+        body = json.dumps({"cmd": cmd, "args": parse_args(rest)})
+
+    if not ensure_client():
+        print(
+            "mockctl: 控制通道不可用（%s）。手动打开 MockConsole.app 或检查 MOCKCTL_APP。" % SOCK,
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        resp = send(body)
+    except (OSError, RuntimeError) as e:
+        print("mockctl: 指令发送失败（%s）" % e, file=sys.stderr)
+        return 3
+
+    print(json.dumps(resp, ensure_ascii=False, indent=2))
+    return 0 if resp.get("ok") else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -22,3 +22,10 @@
 - [x] 4.3 `mockctl jobs --limit 3` 返回真实请求
 - [x] 4.4 命令面板能实时出现刚发的命令
 - [x] 4.5 打包安装 `/Applications/MockConsole.app` 单副本并保持窗口运行
+
+## 5. 免 UI 拉起与退出
+- [x] 5.1 `scripts/mockctl` 改为 Python 实现，socket 不可用时自动 `open -a` 拉起客户端并等待就绪
+- [x] 5.2 新增 `ensure` / `up` / `quit` 子命令
+- [x] 5.3 控制通道新增 `quit`：先停服务、删 socket，再让客户端退出
+- [x] 5.4 `start_service` spawn 前清理占用端口的孤儿 `server.py`
+- [x] 5.5 冷启动验证：`quit` 后 `up` 一条命令 1.6s 内客户端+服务都就绪，无孤儿、无残留 socket

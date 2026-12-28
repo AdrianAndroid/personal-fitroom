@@ -334,6 +334,27 @@ pub async fn service_start(
     start_service(Arc::clone(&state.0), port).await
 }
 
+
+/// 谁在监听这个端口（可能是上次没清干净的孤儿进程）
+fn listen_pids(port: u16) -> Option<Vec<i32>> {
+    let out = Command::new("/usr/sbin/lsof")
+        .args(["-ti", &format!("tcp:{}", port), "-sTCP:LISTEN"])
+        .output()
+        .ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let pids: Vec<i32> = String::from_utf8_lossy(&out.stdout)
+        .split_whitespace()
+        .filter_map(|s| s.parse().ok())
+        .collect();
+    if pids.is_empty() {
+        None
+    } else {
+        Some(pids)
+    }
+}
+
 /// 真正的启动逻辑：Tauri 命令与控制通道（control.rs）共用同一份实现，
 /// 保证只有一个真相源（PID / 日志 / 端口）。
 pub async fn start_service(st: Arc<Mutex<Inner>>, port: Option<u16>) -> Result<Value, String> {
@@ -356,6 +377,28 @@ pub async fn start_service(st: Arc<Mutex<Inner>>, port: Option<u16>) -> Result<V
         inner.root = Some(root.clone());
         inner.port = port;
         inner.python = Some(python.clone());
+    }
+
+    // 上一次被强杀（比如 kill -9 控制台）可能留下孤儿 server.py 占着端口，
+    // 这里只清理「同一个 server.py 脚本」的进程，别的程序不碰。
+    if let Some(pids) = listen_pids(port) {
+        for pid in pids {
+            let cmdline = Command::new("/bin/ps")
+                .args(["-o", "command=", "-p", &pid.to_string()])
+                .output()
+                .ok()
+                .map(|o| String::from_utf8_lossy(&o.stdout).to_string())
+                .unwrap_or_default();
+            if cmdline.contains("tools/mock-tryon-api/server.py") {
+                push_log(
+                    &st,
+                    "sys",
+                    format!("端口 {} 被孤儿服务进程占用（pid {}），先清理", port, pid),
+                );
+                let _ = Command::new("/bin/kill").arg("-9").arg(pid.to_string()).status();
+            }
+        }
+        tokio::time::sleep(Duration::from_millis(300)).await;
     }
 
     let script = root.join("tools/mock-tryon-api/server.py");

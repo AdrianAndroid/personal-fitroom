@@ -23,6 +23,7 @@
 | `pool` | — | 代查 `GET /api/overview` |
 | `open` | — | 打开 Web 观测台 |
 | `reveal` | — | Finder 里显示 server.py |
+| `quit` | — | 停服务、删 socket，然后控制台自己退出（不留孤儿进程） |
 | `help` | — | 命令清单 |
 
 约定：进程操作一律由控制台执行，所以 PID、日志、状态只有一个真相源。
@@ -36,13 +37,23 @@
 ## 薄包装 `scripts/mockctl`
 
 ```bash
+./scripts/mockctl up --port 8787   # 客户端没开就拉起 + 启动服务
 ./scripts/mockctl status
-./scripts/mockctl start --port 8787
 ./scripts/mockctl jobs --limit 5
-./scripts/mockctl job job_xxxx
+./scripts/mockctl job --id job_xxxx
+./scripts/mockctl quit
 ```
 
-内部只有 `curl -s --unix-socket "$SOCK" -X POST http://localhost/ -d "$json"`；socket 不存在时明确报「控制台没开」并以非 0 退出。
+- **不依赖 UI 操作**：socket 不可用时自动 `open -a` 拉起客户端，轮询等待通道就绪（默认 25s，`MOCKCTL_WAIT` 可调），
+  设置 `MOCKCTL_NO_AUTOLAUNCH=1` 则只报错不拉起。
+- 客户端在跑但通道连不上（曾被 `kill -9`）→ 先让它退干净再拉起，避免陈旧 socket。
+- 传输用 Python 裸 socket（`curl --unix-socket` 会按 HTTP 解析回包而报 `HTTP/0.9`）。
+- `quit` 优先走通道内的 `quit` 命令（客户端先停服务再退出），失败才退回 `pkill`。
+
+## 启动时清理孤儿服务
+
+控制台被强杀时 python 子进程会变成孤儿并继续占用端口。`start_service` 在 spawn 前用 `lsof -ti tcp:<port>`
+找监听者，只对命令行里含 `tools/mock-tryon-api/server.py` 的进程 `kill -9`，其它程序不碰。
 
 ## 安全默认值
 

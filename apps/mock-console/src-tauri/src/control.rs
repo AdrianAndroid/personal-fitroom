@@ -160,7 +160,7 @@ fn handle(stream: UnixStream, app: AppHandle, st: Arc<Mutex<Inner>>) -> std::io:
         };
 
         let cmd = req.cmd.clone();
-        let out = run(req, &st);
+        let out = run(req, &st, &app);
         let (rec, resp) = match out {
             Ok(v) => {
                 let detail = short_detail(&v);
@@ -192,7 +192,7 @@ fn block_on<F: std::future::Future>(f: F) -> F::Output {
     rt.block_on(f)
 }
 
-fn run(req: Request, st: &Arc<Mutex<Inner>>) -> Result<Value, String> {
+fn run(req: Request, st: &Arc<Mutex<Inner>>, app: &AppHandle) -> Result<Value, String> {
     let args = req.args.unwrap_or(json!({}));
     let (port, root) = service::endpoint_of(st);
 
@@ -261,6 +261,16 @@ fn run(req: Request, st: &Arc<Mutex<Inner>>) -> Result<Value, String> {
             Ok(json!({ "opened": format!("http://127.0.0.1:{}/", port) }))
         }
 
+        "quit" => {
+            service::stop_inner(st);
+            let app2 = app.clone();
+            thread::spawn(move || {
+                thread::sleep(Duration::from_millis(400));
+                app2.exit(0);
+            });
+            Ok(json!({"quitting": true}))
+        }
+
         "reveal" => {
             let root = root.ok_or_else(|| "控制台还没有设置服务目录".to_string())?;
             Command::new("/usr/bin/open")
@@ -282,7 +292,8 @@ fn run(req: Request, st: &Arc<Mutex<Inner>>) -> Result<Value, String> {
                 {"cmd": "job", "args": {"id": "job_xxxx"}},
                 {"cmd": "pool", "args": {}},
                 {"cmd": "open", "args": {}},
-                {"cmd": "reveal", "args": {}}
+                {"cmd": "reveal", "args": {}},
+                {"cmd": "quit", "args": {}}
             ],
             "socket": socket_path().to_string_lossy(),
         })),
