@@ -28,6 +28,8 @@ struct TryOn2DView: View {
     @State private var cacheVersion = 0
     /// 每次出图 +1：换单品时旧请求的结果不能覆盖新画布
     @State private var generationToken = 0
+    /// 刚出的这套图（8 方位）：画布优先用它，缓存读不到时不至于白出一趟
+    @State private var resultImages: [TryOn2DViewAngle: UIImage] = [:]
 
     enum Phase: Equatable {
         case idle
@@ -58,15 +60,22 @@ struct TryOn2DView: View {
         return UIImage(contentsOfFile: hit.url.path)
     }
 
-    private var image: UIImage? {
+    /// 这套单品的成品图（刚出的结果，或 `Caches/tryon/<本地签名>/` 里的缓存），没有就是 nil
+    private var tryOnImage: UIImage? {
         _ = cacheVersion
-        if let avatarImage { return avatarImage }
+        if let justGenerated = resultImages[angle] { return justGenerated }
         guard let folder = resolution.folder else { return nil }
         return TryOn2DLibrary.image(folder: folder, angle: angle)
     }
 
+    /// 画布取值：成品优先；这套还没出图时才回退到「我的人像」原片。
+    /// 反过来的话，只要录了人像，画布就永远被原片挡住，换装结果看不见。
+    private var image: UIImage? {
+        tryOnImage ?? avatarImage
+    }
+
     private var comboTitle: String {
-        if let userAvatar { return "\(userAvatar.name) · 未换装" }
+        if tryOnImage == nil, let userAvatar { return "\(userAvatar.name) · 未换装" }
         return comboTitleBase
     }
 
@@ -211,7 +220,8 @@ struct TryOn2DView: View {
                     canvasPlaceholder
                 }
 
-                if userAvatar != nil {
+                // 只有「这套还没出图、画布上摆的是人像原片」时才提示未换装
+                if userAvatar != nil, tryOnImage == nil {
                     VStack {
                         HStack {
                             Text("我的人像 · 还没换装")
@@ -605,6 +615,7 @@ struct TryOn2DView: View {
                 }
                 guard token == generationToken else { return }
                 // 8 张图已经落在 Caches/tryon/<签名>/，画布直接读它；不再另存一份成品
+                resultImages = generated.images
                 cacheVersion += 1
                 phase = .idle
                 angle = .front
@@ -658,6 +669,8 @@ struct TryOn2DView: View {
     }
 
     private func select(_ asset: GarmentAsset, for slot: TryOn2DSlot) {
+        // 换了单品，上一套的结果不能再顶在画布上
+        resultImages = [:]
         switch slot {
         case .top, .outerwear: topID = asset.id
         case .bottom: bottomID = asset.id
@@ -682,6 +695,7 @@ struct TryOn2DView: View {
         case .eyewear: eyewearID = nil
         default: return
         }
+        resultImages = [:]
         model.remove(slot.garmentSlot)
         autoGenerateIfNeeded()
     }
@@ -700,6 +714,7 @@ struct TryOn2DView: View {
         }
         bagID = model.selection(for: .bag)?.assetID
         eyewearID = model.selection(for: .eyewear)?.assetID
+        resultImages = [:]
     }
 
     private func saveOutfit() {

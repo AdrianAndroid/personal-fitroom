@@ -175,6 +175,12 @@ enum TryOn2DLibrary {
 
     // MARK: - 成品：只认缓存
 
+    /// 界面里传的是「旧编号」（选择器存下来的 id），请求落缓存用的是条目真实 `id`；两边必须先统一
+    static func realID(_ id: String?) -> String? {
+        guard let id, !id.isEmpty else { return nil }
+        return ItemRepository.shared.item(legacyID: id)?.id ?? id
+    }
+
     /// 当前选择对应的缓存签名（人像 + 五件单品），与出图请求用的同一套算法
     static func signature(
         top: String,
@@ -185,7 +191,12 @@ enum TryOn2DLibrary {
         avatar: String?
     ) -> String {
         TryOn2DCache.signature(
-            avatar: avatar, top: top, bottom: bottom, shoes: shoes, bag: bag, eyewear: eyewear)
+            avatar: realID(avatar),
+            top: realID(top) ?? top,
+            bottom: realID(bottom) ?? bottom,
+            shoes: realID(shoes) ?? shoes,
+            bag: realID(bag),
+            eyewear: realID(eyewear))
     }
 
     /// 这套选择有没有已经生成过的成品；没有就是 `.missing`（要不要生成由页面决定）

@@ -5,24 +5,55 @@
 
 3D 参数化人偶与 3D 试穿已下线归档至 `archive/3d-studio`，不在当前 App 内。
 
+## 现在长这样
+
+<img src="docs/assets/screenshots/ios-tryon-2d.jpg" width="300" alt="iPhone 上的 2D 试穿页：换装后的 8 方位成品 + 右侧窄栏 + 底部两个 Tab" />
+
+**iPhone 端（2D 试穿 = 第一个 Tab）**：画布是服务返回的换装成品（`Caches/tryon/<本地签名>/front.jpg`），
+右侧是固定窄栏（上衣 / 下装 / 鞋 / 包 / 眼镜，点开从右向左滑出全栏目面板），
+下方三个方位按钮，底部只有「2D 试穿」与「衣橱」两个 Tab。选好单品就自动出图，不用再点一次。
+
+<img src="docs/assets/screenshots/mock-console-overview.jpg" width="820" alt="FitRoom 模拟服务台：概览、请求列表、编号解析链、上传文件与返回的方位图" />
+
+**桌面控制台（`apps/mock-console`，Tauri）**：点一下就起 `tools/mock-tryon-api` 的 Python 服务，
+左边是图池与服务目录、端口、PID，中间是请求列表（时间 / 请求编号 → 实际回放的套 / 是否替换 / 耗时），
+右边是这条请求的全貌：编号解析链、客户端发来的 RAW_FORM、上传的 3 张参考图、返回的 8 方位成品与原始响应。
+底部是服务进程日志（级别着色、关键字过滤、可复制、可清空）。
+
+<img src="docs/assets/screenshots/mock-console-8-views.jpg" width="820" alt="同一条请求的下半部分：8 方位成品图与原始响应" />
+
+同一条请求往下就是 **8 个方位**（front / fr45 / right / br45 / back / b45 / left / fl45）和原始响应 JSON，
+用来核对「App 上传的图 → 服务解析出的组合 → 回放的套图」是不是对得上。
+
 ## 当前口径（改了就是返工）
 
 | 层 | 规则 |
 |---|---|
 | App 包 | 零内置试衣素材：无示例衣服、无预置 8 方位成品图、无内置 3D 人像、无种子清单 |
 | 素材 | 唯一入口是系统相册 → 8 方位录入槽 → 沙盒 `Library/`；首装为空衣橱 |
-| 成品 | 唯一来源是服务返回 → 复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存，重启直接在「成品」Tab 显示；临时缓存可清，不影响已保存成品 |
+| 成品 | 唯一来源是服务返回 → 只落在 `Caches/tryon/<本地签名>/`（8 张方位图），不进库、不打包、可清；重启直接读缓存，读不到才回退到人像原片 |
 | 编号 | App 侧完全不出现编号；请求只发图片，编号只属于服务、测试脚本与 Web 面板 |
 | 空槽 | 不画模拟方位图：录入空槽只给「＋」与方位文字；侧边栏与单品卡只显示真实录入缩略图，没有就不占位，禁止假图标 |
-| 画布 | 2D 试穿与成品页均按原比例完整显示整个人像（`.scaledToFit`），不裁头脚 |
+| 画布 | 画布按原比例完整显示整个人像（`.scaledToFit`），不裁头脚；有成品就显示成品，没有才显示人像原片 |
 | 自动化测试后 | 不恢复空库：由 `scripts/seed-test-data.py` 往沙盒注入 1 人像 + 18 件单品（6 槽位各 3 件）+ 3 套搭配，成品清空；详见 [CLAUDE.md](CLAUDE.md) |
 
 ## 运行
 
 ### 1. 起本地模拟出图服务
 
+两种起法，二选一：
+
 ```bash
+# 终端里起
 python3 tools/mock-tryon-api/server.py --host 0.0.0.0 --port 8787
+```
+
+或者装桌面控制台，点「启动服务」即可（推荐，日志与请求都在一个窗口里）：
+
+```bash
+cd apps/mock-console && npm install && npm run tauri build
+cp -R src-tauri/target/release/bundle/macos/MockConsole.app /Applications/
+open /Applications/MockConsole.app
 ```
 
 零第三方依赖，端口即 Web 观测台（`http://127.0.0.1:8787`），可查看请求 → 编号推导 → 回放/替换 → 返回 8 图，并在线改延迟、映射、兜底套。
@@ -45,9 +76,8 @@ open apps/ios/FitRoom.xcodeproj
 
 验收素材在 `test-assets/`：人像 `avatars/model-001/views/03-front.png`，衣服
 `garment-multiview/{09-green-hoodie,01-jeans,03-sneakers,04-leather-bag,05-sunglasses}/front.jpg`，
-先存进相册再在衣橱左上角 `＋` 录入（人像至少正面、衣服至少正面）。在「2D 试穿」选好三件后点「生成试穿图」，
-约 2–5 秒出 8 方位图，自动存为成品并切回「成品」Tab；重启 App 后首屏直接显示已保存成品，
-点「强制更新」可用同一套人像与单品重新向服务请求覆盖，没有成品时点「去试穿」才进试穿页。
+先存进相册再在衣橱左上角 `＋` 录入（人像至少正面、衣服至少正面）。在「2D 试穿」选好三件后点顶栏 ✨（或换单品时自动触发），
+约 2–5 秒出 8 方位图，画布立刻换成这套成品、标题变成选中的单品；重启 App 首屏直接读缓存显示，不用重新出图。
 
 ### 3. 切到真实出图服务
 
@@ -69,7 +99,7 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
   \( -name '*.jpg' -o -name '*.png' -o -name '*.usdz' -o -name '*.json' \) \
   ! -name 'AppIcon*.png' | wc -l                 # 0
 
-# 自动化测试（单元 38 + UI 6 + 服务端 24），结束后自动保留完整测试数据、清空成品
+# 自动化测试（单元 40 + UI 7 + 服务端 24），结束后自动保留完整测试数据、清空成品
 ./scripts/run-autotest.sh                       # 服务端 + 模拟器 + 真机
 ./scripts/run-autotest.sh --simulator-only      # 只跑模拟器
 # 单独跑 xcodebuild test 后，需补一次：python3 scripts/seed-test-data.py --device <UDID>
@@ -89,6 +119,7 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
 - [P0–P4 开发计划](openspec/changes/app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/tryon-mock-api/tasks.md)；P0–P4 与 `6.1` 真机验收均已勾选
 - [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
 - [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
+- [模拟服务桌面控制台（Tauri）](openspec/changes/mock-console-desktop/proposal.md) · [画布优先显示成品](openspec/changes/tryon-canvas-prefer-result/proposal.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
 - [项目规则](CLAUDE.md) · [整人像按比例显示](docs/dev-log/2026-12-28-full-body-aspect-fit.md) · [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [测后保留测试数据](docs/dev-log/2026-12-27-autotest-keep-data.md) · [逐日开发日志](docs/dev-log/)
 
