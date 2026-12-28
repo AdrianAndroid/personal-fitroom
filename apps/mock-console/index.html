@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitRoom 模拟服务台</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">FR</span>
+        <span>模拟出图服务台</span>
+      </div>
+
+      <div class="status" id="statusBox">
+        <span class="dot" id="dot"></span>
+        <span id="statusText">已停止</span>
+        <span class="sep">·</span>
+        <span id="portText" class="mono">8787</span>
+        <span class="sep">·</span>
+        <span id="healthText" class="mono dim">未探活</span>
+      </div>
+
+      <div class="actions">
+        <button id="btnStart" class="primary">启动服务</button>
+        <button id="btnStop" disabled>停止</button>
+        <button id="btnRestart">重启</button>
+        <span class="divider"></span>
+        <button id="btnPanel" title="用系统浏览器打开完整 Web 观测台">打开 Web 面板</button>
+        <button id="btnLan" title="复制局域网地址，填到 iPhone 的试穿服务地址">复制局域网地址</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="side">
+        <section class="card">
+          <div class="card-title">概览 <button class="mini" id="btnRefresh">刷新</button></div>
+          <dl class="kv">
+            <dt>图池</dt><dd><span id="ovServed" class="mono">–</span> <span class="dim">/</span> <span id="ovTotal" class="mono">–</span></dd>
+            <dt>请求</dt><dd><span id="ovJobs" class="mono">–</span> <span class="dim">（成功 <span id="ovOk" class="mono">–</span>）</span></dd>
+            <dt>局域网</dt><dd><span id="ovLan" class="mono dim">–</span> <button class="mini" id="btnCopyLan">复制</button></dd>
+          </dl>
+        </section>
+
+        <section class="card">
+          <div class="card-title">服务目录</div>
+          <div class="path" id="rootPath">未设置</div>
+          <div class="row">
+            <button class="mini" id="btnPick">选择目录…</button>
+            <button class="mini" id="btnReveal">在 Finder 中显示</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">端口</div>
+          <div class="row">
+            <input id="portInput" class="mono" type="number" min="1024" max="65535" value="8787" />
+            <button class="mini" id="btnSavePort">保存</button>
+          </div>
+          <div class="hint">改端口后需重启服务生效；App 侧的服务地址也要同步改。</div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">运行环境</div>
+          <dl class="kv">
+            <dt>Python</dt><dd class="mono" id="pythonPath">–</dd>
+            <dt>PID</dt><dd class="mono" id="pidText">–</dd>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="list-pane">
+        <div class="pane-head">
+          <span class="pane-title">请求</span>
+          <span class="mono dim" id="jobTotal">0</span>
+          <input id="jobSearch" placeholder="搜编号 / 组合 / IP" />
+          <select id="statusSel">
+            <option value="">全部状态</option>
+            <option value="succeeded">成功</option>
+            <option value="processing">处理中</option>
+            <option value="cancelled">已取消</option>
+            <option value="failed">失败</option>
+          </select>
+        </div>
+        <div id="jobList" class="job-list">
+          <div class="empty" id="jobEmpty">服务未运行，或还没有请求。</div>
+        </div>
+        <div class="pager">
+          <button class="mini" id="btnPrev" disabled>上一页</button>
+          <span class="mono dim" id="pageInfo">1 / 1</span>
+          <button class="mini" id="btnNext" disabled>下一页</button>
+        </div>
+      </section>
+
+      <section class="detail-pane" id="detailPane">
+        <div class="empty" id="detailEmpty">选择左侧一条请求，看它到底发了什么、服务怎么解析、返回了哪套图。</div>
+        <div id="detailBody" class="detail-body" hidden></div>
+      </section>
+    </main>
+
+    <footer class="logs">
+      <div class="log-head">
+        <span class="pane-title">服务日志</span>
+        <input id="logFilter" placeholder="过滤关键字，如 F0145 / Traceback" />
+        <label class="check"><input type="checkbox" id="logFollow" checked /> 跟随</label>
+        <label class="check"><input type="checkbox" id="logHideNoise" checked /> 隐藏自省</label>
+        <label class="check"><input type="checkbox" id="logErrOnly" /> 只看错误</label>
+        <button class="mini" id="btnCopyLogs">复制</button>
+        <button class="mini" id="btnClearLogs">清空</button>
+        <span class="mono dim" id="logCount">0 行</span>
+      </div>
+      <div id="logView" class="log-view"></div>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

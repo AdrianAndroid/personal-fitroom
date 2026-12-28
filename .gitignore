@@ -2,7 +2,7 @@
 .DS_Store
 .AppleDouble
 .LSOverride
-Icon?
+/Icon?
 
 # Claude Code 本机配置
 .claude/settings.local.json
@@ -97,3 +97,8 @@ assets/tryon2d-full-matrix/*/*.jpg
 tools/mock-tryon-api/pool/**/*.jpg
 # mock 服务运行时数据：sqlite、上传图、缩略图
 tools/mock-tryon-api/data/
+
+# Tauri 桌面客户端：依赖与构建产物不入库（图标保留）
+apps/mock-console/node_modules/
+apps/mock-console/src-tauri/target/
+apps/mock-console/src-tauri/gen/
