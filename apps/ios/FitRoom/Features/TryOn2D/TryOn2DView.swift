@@ -211,9 +211,12 @@ struct TryOn2DView: View {
                 if let image {
                     Image(uiImage: image)
                         .resizable()
-                        // 按原比例完整显示整张人像，不裁头脚
-                        .scaledToFit()
+                        // 成品是 2:3 统一画幅、人物高度占 91%，两侧是空白：铺满（只裁空白边），
+                        // 人像原片很窄就等比放进画布 —— 两种都按「高度」归一，
+                        // 换装前后模特的高度与落位一致，不会一出图就「变小」
+                        .aspectRatio(contentMode: tryOnImage == nil ? .fit : .fill)
                         .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
                         .offset(x: dragOffset * 0.28)
                         .accessibilityIdentifier("tryOn2DImage")
                 } else {
