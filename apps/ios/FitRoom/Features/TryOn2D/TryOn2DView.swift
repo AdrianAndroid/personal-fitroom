@@ -26,6 +26,8 @@ struct TryOn2DView: View {
     @State private var phase: Phase = .idle
     /// 成品缓存写完 +1，用来触发画布重读磁盘
     @State private var cacheVersion = 0
+    /// 每次出图 +1：换单品时旧请求的结果不能覆盖新画布
+    @State private var generationToken = 0
 
     enum Phase: Equatable {
         case idle
@@ -402,7 +404,7 @@ struct TryOn2DView: View {
 
     @ViewBuilder
     private var pickerSections: some View {
-        Text("单品都来自我的相册录入；缺的先去衣橱左上角 ＋ 录入。选好后点画布上的「生成试穿图」。")
+        Text("单品都来自我的相册录入；缺的先去衣橱左上角 ＋ 录入。选好后会自动出图，想重新出图点顶部 ✨。")
             .font(.system(size: 10.5))
             .foregroundStyle(FitRoomTheme.secondary)
             .padding(.bottom, 2)
@@ -586,6 +588,8 @@ struct TryOn2DView: View {
             return
         }
         let base = model.settings.serviceBaseURLRaw
+        generationToken += 1
+        let token = generationToken
         phase = .generating(0.02)
         Task {
             do {
@@ -595,9 +599,11 @@ struct TryOn2DView: View {
                     baseURL: base
                 ) { value in
                     Task { @MainActor in
+                        guard token == generationToken else { return }
                         if case .generating = phase { phase = .generating(value) }
                     }
                 }
+                guard token == generationToken else { return }
                 // 服务返回的 8 张图持久保存为成品，下次打开「成品」Tab 直接显示
                 let title = comboTitleBase.isEmpty ? "未命名成品" : comboTitleBase
                 _ = model.addResult(
@@ -611,14 +617,25 @@ struct TryOn2DView: View {
                 angle = .front
                 onGenerated?()
             } catch {
+                guard token == generationToken else { return }
                 phase = .failed(error.localizedDescription)
             }
         }
     }
 
     private func cancelGeneration() {
+        // 让在途请求的结果作废，画布不再被它推着走
+        generationToken += 1
         TryOn2DService.shared.cancel()
         phase = .idle
+    }
+
+    /// 换单品后：这套已经有成品就直接换图；没有就自动出一张，不用再点一次生成
+    private func autoGenerateIfNeeded() {
+        guard canGenerate, resolution.folder == nil else { return }
+        // 没填服务地址时不自动发请求，免得每换一件都弹一次失败
+        guard TryOn2DService.baseURL(from: model.settings.serviceBaseURLRaw) != nil else { return }
+        generate()
     }
 
     private func openPicker() {
@@ -663,6 +680,7 @@ struct TryOn2DView: View {
         case .outerwear: model.remove(.top)
         default: break
         }
+        autoGenerateIfNeeded()
     }
 
     private func clear(_ slot: TryOn2DSlot) {
@@ -672,6 +690,7 @@ struct TryOn2DView: View {
         default: return
         }
         model.remove(slot.garmentSlot)
+        autoGenerateIfNeeded()
     }
 
     /// 从 StudioViewModel 回读当前搭配（打开「搭配」里的一条、或在衣橱里换了衣服）
