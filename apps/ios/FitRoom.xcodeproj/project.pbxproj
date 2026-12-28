@@ -11,13 +11,11 @@
 		046785EF33C9E528CAF9AE0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2038078F252FD2FAB63AE01B /* Assets.xcassets */; };
 		0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629B2E68B00B29196D3441C1 /* OutfitsView.swift */; };
 		0A297F924EA5F55E5D8889CD /* TryOn2DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E6550BED1170AB52E60966 /* TryOn2DView.swift */; };
-		1106B01DFAD937E2C077E109 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72BB46743674DE8724A3733E /* ResultsView.swift */; };
 		27049A2EF5B9B6928B026DBD /* WardrobeItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ECAA5740F898EAE6F266CF /* WardrobeItem.swift */; };
 		3D65BC535F5381FF86542D69 /* DeviceAcceptanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586442DF4C6A82277A6ED3A5 /* DeviceAcceptanceTests.swift */; };
 		40F8C7AE532A533121C0EBAF /* AngleCompass.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB38D27FA0075C979B991A90 /* AngleCompass.swift */; };
 		5C607ECCF3EBEFEA071B35BA /* ItemImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADEE49A506113CFCEDA0663 /* ItemImporter.swift */; };
 		5D8FCB76FCE2CDD441116347 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F1BB2E56F59BE8BE9BB724 /* Theme.swift */; };
-		74249879769EA9780340EF3A /* SavedResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CECC94D40B0A14E7AE2EFF /* SavedResult.swift */; };
 		75B1A9E935261E0A5E3C49C9 /* TryOn2DCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BF99178AFA798C9B578F3C /* TryOn2DCache.swift */; };
 		79C47D2D3E670C9B537AEA15 /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C29A6BBF8EABA47592CC6B /* StudioViewModel.swift */; };
 		A81720EDC4D5D65605AF17D0 /* TryOn2D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575E29999F6C80E8B0E7FCEF /* TryOn2D.swift */; };
@@ -67,7 +65,6 @@
 		629B2E68B00B29196D3441C1 /* OutfitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitsView.swift; sourceTree = "<group>"; };
 		6808DC0E4114F6F5C33A49A3 /* ItemRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRepository.swift; sourceTree = "<group>"; };
 		6D813FE1AA8C26C43BE6836F /* FitRoomUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		72BB46743674DE8724A3733E /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
 		79E4F7226465CB23073B2BC6 /* FitRoomTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FitRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7FB3C7FA04A63D69DBA9F174 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		98895B5C358F08821C091217 /* FitRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomApp.swift; sourceTree = "<group>"; };
@@ -75,7 +72,6 @@
 		AEEB194CCDF0196CDBC13E99 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B0E6550BED1170AB52E60966 /* TryOn2DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOn2DView.swift; sourceTree = "<group>"; };
 		B2BF99178AFA798C9B578F3C /* TryOn2DCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOn2DCache.swift; sourceTree = "<group>"; };
-		B3CECC94D40B0A14E7AE2EFF /* SavedResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedResult.swift; sourceTree = "<group>"; };
 		BB3021E4830F0288CAC0C0BB /* Outfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit.swift; sourceTree = "<group>"; };
 		BE923E582D091CCEDC862E44 /* Garment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Garment.swift; sourceTree = "<group>"; };
 		C1DC354B27D3439A55960F70 /* FitRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitRoomTests.swift; sourceTree = "<group>"; };
@@ -107,7 +103,6 @@
 				CADEE49A506113CFCEDA0663 /* ItemImporter.swift */,
 				6808DC0E4114F6F5C33A49A3 /* ItemRepository.swift */,
 				BB3021E4830F0288CAC0C0BB /* Outfit.swift */,
-				B3CECC94D40B0A14E7AE2EFF /* SavedResult.swift */,
 				575E29999F6C80E8B0E7FCEF /* TryOn2D.swift */,
 				B2BF99178AFA798C9B578F3C /* TryOn2DCache.swift */,
 				AB74D00C74B0E4783F7E6792 /* TryOn2DService.swift */,
@@ -123,7 +118,6 @@
 				8C7011FCA05AE11DD899A271 /* Intake */,
 				3CE9298E5961F1CC68A576EC /* Looks */,
 				4B79E17B9BC733DAC084E159 /* Outfits */,
-				9C67A7B955315DE1A9C6D854 /* Results */,
 				5E59683B247F21A00DD1178B /* Settings */,
 				931A4DA8AF45BA26E2B4BD74 /* Shared */,
 				B0A3E89C970ED5FC729363BB /* Studio */,
@@ -215,14 +209,6 @@
 				F3C29A6BBF8EABA47592CC6B /* StudioViewModel.swift */,
 			);
 			path = Shared;
-			sourceTree = "<group>";
-		};
-		9C67A7B955315DE1A9C6D854 /* Results */ = {
-			isa = PBXGroup;
-			children = (
-				72BB46743674DE8724A3733E /* ResultsView.swift */,
-			);
-			path = Results;
 			sourceTree = "<group>";
 		};
 		AD1A4D9FCFE3BE3D347C922E /* App */ = {
@@ -424,9 +410,7 @@
 				B55AD22FC9FBAA0FDFCAB3B7 /* JSONLocalStore.swift in Sources */,
 				BA63FFDA453F0099A56275EC /* Outfit.swift in Sources */,
 				0A18760E293E801C99FD3D86 /* OutfitsView.swift in Sources */,
-				1106B01DFAD937E2C077E109 /* ResultsView.swift in Sources */,
 				BFEB40BAFAFE272DC027E06F /* RootView.swift in Sources */,
-				74249879769EA9780340EF3A /* SavedResult.swift in Sources */,
 				BC6DBFE1F7D946019464C4B1 /* SettingsView.swift in Sources */,
 				01A55687DC43A2099C3BE223 /* SlotRail.swift in Sources */,
 				79C47D2D3E670C9B537AEA15 /* StudioViewModel.swift in Sources */,

@@ -209,8 +209,6 @@ struct SettingsView: View {
             divider
             infoRow(title: "我的库", value: myLibrarySummary)
             divider
-            infoRow(title: "已保存成品", value: "\(model.results.count) 套")
-            divider
             infoRow(title: "版本", value: appVersion)
             divider
             infoRow(title: "数据", value: "照片只发往你设置的试穿服务")

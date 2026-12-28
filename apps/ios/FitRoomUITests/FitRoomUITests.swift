@@ -32,31 +32,26 @@ final class FitRoomUITests: XCTestCase {
         return false
     }
 
-    /// 成品 Tab 为首屏，另有 2D 试穿 / 衣橱；空库时成品页给「去试穿」，试穿页给生成入口
+    /// 2D 试穿是第一个 Tab 也是首屏；成品层撤掉后不该再有「成品」Tab
     @MainActor
-    func testTabsExposeResultsTryOnAndWardrobe() throws {
+    func testTryOn2DIsFirstTab() throws {
         resetTestData()
         let app = XCUIApplication()
         app.launchArguments = ["-fitroom.ui-tests"]
         app.launch()
         dismissSystemAlerts()
 
-        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].exists)
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.tabBars.buttons["衣橱"].exists)
+        XCTAssertFalse(app.tabBars.buttons["成品"].exists, "成品层撤掉后不该再有「成品」Tab")
         XCTAssertFalse(app.tabBars.buttons["3D 试穿"].exists)
         XCTAssertFalse(app.tabBars.buttons["搭配"].exists)
 
-        // 没有成品时先停在成品空态，点「去试穿」才进试穿页
-        XCTAssertTrue(app.descendants(matching: .any)["resultEmpty"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.images["resultImage"].exists, "空库不该预置成品图")
-        app.buttons["resultGoTryOn"].tap()
-        XCTAssertTrue(app.buttons["angleCenter"].waitForExistence(timeout: 10),
-                      "点「去试穿」应进入 2D 试穿页")
-        // 真机验收会注入用户人像与单品：空库给「先在衣橱选好单品」，有录入素材时画布显示人像
-        if app.descendants(matching: .any)["tryOn2DMissing"].exists {
-            XCTAssertFalse(app.images["tryOn2DImage"].exists, "空库不该预置成品图")
-        }
+        // 第一个位置必须是 2D 试穿
+        XCTAssertEqual(app.tabBars.buttons.element(boundBy: 0).label, "2D 试穿")
+
+        // 启动就停在试穿页：方位按钮在，不需要先点任何 Tab
+        XCTAssertTrue(app.buttons["angleCenter"].waitForExistence(timeout: 10))
     }
 
     @MainActor
@@ -101,10 +96,7 @@ final class FitRoomUITests: XCTestCase {
         app.launch()
         dismissSystemAlerts()
 
-        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["resultOpenSettings"].exists, "成品首屏也要能打开设置")
-        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].exists)
-        app.tabBars.buttons["2D 试穿"].tap()
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
 
         let gear = app.buttons["openSettings"]
         XCTAssertTrue(gear.waitForExistence(timeout: 10))

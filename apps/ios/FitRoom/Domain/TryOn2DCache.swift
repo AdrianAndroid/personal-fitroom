@@ -1,12 +1,11 @@
 import Foundation
 import UIKit
 
-/// 成品存储：临时缓存在 `Caches/tryon/<签名>/`，持久成品在
-/// `Application Support/FitRoom/Results/<成品 id>/`，两者都是 8 张方位图。
+/// 成品存储：只放 `Caches/tryon/<签名>/`，每套 8 张方位图。
 ///
-/// - 临时缓存可被系统清理，设置页可一键清，不影响已保存成品；
-/// - 持久成品由 `SavedResult` 索引，下次打开「成品」Tab 直接显示；
-/// - 目录名用本地签名或本地 UUID，App 里不出现服务端编号。
+/// - 成品唯一来源是服务返回；App 不另存一份，也不进库；
+/// - 可被系统清理，设置页也能一键清；
+/// - 目录名用本地签名，App 里不出现服务端编号。
 enum TryOn2DCache {
     /// 8 个方位，顺序与 `TryOn2DViewAngle.allCases` 一致
     static let angles = TryOn2DViewAngle.allCases
@@ -14,14 +13,6 @@ enum TryOn2DCache {
     static var root: URL {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         let dir = base.appendingPathComponent("tryon", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir
-    }
-
-    /// 持久成品根目录（不会被系统当缓存清掉）
-    static var resultsRoot: URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("FitRoom/Results", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }
@@ -78,7 +69,7 @@ enum TryOn2DCache {
         }
     }
 
-    /// 清空全部临时成品缓存，返回删掉的套数；不影响已保存成品
+    /// 清空全部成品缓存，返回删掉的套数
     @discardableResult
     static func clear() -> Int {
         let fm = FileManager.default
@@ -88,61 +79,6 @@ enum TryOn2DCache {
             if (try? fm.removeItem(at: root.appendingPathComponent(name))) != nil { removed += 1 }
         }
         return removed
-    }
-
-    // MARK: - 持久成品
-
-    static func resultsDirectory(_ id: UUID) -> URL {
-        resultsRoot.appendingPathComponent(id.uuidString, isDirectory: true)
-    }
-
-    static func hasResultSet(_ id: UUID) -> Bool {
-        FileManager.default.fileExists(
-            atPath: resultsDirectory(id).appendingPathComponent("\(TryOn2DViewAngle.front.fileName).jpg").path
-        )
-    }
-
-    static func resultImage(_ id: UUID, angle: TryOn2DViewAngle) -> UIImage? {
-        let url = resultsDirectory(id).appendingPathComponent("\(angle.fileName).jpg")
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            guard angle != .front else { return nil }
-            return resultImage(id, angle: .front)
-        }
-        return UIImage(contentsOfFile: url.path)
-    }
-
-    @discardableResult
-    static func storeResult(_ id: UUID, angle: TryOn2DViewAngle, data: Data) -> Bool {
-        let dir = resultsDirectory(id)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        do {
-            try data.write(to: dir.appendingPathComponent("\(angle.fileName).jpg"), options: .atomic)
-            return true
-        } catch {
-            print("[FitRoom] 成品保存失败 \(id)/\(angle.fileName)：\(error)")
-            return false
-        }
-    }
-
-    /// 把一次服务生成的临时缓存 8 方位图复制进持久成品目录，返回写入张数
-    @discardableResult
-    static func copyCacheToResult(signature: String, id: UUID) -> Int {
-        let fm = FileManager.default
-        let source = directory(signature)
-        let target = resultsDirectory(id)
-        try? fm.createDirectory(at: target, withIntermediateDirectories: true)
-        var written = 0
-        for angle in angles {
-            let from = source.appendingPathComponent("\(angle.fileName).jpg")
-            guard let data = try? Data(contentsOf: from),
-                  storeResult(id, angle: angle, data: data) else { continue }
-            written += 1
-        }
-        return written
-    }
-
-    static func deleteResult(_ id: UUID) {
-        try? FileManager.default.removeItem(at: resultsDirectory(id))
     }
 
     struct Stats: Equatable {

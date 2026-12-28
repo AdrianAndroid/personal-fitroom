@@ -604,14 +604,7 @@ struct TryOn2DView: View {
                     }
                 }
                 guard token == generationToken else { return }
-                // 服务返回的 8 张图持久保存为成品，下次打开「成品」Tab 直接显示
-                let title = comboTitleBase.isEmpty ? "未命名成品" : comboTitleBase
-                _ = model.addResult(
-                    title: title,
-                    avatarID: avatar.id,
-                    garmentIDs: items.map(\.id),
-                    from: generated.signature
-                )
+                // 8 张图已经落在 Caches/tryon/<签名>/，画布直接读它；不再另存一份成品
                 cacheVersion += 1
                 phase = .idle
                 angle = .front

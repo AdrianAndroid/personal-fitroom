@@ -502,40 +502,81 @@ final class TryOn2DCacheTests: XCTestCase {
         XCTAssertEqual(TryOn2DCache.stats.images, 0)
     }
 
-    func testSavedResultSurvivesCacheClearAndDelete() {
-        let signature = "stestresult01"
-        let id = UUID()
-        defer { TryOn2DCache.deleteResult(id) }
+}
 
-        XCTAssertTrue(TryOn2DCache.store(signature, angle: .front, data: jpeg()))
-        XCTAssertTrue(TryOn2DCache.store(signature, angle: .back, data: jpeg()))
-        XCTAssertEqual(TryOn2DCache.copyCacheToResult(signature: signature, id: id), 2)
+// MARK: - 快照兼容：老文件必须读得回来
 
-        // 清掉临时缓存，持久成品仍在
-        XCTAssertEqual(TryOn2DCache.clear(), 1)
-        XCTAssertTrue(TryOn2DCache.hasResultSet(id))
-        XCTAssertNotNil(TryOn2DCache.resultImage(id, angle: .front))
-        XCTAssertNotNil(TryOn2DCache.resultImage(id, angle: .back))
-
-        TryOn2DCache.deleteResult(id)
-        XCTAssertFalse(TryOn2DCache.hasResultSet(id))
-        XCTAssertNil(TryOn2DCache.resultImage(id, angle: .front))
+final class LocalSnapshotCompatibilityTests: XCTestCase {
+    private func decode(_ json: String) throws -> LocalSnapshot {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(LocalSnapshot.self, from: Data(json.utf8))
     }
 
-    func testSnapshotRoundTripsResultsAndOldSnapshotDefaultsEmpty() throws {
-        let result = SavedResult(title: "绿卫衣 · 牛仔裤", avatarID: "user:a", garmentIDs: ["t1", "b1", "s1"])
-        let snapshot = LocalSnapshot(draft: .default, outfits: [], results: [result])
-        let data = try JSONEncoder().encode(snapshot)
-        let decoded = try JSONDecoder().decode(LocalSnapshot.self, from: data)
-        XCTAssertEqual(decoded.results, [result])
-
+    /// 回归：老快照的 selections 是「对象」形态（枚举做 key），之前整份读失败 → 弹「本地数据无法读取」
+    func testLegacySnapshotWithObjectSelectionsLoads() throws {
         let legacy = """
-        {"schemaVersion": 2, "draft": \(String(data: try JSONEncoder().encode(StudioDraft.default), encoding: .utf8)!),
-         "outfits": [], "settings": {"onlyCompatibleByDefault": true, "showStandInHints": false,
-         "avatarIDRaw": "", "serviceBaseURLRaw": "", "defaultAngleRaw": "front"}}
-        """.data(using: .utf8)!
-        let old = try JSONDecoder().decode(LocalSnapshot.self, from: legacy)
-        XCTAssertTrue(old.results.isEmpty, "旧快照没有 results 字段时应回落空数组")
+        {"schemaVersion": 2,
+         "draft": {"profile": {"schemaVersion": 1, "heightCm": 170, "weightKg": 65, "waist": 0.75, "shoulder": 0},
+                   "selections": {"top": {"assetID": "user:t", "colorID": "paper"},
+                                  "bottom": {"assetID": "user:b", "colorID": "paper"},
+                                  "shoes": {"assetID": "user:s", "colorID": "paper"}},
+                   "camera": {"yaw": 0, "pitch": 0.08, "distance": 2.5},
+                   "currentOutfitID": null},
+         "outfits": [],
+         "results": [],
+         "settings": {"defaultAngleRaw": "front", "avatarIDRaw": "user:a",
+                      "serviceBaseURLRaw": "http://192.168.1.8:8787"}}
+        """
+        let snapshot = try decode(legacy)
+        XCTAssertEqual(snapshot.draft.selections[.top]?.assetID, "user:t")
+        XCTAssertEqual(snapshot.draft.selections.count, 3)
+        XCTAssertEqual(snapshot.settings.serviceBaseURLRaw, "http://192.168.1.8:8787")
+    }
+
+    /// 老文件带已撤掉的 results 段，也不该挡着读
+    func testSnapshotIgnoresRemovedResultsSection() throws {
+        let legacy = """
+        {"schemaVersion": 2,
+         "draft": {"profile": {"schemaVersion": 1, "heightCm": 170, "weightKg": 65, "waist": 0.75, "shoulder": 0},
+                   "selections": {"top": {"assetID": "user:t", "colorID": "paper"}},
+                   "camera": {"yaw": 0, "pitch": 0.08, "distance": 2.5},
+                   "currentOutfitID": null},
+         "outfits": [],
+         "results": [{"id": "11111111-1111-4111-8111-111111111111", "title": "旧成品",
+                      "avatarID": "user:a", "garmentIDs": ["t"], "updatedAt": "2026-12-27T15:00:00Z"}],
+         "settings": {}}
+        """
+        let snapshot = try decode(legacy)
+        XCTAssertEqual(snapshot.draft.selections[.top]?.assetID, "user:t")
+    }
+
+    /// App 自己写出去的快照必须能自己读回来
+    func testSnapshotRoundTripKeepsSelections() throws {
+        var draft = StudioDraft.default
+        draft.selections = [.top: GarmentSelection(assetID: "user:t", colorID: "paper")]
+        let snapshot = LocalSnapshot(draft: draft, outfits: [])
+
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let decoded = try decoder.decode(LocalSnapshot.self, from: encoder.encode(snapshot))
+        XCTAssertEqual(decoded.draft.selections[.top]?.assetID, "user:t")
+    }
+
+    /// 真的读不回来时，坏文件要先备份，别被下一次自动保存覆盖掉
+    func testBrokenFileIsBackedUpBeforeGivingUp() throws {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("fitroom-broken-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let store = JSONLocalStore(directory: dir)
+        try Data("{ 这不是 json".utf8).write(to: store.fileURL)
+
+        XCTAssertThrowsError(try store.load())
+
+        let names = try FileManager.default.contentsOfDirectory(atPath: dir.path)
+        XCTAssertEqual(names.filter { $0.contains(".bak-") }.count, 1, "坏文件要留 .bak 备份")
     }
 }
 

@@ -41,6 +41,34 @@ struct Outfit: Codable, Identifiable, Equatable {
         self.camera = camera
         self.updatedAt = updatedAt
     }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        profile = try container.decode(AvatarProfile.self, forKey: .profile)
+        selections = try SlotSelectionsCoding.decode(container, .selections)
+        camera = try container.decode(CameraState.self, forKey: .camera)
+        updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+    }
+}
+
+/// 槽位字典的兼容解码：同为 `[GarmentSlot: GarmentSelection]`，
+/// Swift 在不同路径上会编成「对象」或「键值数组」两种形态，老快照必须两种都认。
+enum SlotSelectionsCoding {
+    static func decode<K: CodingKey>(
+        _ container: KeyedDecodingContainer<K>,
+        _ key: K
+    ) throws -> [GarmentSlot: GarmentSelection] {
+        if let object = try? container.decode([String: GarmentSelection].self, forKey: key) {
+            var result: [GarmentSlot: GarmentSelection] = [:]
+            for (raw, selection) in object {
+                if let slot = GarmentSlot(rawValue: raw) { result[slot] = selection }
+            }
+            return result
+        }
+        return try container.decode([GarmentSlot: GarmentSelection].self, forKey: key)
+    }
 }
 
 struct StudioDraft: Codable, Equatable {
@@ -48,6 +76,26 @@ struct StudioDraft: Codable, Equatable {
     var selections: [GarmentSlot: GarmentSelection]
     var camera: CameraState
     var currentOutfitID: UUID?
+
+    init(
+        profile: AvatarProfile,
+        selections: [GarmentSlot: GarmentSelection],
+        camera: CameraState,
+        currentOutfitID: UUID?
+    ) {
+        self.profile = profile
+        self.selections = selections
+        self.camera = camera
+        self.currentOutfitID = currentOutfitID
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        profile = try container.decode(AvatarProfile.self, forKey: .profile)
+        selections = try SlotSelectionsCoding.decode(container, .selections)
+        camera = try container.decode(CameraState.self, forKey: .camera)
+        currentOutfitID = try container.decodeIfPresent(UUID.self, forKey: .currentOutfitID)
+    }
 
     static let `default` = StudioDraft(
         profile: .default,
@@ -63,21 +111,17 @@ struct LocalSnapshot: Codable, Equatable {
     var schemaVersion: Int
     var draft: StudioDraft
     var outfits: [Outfit]
-    /// 服务返回后持久保存的成品。老文件没有这一段时回落空数组，不占 schemaVersion。
-    var results: [SavedResult]
     /// 本机偏好。老文件没有这一段时回落默认值，所以不占 schemaVersion。
     var settings: AppSettings
 
     init(
         draft: StudioDraft,
         outfits: [Outfit],
-        results: [SavedResult] = [],
         settings: AppSettings = .default
     ) {
         schemaVersion = Self.supportedSchemaVersion
         self.draft = draft
         self.outfits = outfits
-        self.results = results
         self.settings = settings
     }
 
@@ -90,7 +134,6 @@ struct LocalSnapshot: Codable, Equatable {
         }
         draft = try container.decode(StudioDraft.self, forKey: .draft)
         outfits = try container.decode([Outfit].self, forKey: .outfits)
-        results = try container.decodeIfPresent([SavedResult].self, forKey: .results) ?? []
         // 成片层已撤掉：老文件里若还有 shots 段，解码时直接忽略
         settings = try container.decodeIfPresent(AppSettings.self, forKey: .settings) ?? .default
     }

@@ -16,9 +16,8 @@ final class DeviceAcceptanceTests: XCTestCase {
         app.launch()
         dismissSystemAlerts()
 
-        // 启动落在「成品」Tab，先切到 2D 试穿
-        XCTAssertTrue(app.tabBars.buttons["成品"].waitForExistence(timeout: 8))
-        app.tabBars.buttons["2D 试穿"].tap()
+        // 启动就落在 2D 试穿（成品层已撤掉，成品只看画布）
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 8))
 
         // 没注入验收单品时跳过（常规测试环境：rail-top 空库也在，必须看选择器里有没有注入项）
         guard app.buttons["rail-top"].waitForExistence(timeout: 8),
@@ -31,34 +30,22 @@ final class DeviceAcceptanceTests: XCTestCase {
         select("rail-bottom", item: "accept-bottom", app: app)
         select("rail-shoes", item: "accept-shoes", app: app)
 
-        // 2) 重启确认选中项持久化，并让画布从模型回读
+        // 2) 选完会自动出图（不需要再点生成），等画布出现服务返回的成品
+        XCTAssertTrue(app.images["tryOn2DImage"].waitForExistence(timeout: 30),
+                      "选齐单品后应自动出图并显示在画布上")
+
+        // 3) 8 方位可切换
+        XCTAssertTrue(app.buttons["angleNext"].waitForExistence(timeout: 5))
+        app.buttons["angleNext"].tap()
+        XCTAssertTrue(app.buttons["angleCenter"].label.contains("右前45"))
+
+        // 4) 杀进程重开：选中项与成品都还在（成品读 Caches，不进库、不打包）
         app.terminate()
         app.launch()
         dismissSystemAlerts()
-        app.tabBars.buttons["2D 试穿"].tap()
-
-        // 3) 顶部生成按钮可用，点击触发真实网络请求
-        let generateTop = app.buttons["tryOn2DGenerateTop"]
-        XCTAssertTrue(generateTop.waitForExistence(timeout: 8))
-        XCTAssertTrue(generateTop.isEnabled, "选齐人像 + 三件单品后应能生成")
-        generateTop.tap()
-
-        // 4) 首次联网时 iOS 会弹「允许 FitRoom 使用无线数据？」，放行后再等生成
-        Thread.sleep(forTimeInterval: 1.0)
-        dismissSystemAlerts()
-        Thread.sleep(forTimeInterval: 8)
-
-        // 5) 生成成功后自动切回「成品」Tab；杀进程重开仍直接显示成品，8 方位可切换
-        XCTAssertTrue(app.images["resultImage"].waitForExistence(timeout: 15),
-                      "生成成功后应自动回到成品 Tab 并显示成品")
-        app.terminate()
-        app.launch()
-        dismissSystemAlerts()
-        XCTAssertTrue(app.images["resultImage"].waitForExistence(timeout: 15),
-                      "重启后成品 Tab 应直接显示已保存的成品")
-        XCTAssertTrue(app.buttons["resultForceUpdate"].waitForExistence(timeout: 5))
-        app.buttons["resultAngle-fr45"].tap()
-        XCTAssertTrue(app.buttons["resultAngle-fr45"].exists)
+        XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.images["tryOn2DImage"].waitForExistence(timeout: 15),
+                      "重启后缓存里的成品应直接显示")
     }
 
     @discardableResult

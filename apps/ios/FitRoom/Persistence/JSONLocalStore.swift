@@ -44,12 +44,22 @@ struct JSONLocalStore: FitRoomPersisting {
             decoder.dateDecodingStrategy = .iso8601
             return try decoder.decode(LocalSnapshot.self, from: data)
         } catch let error as LocalStoreError {
+            backupBrokenFile()
             throw error
         } catch let error as AvatarValidationError {
+            backupBrokenFile()
             throw error
         } catch {
+            backupBrokenFile()
             throw LocalStoreError.invalidData
         }
+    }
+
+    /// 读不回来时先留一份证据：否则下一次自动保存会把用户的旧数据直接覆盖掉
+    private func backupBrokenFile() {
+        let stamp = Int(Date().timeIntervalSince1970)
+        let backup = fileURL.appendingPathExtension("bak-\(stamp)")
+        try? FileManager.default.copyItem(at: fileURL, to: backup)
     }
 
     func save(_ snapshot: LocalSnapshot) throws {
