@@ -1,4 +1,5 @@
 mod api;
+mod control;
 mod service;
 
 use std::sync::Arc;
@@ -11,7 +12,8 @@ fn main() {
             let state = app.state::<service::ServiceState>();
             let st = Arc::clone(&state.0);
             service::restore_config(&st);
-            service::spawn_ticker(app.handle().clone(), st);
+            service::spawn_ticker(app.handle().clone(), Arc::clone(&st));
+            control::spawn(app.handle().clone(), st);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -28,12 +30,20 @@ fn main() {
             service::service_logs_clear,
             api::api_get,
             api::copy_text,
+            control::control_info,
+            control::control_tail,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app_handle, event| match event {
-            tauri::RunEvent::ExitRequested { .. } => service::shutdown(app_handle),
-            tauri::RunEvent::Exit => service::shutdown(app_handle),
+            tauri::RunEvent::ExitRequested { .. } => {
+                service::shutdown(app_handle);
+                control::cleanup();
+            }
+            tauri::RunEvent::Exit => {
+                service::shutdown(app_handle);
+                control::cleanup();
+            }
             _ => {}
         });
 }

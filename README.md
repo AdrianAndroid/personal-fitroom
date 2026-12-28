@@ -25,6 +25,26 @@
 同一条请求往下就是 **8 个方位**（front / fr45 / right / br45 / back / b45 / left / fl45）和原始响应 JSON，
 用来核对「App 上传的图 → 服务解析出的组合 → 回放的套图」是不是对得上。
 
+<img src="docs/assets/screenshots/mock-console-commands.jpg" width="820" alt="控制台里的控制通道面板：socket 路径、mockctl 示例、最近收到的命令与返回" />
+
+**给 Agent 留的后门（控制通道）**：控制台自带一个本地 Unix socket，命令进来由它自己执行——
+启停 Python 进程、读它自己的日志、代查服务 API。所以 PID / 日志 / 状态只有一个真相源，
+Agent 发完命令，窗口里的状态灯、概览、请求列表、命令面板会立刻跟着变。
+
+```bash
+./scripts/mockctl status                    # 运行中? PID 多少? 回放了几套
+./scripts/mockctl start --port 8787         # 由控制台拉起 python，窗口同步变「运行中」
+./scripts/mockctl jobs --limit 5            # 代查最近 5 条请求
+./scripts/mockctl logs --limit 40           # 控制台自己的日志尾部
+./scripts/mockctl stop                      # 停服务；控制台仍是唯一控制器
+```
+
+- socket：`~/Library/Application Support/FitRoomMockConsole/control.sock`（`0600`，不占 TCP 端口、局域网不可达）
+- 协议：一行 JSON 请求 → 一行 JSON 响应，`{"cmd":"start","args":{"port":8787}}`
+- 命令集：`status / start / stop / restart / logs / jobs / job / pool / open / reveal / help`
+- 退出码：`0` 成功、`2` 控制台没开、`3` 命令失败、`4` 参数错
+- 不做独立 CLI / MCP 进程直连服务：那样会出现两套控制器、PID 对不上
+
 ## 当前口径（改了就是返工）
 
 | 层 | 规则 |

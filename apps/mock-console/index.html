@@ -29,6 +29,7 @@
         <span class="divider"></span>
         <button id="btnPanel" title="用系统浏览器打开完整 Web 观测台">打开 Web 面板</button>
         <button id="btnLan" title="复制局域网地址，填到 iPhone 的试穿服务地址">复制局域网地址</button>
+        <button id="btnCmd" class="ghost" title="Agent 后门：本地 Unix socket 控制通道">命令</button>
       </div>
     </header>
 
@@ -112,6 +113,22 @@
       </div>
       <div id="logView" class="log-view"></div>
     </footer>
+
+    <aside id="cmdPane" class="cmd-pane" hidden>
+      <div class="cmd-head">
+        <span class="pane-title">控制通道 · Agent 后门</span>
+        <span class="mono dim" id="cmdCount">0</span>
+        <button class="mini" id="btnCmdClose">关闭</button>
+      </div>
+      <div class="hint">命令从这里进来，由本客户端执行；启动/停止、日志、请求都是同一份状态。</div>
+      <div class="path mono" id="cmdSock">–</div>
+      <div class="row">
+        <button class="mini" id="btnCopySock">复制 socket 路径</button>
+        <button class="mini" id="btnCopyMockctl">复制示例</button>
+      </div>
+      <pre class="cmd-example mono" id="cmdExample">–</pre>
+      <div class="cmd-list" id="cmdList"><div class="empty">还没收到命令。</div></div>
+    </aside>
 
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.ts"></script>

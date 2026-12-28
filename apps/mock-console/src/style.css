@@ -505,3 +505,104 @@ select {
 ::-webkit-scrollbar-thumb { background: #26303b; border-radius: 5px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-thumb:hover { background: #33404d; background-clip: content-box; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------- 控制通道面板 ---------------- */
+
+.cmd-pane {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: 520px;
+  max-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #14161a;
+  border: 1px solid #2b3038;
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  z-index: 60;
+}
+
+.cmd-pane .cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmd-pane .cmd-head .pane-title {
+  flex: 1;
+}
+
+.cmd-pane .path {
+  padding: 6px 8px;
+  background: #0d0f12;
+  border: 1px solid #24282e;
+  border-radius: 6px;
+  word-break: break-all;
+  font-size: 12px;
+}
+
+.cmd-pane .path.warn {
+  border-color: #6b4a12;
+  color: #d9a33b;
+}
+
+.cmd-pane .cmd-example {
+  margin: 0;
+  padding: 8px 10px;
+  background: #0d0f12;
+  border: 1px solid #24282e;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #93a7bd;
+  white-space: pre-wrap;
+}
+
+.cmd-pane .cmd-list {
+  flex: 1;
+  overflow-y: auto;
+  border-top: 1px solid #22262c;
+  padding-top: 6px;
+}
+
+.cmd-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 2px;
+  border-bottom: 1px solid #1c2026;
+}
+
+.cmd-row .cmd-name {
+  min-width: 64px;
+  font-weight: 600;
+}
+
+.cmd-row .cmd-detail {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.cmd-row .green { color: #48b581; }
+.cmd-row .red { color: #e2685f; }
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #3a4048;
+  color: #cfd6de;
+}
+
+button.ghost:hover {
+  border-color: #4f5762;
+  background: #1a1e24;
+}
+
+.cmd-pane[hidden] {
+  display: none;
+}

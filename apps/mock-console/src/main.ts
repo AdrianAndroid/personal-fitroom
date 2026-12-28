@@ -7,6 +7,10 @@ import { listen } from "@tauri-apps/api/event";
 
 type LogLine = { ts: number; stream: string; line: string };
 
+type CmdRecord = { ts: number; cmd: string; ok: boolean; detail: string };
+
+type ControlInfo = { socket: string; mockctl: string | null; exists: boolean };
+
 type Status = {
   running: boolean;
   pid: number | null;
@@ -37,6 +41,8 @@ const state = {
   follow: true,
   lastJobsSig: "",
   bus: false,
+  cmds: [] as CmdRecord[],
+  control: null as ControlInfo | null,
 };
 
 const $ = (sel: string): any => document.querySelector(sel);
@@ -516,6 +522,19 @@ async function init() {
     void loadJobs(true);
   });
   $("#btnPanel").addEventListener("click", () => invoke("service_open_panel").catch((e) => toast("打不开：" + e)));
+  $("#btnCmd").addEventListener("click", () => {
+    const pane = $("#cmdPane");
+    pane.hidden = !pane.hidden;
+    if (!pane.hidden) void loadControlInfo();
+  });
+  $("#btnCmdClose").addEventListener("click", () => ($("#cmdPane").hidden = true));
+  $("#btnCopySock").addEventListener("click", () => {
+    const p = state.control?.socket;
+    if (p) void copy(p, "socket 路径已复制");
+  });
+  $("#btnCopyMockctl").addEventListener("click", () => {
+    void copy($("#cmdExample").textContent, "示例已复制");
+  });
   $("#btnLan").addEventListener("click", async () => {
     const lan = $("#ovLan").textContent;
     if (lan && lan !== "–") void copy(lan, "已复制局域网地址");
@@ -587,6 +606,7 @@ async function init() {
 
   // 日志事件
   await listen<LogLine[]>("logs:batch", (ev) => appendLogs(ev.payload));
+  await listen<CmdRecord>("control:cmd", (ev) => void onControlCmd(ev.payload));
 
   // 补历史日志
   try {
@@ -595,6 +615,7 @@ async function init() {
   } catch {}
 
   await refreshStatus();
+  await loadControlInfo();
 
   // 首屏若已有服务在跑，拉一次数据
   if (state.status?.running) {
@@ -617,6 +638,62 @@ async function init() {
     if (document.hidden || !state.selectedId) return;
     if (state.detail?.view?.status === "processing") void openJob(state.selectedId);
   }, 1500);
+}
+
+/* ------------------------------------------------------------------ */
+/* 控制通道（Agent 后门）                                               */
+/* ------------------------------------------------------------------ */
+
+async function loadControlInfo() {
+  try {
+    const info = (await invoke("control_info")) as ControlInfo;
+    state.control = info;
+    $("#cmdSock").textContent = info.socket;
+    $("#cmdSock").title = info.socket;
+    const mockctl = info.mockctl || "./scripts/mockctl";
+    $("#cmdExample").textContent =
+      `${mockctl} status\n${mockctl} start --port ${state.status?.port ?? 8787}\n${mockctl} jobs --limit 5`;
+    if (!info.exists) $("#cmdSock").classList.add("warn");
+
+    const tail = (await invoke("control_tail", { limit: 50 })) as CmdRecord[];
+    state.cmds = tail;
+    paintCmds();
+  } catch (e) {
+    console.error("control info", e);
+  }
+}
+
+function paintCmds() {
+  const box = $("#cmdList");
+  $("#cmdCount").textContent = String(state.cmds.length);
+  if (!state.cmds.length) {
+    box.innerHTML = '<div class="empty">还没收到命令。</div>';
+    return;
+  }
+  box.innerHTML = state.cmds
+    .slice()
+    .reverse()
+    .map(
+      (c) => `<div class="cmd-row">
+        <span class="mono dim">${hhmmss(c.ts)}</span>
+        <span class="cmd-name mono ${c.ok ? "green" : "red"}">${esc(c.cmd)}</span>
+        <span class="cmd-detail mono dim" title="${esc(c.detail)}">${esc(c.detail)}</span>
+      </div>`,
+    )
+    .join("");
+}
+
+async function onControlCmd(rec: CmdRecord) {
+  state.cmds.push(rec);
+  while (state.cmds.length > 200) state.cmds.shift();
+  paintCmds();
+  toast(`收到命令：${rec.cmd} · ${rec.ok ? "成功" : "失败"}`, 2600);
+  // 命令由本进程执行 → 立刻刷新窗口里的状态，不等 2s 轮询
+  await refreshStatus();
+  if (state.status?.running) {
+    void loadOverview();
+    void loadJobs(true);
+  }
 }
 
 function debounce(fn: () => void, ms: number) {

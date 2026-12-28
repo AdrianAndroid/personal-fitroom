@@ -59,7 +59,7 @@ struct Config {
     port: Option<u16>,
 }
 
-fn config_dir() -> PathBuf {
+pub fn config_dir() -> PathBuf {
     let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".into());
     PathBuf::from(home).join("Library/Application Support/FitRoomMockConsole")
 }
@@ -87,7 +87,7 @@ fn is_service_root(p: &Path) -> bool {
     p.join("tools/mock-tryon-api/server.py").is_file()
 }
 
-fn detect_root() -> Option<PathBuf> {
+pub fn detect_root() -> Option<PathBuf> {
     let cfg = load_config();
     if let Some(r) = cfg.root.clone() {
         let p = PathBuf::from(r);
@@ -212,7 +212,7 @@ fn is_running(inner: &mut Inner) -> bool {
     }
 }
 
-fn stop_inner(st: &Arc<Mutex<Inner>>) {
+pub fn stop_inner(st: &Arc<Mutex<Inner>>) {
     let child = {
         let mut inner = match st.lock() {
             Ok(v) => v,
@@ -331,8 +331,12 @@ pub async fn service_start(
     state: State<'_, ServiceState>,
     port: Option<u16>,
 ) -> Result<Value, String> {
-    let st = Arc::clone(&state.0);
+    start_service(Arc::clone(&state.0), port).await
+}
 
+/// 真正的启动逻辑：Tauri 命令与控制通道（control.rs）共用同一份实现，
+/// 保证只有一个真相源（PID / 日志 / 端口）。
+pub async fn start_service(st: Arc<Mutex<Inner>>, port: Option<u16>) -> Result<Value, String> {
     let (already, cur_port) = {
         let mut inner = st.lock().map_err(|_| "state locked".to_string())?;
         (is_running(&mut inner), inner.port)
@@ -620,10 +624,27 @@ pub fn service_logs_tail(
     state: State<'_, ServiceState>,
     limit: Option<usize>,
 ) -> Result<Vec<LogLine>, String> {
-    let n = limit.unwrap_or(1000).min(MAX_LOG_LINES);
-    let inner = state.0.lock().map_err(|_| "state locked".to_string())?;
+    Ok(logs_tail(&state.0, limit.unwrap_or(1000)))
+}
+
+/// 控制通道用：取日志环形缓冲尾部。
+pub fn logs_tail(st: &Arc<Mutex<Inner>>, limit: usize) -> Vec<LogLine> {
+    let n = limit.min(MAX_LOG_LINES);
+    let inner = match st.lock() {
+        Ok(v) => v,
+        Err(_) => return Vec::new(),
+    };
     let skip = inner.logs.len().saturating_sub(n);
-    Ok(inner.logs.iter().skip(skip).cloned().collect())
+    inner.logs.iter().skip(skip).cloned().collect()
+}
+
+/// 控制通道用：当前端口 / 服务目录。
+pub fn endpoint_of(st: &Arc<Mutex<Inner>>) -> (u16, Option<PathBuf>) {
+    let inner = match st.lock() {
+        Ok(v) => v,
+        Err(_) => return (8787, None),
+    };
+    (inner.port, inner.root.clone())
 }
 
 #[tauri::command]
