@@ -238,6 +238,52 @@ struct TryOn2DView: View {
                     .padding(10)
                 }
 
+                // 生成中 / 生成失败：不管画布上现在有没有图都要看得见，否则「点了单品没反应」
+                switch phase {
+                case .generating(let value):
+                    VStack {
+                        Spacer()
+                        VStack(spacing: 6) {
+                            ProgressView(value: max(0.02, min(1, value)))
+                                .progressViewStyle(.linear)
+                                .tint(FitRoomTheme.accent)
+                                .frame(width: 168)
+                            Text("正在出图 \(Int(max(0.02, min(1, value)) * 100))%")
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(FitRoomTheme.secondary)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(.white.opacity(0.94), in: Capsule())
+                        .padding(12)
+                        .accessibilityIdentifier("tryOn2DGeneratingOverlay")
+                    }
+                case .failed(let message):
+                    VStack {
+                        Spacer()
+                        HStack(spacing: 8) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.system(size: 11))
+                                .foregroundStyle(FitRoomTheme.accent)
+                            Text(message)
+                                .font(.system(size: 10.5, weight: .medium))
+                                .lineLimit(2)
+                                .foregroundStyle(FitRoomTheme.ink.opacity(0.8))
+                            Button("重试") { generate() }
+                                .buttonStyle(.plain)
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(FitRoomTheme.accent)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(.white.opacity(0.94), in: Capsule())
+                        .padding(12)
+                        .accessibilityIdentifier("tryOn2DFailedOverlay")
+                    }
+                case .idle:
+                    EmptyView()
+                }
+
                 if model.settings.showStandInHints, let note = resolution.note, !note.isEmpty {
                     VStack {
                         Spacer()
