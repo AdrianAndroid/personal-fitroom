@@ -220,7 +220,8 @@ TabView(selection: $selectedTab)
 
 | 能力 | App 单测 | App 真机 UI | 服务端契约 | 端到端（真机 ↔ mock） |
 | --- | --- | --- | --- | --- |
-| 素材 id 唯一与录入查重 | ✅ 注入样本 | ⚠️ 相册面板不可脚本化 → 用 `seed-test-data.py` 预置素材，测「已完成录入」之后的一切 | — | — |
+| 素材录入（向导全流程） | ✅ 夹具取图 | ✅ 点＋→选槽→取图→预览→校验→入库→重启回显 | — | — |
+| 系统相册面板本体 | — | ⚠️ 只做 1 条真机冒烟（面板滚动/搜索/排序是系统行为，版本与语言一变就碎），不进 CI | — | — |
 | 组合签名三路径一致 | ✅ | ✅ | — | ✅ |
 | 命中已有组合零请求 | ✅ 桩计数 | ✅ | — | ✅ 读 `/api/overview` 的 `jobs.all` 前后相等 |
 | 生成落盘/一条一目录 | ✅ | ✅ | — | ✅ |
@@ -232,6 +233,22 @@ TabView(selection: $selectedTab)
 | 孤儿清理 | ✅ | ✅ | — | — |
 
 **服务端需要补的一项能力**：故障注入开关（`http_5xx` / `missing_field` / `empty_images` / `unknown_angle` / `image_404` / `slow`），默认关闭、不写进仓库默认 `rules.json`。审计侧不用新增——`/api/overview`、`/api/jobs`、`/api/jobs/<id>` 已经带了 `model_id`、`garment_ids`、`resolved.slots`、`combo_id`、`requested_code`、`served_code`、延迟与状态。
+
+### 相册取图为什么能测（以及哪一块真的测不了）
+
+`ImportWizardView` 现在直接用 SwiftUI `.photosPicker`，取图结果落在 `PhotosPickerItem` → `loadSingle/loadBatch` → `ImportImage`。把这一层抽成协议即可注入：
+
+```
+protocol PhotoPicking {
+    func pick(kind: .single | .batch) async -> [PickedImage]   // data + 建议角度
+}
+├─ PhotosUIPicker      生产实现：.photosPicker 面板（用户真实交互）
+└─ FixturePhotoPicker  测试实现：从夹具目录按序返回图片，仅 -fitroom.photo-picker=fixture 时启用
+```
+
+这样 UI 测试能走完整链路（点＋ → 选槽 → 取图 → 预览 → 校验 → 完成 → 入库 → 重启回显 → 能试穿），只有「面板长什么样、怎么滚」这一块交给系统。权限三态（拒绝 / 受限 / 完整）由注入的假实现模拟，验证引导文案。
+
+真面板仍保留 1 条真机冒烟：打开面板、处理权限弹窗、点第一张。它脆弱（iOS 版本、语言、相册内容），所以不进 CI 门禁，失败记为已知脆弱项。
 
 ### 测不到的边界（诚实清单）
 
