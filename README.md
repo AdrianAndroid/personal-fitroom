@@ -87,6 +87,15 @@ open /Applications/MockConsole.app
 零第三方依赖，端口即 Web 观测台（`http://127.0.0.1:8787`），可查看请求 → 编号推导 → 回放/替换 → 返回 8 图，并在线改延迟、映射、兜底套。
 服务当前图池 **209 / 864 套**（老 CG 75 + AI 生成 134）；缺图套按「人工映射 → 同基底 → 同上装 → 默认套」阶梯替换，不阻塞联调。
 
+**图池 jpg 不在 git 里**（`.gitignore` 排除 `pool/**/*.jpg`、`assets/tryon2d-views/*/`），新机器先拉一次备份：
+
+```bash
+./scripts/fetch-pool.sh          # 7 个分卷 → 逐卷 sha256 校验 → 解压到 pool/ 与 assets/tryon2d-views/
+./scripts/fetch-pool.sh --check  # 只看本地已完整多少套
+```
+
+备份在 [Release pool-v1](https://github.com/AdrianAndroid/personal-fitroom/releases/tag/pool-v1)：mock 图池 134 套 × 8 方位（1072 张 / 239 MB）+ 早期视图 667 张 / 112 MB；清单见 `tools/mock-tryon-api/pool/release.json`。下载卡住时先挂代理再重跑（脚本会提示）。
+
 ```bash
 curl localhost:8787/healthz                     # {"ok":true,"served":209,"total":864}
 ./scripts/test-mock-api.sh                      # 24 条服务端契约断言

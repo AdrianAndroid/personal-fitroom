@@ -1,0 +1,73 @@
+{
+  "note": "图池 jpg 不进 git；本文件是 Release 备份清单，供 scripts/fetch-pool.sh 还原。分卷 zip，逐卷 sha256 校验后解压到 dest。",
+  "repo": "AdrianAndroid/personal-fitroom",
+  "tag": "pool-v1",
+  "page": "https://github.com/AdrianAndroid/personal-fitroom/releases/tag/pool-v1",
+  "packed_at": "2026-12-29",
+  "totals": {
+    "pool_sets": 134,
+    "pool_images": 1072,
+    "pool_mb": 239,
+    "views_images": 667,
+    "views_mb": 112,
+    "planned_sets": 864
+  },
+  "files": [
+    {
+      "name": "fitroom-pool-part-01.zip",
+      "sha256": "e72eb4254f94fcb315b02636797ec14a999f91604600a4c2baf7d503d9ff9ec1",
+      "bytes": 53179205,
+      "sets": 40,
+      "dest": "tools/mock-tryon-api/pool",
+      "contents": "mock 出图服务的成品套图（每套 8 方位）"
+    },
+    {
+      "name": "fitroom-pool-part-02.zip",
+      "sha256": "f31e10493db01ff77e8e83865d089cc19730aff61d1e43a933ae3792ae0c7e61",
+      "bytes": 50887616,
+      "sets": 40,
+      "dest": "tools/mock-tryon-api/pool",
+      "contents": "mock 出图服务的成品套图（每套 8 方位）"
+    },
+    {
+      "name": "fitroom-pool-part-03.zip",
+      "sha256": "e6e7dfddff07ce8157711366eba426d71a98e8cf4c282d909991203dc6e08ace",
+      "bytes": 83681676,
+      "sets": 40,
+      "dest": "tools/mock-tryon-api/pool",
+      "contents": "mock 出图服务的成品套图（每套 8 方位）"
+    },
+    {
+      "name": "fitroom-pool-part-04.zip",
+      "sha256": "d6eec4d9718fd1daa74b34fe27965002011d0171bba72b2d660ff647adb0152d",
+      "bytes": 32394288,
+      "sets": 14,
+      "dest": "tools/mock-tryon-api/pool",
+      "contents": "mock 出图服务的成品套图（每套 8 方位）"
+    },
+    {
+      "name": "fitroom-views-part-01.zip",
+      "sha256": "2234251df8695ec212b39c9a1560737eb2d1b502c656436b08a57c4ed1712bda",
+      "bytes": 41381890,
+      "dirs": 37,
+      "dest": "assets/tryon2d-views",
+      "contents": "早期 CG/矩阵产物（36 套基础组合、外套 18 套、包×上装 144 张等）"
+    },
+    {
+      "name": "fitroom-views-part-02.zip",
+      "sha256": "8893d92a605ef26dc1b3b5e60d3cd4d117d48294fe8a451464e0e185737d466e",
+      "bytes": 29525801,
+      "dirs": 26,
+      "dest": "assets/tryon2d-views",
+      "contents": "早期 CG/矩阵产物（36 套基础组合、外套 18 套、包×上装 144 张等）"
+    },
+    {
+      "name": "fitroom-views-part-03.zip",
+      "sha256": "c8231cff384066e993b1d471587dffcb1d264ed9fa9cd6d49a1eaef0cac33f1e",
+      "bytes": 27907601,
+      "dirs": 25,
+      "dest": "assets/tryon2d-views",
+      "contents": "早期 CG/矩阵产物（36 套基础组合、外套 18 套、包×上装 144 张等）"
+    }
+  ]
+}
