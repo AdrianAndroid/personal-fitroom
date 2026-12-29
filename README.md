@@ -156,6 +156,7 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
 事实源只有一个文件 [`docs/design/model.toml`](docs/design/model.toml)，图和文档由它生成：
 
 - **人看**：浏览器打开 [`docs/design/index.html`](docs/design/index.html)，四页签=产品地图 / 架构分层 / 一次试穿链路 / 模块台账（可搜索、可点开看边界与坑）
+- **纯文本版**：[`docs/architecture.md`](docs/architecture.md) —— 架构图 + 流程图两张 ASCII 图，可在终端、diff、AI 上下文里直接读
 - **AI 读**：[`docs/design/INDEX.md`](docs/design/INDEX.md)（模块清单 + 不变量总表 + 踩坑总表）→ [`docs/design/modules/<id>.md`](docs/design/modules/)（单模块卡片）
 - **改完重生成**：`python3 scripts/render-design.py --png`（会校验每个入口路径是否还存在，漂移就报错退出）
 
