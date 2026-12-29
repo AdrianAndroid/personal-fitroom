@@ -25,3 +25,14 @@
 
 - 不要手改 `INDEX.md` / `modules/*.md` / `index.html` / `*.svg`（都是生成物）。
 - 不要在 App 里出现素材编号、不要在 App bundle 里放任何素材、不要把成品写进数据库。
+
+<!-- specdesk:governance:start -->
+## SpecDesk 项目治理
+
+- 重要变更先写 OpenSpec 提案、设计、规范与任务，再实现。
+- 需求变更写到 `openspec/changes/`，正式需求写到 `openspec/specs/`。
+- 代码规范：`openspec/specdesk/standards/`；架构：`openspec/specdesk/architecture/`；架构决策记录：`openspec/specdesk/adr/`。
+- 重要架构变化新增快照。除非用户明确授权，不修改、不删除、不重命名已有基线和历史快照。当前架构说明不是历史快照。
+- 正式版本按版本号留档，未发版的重要变化记录为里程碑，不虚构版本号。
+- 严格校验：`specdesk change validate <变更 ID>`。
+<!-- specdesk:governance:end -->

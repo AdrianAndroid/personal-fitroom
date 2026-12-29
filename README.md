@@ -161,12 +161,18 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
 
 三张图：产品地图 `docs/design/product-map.svg` · 架构分层 `docs/design/architecture.svg` · 试穿链路 `docs/design/flow.svg`
 
-完整需求与技术方案使用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 管理：
+完整需求与技术方案使用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 管理。**2026-12-29 已把当时全部 22 个活跃变更归档**：
 
-- [P0–P4 开发计划](openspec/changes/app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/tryon-mock-api/tasks.md)；P0–P4 与 `6.1` 真机验收均已勾选
-- [App 零内置素材提案](openspec/changes/app-no-bundled-assets/proposal.md)
-- [mock 出图 API 设计](openspec/changes/tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
-- [模拟服务桌面控制台（Tauri）](openspec/changes/mock-console-desktop/proposal.md) · [画布优先显示成品](openspec/changes/tryon-canvas-prefer-result/proposal.md)
+- **归档索引**：[`openspec/changes/archive/README.md`](openspec/changes/archive/README.md)（每个变更的完成度、剩余项、规格去向）
+- **现行正式规格**：[`openspec/specs/`](openspec/specs/) 由归档增量机械合并而来，每条带来源注释；哪个能力还在用、哪个已随 3D 撤除，看 [`openspec/specs/STATUS.md`](openspec/specs/STATUS.md)
+- **新需求**：在 `openspec/changes/` 下新建变更（proposal / design / tasks / specs），做完再跑 `python3 scripts/openspec-archive.py` 归档（本机没有 `specdesk` / `openspec` CLI，该脚本是等价实现）
+
+归档后的历史记录入口：
+
+- [P0–P4 开发计划](openspec/changes/archive/2026-12-29-app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/archive/2026-12-29-app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/archive/2026-12-29-tryon-mock-api/tasks.md)
+- [App 零内置素材提案](openspec/changes/archive/2026-12-29-app-no-bundled-assets/proposal.md)
+- [mock 出图 API 设计](openspec/changes/archive/2026-12-29-tryon-mock-api/design.md) · [服务说明](tools/mock-tryon-api/README.md)
+- [模拟服务桌面控制台（Tauri）](openspec/changes/archive/2026-12-29-mock-console-desktop/proposal.md) · [画布优先显示成品](openspec/changes/archive/2026-12-29-tryon-canvas-prefer-result/proposal.md)
 - [全量矩阵 AI 生成](docs/dev-log/2026-12-27-full-matrix-ai-generation.md) · [续跑提示词](docs/prompts/full-matrix-generation.md)
 - [项目规则](CLAUDE.md) · [整人像按比例显示](docs/dev-log/2026-12-28-full-body-aspect-fit.md) · [自动化测试交接](docs/dev-log/2026-12-27-handoff-ios-autotest.md) · [真机验收记录](docs/dev-log/2026-12-27-device-acceptance.md) · [成品 Tab 持久保存](docs/dev-log/2026-12-27-persistent-results-tab.md) · [测后保留测试数据](docs/dev-log/2026-12-27-autotest-keep-data.md) · [逐日开发日志](docs/dev-log/)
 
