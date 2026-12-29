@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Features/Intake/ImportWizardView.swift`
 
+## 改这里时一起看
+- `app.wardrobe.repository`
+- `app.tryon2d.picker`
+
 ## 负责
 - 人像 8 方位、衣服正/背两方位分槽导入
 - 放入即预览

@@ -7,6 +7,10 @@
 - `apps/ios/FitRoom/Domain/TryOn2DCache.swift`
 - `apps/ios/FitRoom/Domain/TryOn2D.swift`
 
+## 改这里时一起看
+- `app.tryon2d.canvas`
+- `app.tryon2d.service`
+
 ## 负责
 - Caches/tryon-v2/<签名>/ 8 方位图
 - 签名计算（FNV-1a）

@@ -6,6 +6,9 @@
 ## 入口
 - `tools/mock-tryon-api/store.py`
 
+## 改这里时一起看
+- `mock.api.routes`
+
 ## 负责
 - SQLite：jobs / uploads / mapping
 - 老库自动补列

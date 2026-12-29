@@ -7,6 +7,9 @@
 - `scripts/generate-project.sh`
 - `apps/ios/project.yml`
 
+## 改这里时一起看
+- `tool.autotest`
+
 ## 负责
 - 由 project.yml 生成 Xcode 工程（XcodeGen）
 - 新文件自动进 target

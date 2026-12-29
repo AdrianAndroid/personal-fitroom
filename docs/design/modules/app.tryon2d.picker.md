@@ -7,6 +7,10 @@
 - `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift`
 - `apps/ios/FitRoom/Features/Shared/SlotRail.swift`
 
+## 改这里时一起看
+- `app.wardrobe.repository`
+- `app.shared.vm`
+
 ## 负责
 - 按槽位分组的单品选择
 - 选中态与缩略图

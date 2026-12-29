@@ -7,6 +7,9 @@
 - `apps/ios/FitRoom/Features/Outfits/OutfitsView.swift`
 - `apps/ios/FitRoom/Domain/Outfit.swift`
 
+## 改这里时一起看
+- `app.shared.vm`
+
 ## 负责
 - 保存/打开搭配
 - 当前搭配切换

@@ -6,6 +6,10 @@
 ## 入口
 - `tools/mock-tryon-api/rules.json`
 
+## 改这里时一起看
+- `mock.api.routes`
+- `mock.api.fingerprint`
+
 ## 负责
 - 兜底开关
 - 识别阈值

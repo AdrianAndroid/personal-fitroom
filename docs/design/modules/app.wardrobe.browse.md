@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift`
 
+## 改这里时一起看
+- `app.wardrobe.repository`
+- `app.wardrobe.intake`
+
 ## 负责
 - 按类别浏览单品
 - 吸顶类别栏

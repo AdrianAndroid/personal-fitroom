@@ -6,6 +6,10 @@
 ## 入口
 - `tools/mock-tryon-api/pool/manifest.json`
 
+## 改这里时一起看
+- `mock.api.replay`
+- `tool.matrix`
+
 ## 负责
 - 864 套组合 × 8 方位的清单
 - 已生成 209 套的判定（images_ready）

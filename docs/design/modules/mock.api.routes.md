@@ -6,6 +6,11 @@
 ## 入口
 - `tools/mock-tryon-api/server.py`
 
+## 改这里时一起看
+- `mock.api.replay`
+- `mock.api.fingerprint`
+- `mock.api.ids`
+
 ## 负责
 - POST /v1/tryon/jobs（multipart 建任务）
 - GET /v1/tryon/jobs/{id}（状态与图片）

@@ -7,6 +7,9 @@
 - `scripts/mockctl`
 - `apps/mock-console/src-tauri`
 
+## 改这里时一起看
+- `console.shell`
+
 ## 负责
 - socket 命令：up/status/start/stop/restart/logs/jobs/job/pool/open/reveal/quit
 - 没开窗口也能一条命令拉起

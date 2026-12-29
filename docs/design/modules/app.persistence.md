@@ -7,6 +7,9 @@
 - `apps/ios/FitRoom/Persistence/JSONLocalStore.swift`
 - `apps/ios/FitRoom/Domain/Outfit.swift`
 
+## 改这里时一起看
+- `app.shared.vm`
+
 ## 负责
 - Application Support/FitRoom/fitroom-local-state.json
 - schema 迁移与坏文件备份

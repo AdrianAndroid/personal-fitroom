@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Domain/TryOn2DService.swift`
 
+## 改这里时一起看
+- `app.tryon2d.cache`
+- `mock.api.routes`
+
 ## 负责
 - multipart 建任务
 - 轮询任务

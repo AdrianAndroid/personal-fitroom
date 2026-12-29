@@ -217,13 +217,14 @@ def write_ai_docs(model: dict) -> None:
         "",
         "读法：命中模块 → 读 `docs/design/modules/<id>.md` → 遵守 invariants → 跑 verify → 改完更新 model.toml。",
         "",
-        "| 模块 id | 名称 | 面 | 状态 | 入口 |",
-        "|---|---|---|---|---|",
+        "| 模块 id | 名称 | 面 | 状态 | 入口 | 联动 |",
+        "|---|---|---|---|---|---|",
     ]
     for m in mods:
+        rel = "、".join(f"`{r}`" for r in (m.get("related") or [])) or "—"
         lines.append(
             f"| `{m['id']}` | {m['name']} | {m['surface']} | {STATUS_STYLE[m['status']]['label']} | "
-            f"`{m['entry'][0] if m.get('entry') else '—'}` |"
+            f"`{m['entry'][0] if m.get('entry') else '—'}` | {rel} |"
         )
     lines += ["", "## 不变量总表（任何改动都不能破）", ""]
     for m in mods:
@@ -252,6 +253,9 @@ def write_ai_docs(model: dict) -> None:
         ]
         for p in m.get("entry", []):
             body.append(f"- `{p}`")
+        if m.get("related"):
+            body += ["", "## 改这里时一起看"]
+            body += [f"- `{r}`" for r in m["related"]]
         for title, key in (("负责", "owns"), ("不负责", "not_owns"), ("不变量", "invariants"),
                            ("踩过的坑", "pitfalls"), ("怎么验证", "verify"), ("关联变更", "changes")):
             items = m.get(key) or []
@@ -398,6 +402,7 @@ function row(m) {{
   det.className = 'detail';
   const list = (t, items) => items && items.length ? `<div class="kv"><b>${{t}}</b><ul class="tight">${{items.map(i=>`<li>${{esc(i)}}</li>`).join('')}}</ul></div>` : '';
   det.innerHTML = `<td colspan="5">
+    ${{list('改这里时一起看', m.related)}}
     ${{list('不负责', m.not_owns)}}
     ${{list('不变量', m.invariants)}}
     ${{list('踩过的坑', m.pitfalls)}}

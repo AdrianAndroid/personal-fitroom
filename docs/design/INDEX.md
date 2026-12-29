@@ -4,37 +4,37 @@
 
 读法：命中模块 → 读 `docs/design/modules/<id>.md` → 遵守 invariants → 跑 verify → 改完更新 model.toml。
 
-| 模块 id | 名称 | 面 | 状态 | 入口 |
-|---|---|---|---|---|
-| `app.domain.model` | 领域模型与主题 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/WardrobeItem.swift` |
-| `app.outfits` | 搭配 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Outfits/OutfitsView.swift` |
-| `app.persistence` | 本地快照 | app-ios | 已完成 | `apps/ios/FitRoom/Persistence/JSONLocalStore.swift` |
-| `app.settings` | 设置 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Settings/SettingsView.swift` |
-| `app.shared.vm` | 共享视图模型 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Shared/StudioViewModel.swift` |
-| `app.shell.root` | 两个 Tab 外壳 | app-ios | 已完成 | `apps/ios/FitRoom/Features/RootView.swift` |
-| `app.tryon2d.angles` | 八方位切换 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift` |
-| `app.tryon2d.cache` | 成品缓存 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DCache.swift` |
-| `app.tryon2d.canvas` | 试穿画布 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` |
-| `app.tryon2d.flow` | 选完自动出图 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` |
-| `app.tryon2d.picker` | 右窄栏 + 滑入选择器 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` |
-| `app.tryon2d.service` | 出图客户端 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DService.swift` |
-| `app.wardrobe.browse` | 衣橱浏览 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift` |
-| `app.wardrobe.intake` | 录入向导 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Intake/ImportWizardView.swift` |
-| `app.wardrobe.repository` | 素材库 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/ItemRepository.swift` |
-| `mock.api.fingerprint` | 按图片认单品（dHash） | mock-api | 已完成 | `tools/mock-tryon-api/fingerprint.py` |
-| `mock.api.ids` | 编号推导 | mock-api | 已完成 | `tools/mock-tryon-api/ids.py` |
-| `mock.api.pool` | 图池与素材 | mock-api | 进行中 | `tools/mock-tryon-api/pool/manifest.json` |
-| `mock.api.replay` | 回放阶梯 | mock-api | 已完成 | `tools/mock-tryon-api/replay.py` |
-| `mock.api.routes` | HTTP 路由与契约 | mock-api | 已完成 | `tools/mock-tryon-api/server.py` |
-| `mock.api.rules` | 运行规则 | mock-api | 已完成 | `tools/mock-tryon-api/rules.json` |
-| `mock.api.store` | 任务与映射持久化 | mock-api | 已完成 | `tools/mock-tryon-api/store.py` |
-| `mock.api.web` | Web 观测台 | mock-api | 已完成 | `tools/mock-tryon-api/web/index.html` |
-| `console.control` | 控制通道 | mock-console | 已完成 | `scripts/mockctl` |
-| `console.shell` | 运维台窗口 | mock-console | 已完成 | `apps/mock-console/src` |
-| `ops.openspec` | 需求管理 | toolchain | 已完成 | `openspec/changes` |
-| `tool.autotest` | 自动化测试编排 | toolchain | 已完成 | `scripts/run-autotest.sh` |
-| `tool.matrix` | 素材生成流水线 | toolchain | 进行中 | `scripts/gen-combos.py` |
-| `tool.project` | 工程生成 | toolchain | 已完成 | `scripts/generate-project.sh` |
+| 模块 id | 名称 | 面 | 状态 | 入口 | 联动 |
+|---|---|---|---|---|---|
+| `app.domain.model` | 领域模型与主题 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/WardrobeItem.swift` | `app.tryon2d.cache`、`app.wardrobe.repository` |
+| `app.outfits` | 搭配 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Outfits/OutfitsView.swift` | `app.shared.vm` |
+| `app.persistence` | 本地快照 | app-ios | 已完成 | `apps/ios/FitRoom/Persistence/JSONLocalStore.swift` | `app.shared.vm` |
+| `app.settings` | 设置 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Settings/SettingsView.swift` | `app.tryon2d.flow` |
+| `app.shared.vm` | 共享视图模型 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Shared/StudioViewModel.swift` | `app.persistence`、`app.tryon2d.picker` |
+| `app.shell.root` | 两个 Tab 外壳 | app-ios | 已完成 | `apps/ios/FitRoom/Features/RootView.swift` | `app.tryon2d.canvas` |
+| `app.tryon2d.angles` | 八方位切换 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift` | `app.tryon2d.cache` |
+| `app.tryon2d.cache` | 成品缓存 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DCache.swift` | `app.tryon2d.canvas`、`app.tryon2d.service` |
+| `app.tryon2d.canvas` | 试穿画布 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.tryon2d.cache`、`app.tryon2d.flow` |
+| `app.tryon2d.flow` | 选完自动出图 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.tryon2d.service`、`app.settings` |
+| `app.tryon2d.picker` | 右窄栏 + 滑入选择器 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.wardrobe.repository`、`app.shared.vm` |
+| `app.tryon2d.service` | 出图客户端 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DService.swift` | `app.tryon2d.cache`、`mock.api.routes` |
+| `app.wardrobe.browse` | 衣橱浏览 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift` | `app.wardrobe.repository`、`app.wardrobe.intake` |
+| `app.wardrobe.intake` | 录入向导 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Intake/ImportWizardView.swift` | `app.wardrobe.repository`、`app.tryon2d.picker` |
+| `app.wardrobe.repository` | 素材库 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/ItemRepository.swift` | `app.wardrobe.intake`、`app.tryon2d.picker` |
+| `mock.api.fingerprint` | 按图片认单品（dHash） | mock-api | 已完成 | `tools/mock-tryon-api/fingerprint.py` | `mock.api.ids`、`mock.api.pool` |
+| `mock.api.ids` | 编号推导 | mock-api | 已完成 | `tools/mock-tryon-api/ids.py` | `mock.api.replay` |
+| `mock.api.pool` | 图池与素材 | mock-api | 进行中 | `tools/mock-tryon-api/pool/manifest.json` | `mock.api.replay`、`tool.matrix` |
+| `mock.api.replay` | 回放阶梯 | mock-api | 已完成 | `tools/mock-tryon-api/replay.py` | `mock.api.pool`、`mock.api.fingerprint` |
+| `mock.api.routes` | HTTP 路由与契约 | mock-api | 已完成 | `tools/mock-tryon-api/server.py` | `mock.api.replay`、`mock.api.fingerprint`、`mock.api.ids` |
+| `mock.api.rules` | 运行规则 | mock-api | 已完成 | `tools/mock-tryon-api/rules.json` | `mock.api.routes`、`mock.api.fingerprint` |
+| `mock.api.store` | 任务与映射持久化 | mock-api | 已完成 | `tools/mock-tryon-api/store.py` | `mock.api.routes` |
+| `mock.api.web` | Web 观测台 | mock-api | 已完成 | `tools/mock-tryon-api/web/index.html` | `mock.api.store` |
+| `console.control` | 控制通道 | mock-console | 已完成 | `scripts/mockctl` | `console.shell` |
+| `console.shell` | 运维台窗口 | mock-console | 已完成 | `apps/mock-console/src` | `console.control` |
+| `ops.openspec` | 需求管理 | toolchain | 已完成 | `openspec/changes` | — |
+| `tool.autotest` | 自动化测试编排 | toolchain | 已完成 | `scripts/run-autotest.sh` | `tool.project`、`mock.api.pool` |
+| `tool.matrix` | 素材生成流水线 | toolchain | 进行中 | `scripts/gen-combos.py` | `mock.api.pool` |
+| `tool.project` | 工程生成 | toolchain | 已完成 | `scripts/generate-project.sh` | `tool.autotest` |
 
 ## 不变量总表（任何改动都不能破）
 

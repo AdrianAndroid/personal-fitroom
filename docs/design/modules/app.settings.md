@@ -7,6 +7,9 @@
 - `apps/ios/FitRoom/Features/Settings/SettingsView.swift`
 - `apps/ios/FitRoom/Domain/AppSettings.swift`
 
+## 改这里时一起看
+- `app.tryon2d.flow`
+
 ## 负责
 - 服务地址
 - 默认视角

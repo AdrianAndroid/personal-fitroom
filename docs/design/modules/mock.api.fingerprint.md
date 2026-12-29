@@ -6,6 +6,10 @@
 ## 入口
 - `tools/mock-tryon-api/fingerprint.py`
 
+## 改这里时一起看
+- `mock.api.ids`
+- `mock.api.pool`
+
 ## 负责
 - 256 bit 结构指纹
 - 按品类分池取最小距离

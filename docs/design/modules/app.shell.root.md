@@ -7,6 +7,9 @@
 - `apps/ios/FitRoom/Features/RootView.swift`
 - `apps/ios/FitRoom/App/FitRoomApp.swift`
 
+## 改这里时一起看
+- `app.tryon2d.canvas`
+
 ## 负责
 - 2D 试穿为第一 Tab
 - 衣橱 Tab

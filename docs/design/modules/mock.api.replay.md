@@ -6,6 +6,10 @@
 ## 入口
 - `tools/mock-tryon-api/replay.py`
 
+## 改这里时一起看
+- `mock.api.pool`
+- `mock.api.fingerprint`
+
 ## 负责
 - 人工映射 > exact > same_base > same_top > default 的选择
 - not_generated 错误

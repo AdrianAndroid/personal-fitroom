@@ -8,6 +8,10 @@
 - `scripts/seed-test-data.py`
 - `scripts/test-mock-api.sh`
 
+## 改这里时一起看
+- `tool.project`
+- `mock.api.pool`
+
 ## 负责
 - 契约测试 → 模拟器 → 真机三段
 - 测试后恢复测试数据并清空成品

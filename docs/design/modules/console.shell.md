@@ -7,6 +7,9 @@
 - `apps/mock-console/src`
 - `apps/mock-console/index.html`
 
+## 改这里时一起看
+- `console.control`
+
 ## 负责
 - 服务状态、端口、日志、请求数
 - 打开 Web 面板

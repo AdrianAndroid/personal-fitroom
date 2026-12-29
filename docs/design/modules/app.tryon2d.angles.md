@@ -7,6 +7,9 @@
 - `apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift`
 - `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift`
 
+## 改这里时一起看
+- `app.tryon2d.cache`
+
 ## 负责
 - 左/右切换 + 回正视图
 - 横滑跟手吸附

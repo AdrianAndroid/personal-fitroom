@@ -9,6 +9,10 @@
 - `apps/ios/FitRoom/Domain/AvatarProfile.swift`
 - `apps/ios/FitRoom/App/Theme.swift`
 
+## 改这里时一起看
+- `app.tryon2d.cache`
+- `app.wardrobe.repository`
+
 ## 负责
 - 单品/人像/槽位模型
 - 配色与排版常量

@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift`
 
+## 改这里时一起看
+- `app.tryon2d.service`
+- `app.settings`
+
 ## 负责
 - 选中即触发
 - 已有成品直接读缓存不再请求

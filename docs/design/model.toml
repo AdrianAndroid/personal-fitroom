@@ -55,6 +55,7 @@ not_owns = ["各页内部交互（→ app.tryon2d.* / app.wardrobe.*）"]
 invariants = ["试穿是首屏，不做并列的角落入口"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["tryon-single-screen-ui", "switch-primary-surface-not-extra-tab"]
+related = ["app.tryon2d.canvas"]
 
 [[module]]
 id = "app.tryon2d.canvas"
@@ -75,6 +76,7 @@ pitfalls = [
 ]
 verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift"]
 changes = ["tryon-canvas-prefer-result", "tryon-canvas-height-normalized-alignment"]
+related = ["app.tryon2d.cache", "app.tryon2d.flow"]
 
 [[module]]
 id = "app.tryon2d.picker"
@@ -88,6 +90,7 @@ not_owns = ["单品数据来源（→ app.wardrobe.repository）"]
 invariants = ["选择器按槽位分区，点哪块就进哪个槽", "空槽位不出现假图，只用真实录入缩略图"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["tryon-single-screen-ui", "fullscreen-tryon-rail-slidein-picker"]
+related = ["app.wardrobe.repository", "app.shared.vm"]
 
 [[module]]
 id = "app.tryon2d.angles"
@@ -101,6 +104,7 @@ not_owns = ["方位图生成（服务负责）"]
 invariants = ["8 个方位文件名固定，前后左右顺序与缓存一致"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["tryon-2d-view-angles"]
+related = ["app.tryon2d.cache"]
 
 [[module]]
 id = "app.tryon2d.flow"
@@ -118,6 +122,7 @@ invariants = [
 pitfalls = ["地址为空时原来静默 return，用户以为点单品没反应；现在空态直接说没配地址"]
 verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift", "apps/ios/FitRoomUITests/DeviceAcceptanceTests.swift"]
 changes = ["tryon-2d-matrix", "auto-generate-on-garment-selection"]
+related = ["app.tryon2d.service", "app.settings"]
 
 [[module]]
 id = "app.tryon2d.service"
@@ -135,6 +140,7 @@ invariants = [
 pitfalls = ["外套只算 .top 时，选外套出的图下次进页面读不到缓存"]
 verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift"]
 changes = ["tryon-mock-api", "tryon2d-app-integration"]
+related = ["app.tryon2d.cache", "mock.api.routes"]
 
 [[module]]
 id = "app.tryon2d.cache"
@@ -151,6 +157,7 @@ pitfalls = [
 ]
 verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift"]
 changes = ["app-no-bundled-assets", "tryon-canvas-height-normalized-alignment"]
+related = ["app.tryon2d.canvas", "app.tryon2d.service"]
 
 [[module]]
 id = "app.wardrobe.browse"
@@ -164,6 +171,7 @@ not_owns = ["录入流程（→ app.wardrobe.intake）"]
 invariants = ["无素材时给空态与录入入口，不塞示例单品"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["wardrobe-categories", "wardrobe-intake-first"]
+related = ["app.wardrobe.repository", "app.wardrobe.intake"]
 
 [[module]]
 id = "app.wardrobe.intake"
@@ -177,6 +185,7 @@ not_owns = ["抠图、拍照采集（当前阶段不做）"]
 invariants = ["空槽只给 ＋ 与方位示例图，不放真实照片占位", "唯一录入入口是衣橱左上角 ＋ 的 popover"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["wardrobe-intake-first", "intake-guide-thumbnails", "multi-angle-import-slot-grid"]
+related = ["app.wardrobe.repository", "app.tryon2d.picker"]
 
 [[module]]
 id = "app.wardrobe.repository"
@@ -190,6 +199,7 @@ not_owns = ["成品图片"]
 invariants = ["素材唯一来源是系统相册；App 包内零内置素材"]
 verify = ["apps/ios/FitRoomTests/FitRoomTests.swift"]
 changes = ["app-no-bundled-assets", "asset-bootstrap"]
+related = ["app.wardrobe.intake", "app.tryon2d.picker"]
 
 [[module]]
 id = "app.outfits"
@@ -203,6 +213,7 @@ not_owns = ["成品图（不设成品层）"]
 invariants = ["搭配只是单品组合的选择记录，不含图片"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["outfit-looks-2d", "overlapping-tabs-merge-into-segments"]
+related = ["app.shared.vm"]
 
 [[module]]
 id = "app.settings"
@@ -217,6 +228,7 @@ invariants = ["服务地址边输边存，留空则无法出图并要在画布�
 pitfalls = ["用 devicectl 直接改 App 的 JSON 会被运行中的进程用内存值覆盖回空串；要改就走设置页"]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
 changes = ["tryon-single-screen-ui"]
+related = ["app.tryon2d.flow"]
 
 [[module]]
 id = "app.persistence"
@@ -230,6 +242,7 @@ not_owns = ["素材二进制（在 Library/）"]
 invariants = ["界面配置与选择都进这里，成品不进"]
 verify = ["apps/ios/FitRoomTests/FitRoomTests.swift"]
 changes = ["bootstrap-ios-mvp"]
+related = ["app.shared.vm"]
 
 [[module]]
 id = "app.shared.vm"
@@ -243,6 +256,7 @@ not_owns = ["渲染"]
 invariants = ["同一时刻只有一个上装维度（上衣或外套）"]
 verify = ["apps/ios/FitRoomTests/FitRoomTests.swift"]
 changes = ["bootstrap-ios-mvp"]
+related = ["app.persistence", "app.tryon2d.picker"]
 
 [[module]]
 id = "app.domain.model"
@@ -263,6 +277,7 @@ verify = ["apps/ios/FitRoomTests/FitRoomTests.swift"]
 changes = ["bootstrap-ios-mvp"]
 
 # ---------------------------------------------------------------- mock-api
+related = ["app.tryon2d.cache", "app.wardrobe.repository"]
 
 [[module]]
 id = "mock.api.routes"
@@ -285,6 +300,7 @@ invariants = [
 ]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon-mock-api", "mock-identify-garment-by-image"]
+related = ["mock.api.replay", "mock.api.fingerprint", "mock.api.ids"]
 
 [[module]]
 id = "mock.api.ids"
@@ -298,6 +314,7 @@ not_owns = ["图片文件"]
 invariants = ["编号只存在于服务端与测试脚本/Web，客户端永不感知"]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon2d-full-matrix", "client-never-see-mock-codes"]
+related = ["mock.api.replay"]
 
 [[module]]
 id = "mock.api.replay"
@@ -317,6 +334,7 @@ pitfalls = [
 ]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon2d-full-matrix", "tryon-mock-api"]
+related = ["mock.api.pool", "mock.api.fingerprint"]
 
 [[module]]
 id = "mock.api.fingerprint"
@@ -337,6 +355,7 @@ pitfalls = [
 ]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["mock-identify-garment-by-image"]
+related = ["mock.api.ids", "mock.api.pool"]
 
 [[module]]
 id = "mock.api.store"
@@ -350,6 +369,7 @@ not_owns = ["图片文件（pool 与 uploads 目录）"]
 invariants = ["重启后历史请求仍在"]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon-mock-api"]
+related = ["mock.api.routes"]
 
 [[module]]
 id = "mock.api.pool"
@@ -367,6 +387,7 @@ invariants = [
 pitfalls = ["54 个「上衣×下装×鞋」基底都有不背包不戴镜的成品，所以换衣一定换图；带包/眼镜的组合还有 655 套没生成"]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon2d-full-matrix", "full-matrix-ai-assets"]
+related = ["mock.api.replay", "tool.matrix"]
 
 [[module]]
 id = "mock.api.rules"
@@ -380,6 +401,7 @@ not_owns = ["代码里的常量"]
 invariants = ["可在 Web 面板在线改，改完即时生效"]
 verify = ["scripts/test-mock-api.sh"]
 changes = ["tryon-mock-api"]
+related = ["mock.api.routes", "mock.api.fingerprint"]
 
 [[module]]
 id = "mock.api.web"
@@ -395,6 +417,7 @@ verify = ["curl -s 127.0.0.1:8787/api/jobs?limit=1"]
 changes = ["tryon-mock-api", "mock-identify-garment-by-image"]
 
 # ---------------------------------------------------------------- mock-console
+related = ["mock.api.store"]
 
 [[module]]
 id = "console.shell"
@@ -408,6 +431,7 @@ not_owns = ["出图链路（纯管理面，不参与运行时）"]
 invariants = ["客户端是唯一控制器，关窗口不留孤儿进程"]
 verify = ["open -a /Applications/MockConsole.app"]
 changes = ["mock-console-desktop"]
+related = ["console.control"]
 
 [[module]]
 id = "console.control"
@@ -423,6 +447,7 @@ verify = ["./scripts/mockctl status"]
 changes = ["mock-console-control-socket"]
 
 # ---------------------------------------------------------------- toolchain
+related = ["console.shell"]
 
 [[module]]
 id = "tool.project"
@@ -436,6 +461,7 @@ not_owns = ["签名与真机安装"]
 invariants = ["工程文件由脚本生成，不手改 pbxproj"]
 verify = ["bash scripts/generate-project.sh"]
 changes = ["bootstrap-ios-mvp"]
+related = ["tool.autotest"]
 
 [[module]]
 id = "tool.autotest"
@@ -449,6 +475,7 @@ not_owns = ["用例内容"]
 invariants = ["测试完 App 不许是空库；成品可清空"]
 verify = ["bash scripts/run-autotest.sh --device-only"]
 changes = ["app-no-bundled-assets"]
+related = ["tool.project", "mock.api.pool"]
 
 [[module]]
 id = "tool.matrix"
@@ -463,6 +490,7 @@ invariants = ["所有成品按编号命名，可跨会话续跑"]
 pitfalls = ["864 套里还有 655 套未生成；补生成按 manifest 的 images_ready 判定进度"]
 verify = ["python3 scripts/build-manifest.py --check"]
 changes = ["tryon2d-full-matrix"]
+related = ["mock.api.pool"]
 
 [[module]]
 id = "ops.openspec"
@@ -519,3 +547,5 @@ why = "不引入编号、不改 App、也不依赖文件名"
 id = "D4"
 title = "成品只落 Caches/tryon-v2"
 why = "不进库、不打包，可清；换目录名可整体作废旧缓存"
+related = ["tool.autotest"]
+

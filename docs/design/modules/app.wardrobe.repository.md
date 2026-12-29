@@ -7,6 +7,10 @@
 - `apps/ios/FitRoom/Domain/ItemRepository.swift`
 - `apps/ios/FitRoom/Domain/ItemImporter.swift`
 
+## 改这里时一起看
+- `app.wardrobe.intake`
+- `app.tryon2d.picker`
+
 ## 负责
 - Library/{items,avatars}/ 读写
 - 缩略图

@@ -8,6 +8,9 @@
 - `scripts/build-manifest.py`
 - `scripts/next-batch.py`
 
+## 改这里时一起看
+- `mock.api.pool`
+
 ## 负责
 - 组合枚举与 manifest
 - 分批生成队列

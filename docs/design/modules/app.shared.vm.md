@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Features/Shared/StudioViewModel.swift`
 
+## 改这里时一起看
+- `app.persistence`
+- `app.tryon2d.picker`
+
 ## 负责
 - 选择状态在试穿/衣橱/搭配间同步
 - 持久化节流

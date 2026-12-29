@@ -6,6 +6,10 @@
 ## 入口
 - `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift`
 
+## 改这里时一起看
+- `app.tryon2d.cache`
+- `app.tryon2d.flow`
+
 ## 负责
 - 成品/人像显示
 - 画布比例归一

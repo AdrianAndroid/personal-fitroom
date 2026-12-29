@@ -6,6 +6,9 @@
 ## 入口
 - `tools/mock-tryon-api/web/index.html`
 
+## 改这里时一起看
+- `mock.api.store`
+
 ## 负责
 - 概览
 - 请求列表（含来源与原因）

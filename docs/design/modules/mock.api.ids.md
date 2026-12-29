@@ -7,6 +7,9 @@
 - `tools/mock-tryon-api/ids.py`
 - `tools/mock-tryon-api/items.json`
 
+## 改这里时一起看
+- `mock.api.replay`
+
 ## 负责
 - 人像 P0001、单品 I0001–I0020、组合 F0001–F0864 的映射
 - 槽位默认值
