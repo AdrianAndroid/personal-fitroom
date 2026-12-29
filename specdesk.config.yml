@@ -1,0 +1,5 @@
+openspecDir: openspec
+adrDir: openspec/specdesk/adr
+standardsDir: openspec/specdesk/standards
+architectureDir: openspec/specdesk/architecture
+docsDir: openspec/specdesk
