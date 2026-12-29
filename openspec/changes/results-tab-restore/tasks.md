@@ -9,9 +9,9 @@
 - [ ] 1.3 `StudioViewModel`：`results`、`sortedResults`、`addResult(avatarID:garments:title:signature:)`（按签名去重→更新或新增）、`touchResult`、`deleteResult`，并在写入后 `persistNow()`
 - [ ] 1.4 单测：缺 `results` 字段的老快照能读（等价空列表）；同签名两次 → 一条记录、`updatedAt` 变新、`id` 不变
 
-## 2. 签名回传与缓存只读能力
+## 2. 缓存只读能力（签名已有，不新增字段）
 
-- [ ] 2.1 `TryOn2DGeneration` 增加 `signature: String`；`TryOn2DService.generate` 把内部算好的签名带回（服务端契约与请求体不动）
+- [ ] 2.1 确认并沿用 `TryOn2DGeneration.signature`（`TryOn2DService` 已算好并随结果返回），记录层直接读它，不重算签名
 - [ ] 2.2 `TryOn2DCache` 增加 `hasSet(_:)`（8 个 `.jpg` 是否齐全）与 `imageURL(signature:angle:)`；不加写方法、不改目录名与文件名
 - [ ] 2.3 单测：`hasSet` 对空目录/部分文件/齐全三种情况返回正确
 

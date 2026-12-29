@@ -49,9 +49,8 @@ SavedResult
 
 去重放在 `StudioViewModel` 内（单一写入点），`TryOn2DView` 只负责传现成的签名与素材 id。
 
-**签名从哪来**：`TryOn2DCache.signature(avatar:top:bottom:shoes:bag:eyewear:)`。
-现在 `TryOn2DService.generate` 内部算签名并写图，但没把签名回传；本次给
-`TryOn2DGeneration` 增加 `signature: String` 字段（服务端契约不动，纯客户端返回值）。
+**签名从哪来**：`TryOn2DGeneration.signature` **已经带回来了**（`TryOn2DService.generate` 内部用 `TryOn2DCache.signature(...)` 算好，同时用它写缓存）。
+成品记录直接读这个字段即可，不需要再补字段、不需要重算（重算就有两处算法漂移的风险）。
 
 ## 读图与「图还在不在」
 
