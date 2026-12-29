@@ -131,8 +131,12 @@
 - **THEN** 模拟器相册中出现可选的测试照片，数量与 `test-assets/` 一致
 
 #### Scenario: 真机灌相册
-- **WHEN** 以 `-fitroom.seed-photos` 在真机启动一次
+- **WHEN** App 已装在真机、以 `-fitroom.seed-photos` 启动一次
 - **THEN** 相册出现「FitRoom 测试」相册并含测试照片；再次启动不重复灌入
+
+#### Scenario: 容器不存在时不假装成功
+- **WHEN** 真机未安装本 App，执行 `devicectl device copy to --domain-type appDataContainer`
+- **THEN** 脚本 MUST 以非零退出并明确提示「先装 App」，MUST NOT 报告灌图成功
 
 #### Scenario: 正常构建不可灌
 - **WHEN** 以正式构建、无测试参数启动
@@ -142,24 +146,31 @@
 - **WHEN** 测试结束或需要重置
 - **THEN** 可按「FitRoom 测试」相册名一次性删除灌入的照片，不触碰用户自有照片
 
-### Requirement: 单品按用例成对预置，选图结果可断言
-单品录入只有正面、背面两个槽，测试 MUST 按用例预置**成对**的单品图（`front.jpg` + `back.jpg`），并保证相册内容在用例开始时是确定的：
+### Requirement: 单品按用例成对预置，以文件哈希验真而非猜测顺序
+单品录入只有正面、背面两个槽，测试 MUST 按用例预置**成对**的单品图（`front.jpg` + `back.jpg`）。
 
-- 模拟器用例 MUST 在干净相册下开始（擦除后只灌本次所需的一对，或灌入后清空其余测试照片），使面板第一张 = 正面、第二张 = 背面。
-- 真机相册混有用户照片，MUST 只靠「FitRoom 测试」相册定位；无法保证顺序时只断言「选中一张 → 该槽有预览 → 入库成功」，MUST NOT 断言选中的是正面还是背面。
-- 需要精确断言「正面图进了正面槽、背面图进了背面槽」时，MUST 在模拟器上做。
+实测已确认：`simctl addmedia` 灌入后，相册内的先后顺序由系统按文件时间戳与编号决定，**不按命令行参数顺序**（同批两张 mtime 相同时，编号顺序与参数顺序相反）。因此：
 
-#### Scenario: 一对单品灌入后选图
-- **WHEN** 相册只含本次的一对单品图，用例依次为正面槽、背面槽选图
-- **THEN** 正面槽显示 front 图、背面槽显示 back 图，完成后衣橱出现该单品且可被选进试穿
+- 测试 MUST NOT 断言「面板第 N 张就是正面图或背面图」。
+- 验证「两张都真的从相册进来了」MUST 用文件哈希：把入库后素材目录里的正面、背面两张图的 SHA-256 取出，断言它们都属于本次灌入那两张的哈希集合，且两者互不相同。模拟器可直接读 App 容器（`xcrun simctl get_app_container <udid> <bundle-id> data`）；真机用 `xcrun devicectl device copy from` 拉出后比对。
+- 「正面图是否进了正面槽」这一层 MUST 用 L1 单测覆盖（直接喂 `ImportImage` 断言落槽），MUST NOT 依赖相册顺序。
+- 同一文件重复 `addmedia` 不会新增照片（实测：二次灌入后相册总数不变），用例开始前 MUST 重置相册，MUST NOT 指望「再灌一次就不同」。
 
-#### Scenario: 相册内容不确定时不硬断言
-- **WHEN** 相册中存在其他照片（真机常态）
-- **THEN** 用例只断言预览非空与入库成功，MUST NOT 断言具体是哪一张
+#### Scenario: 哈希证明两张都来自相册
+- **WHEN** 用例为正面槽、背面槽各选一张图并完成入库
+- **THEN** 入库素材的正面、背面图 SHA-256 均属本次灌入图集合，且两值不同；衣橱可见、可被选进试穿
 
-#### Scenario: 素材复用不打架
-- **WHEN** 多个用例共用 `test-assets/garment-multiview/`
-- **THEN** 每个用例在开始前重置测试相册，MUST NOT 依赖上一个用例残留的照片
+#### Scenario: 禁止顺序断言
+- **WHEN** 编写该用例断言
+- **THEN** MUST NOT 出现「点第一张得到 front」这类依赖相册排序的断言
+
+#### Scenario: 落槽由单测保证
+- **WHEN** 需要验证「选中图写进对应方位槽」
+- **THEN** 由 L1 单测以 `ImportImage` 直接构造验证，不由 UI 用例承担
+
+#### Scenario: 重复灌入不新增
+- **WHEN** 对同一批文件再次执行 `simctl addmedia`
+- **THEN** 相册总数不增加；用例据此 MUST 在开始前重置相册而非重复灌入
 
 ### Requirement: 真实相册面板可自动化，门禁与冒烟分层
 真实相册面板的自动化 MUST 覆盖：打开面板、处理相册权限弹窗、点选一张照片、返回 App 后该槽位即时预览、继续完成入库并重启回显。
