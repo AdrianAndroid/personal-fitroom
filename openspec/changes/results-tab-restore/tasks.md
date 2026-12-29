@@ -8,8 +8,9 @@
 - [ ] 1.2 `LocalSnapshot` 增加 `results: [SavedResult]`，解码 `decodeIfPresent ?? []`；`supportedSchemaVersion` 保持 2
 - [ ] 1.3 新增 `Domain/ResultStore.swift`：`directory(for:)`、`write(images:to:)`（atomic，先写图成功再落记录）、`replace(images:for:)`（写 `<id>.tmp` 后整体替换，删旧图）、`delete(id:)`、`completeness(of:)`（8 张齐/缺）、`orphans()`、`totalBytes`
 - [ ] 1.4 `StudioViewModel`：`results`、`sortedResults`（按 `updatedAt` 倒序）、`upsertResult(...)`（同签名已有记录则覆盖图并更新 `updatedAt`，否则新增）、`deleteResult(id:)`（记录 + 目录）、`result(forSignature:)`
-- [ ] 1.5 首次启动删除 `Caches/tryon-v2/`（旧版成品副本，不迁移）
-- [ ] 1.6 单测：老快照缺 `results` 可读；同一签名两次生成 → 仍一条记录、`updatedAt` 更新、旧图不残留；`completeness` 三态；`orphans` 只列无记录目录（含 `<id>.tmp` 残留）
+- [ ] 1.5 旧版迁移：首次启动扫描 `Caches/tryon-v2/<签名>/`，每个含正面图的目录迁成 `isLegacy = true` 的历史成品（保留签名、标题「历史成品 · 时间」、时间取目录创建时间），8 张图**移动**进 `Results/<新 id>/` 后删旧目录
+- [ ] 1.5b 迁移细节：撞已有签名 → 删旧目录不建条目；坏目录 → 跳过 + 诊断；后台异步跑一次不阻断启动，结束后刷新列表
+- [ ] 1.6 单测：老快照缺 `results` 可读；迁移（正常目录/撞签名/缺正面/迁移只跑一次）各一条；同一签名两次生成 → 仍一条记录、`updatedAt` 更新、旧图不残留；`completeness` 三态；`orphans` 只列无记录目录（含 `<id>.tmp` 残留）
 
 ## 2. 出图落盘改道
 
@@ -57,7 +58,7 @@
 ## 6. 成品详情（sheet）
 - [ ] 6.1 `Features/Results/ResultDetailView.swift`：8 方位大图 + 复用 `AngleCompass` / 窄方位条，左右滑阈值 34pt；不列单品清单（只用标题体现）
 - [ ] 6.2 存到相册、`ShareLink` 分享（都只作用于当前方位原图，不提供存全部）
-- [ ] 6.3 「回试穿继续改」：回填人像 + 各槽单品，切 Tab 0，不发请求
+- [ ] 6.3 「回试穿继续改」：回填人像 + 各槽单品，切 Tab 0，不发请求；`isLegacy` 记录该按钮禁用并提示「旧版成品没有保存搭配信息」
 - [ ] 6.4 详情不提供「重新生成」；「重新生成」只在试穿页（见 5.6b）
 - [ ] 6.5 「删除」：二次确认，删记录 + 该记录目录
 - [ ] 6.6 失效矩阵文案集中为常量，逐条真机核对（见 `design.md`）
