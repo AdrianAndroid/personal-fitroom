@@ -1,0 +1,57 @@
+# 任务：成品 Tab 恢复
+
+> 状态：**全部未开始**。按 `design.md` 的 D1–D4 建议值执行；被否掉的那条只改对应任务组。
+
+## 1. 模型与存储
+
+- [ ] 1.1 新增 `Domain/SavedResult.swift`：`id / title / createdAt / updatedAt / avatarID / garments [slot→id] / signature`，`Codable + Identifiable + Equatable`
+- [ ] 1.2 `LocalSnapshot` 增加 `results: [SavedResult]`，解码 `decodeIfPresent ?? []`；`supportedSchemaVersion` 保持 2
+- [ ] 1.3 `StudioViewModel`：`results`、`sortedResults`、`addResult(avatarID:garments:title:signature:)`（按签名去重→更新或新增）、`touchResult`、`deleteResult`，并在写入后 `persistNow()`
+- [ ] 1.4 单测：缺 `results` 字段的老快照能读（等价空列表）；同签名两次 → 一条记录、`updatedAt` 变新、`id` 不变
+
+## 2. 签名回传与缓存只读能力
+
+- [ ] 2.1 `TryOn2DGeneration` 增加 `signature: String`；`TryOn2DService.generate` 把内部算好的签名带回（服务端契约与请求体不动）
+- [ ] 2.2 `TryOn2DCache` 增加 `hasSet(_:)`（8 个 `.jpg` 是否齐全）与 `imageURL(signature:angle:)`；不加写方法、不改目录名与文件名
+- [ ] 2.3 单测：`hasSet` 对空目录/部分文件/齐全三种情况返回正确
+
+## 3. 出图即记录
+
+- [ ] 3.1 `TryOn2DView.generate()` 成功分支调用 `model.addResult(...)`，标题用现有拼名规则（`currentSelectionSummary` 同源逻辑取当时的选择，不读 `selections` 现值）
+- [ ] 3.2 不自动切 Tab（D3）；`onGenerated?()` 保持原语义
+- [ ] 3.3 真机验证：出图后切到成品 Tab 能看到刚那条；同一组合再出一次后列表仍只有一条
+
+## 4. 成品 Tab（列表）
+
+- [ ] 4.1 新增 `Features/Results/ResultsView.swift`：两列网格，首方位缩略图 + 标题 + 时间，时间倒序
+- [ ] 4.2 空态「还没有成品」+「去试穿」（切 Tab 0）
+- [ ] 4.3 缩略图缺图时显示占位（用 `hasSet` 判定，不落盘状态）
+- [ ] 4.4 `RootView` 加第三个 Tab：`2D 试穿`(0) / `成品`(1) / `衣橱`(2)，图标用 `sparkles.rectangle.stack` 或 `square.stack`；启动仍落在 0
+
+## 5. 成品详情（sheet）
+
+- [ ] 5.1 `Features/Results/ResultDetailView.swift`：8 方位大图 + 复用 `AngleCompass` / 窄方位条，左右滑阈值与画布一致（34pt）
+- [ ] 5.2 存到相册、`ShareLink` 分享（用该方位原图）
+- [ ] 5.3 「回试穿继续改」：回填人像 + 各槽单品到 `StudioViewModel`，切 Tab 0，不发请求
+- [ ] 5.4 「重新出这套」：素材与服务可用才启用；成功后按签名更新该条，不新增
+- [ ] 5.5 「删除」：二次确认，只删记录
+- [ ] 5.6 失效矩阵四态文案集中为常量，逐条真机核对（见 `design.md` 失效矩阵）
+
+## 6. 回归与验收
+
+- [ ] 6.1 单测全绿：`xcodebuild test`（真机 iPhone 11，不用模拟器）
+- [ ] 6.2 真机全流程：出图 → 成品出现 → 杀进程重开仍在 → 设置页清临时缓存 → 详情显示「图已被系统清理」→ 重出 → 仍是同一条记录、图回来
+- [ ] 6.3 回归：切单品自动出图、8 方位切换、存为搭配、设置页清缓存、衣橱录入
+- [ ] 6.4 打包检查：`FitRoom.app` 内 `.jpg` 数量为 0
+- [ ] 6.5 保留一个运行中的 App 窗口供验收
+
+## 7. 口径订正（与代码同批提交）
+
+- [ ] 7.1 `CLAUDE.md`：「不设成品层」→ 成品层回归（记录进库、图留 Caches）
+- [ ] 7.2 `openspec/specs/STATUS.md`：新增 `tryon-results-history`（现行）、`app-no-bundled-assets` 说明更新
+- [ ] 7.3 `openspec/specdesk/architecture/0.1.0-baseline.md`：Tab 数 2→3、新增成品数据流与界面一节（ASCII 按 78/73/34 列规则校验）
+- [ ] 7.4 长期记忆里「App 只做散装单品 + 搭配，不设成品层」按新口径修订
+
+## 8. 可选（仅当 D4 改成「反推历史」）
+
+- [ ] 8.1 一次性迁移：扫 `Caches/tryon-v2/*` 目录，能对上素材的生成记录，标题统一「历史成品 <日期>」，标记为未验证来源
