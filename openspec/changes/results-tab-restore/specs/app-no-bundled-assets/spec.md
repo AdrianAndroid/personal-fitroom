@@ -15,7 +15,7 @@
 
 #### Scenario: 只存一处
 - **WHEN** 生成成功
-- **THEN** MUST NOT 再往 `Caches/tryon-v2/` 写成品副本；旧版本遗留的该目录在首次启动时删除，且不反推成历史记录
+- **THEN** MUST NOT 再往 `Caches/tryon-v2/` 写成品副本；旧版本遗留的该目录在首次启动时**迁成只读历史成品**（见 `tryon-results-history` 的「旧版成品迁移」），MUST NOT 直接删除
 
 #### Scenario: 服务不可达
 - **WHEN** 服务未启动或超时
