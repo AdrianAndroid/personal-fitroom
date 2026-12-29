@@ -111,17 +111,26 @@ struct LocalSnapshot: Codable, Equatable {
     var schemaVersion: Int
     var draft: StudioDraft
     var outfits: [Outfit]
+    /// 成品记录：一套组合一条，图在 `Results/<记录 id>/`。
+    /// 老文件没有这一段时回落空数组，所以不占 schemaVersion。
+    var results: [SavedResult]
+    /// 旧版 `Caches/tryon-v2/` 是否已迁进成品层（只跑一次）
+    var legacyMigrated: Bool
     /// 本机偏好。老文件没有这一段时回落默认值，所以不占 schemaVersion。
     var settings: AppSettings
 
     init(
         draft: StudioDraft,
         outfits: [Outfit],
+        results: [SavedResult] = [],
+        legacyMigrated: Bool = false,
         settings: AppSettings = .default
     ) {
         schemaVersion = Self.supportedSchemaVersion
         self.draft = draft
         self.outfits = outfits
+        self.results = results
+        self.legacyMigrated = legacyMigrated
         self.settings = settings
     }
 
@@ -134,6 +143,10 @@ struct LocalSnapshot: Codable, Equatable {
         }
         draft = try container.decode(StudioDraft.self, forKey: .draft)
         outfits = try container.decode([Outfit].self, forKey: .outfits)
+        // 成品段读不动就当没有（更早版本的成品结构已不兼容）：宁可不显示旧成品，
+        // 也不能让一份坏段把整份本地快照读失败、弹「本地数据无法读取」
+        results = (try? container.decodeIfPresent([SavedResult].self, forKey: .results)) ?? []
+        legacyMigrated = try container.decodeIfPresent(Bool.self, forKey: .legacyMigrated) ?? false
         // 成片层已撤掉：老文件里若还有 shots 段，解码时直接忽略
         settings = try container.decodeIfPresent(AppSettings.self, forKey: .settings) ?? .default
     }

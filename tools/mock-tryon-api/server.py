@@ -65,11 +65,44 @@ RULES = load_json(RULES_PATH, {
     "recognition_min_distance": 12,
     "recognition_min_margin": 20,
     "defaults": {"top": "gt", "bottom": "jn", "shoes": "af1", "bag": None, "eyewear": None},
+    # 故障注入（默认关闭）。mode 命中一次就把 remaining 减一，减到 0 自动关，
+    # 免得一次注入污染后面所有用例；remaining 传负数表示一直生效。
+    # mode 取值：http_5xx / missing_field / empty_images / unknown_angle / image_404 / slow
+    "fault": {"mode": None, "remaining": 0, "slow_seconds": 8},
 })
+
+
+# 老 rules.json 里没有 fault 段：补默认值，别让新开关在已存在的配置文件上失效
+RULES.setdefault("fault", {"mode": None, "remaining": 0, "slow_seconds": 8})
 
 
 def rules():
     return RULES
+
+
+FAULT_MODES = {"http_5xx", "missing_field", "empty_images", "unknown_angle", "image_404", "slow"}
+
+
+def peek_fault():
+    """看不消费：创建任务时只用来看是不是 http_5xx，别把计数提前用掉"""
+    mode = (RULES.get("fault") or {}).get("mode")
+    return mode if mode in FAULT_MODES else None
+
+
+def take_fault():
+    """取一次当前故障模式；remaining 用完自动关（负数=常开）"""
+    fault = RULES.get("fault") or {}
+    mode = fault.get("mode")
+    if mode not in FAULT_MODES:
+        return None
+    remaining = int(fault.get("remaining") or 0)
+    if remaining > 0:
+        fault = dict(fault, remaining=remaining - 1)
+        if fault["remaining"] == 0:
+            fault["mode"] = None
+        RULES["fault"] = fault
+        save_json(RULES_PATH, RULES)
+    return mode
 
 
 # ---------------------------------------------------------------- multipart
@@ -284,12 +317,31 @@ class App:
             if not p:
                 continue
             images.append({"angle": a, "url": "%s/img/%s/%s.jpg" % (base_url, job["served_code"], a)})
-        return dict(base, status="succeeded", result={
+        result = {
             "code": job["served_code"],
             "name": resolved.get("name"),
             "angle_order": ANGLES,
             "images": images,
-        })
+        }
+
+        # 故障注入作用在「取结果」这一步：客户端要能在成功响应里识别出坏数据
+        fault = take_fault()
+        if fault == "missing_field":
+            result.pop("images", None)
+        elif fault == "empty_images":
+            result["images"] = []
+        elif fault == "unknown_angle":
+            result["images"] = [{"angle": "upside_down", "url": images[0]["url"]}] if images else []
+        elif fault == "image_404":
+            result["images"] = [
+                {"angle": i["angle"], "url": i["url"].replace(".jpg", "-missing.jpg")} for i in images
+            ]
+        elif fault == "slow":
+            time.sleep(max(0, int((rules().get("fault") or {}).get("slow_seconds") or 8)))
+        if fault:
+            base["mock"]["fault"] = fault  # type: ignore[index]
+
+        return dict(base, status="succeeded", result=result)
 
 
 APP = None
@@ -473,6 +525,10 @@ class Handler(BaseHTTPRequestHandler):
         body = self._body()
 
         if p == "/v1/tryon/jobs":
+            if peek_fault() == "http_5xx":
+                take_fault()
+                return self._json(503, {"error": "injected_http_5xx",
+                                        "message": "故障注入：服务端 5xx"})
             fields, files = parse_multipart(body, self.headers.get("Content-Type"))
             client = self.headers.get("X-Forwarded-For") or self.client_address[0]
             code, obj = APP.create_job(fields, files, client, self.headers.get("User-Agent"))

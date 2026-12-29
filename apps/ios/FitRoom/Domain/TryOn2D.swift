@@ -227,15 +227,24 @@ enum TryOn2DLibrary {
 
     // MARK: - 取图
 
+    /// 成品图唯一读入口：`folder` 就是成品记录的 id（UUID 字符串），图在 `Results/<记录 id>/`
     static func image(folder: String, angle: TryOn2DViewAngle) -> UIImage? {
-        TryOn2DCache.image(folder, angle: angle)
+        guard let id = UUID(uuidString: folder) else { return nil }
+        return ResultStore.image(id: id, angle: angle)
     }
 
-    /// 缓存里是否已经有成品（设置页与画布的空态都用它）
-    static var hasAngleImages: Bool { TryOn2DCache.stats.sets > 0 }
+    static func image(resultID: UUID, angle: TryOn2DViewAngle) -> UIImage? {
+        ResultStore.image(id: resultID, angle: angle)
+    }
 
-    static var cacheStats: TryOn2DCache.Stats { TryOn2DCache.stats }
-
-    @discardableResult
-    static func clearCache() -> Int { TryOn2DCache.clear() }
+    /// 是否已有任何成品（设置页与空态用）
+    static func resultCount() -> Int {
+        let base = ResultStore.root
+        let entries = (try? FileManager.default.contentsOfDirectory(
+            at: base,
+            includingPropertiesForKeys: nil,
+            options: [.skipsHiddenFiles]
+        )) ?? []
+        return entries.filter { !$0.lastPathComponent.hasSuffix(".tmp") }.count
+    }
 }

@@ -549,6 +549,7 @@ final class LocalSnapshotCompatibilityTests: XCTestCase {
         """
         let snapshot = try decode(legacy)
         XCTAssertEqual(snapshot.draft.selections[.top]?.assetID, "user:t")
+        XCTAssertTrue(snapshot.results.isEmpty, "更早版本的成品结构读不动，整段丢弃，不能让整份快照失败")
     }
 
     /// App 自己写出去的快照必须能自己读回来
@@ -627,36 +628,41 @@ final class EmptyLibraryTests: XCTestCase {
     }
 }
 
-// MARK: - 有缓存才算「能看」
+// MARK: - 成品只认记录（不认签名目录）
 
 @MainActor
-final class TryOn2DCacheResolutionTests: XCTestCase {
+final class TryOn2DResolutionTests: XCTestCase {
+    private var ids: [UUID] = []
+
     override func tearDown() {
-        TryOn2DCache.clear()
+        let model = StudioViewModel(store: InMemoryStore())
+        if !ids.isEmpty { model.deleteResults(ids: ids) }
+        ids = []
         super.tearDown()
     }
 
-    func testResolveIsMissingWithoutCache() {
+    func testResolveIsMissingWithoutRecord() {
         let resolution = TryOn2DLibrary.resolve(top: "t", bottom: "b", shoes: "s",
                                                 bag: nil, eyewear: nil, avatar: "user:a")
         XCTAssertFalse(resolution.isAvailable)
         XCTAssertNil(resolution.folder)
     }
 
-    func testResolveFindsTheCachedSignature() {
-        let signature = TryOn2DLibrary.signature(top: "t", bottom: "b", shoes: "s",
-                                                 bag: nil, eyewear: nil, avatar: "user:a")
+    /// 记录 id 是 UUID，图目录名就是它；组合签名只当索引，不再当目录名
+    func testResolutionFolderIsRecordID() throws {
+        let model = StudioViewModel(store: InMemoryStore())
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8))
-        let data = renderer.image { context in
+        let image = renderer.image { context in
             UIColor.black.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
-        }.jpegData(compressionQuality: 0.9)!
-        XCTAssertTrue(TryOn2DCache.store(signature, angle: .front, data: data))
+        }
+        let record = try model.saveResult(signature: "s-unit-folder", title: "测试成品", avatarID: nil,
+                                          garments: [:], images: [.front: image])
+        ids.append(record.id)
 
-        let resolution = TryOn2DLibrary.resolve(top: "t", bottom: "b", shoes: "s",
-                                                bag: nil, eyewear: nil, avatar: "user:a")
-        XCTAssertTrue(resolution.isAvailable)
-        XCTAssertEqual(resolution.folder, signature)
-        XCTAssertTrue(TryOn2DLibrary.hasAngleImages)
+        XCTAssertNotNil(model.result(matchingSignature: "s-unit-folder"))
+        XCTAssertEqual(TryOn2DLibrary.resultCount(), model.results.count)
+        XCTAssertNotNil(ResultStore.image(id: record.id, angle: .front),
+                        "成品图要落在 Results/<记录 id>/ 里")
     }
 }

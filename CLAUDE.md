@@ -48,7 +48,10 @@
 
 ## 其他口径
 
-- 3D 已归档到 `archive/3d-studio`，当前 App 只有 2D 试穿（第一 Tab）与 衣橱 两个 Tab。
-- 成品唯一来源是服务返回，只落 `Caches/tryon-v2/<签名>/` 下的 8 张方位图（不进库、不打包、可清）。
+- 3D 已归档到 `archive/3d-studio`，当前 App 三个 Tab：2D 试穿（第一）/ 衣橱 / 成品（第三）。
+- 成品层回归（2026-12-30，见 `openspec/changes/results-tab-restore/`）：一套组合一条 `SavedResult` 记录 + 一个独立目录
+  `Application Support/FitRoom/Results/<uuid>/`，8 张方位图存目录里；命中既有记录只读不写盘、不请求服务；
+  「重新生成」按同一组合覆盖同一条记录的 8 张图（写 `<id>.tmp` 后整体替换，旧图删掉）；记录清单随 `LocalSnapshot` 落库，图片绝不进库。
+- 成品唯一来源是服务返回：App bundle 不打包任何成品图与素材；`Caches/tryon-v2` 只作为旧版迁移来源，迁完即删。
 - 素材唯一来源是系统相册，存 `Application Support/Library/{items,avatars}/`；App 侧不出现服务编号。
 - 详细口径与运行方式见 [README.md](README.md)。

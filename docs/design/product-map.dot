@@ -5,21 +5,25 @@ digraph G {
   subgraph "cluster_app-ios" {
     label=<<b>iOS App（SwiftUI · 包内零素材）</b>>; labeljust=l; fontsize=14;
     style="rounded"; color="#4c6ef5"; penwidth=1.6;
-    "app.shell.root" [label="两个 Tab 外壳", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/RootView.swift", tooltip="2D 试穿为第一 Tab；衣橱 Tab；启动时装载本地快照"];
+    "app.shell.root" [label="三 Tab 外壳", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/RootView.swift", tooltip="2D 试穿为第一 Tab；衣橱 Tab；成品 Tab（第三位）；全屏生成遮罩挂在 Root 顶层；启动时装载本地快照"];
     "app.tryon2d.canvas" [label="试穿画布", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="成品/人像显示；画布比例归一；生成中与失败覆盖层；「我的人像·还没换装」徽标；未配地址引导"];
     "app.tryon2d.picker" [label="右窄栏 + 滑入选择器", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="按槽位分组的单品选择；选中态与缩略图；包/眼镜可清除"];
     "app.tryon2d.angles" [label="八方位切换", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift", tooltip="左/右切换 + 回正视图；横滑跟手吸附；方位罗盘"];
-    "app.tryon2d.flow" [label="选完自动出图", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="选中即触发；已有成品直接读缓存不再请求；进度与取消；失败重试"];
-    "app.tryon2d.service" [label="出图客户端", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOn2DService.swift", tooltip="multipart 建任务；轮询任务；下载 8 方位图；按签名落缓存；取消在途请求"];
-    "app.tryon2d.cache" [label="成品缓存", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOn2DCache.swift", tooltip="Caches/tryon-v2/&lt;签名&gt;/ 8 方位图；签名计算（FNV-1a）；缓存统计与清理"];
+    "app.tryon2d.flow" [label="选完自动出图", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="选中即触发；命中成品直接读记录不再请求；画布右上角「重新生成」；进度与取消（切组合隐式取消）；失败胶囊：重试 / 复制诊断"];
+    "app.tryon2d.service" [label="出图客户端", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOn2DService.swift", tooltip="multipart 建任务；轮询任务；下载 8 方位图回内存；取消在途请求"];
+    "app.tryon2d.cache" [label="成品记录与目录", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/ResultStore.swift", tooltip="Results/&lt;记录 uuid&gt;/ 8 方位图；一套组合一条记录（签名查记录）；覆盖式重新生成（写 &lt;uuid&gt;.tmp 后整体替换）；完整性三态 / 孤儿 / 占用统计；旧版 Caches/tryon-v2 迁成 isLegacy 历史"];
     "app.wardrobe.browse" [label="衣橱浏览", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift", tooltip="按类别浏览单品；吸顶类别栏；单品卡与删除/改名；左上角 ＋ 入口"];
     "app.wardrobe.intake" [label="录入向导", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Intake/ImportWizardView.swift", tooltip="人像 8 方位、衣服正/背两方位分槽导入；放入即预览；完成入库"];
     "app.wardrobe.repository" [label="素材库", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/ItemRepository.swift", tooltip="Library/{items,avatars}/ 读写；缩略图；legacy id 映射；示例种子可删可改"];
     "app.outfits" [label="搭配", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Outfits/OutfitsView.swift", tooltip="保存/打开搭配；当前搭配切换"];
-    "app.settings" [label="设置", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Settings/SettingsView.swift", tooltip="服务地址；默认视角；只看可直接出图；替身提示；缓存统计与清理；关于"];
-    "app.persistence" [label="本地快照", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Persistence/JSONLocalStore.swift", tooltip="Application Support/FitRoom/fitroom-local-state.json；schema 迁移与坏文件备份"];
+    "app.settings" [label="设置", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Settings/SettingsView.swift", tooltip="服务地址；默认视角；只看可直接出图；替身提示；成品占用（N 套 · X MB）；清理无主图片；关于"];
+    "app.persistence" [label="本地快照", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Persistence/JSONLocalStore.swift", tooltip="Application Support/FitRoom/fitroom-local-state.json；schema 迁移与坏文件备份；results 成品清单（只存元数据）"];
     "app.shared.vm" [label="共享视图模型", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Shared/StudioViewModel.swift", tooltip="选择状态在试穿/衣橱/搭配间同步；持久化节流；人像选择；服务地址设置"];
     "app.domain.model" [label="领域模型与主题", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/WardrobeItem.swift", tooltip="单品/人像/槽位模型；配色与排版常量"];
+    "app.results.tab" [label="成品列表与详情", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Results/ResultsView.swift", tooltip="两列网格（时间倒序 · 缩略图固定正面 · 标题=单品名拼接）；统计行「共 N 套 · 占用 X MB」；空态「还没有成品 → 去试穿」；长按多选批量删（无全选 · 二次确认 · 失败项单报）；详情 8 方位 + 存这张/分享这张/回试穿/"];
+    "app.tryon2d.overlay" [label="全屏生成遮罩", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Shared/GenerationCenter.swift", tooltip="全屏压暗 + 进度 + 百分比 + 组合标题 + 取消；250ms 延迟出现 / 最短 400ms；覆盖 TabBar 与顶栏"];
+    "app.tryon2d.diagnostics" [label="出图诊断日志", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOnDiagnostics.swift", tooltip="Documents/Diagnostics/tryon.log 滚动保留 200 条；失败态「复制诊断」（最近 30 条进剪贴板）"];
+    "app.tryon2d.failure-text" [label="失败与失效文案", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOnFailureText.swift", tooltip="出图失败态按钮与说明（重试 / 复制诊断 / 已复制 / 没有日志）；失效矩阵五种情况的说明文案"];
     "app.shell.root" -> "app.tryon2d.canvas" [style=invis];
     "app.tryon2d.canvas" -> "app.tryon2d.picker" [style=invis];
     "app.tryon2d.picker" -> "app.tryon2d.angles" [style=invis];
@@ -34,6 +38,10 @@ digraph G {
     "app.settings" -> "app.persistence" [style=invis];
     "app.persistence" -> "app.shared.vm" [style=invis];
     "app.shared.vm" -> "app.domain.model" [style=invis];
+    "app.domain.model" -> "app.results.tab" [style=invis];
+    "app.results.tab" -> "app.tryon2d.overlay" [style=invis];
+    "app.tryon2d.overlay" -> "app.tryon2d.diagnostics" [style=invis];
+    "app.tryon2d.diagnostics" -> "app.tryon2d.failure-text" [style=invis];
   }
   subgraph "cluster_mock-api" {
     label=<<b>本地模拟出图服务（Python · :8787）</b>>; labeljust=l; fontsize=14;

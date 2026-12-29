@@ -45,16 +45,19 @@ note = "生成工程、注入测试数据、契约测试、素材流水线、Ope
 
 [[module]]
 id = "app.shell.root"
-name = "两个 Tab 外壳"
+name = "三 Tab 外壳"
 surface = "app-ios"
 layer = "features"
 status = "done"
 entry = ["apps/ios/FitRoom/Features/RootView.swift", "apps/ios/FitRoom/App/FitRoomApp.swift"]
-owns = ["2D 试穿为第一 Tab", "衣橱 Tab", "启动时装载本地快照"]
-not_owns = ["各页内部交互（→ app.tryon2d.* / app.wardrobe.*）"]
-invariants = ["试穿是首屏，不做并列的角落入口"]
+owns = ["2D 试穿为第一 Tab", "衣橱 Tab", "成品 Tab（第三位）", "全屏生成遮罩挂在 Root 顶层", "启动时装载本地快照"]
+not_owns = ["各页内部交互（→ app.tryon2d.* / app.wardrobe.* / app.results.*）"]
+invariants = [
+  "试穿是首屏，不做并列的角落入口",
+  "Tab 顺序固定：试穿 / 衣橱 / 成品；遮罩挂 Root，覆盖 TabBar 与顶栏",
+]
 verify = ["apps/ios/FitRoomUITests/FitRoomUITests.swift"]
-changes = ["tryon-single-screen-ui", "switch-primary-surface-not-extra-tab"]
+changes = ["tryon-single-screen-ui", "switch-primary-surface-not-extra-tab", "results-tab-restore"]
 related = ["app.tryon2d.canvas"]
 
 [[module]]
@@ -113,15 +116,15 @@ surface = "app-ios"
 layer = "features"
 status = "done"
 entry = ["apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift"]
-owns = ["选中即触发", "已有成品直接读缓存不再请求", "进度与取消", "失败重试"]
+owns = ["选中即触发", "命中成品直接读记录不再请求", "画布右上角「重新生成」", "进度与取消（切组合隐式取消）", "失败胶囊：重试 / 复制诊断"]
 not_owns = ["网络细节（→ app.tryon2d.service）"]
 invariants = [
   "换单品后不再要求用户点一次生成",
   "服务地址为空时不发请求，但必须给可见提示",
 ]
 pitfalls = ["地址为空时原来静默 return，用户以为点单品没反应；现在空态直接说没配地址"]
-verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift", "apps/ios/FitRoomUITests/DeviceAcceptanceTests.swift"]
-changes = ["tryon-2d-matrix", "auto-generate-on-garment-selection"]
+verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift", "apps/ios/FitRoomUITests/ResultsTabUITests.swift"]
+changes = ["tryon-2d-matrix", "auto-generate-on-garment-selection", "results-tab-restore"]
 related = ["app.tryon2d.service", "app.settings"]
 
 [[module]]
@@ -131,7 +134,7 @@ surface = "app-ios"
 layer = "domain"
 status = "done"
 entry = ["apps/ios/FitRoom/Domain/TryOn2DService.swift"]
-owns = ["multipart 建任务", "轮询任务", "下载 8 方位图", "按签名落缓存", "取消在途请求"]
+owns = ["multipart 建任务", "轮询任务", "下载 8 方位图回内存", "取消在途请求"]
 not_owns = ["选择哪个组合（由服务决定）", "编号（App 完全不感知）"]
 invariants = [
   "请求只发真实图片，不带任何素材编号",
@@ -144,20 +147,25 @@ related = ["app.tryon2d.cache", "mock.api.routes"]
 
 [[module]]
 id = "app.tryon2d.cache"
-name = "成品缓存"
+name = "成品记录与目录"
 surface = "app-ios"
 layer = "domain"
 status = "done"
-entry = ["apps/ios/FitRoom/Domain/TryOn2DCache.swift", "apps/ios/FitRoom/Domain/TryOn2D.swift"]
-owns = ["Caches/tryon-v2/<签名>/ 8 方位图", "签名计算（FNV-1a）", "缓存统计与清理"]
-not_owns = ["进数据库", "打包进 App"]
-invariants = ["成品只落 Caches，可被系统清理、设置页可一键清空"]
-pitfalls = [
-  "旧目录 tryon/ 里存的全是同一套默认图，不清掉会一直读旧图不再发请求 → 已换 tryon-v2 并自动删旧目录",
+entry = ["apps/ios/FitRoom/Domain/ResultStore.swift", "apps/ios/FitRoom/Domain/SavedResult.swift", "apps/ios/FitRoom/Domain/TryOn2D.swift"]
+owns = ["Results/<记录 uuid>/ 8 方位图", "一套组合一条记录（签名查记录）", "覆盖式重新生成（写 <uuid>.tmp 后整体替换）", "完整性三态 / 孤儿 / 占用统计", "旧版 Caches/tryon-v2 迁成 isLegacy 历史成品"]
+not_owns = ["选哪个组合（用户选）", "成品清单落库（→ app.persistence）"]
+invariants = [
+  "一套组合只有一条记录、一个目录；命中记录只读不写盘、不发请求",
+  "图片永不进库、永不打进 bundle；写入失败旧图必须原样保留",
+  "isLegacy 记录只读、不参与命中",
 ]
-verify = ["apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift"]
-changes = ["app-no-bundled-assets", "tryon-canvas-height-normalized-alignment"]
-related = ["app.tryon2d.canvas", "app.tryon2d.service"]
+pitfalls = [
+  "真机上 Documents 解析成 /private/var/…，拿 directory(for:) 的绝对 URL 跟扫出来的目录比会不相等 → 用目录名（uuid）比对",
+  "旧版缓存迁移必须先查签名撞车再搬目录，撞了就删旧目录不建条目，否则同组合会出现两条",
+]
+verify = ["apps/ios/FitRoomTests/ResultsTabTests.swift"]
+changes = ["app-no-bundled-assets", "tryon-canvas-height-normalized-alignment", "results-tab-restore"]
+related = ["app.tryon2d.canvas", "app.tryon2d.service", "app.results.tab"]
 
 [[module]]
 id = "app.wardrobe.browse"
@@ -222,7 +230,7 @@ surface = "app-ios"
 layer = "features"
 status = "done"
 entry = ["apps/ios/FitRoom/Features/Settings/SettingsView.swift", "apps/ios/FitRoom/Domain/AppSettings.swift"]
-owns = ["服务地址", "默认视角", "只看可直接出图", "替身提示", "缓存统计与清理", "关于"]
+owns = ["服务地址", "默认视角", "只看可直接出图", "替身提示", "成品占用（N 套 · X MB）", "清理无主图片", "关于"]
 not_owns = ["服务端规则（在 mock-api 的 rules.json）"]
 invariants = ["服务地址边输边存，留空则无法出图并要在画布上明说"]
 pitfalls = ["用 devicectl 直接改 App 的 JSON 会被运行中的进程用内存值覆盖回空串；要改就走设置页"]
@@ -237,9 +245,9 @@ surface = "app-ios"
 layer = "persistence"
 status = "done"
 entry = ["apps/ios/FitRoom/Persistence/JSONLocalStore.swift", "apps/ios/FitRoom/Domain/Outfit.swift"]
-owns = ["Application Support/FitRoom/fitroom-local-state.json", "schema 迁移与坏文件备份"]
-not_owns = ["素材二进制（在 Library/）"]
-invariants = ["界面配置与选择都进这里，成品不进"]
+owns = ["Application Support/FitRoom/fitroom-local-state.json", "schema 迁移与坏文件备份", "results 成品清单（只存元数据）"]
+not_owns = ["素材与成品图片二进制（在 Library/ 与 Results/）"]
+invariants = ["界面配置、选择与成品清单进这里，图片二进制不进", "results 解码失败整段丢弃，不许挡启动"]
 verify = ["apps/ios/FitRoomTests/FitRoomTests.swift"]
 changes = ["bootstrap-ios-mvp"]
 related = ["app.shared.vm"]
@@ -279,6 +287,73 @@ changes = ["bootstrap-ios-mvp"]
 # ---------------------------------------------------------------- mock-api
 related = ["app.tryon2d.cache", "app.wardrobe.repository"]
 
+[[module]]
+id = "app.results.tab"
+name = "成品列表与详情"
+surface = "app-ios"
+layer = "features"
+status = "done"
+entry = ["apps/ios/FitRoom/Features/Results/ResultsView.swift", "apps/ios/FitRoom/Features/Results/ResultDetailView.swift"]
+owns = ["两列网格（时间倒序 · 缩略图固定正面 · 标题=单品名拼接）", "统计行「共 N 套 · 占用 X MB」", "空态「还没有成品 → 去试穿」", "长按多选批量删（无全选 · 二次确认 · 失败项单报）", "详情 8 方位 + 存这张/分享这张/回试穿/删除", "旧版记录「旧版」角标与失效矩阵文案"]
+not_owns = ["出图与落盘（→ app.tryon2d.flow / app.tryon2d.cache）", "设置页入口（→ app.settings）"]
+invariants = [
+  "列表只显示元数据，缩略图永远取正面（不跟详情里切过的方位）",
+  "空态不许留白屏，必须给「去试穿」出口",
+  "批量删尽力而为：删掉的报数，失败的单独列，不因一条失败中断",
+]
+pitfalls = [
+  "给容器加 accessibilityIdentifier 会覆盖内部按钮标识，UI 测试找不到按钮 → 容器不加，改断言静态文本",
+  "Button + simultaneousGesture(LongPress) 会连带触发一次 tap，长按后计数不对 → 用 onTapGesture + onLongPressGesture 组合",
+]
+verify = ["apps/ios/FitRoomUITests/ResultsTabUITests.swift", "apps/ios/FitRoomUITests/ResultsDemoScreenshots.swift"]
+changes = ["results-tab-restore"]
+related = ["app.tryon2d.cache", "app.shell.root"]
+
+[[module]]
+id = "app.tryon2d.overlay"
+name = "全屏生成遮罩"
+surface = "app-ios"
+layer = "features"
+status = "done"
+entry = ["apps/ios/FitRoom/Features/Shared/GenerationCenter.swift"]
+owns = ["全屏压暗 + 进度 + 百分比 + 组合标题 + 取消", "250ms 延迟出现 / 最短 400ms", "覆盖 TabBar 与顶栏"]
+not_owns = ["网络请求本身（→ app.tryon2d.service）"]
+invariants = [
+  "请求 250ms 内完成不闪遮罩；出现后至少留 400ms",
+  "遮罩期间只允许「取消」可点，其余交互禁用",
+]
+pitfalls = ["遮罩的 identifier 会传播给内部 ProgressIndicator/StaticText，查不到容器时用 descendants(matching:.any)"]
+verify = ["apps/ios/FitRoomUITests/ResultsTabUITests.swift"]
+changes = ["results-tab-restore"]
+related = ["app.tryon2d.flow", "app.shell.root"]
+
+[[module]]
+id = "app.tryon2d.diagnostics"
+name = "出图诊断日志"
+surface = "app-ios"
+layer = "domain"
+status = "done"
+entry = ["apps/ios/FitRoom/Domain/TryOnDiagnostics.swift"]
+owns = ["Documents/Diagnostics/tryon.log 滚动保留 200 条", "失败态「复制诊断」（最近 30 条进剪贴板）"]
+not_owns = ["上报与埋点（单机无云端）"]
+invariants = ["只记出图链路关键节点：开始/成功/失败/取消/迟到响应", "日志不许无限增长，超出窗口只留最新"]
+verify = ["apps/ios/FitRoomTests/TryOnDiagnosticsTests.swift"]
+changes = ["results-tab-restore"]
+related = ["app.tryon2d.flow"]
+
+[[module]]
+id = "app.tryon2d.failure-text"
+name = "失败与失效文案"
+surface = "app-ios"
+layer = "domain"
+status = "done"
+entry = ["apps/ios/FitRoom/Domain/TryOnFailureText.swift"]
+owns = ["出图失败态按钮与说明（重试 / 复制诊断 / 已复制 / 没有日志）", "失效矩阵五种情况的说明文案"]
+not_owns = ["服务端返回的错误原文（透传，不在 App 改写）"]
+invariants = ["改文案只改这一个文件，UI 测试按这里的字符串断言", "文案不许在视图里重新写死"]
+verify = ["apps/ios/FitRoomUITests/ServiceFaultUITests.swift"]
+changes = ["results-tab-restore"]
+related = ["app.tryon2d.flow", "app.results.detail"]
 [[module]]
 id = "mock.api.routes"
 name = "HTTP 路由与契约"

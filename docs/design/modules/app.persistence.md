@@ -13,12 +13,14 @@
 ## 负责
 - Application Support/FitRoom/fitroom-local-state.json
 - schema 迁移与坏文件备份
+- results 成品清单（只存元数据）
 
 ## 不负责
-- 素材二进制（在 Library/）
+- 素材与成品图片二进制（在 Library/ 与 Results/）
 
 ## 不变量
-- 界面配置与选择都进这里，成品不进
+- 界面配置、选择与成品清单进这里，图片二进制不进
+- results 解码失败整段丢弃，不许挡启动
 
 ## 怎么验证
 - `apps/ios/FitRoomTests/FitRoomTests.swift`

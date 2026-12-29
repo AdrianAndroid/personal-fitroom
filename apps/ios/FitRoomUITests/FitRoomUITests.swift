@@ -32,7 +32,7 @@ final class FitRoomUITests: XCTestCase {
         return false
     }
 
-    /// 2D 试穿是第一个 Tab 也是首屏；成品层撤掉后不该再有「成品」Tab
+    /// 2D 试穿是第一个 Tab 也是首屏；成品 Tab 是第三个（见 openspec results-tab-restore P2）
     @MainActor
     func testTryOn2DIsFirstTab() throws {
         resetTestData()
@@ -43,12 +43,14 @@ final class FitRoomUITests: XCTestCase {
 
         XCTAssertTrue(app.tabBars.buttons["2D 试穿"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.tabBars.buttons["衣橱"].exists)
-        XCTAssertFalse(app.tabBars.buttons["成品"].exists, "成品层撤掉后不该再有「成品」Tab")
+        XCTAssertTrue(app.tabBars.buttons["成品"].exists, "成品 Tab 是第三个")
         XCTAssertFalse(app.tabBars.buttons["3D 试穿"].exists)
         XCTAssertFalse(app.tabBars.buttons["搭配"].exists)
 
-        // 第一个位置必须是 2D 试穿
+        // 位置必须固定：0 试穿 / 1 衣橱 / 2 成品
         XCTAssertEqual(app.tabBars.buttons.element(boundBy: 0).label, "2D 试穿")
+        XCTAssertEqual(app.tabBars.buttons.element(boundBy: 1).label, "衣橱")
+        XCTAssertEqual(app.tabBars.buttons.element(boundBy: 2).label, "成品")
 
         // 启动就停在试穿页：方位按钮在，不需要先点任何 Tab
         XCTAssertTrue(app.buttons["angleCenter"].waitForExistence(timeout: 10))

@@ -24,12 +24,22 @@ struct TryOn2DView: View {
     @State private var savedNotice: String?
     /// 出图流程：空闲 / 生成中（进度 0–1）/ 失败
     @State private var phase: Phase = .idle
+    /// 点「复制诊断」是否真的复制到了内容（没日志时给个提示，别假装成功）
+    @State private var copiedDiagnostics = false
     /// 成品缓存写完 +1，用来触发画布重读磁盘
     @State private var cacheVersion = 0
     /// 每次出图 +1：换单品时旧请求的结果不能覆盖新画布
     @State private var generationToken = 0
-    /// 刚出的这套图（8 方位）：画布优先用它，缓存读不到时不至于白出一趟
+    /// 刚出的这套图（8 方位）：画布优先用它，落盘读不到时不至于白出一趟
     @State private var resultImages: [TryOn2DViewAngle: UIImage] = [:]
+    /// 上一套图：切组合时继续当过渡底图，绝不回退到人像原片
+    @State private var lastShownImage: UIImage?
+    /// 上一套图对应的方位（切回来时还能对上）
+    @State private var lastShownAngle: TryOn2DViewAngle = .front
+    /// 自动出图已经试过的组合签名（防切 Tab 反复请求）
+    @State private var autoTried: Set<String> = []
+    /// 生成中的全屏进度（RootView 读到就盖住整屏，含 Tab 栏）
+    @Environment(GenerationCenter.self) private var generation
 
     enum Phase: Equatable {
         case idle
@@ -37,8 +47,9 @@ struct TryOn2DView: View {
         case failed(String)
     }
 
-    private var resolution: TryOn2DResolution {
-        TryOn2DLibrary.resolve(
+    /// 当前选择对应的组合签名（人像 + 五件单品，归一到真实 id）
+    private var currentSignature: String {
+        TryOn2DLibrary.signature(
             top: topID,
             bottom: bottomID,
             shoes: shoesID,
@@ -46,6 +57,16 @@ struct TryOn2DView: View {
             eyewear: eyewearID,
             avatar: model.selectedAvatar?.id
         )
+    }
+
+    /// 这套选择已经出过图的那条记录（旧版迁入的历史成品不参与命中）
+    private var matchedResult: SavedResult? {
+        model.result(matchingSignature: currentSignature)
+    }
+
+    private var resolution: TryOn2DResolution {
+        guard let record = matchedResult else { return .missing }
+        return TryOn2DResolution(folder: record.id.uuidString, note: nil, exact: true)
     }
 
     /// 选了「我的人像」时，画布先显示这个人自己的照片——此时不叠任何衣服
@@ -60,18 +81,28 @@ struct TryOn2DView: View {
         return UIImage(contentsOfFile: hit.url.path)
     }
 
-    /// 这套单品的成品图（刚出的结果，或 `Caches/tryon/<本地签名>/` 里的缓存），没有就是 nil
+    /// 这套单品的成品图（刚出的结果，或 `Results/<记录 id>/` 里的成品），没有就是 nil
     private var tryOnImage: UIImage? {
         _ = cacheVersion
         if let justGenerated = resultImages[angle] { return justGenerated }
-        guard let folder = resolution.folder else { return nil }
-        return TryOn2DLibrary.image(folder: folder, angle: angle)
+        guard let record = matchedResult else { return nil }
+        return ResultStore.image(id: record.id, angle: angle)
     }
 
-    /// 画布取值：成品优先；这套还没出图时才回退到「我的人像」原片。
-    /// 反过来的话，只要录了人像，画布就永远被原片挡住，换装结果看不见。
+    /// 画布取值：当前这套成品 → 上一套过渡图 → 我的人像原片。
+    /// 切组合时保留上一套并加角标，绝不回到裸体人像；只有第一次还没出过图才显示原片。
     private var image: UIImage? {
-        tryOnImage ?? avatarImage
+        tryOnImage ?? lastShownImage ?? avatarImage
+    }
+
+    /// 保存/分享只认「当前这套」：过渡图不许被当成成品存出去
+    private var exportableImage: UIImage? {
+        tryOnImage
+    }
+
+    /// 正在把「上一套」换成「这一套」
+    private var showsTransition: Bool {
+        tryOnImage == nil && lastShownImage != nil && isGenerating
     }
 
     private var comboTitle: String {
@@ -80,10 +111,25 @@ struct TryOn2DView: View {
     }
 
     private var comboTitleBase: String {
-        let names = ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
+        let ids = ([topID, bottomID, shoesID] + [bagID, eyewearID].compactMap { $0 })
             .filter { !$0.isEmpty }
-            .compactMap { GarmentCatalog.asset(id: $0)?.name }
-        return names.isEmpty ? "还没选单品" : names.joined(separator: " · ")
+        let names = ids.compactMap { ItemRepository.shared.item(legacyID: $0)?.name }
+        return names.isEmpty ? "还没选单品" : SavedResult.title(names: names)
+    }
+
+    /// 记录里要存的「槽位 → 本机素材 id」
+    private var garmentMap: [String: String] {
+        var map: [String: String] = [:]
+        func put(_ slot: TryOn2DSlot, _ raw: String?) {
+            guard let raw, !raw.isEmpty else { return }
+            map[slot.garmentSlot.rawValue] = TryOn2DLibrary.realID(raw) ?? raw
+        }
+        put(.top, topID)
+        put(.bottom, bottomID)
+        put(.shoes, shoesID)
+        put(.bag, bagID)
+        put(.eyewear, eyewearID)
+        return map
     }
 
     private var angleSubtitle: String {
@@ -120,8 +166,15 @@ struct TryOn2DView: View {
         .onAppear {
             angle = model.settings.defaultAngle
             syncFromModel()
+            // 进页面就这套选择：库里已有成品直接显示，没有就自动出一张（不必再点生成）
+            autoGenerateIfNeeded()
         }
         .onChange(of: model.currentOutfitID) { _, _ in syncFromModel() }
+        // 遮罩上的「取消」按下后靠这个计数器叫停在途请求（闭包捕获会拿到旧状态，别用）
+        .onChange(of: generation.cancelRequested) { _, _ in
+            guard isGenerating else { return }
+            cancelGeneration()
+        }
         .alert("已保存", isPresented: Binding(
             get: { savedNotice != nil },
             set: { if !$0 { savedNotice = nil } }
@@ -152,11 +205,11 @@ struct TryOn2DView: View {
                 badge("square.and.arrow.down")
             }
             .buttonStyle(.plain)
-            .disabled(image == nil)
+            .disabled(exportableImage == nil)
             .accessibilityLabel("保存这套搭配到相册")
 
             if let image {
-                ShareLink(item: Image(uiImage: image), preview: SharePreview(comboTitle, image: Image(uiImage: image))) {
+                ShareLink(item: Image(uiImage: exportableImage ?? image), preview: SharePreview(comboTitle, image: Image(uiImage: exportableImage ?? image))) {
                     badge("square.and.arrow.up")
                 }
                 .accessibilityLabel("分享这套搭配")
@@ -243,24 +296,8 @@ struct TryOn2DView: View {
 
                 // 生成中 / 生成失败：不管画布上现在有没有图都要看得见，否则「点了单品没反应」
                 switch phase {
-                case .generating(let value):
-                    VStack {
-                        Spacer()
-                        VStack(spacing: 6) {
-                            ProgressView(value: max(0.02, min(1, value)))
-                                .progressViewStyle(.linear)
-                                .tint(FitRoomTheme.accent)
-                                .frame(width: 168)
-                            Text("正在出图 \(Int(max(0.02, min(1, value)) * 100))%")
-                                .font(.system(size: 10.5, weight: .medium))
-                                .foregroundStyle(FitRoomTheme.secondary)
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                        .background(.white.opacity(0.94), in: Capsule())
-                        .padding(12)
-                        .accessibilityIdentifier("tryOn2DGeneratingOverlay")
-                    }
+                case .generating:
+                    EmptyView()
                 case .failed(let message):
                     VStack {
                         Spacer()
@@ -272,10 +309,17 @@ struct TryOn2DView: View {
                                 .font(.system(size: 10.5, weight: .medium))
                                 .lineLimit(2)
                                 .foregroundStyle(FitRoomTheme.ink.opacity(0.8))
-                            Button("重试") { generate() }
+                            Button(TryOnFailureText.retry) { generate() }
                                 .buttonStyle(.plain)
                                 .font(.system(size: 10.5, weight: .semibold))
                                 .foregroundStyle(FitRoomTheme.accent)
+                            Button(copiedDiagnostics ? TryOnFailureText.copiedDiagnostics : TryOnFailureText.copyDiagnostics) {
+                                copiedDiagnostics = TryOnDiagnostics.copyToPasteboard()
+                            }
+                            .buttonStyle(.plain)
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundStyle(FitRoomTheme.secondary)
+                            .accessibilityIdentifier("tryOn2DCopyDiagnostics")
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 9)
@@ -285,6 +329,54 @@ struct TryOn2DView: View {
                     }
                 case .idle:
                     EmptyView()
+                }
+
+                // 画布右上角：当前组合已有成品才出现（素材被删、没配地址也照常可点，点了给原因）
+                if matchedResult != nil {
+                    VStack {
+                        HStack {
+                            Spacer(minLength: 0)
+                            Button {
+                                regenerate()
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "arrow.clockwise")
+                                        .font(.system(size: 10, weight: .semibold))
+                                    Text("重新生成")
+                                        .font(.system(size: 10.5, weight: .semibold))
+                                }
+                                .foregroundStyle(FitRoomTheme.ink)
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 6)
+                                .background(.white.opacity(0.92), in: Capsule())
+                                .overlay(Capsule().stroke(FitRoomTheme.ink.opacity(0.08)))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(isGenerating || !canGenerate)
+                            .accessibilityIdentifier("tryOn2DRegenerate")
+                            .accessibilityLabel("重新生成这套图")
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(10)
+                }
+
+                // 切换过渡：上一套还在，新的正在换上来
+                if showsTransition {
+                    VStack {
+                        HStack {
+                            Text("上一套 · 正在换成这套")
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(FitRoomTheme.ink.opacity(0.75))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 5)
+                                .background(.white.opacity(0.9), in: Capsule())
+                                .accessibilityIdentifier("tryOn2DTransitionBadge")
+                            Spacer(minLength: 0)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(10)
                 }
 
                 if model.settings.showStandInHints, let note = resolution.note, !note.isEmpty {
@@ -576,7 +668,7 @@ struct TryOn2DView: View {
                 Button {
                     generate()
                 } label: {
-                    Text("重试")
+                    Text(TryOnFailureText.retry)
                         .font(.system(size: 13, weight: .semibold))
                         .padding(.horizontal, 18)
                         .padding(.vertical, 8)
@@ -594,7 +686,7 @@ struct TryOn2DView: View {
                 VStack(spacing: 10) {
                     Image(systemName: "wifi.exclamationmark")
                         .font(.system(size: 26, weight: .light))
-                    Text("还没填试穿服务地址")
+                    Text(TryOnFailureText.serviceMissingCanvas)
                         .font(.footnote.weight(.medium))
                     Text("填了才会把单品发给服务出图；不填就永远只有人像原片。")
                         .font(.system(size: 10.5))
@@ -680,10 +772,22 @@ struct TryOn2DView: View {
             phase = .failed("选中的单品在库里找不到了，重新选一次")
             return
         }
+        // 没配地址也照常可点：给了明确原因，不静默失败
+        guard TryOn2DService.baseURL(from: model.settings.serviceBaseURLRaw) != nil else {
+            phase = .failed(TryOnFailureText.serviceMissing)
+            return
+        }
         let base = model.settings.serviceBaseURLRaw
+        let title = comboTitleBase
+        let avatarID = avatar.id
+        let garments = garmentMap
+
         generationToken += 1
         let token = generationToken
         phase = .generating(0.02)
+        generation.begin(title: title)
+        TryOnDiagnostics.log("开始生成 title=\(title) base=\(base) 单品=\(garments.values.sorted().joined(separator: ","))")
+
         Task {
             do {
                 let generated = try await TryOn2DService.shared.generate(
@@ -694,34 +798,67 @@ struct TryOn2DView: View {
                     Task { @MainActor in
                         guard token == generationToken else { return }
                         if case .generating = phase { phase = .generating(value) }
+                        generation.update(progress: value)
                     }
                 }
-                guard token == generationToken else { return }
-                // 8 张图已经落在 Caches/tryon/<签名>/，画布直接读它；不再另存一份成品
+                guard token == generationToken else {
+                    TryOnDiagnostics.log("丢弃迟到响应（已切组合或已取消） title=\(title)")
+                    return
+                }
+                // 落成品：同组合已有记录就覆盖它（旧图删掉），没有就新建一条
+                let saved = try model.saveResult(
+                    signature: generated.signature,
+                    title: title,
+                    avatarID: avatarID,
+                    garments: garments,
+                    images: generated.images
+                )
+                TryOnDiagnostics.log("成功 记录=\(saved.id) 图=\(generated.images.count) 张 签名=\(generated.signature)")
                 resultImages = generated.images
+                lastShownImage = nil
                 cacheVersion += 1
                 phase = .idle
+                generation.end()
                 angle = .front
-                onGenerated?()
             } catch {
                 guard token == generationToken else { return }
+                TryOnDiagnostics.log("失败 \(error.localizedDescription) title=\(title) base=\(base)")
                 phase = .failed(error.localizedDescription)
+                generation.end()
             }
         }
     }
 
-    private func cancelGeneration() {
-        // 让在途请求的结果作废，画布不再被它推着走
+    /// 取消在途请求：迟到响应靠 token 作废，不落盘、不弹失败、不显示
+    /// 把「画布上现在这套」收成过渡底图（切组合时继续显示，不回退原片）
+    private func captureLastShown() {
+        if let shown = tryOnImage {
+            lastShownImage = shown
+            lastShownAngle = angle
+        }
+    }
+
+    /// 画布右上角「重新生成」：覆盖这条记录里的 8 张图，记录 id 不变、时间更新
+    private func regenerate() {
+        generate()
+    }
+
+    private func cancelGeneration(reason: String = "用户取消") {
         generationToken += 1
         TryOn2DService.shared.cancel()
         phase = .idle
+        generation.end()
+        TryOnDiagnostics.log("\(reason)：作废在途请求（迟到响应丢弃）")
     }
 
     /// 换单品后：这套已经有成品就直接换图；没有就自动出一张，不用再点一次生成
     private func autoGenerateIfNeeded() {
-        guard canGenerate, resolution.folder == nil else { return }
+        guard canGenerate, matchedResult == nil else { return }
         // 没填服务地址时不自动发请求，免得每换一件都弹一次失败
         guard TryOn2DService.baseURL(from: model.settings.serviceBaseURLRaw) != nil else { return }
+        // 同一套组合自动只试一次：失败过就等用户点「重试」，别在切 Tab 时反复打服务
+        guard !autoTried.contains(currentSignature) else { return }
+        autoTried.insert(currentSignature)
         generate()
     }
 
@@ -752,8 +889,10 @@ struct TryOn2DView: View {
     }
 
     private func select(_ asset: GarmentAsset, for slot: TryOn2DSlot) {
-        // 换了单品，上一套的结果不能再顶在画布上
+        // 换单品：先把当前这套收成过渡底图，再取消在途请求（只留最新一套）
+        captureLastShown()
         resultImages = [:]
+        cancelGeneration(reason: "换单品 · 隐式取消")
         switch slot {
         case .top, .outerwear: topID = asset.id
         case .bottom: bottomID = asset.id
@@ -808,8 +947,8 @@ struct TryOn2DView: View {
     }
 
     private func save() {
-        guard let image else {
-            savedNotice = "这套组合还没有图，无法保存。"
+        guard let image = exportableImage else {
+            savedNotice = "这套组合还没有成品图，无法保存。"
             return
         }
         UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)

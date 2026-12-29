@@ -1,6 +1,6 @@
 # 模块清单（AI 先读这一页）
 
-共 29 个模块；事实源 `docs/design/model.toml`（改它，别改这里）。
+共 33 个模块；事实源 `docs/design/model.toml`（改它，别改这里）。
 
 读法：命中模块 → 读 `docs/design/modules/<id>.md` → 遵守 invariants → 跑 verify → 改完更新 model.toml。
 
@@ -9,13 +9,17 @@
 | `app.domain.model` | 领域模型与主题 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/WardrobeItem.swift` | `app.tryon2d.cache`、`app.wardrobe.repository` |
 | `app.outfits` | 搭配 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Outfits/OutfitsView.swift` | `app.shared.vm` |
 | `app.persistence` | 本地快照 | app-ios | 已完成 | `apps/ios/FitRoom/Persistence/JSONLocalStore.swift` | `app.shared.vm` |
+| `app.results.tab` | 成品列表与详情 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Results/ResultsView.swift` | `app.tryon2d.cache`、`app.shell.root` |
 | `app.settings` | 设置 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Settings/SettingsView.swift` | `app.tryon2d.flow` |
 | `app.shared.vm` | 共享视图模型 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Shared/StudioViewModel.swift` | `app.persistence`、`app.tryon2d.picker` |
-| `app.shell.root` | 两个 Tab 外壳 | app-ios | 已完成 | `apps/ios/FitRoom/Features/RootView.swift` | `app.tryon2d.canvas` |
+| `app.shell.root` | 三 Tab 外壳 | app-ios | 已完成 | `apps/ios/FitRoom/Features/RootView.swift` | `app.tryon2d.canvas` |
 | `app.tryon2d.angles` | 八方位切换 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift` | `app.tryon2d.cache` |
-| `app.tryon2d.cache` | 成品缓存 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DCache.swift` | `app.tryon2d.canvas`、`app.tryon2d.service` |
+| `app.tryon2d.cache` | 成品记录与目录 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/ResultStore.swift` | `app.tryon2d.canvas`、`app.tryon2d.service`、`app.results.tab` |
 | `app.tryon2d.canvas` | 试穿画布 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.tryon2d.cache`、`app.tryon2d.flow` |
+| `app.tryon2d.diagnostics` | 出图诊断日志 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOnDiagnostics.swift` | `app.tryon2d.flow` |
+| `app.tryon2d.failure-text` | 失败与失效文案 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOnFailureText.swift` | `app.tryon2d.flow`、`app.results.detail` |
 | `app.tryon2d.flow` | 选完自动出图 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.tryon2d.service`、`app.settings` |
+| `app.tryon2d.overlay` | 全屏生成遮罩 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Shared/GenerationCenter.swift` | `app.tryon2d.flow`、`app.shell.root` |
 | `app.tryon2d.picker` | 右窄栏 + 滑入选择器 | app-ios | 已完成 | `apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift` | `app.wardrobe.repository`、`app.shared.vm` |
 | `app.tryon2d.service` | 出图客户端 | app-ios | 已完成 | `apps/ios/FitRoom/Domain/TryOn2DService.swift` | `app.tryon2d.cache`、`mock.api.routes` |
 | `app.wardrobe.browse` | 衣橱浏览 | app-ios | 已完成 | `apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift` | `app.wardrobe.repository`、`app.wardrobe.intake` |
@@ -40,17 +44,30 @@
 
 - **app.domain.model**：槽位枚举固定：上装/外套/下装/鞋/包/眼镜
 - **app.outfits**：搭配只是单品组合的选择记录，不含图片
-- **app.persistence**：界面配置与选择都进这里，成品不进
+- **app.persistence**：界面配置、选择与成品清单进这里，图片二进制不进
+- **app.persistence**：results 解码失败整段丢弃，不许挡启动
+- **app.results.tab**：列表只显示元数据，缩略图永远取正面（不跟详情里切过的方位）
+- **app.results.tab**：空态不许留白屏，必须给「去试穿」出口
+- **app.results.tab**：批量删尽力而为：删掉的报数，失败的单独列，不因一条失败中断
 - **app.settings**：服务地址边输边存，留空则无法出图并要在画布上明说
 - **app.shared.vm**：同一时刻只有一个上装维度（上衣或外套）
 - **app.shell.root**：试穿是首屏，不做并列的角落入口
+- **app.shell.root**：Tab 顺序固定：试穿 / 衣橱 / 成品；遮罩挂 Root，覆盖 TabBar 与顶栏
 - **app.tryon2d.angles**：8 个方位文件名固定，前后左右顺序与缓存一致
-- **app.tryon2d.cache**：成品只落 Caches，可被系统清理、设置页可一键清空
+- **app.tryon2d.cache**：一套组合只有一条记录、一个目录；命中记录只读不写盘、不发请求
+- **app.tryon2d.cache**：图片永不进库、永不打进 bundle；写入失败旧图必须原样保留
+- **app.tryon2d.cache**：isLegacy 记录只读、不参与命中
 - **app.tryon2d.canvas**：人像原片与成品按人物高度归一，出图前后模特大小一致
 - **app.tryon2d.canvas**：没有成品时显示人像原片 + 未换装徽标，不允许空画布
 - **app.tryon2d.canvas**：服务地址为空时明说「还没填试穿服务地址」并给去设置按钮
+- **app.tryon2d.diagnostics**：只记出图链路关键节点：开始/成功/失败/取消/迟到响应
+- **app.tryon2d.diagnostics**：日志不许无限增长，超出窗口只留最新
+- **app.tryon2d.failure-text**：改文案只改这一个文件，UI 测试按这里的字符串断言
+- **app.tryon2d.failure-text**：文案不许在视图里重新写死
 - **app.tryon2d.flow**：换单品后不再要求用户点一次生成
 - **app.tryon2d.flow**：服务地址为空时不发请求，但必须给可见提示
+- **app.tryon2d.overlay**：请求 250ms 内完成不闪遮罩；出现后至少留 400ms
+- **app.tryon2d.overlay**：遮罩期间只允许「取消」可点，其余交互禁用
 - **app.tryon2d.picker**：选择器按槽位分区，点哪块就进哪个槽
 - **app.tryon2d.picker**：空槽位不出现假图，只用真实录入缩略图
 - **app.tryon2d.service**：请求只发真实图片，不带任何素材编号
@@ -80,10 +97,14 @@
 
 ## 踩过的坑
 
+- **app.results.tab**：给容器加 accessibilityIdentifier 会覆盖内部按钮标识，UI 测试找不到按钮 → 容器不加，改断言静态文本
+- **app.results.tab**：Button + simultaneousGesture(LongPress) 会连带触发一次 tap，长按后计数不对 → 用 onTapGesture + onLongPressGesture 组合
 - **app.settings**：用 devicectl 直接改 App 的 JSON 会被运行中的进程用内存值覆盖回空串；要改就走设置页
-- **app.tryon2d.cache**：旧目录 tryon/ 里存的全是同一套默认图，不清掉会一直读旧图不再发请求 → 已换 tryon-v2 并自动删旧目录
+- **app.tryon2d.cache**：真机上 Documents 解析成 /private/var/…，拿 directory(for:) 的绝对 URL 跟扫出来的目录比会不相等 → 用目录名（uuid）比对
+- **app.tryon2d.cache**：旧版缓存迁移必须先查签名撞车再搬目录，撞了就删旧目录不建条目，否则同组合会出现两条
 - **app.tryon2d.canvas**：画布比 2:3 窄时，成品若用 fit 会被宽度限制，只占 79% 高度，出图瞬间模特变小；成品用 fill（只裁两侧空白）
 - **app.tryon2d.flow**：地址为空时原来静默 return，用户以为点单品没反应；现在空态直接说没配地址
+- **app.tryon2d.overlay**：遮罩的 identifier 会传播给内部 ProgressIndicator/StaticText，查不到容器时用 descendants(matching:.any)
 - **app.tryon2d.service**：外套只算 .top 时，选外套出的图下次进页面读不到缓存
 - **mock.api.fingerprint**：鞋目录没有 front.jpg，索引必须收录每件的所有视图，否则会错配成别的品类
 - **mock.api.fingerprint**：系统 /usr/bin/python3 没有 Pillow，服务走 sips 转 BMP 解码；换解码器要重建索引（decoder 字段会自动触发）

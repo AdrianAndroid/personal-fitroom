@@ -29,23 +29,23 @@ App 构建产物 SHALL NOT 包含任何示例图片、示例清单或内置 3D �
 
 ### Requirement: 成品只来自服务返回并持久保留
 <!-- source: app-no-bundled-assets -->
-试穿成品 MUST 由服务响应提供，8 方位图先落临时缓存 `Caches/tryon/<本地签名>/`，再复制进 `Application Support/FitRoom/Results/<成品 id>/` 持久保存；元数据随 `LocalSnapshot.results` 落盘。App MUST NOT 在 bundle 内预置成品，也 MUST NOT 自行合成成品。
+试穿成品 MUST 由服务响应提供，8 方位图由服务响应直接写入 `Application Support/FitRoom/Results/<成品 id>/` 持久保存（不再经过 `Caches/tryon-v2` 中转）；元数据随 `LocalSnapshot.results` 落盘。App MUST NOT 在 bundle 内预置成品，也 MUST NOT 自行合成成品。
 
 #### Scenario: 正常试穿
 - **WHEN** 用户选中人像与单品并发起试穿
-- **THEN** App 上传图片到服务、显示生成进度、下载 8 张、存为持久成品并切回「成品」Tab 直接显示
+- **THEN** App 上传图片到服务、显示全屏生成进度、下载 8 张、存成一条持久成品记录并在试穿页画布直接显示（不自动切 Tab）
 
-#### Scenario: 下次打开直接显示成品
+#### Scenario: 下次打开还在
 - **WHEN** 用户杀进程重开 App，且已有保存的成品
-- **THEN** 首屏「成品」Tab 直接显示最近一套成品，可切换 8 方位与历史成品；没有成品时才显示「去试穿」引导
+- **THEN** 「成品」Tab（第三位）按生成时间倒序列出全部成品，可进详情切 8 方位；没有成品时显示空态与「去试穿」
 
-#### Scenario: 强制更新
-- **WHEN** 用户在「成品」Tab 点「强制更新」
-- **THEN** App 用该成品保存的人像与单品重新请求服务，成功后覆写 8 张图并刷新时间；失败时给出明确提示，不删除原成品
+#### Scenario: 重新生成
+- **WHEN** 用户在试穿页画布右上角点「重新生成」（当前组合已命中成品时才出现）
+- **THEN** App 按该组合重新请求服务，成功后覆写同一条记录的 8 张图并刷新时间；失败时给出明确提示，不删除原成品
 
-#### Scenario: 清除临时缓存
-- **WHEN** 用户在设置页点「清除临时缓存」
-- **THEN** 仅 `Caches/tryon/` 被清空，已保存成品仍在「成品」Tab 正常显示
+#### Scenario: 清理无主图片
+- **WHEN** 用户在设置页点「清理无主图片」
+- **THEN** 只删没有任何成品记录引用的目录（含写坏的 `.tmp` 残留），已有成品仍在「成品」Tab 正常显示
 
 #### Scenario: 服务不可达
 - **WHEN** 服务未启动或超时

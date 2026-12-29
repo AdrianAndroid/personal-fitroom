@@ -56,3 +56,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.personal.fitroom.local.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: FitRoom
+    info:
+      path: FitRoomUITests/Info.plist
+      properties:
+        # UI 测试自己要用 URLSession 打本机 mock 服务的 /api/rules 做故障注入（明文 http）
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true

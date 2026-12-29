@@ -71,6 +71,10 @@ struct ImportWizardView: View {
 
     @State private var previewAngle: TryOn2DViewAngle?
 
+    // 重复录入：命中近似项时先问「复用已有 / 照样新增」
+    @State private var duplicateItem: WardrobeItem?
+    @State private var heldDraft: ImportDraft?
+
     init(mode: Mode, onImported: @escaping (WardrobeItem) -> Void = { _ in }) {
         self.mode = mode
         self.onImported = onImported
@@ -157,6 +161,31 @@ struct ImportWizardView: View {
             }
             .sheet(item: $previewAngle) { angle in
                 previewSheet(angle)
+            }
+            .alert("这张图已经录过", isPresented: Binding(
+                get: { duplicateItem != nil },
+                set: { if !$0 { duplicateItem = nil } }
+            )) {
+                Button("复用这条") {
+                    // 不新建素材：衣橱里已有的那条就是它，选择器本来就会列出它
+                    if let existing = duplicateItem {
+                        duplicateItem = nil
+                        heldDraft = nil
+                        onImported(existing)
+                        dismiss()
+                    }
+                }
+                Button("照样新增") {
+                    guard let draft = heldDraft else { return }
+                    duplicateItem = nil
+                    commit(draft)
+                }
+                Button("取消", role: .cancel) {
+                    duplicateItem = nil
+                    heldDraft = nil
+                }
+            } message: {
+                Text("衣橱里已有「\(duplicateItem?.name ?? "")」，图长得几乎一样。复用不会新建素材；照样新增会多一条独立记录。")
             }
         }
     }
@@ -469,6 +498,7 @@ struct ImportWizardView: View {
         }
     }
 
+    /// 完成：先查重（同类型同槽位、结构指纹近似且明显优于次优项），命中就弹窗问一句
     private func save() {
         let images = slots.values.compactMap { image -> ImportImage? in
             guard image.angle != nil else { return nil }
@@ -482,6 +512,16 @@ struct ImportWizardView: View {
             detail: mode == .avatar ? "我的录入 · 整人" : "我的录入 · 单品",
             images: images
         )
+        if let match = DuplicateFinder.match(for: draft) {
+            heldDraft = draft
+            duplicateItem = match.item
+            return
+        }
+        commit(draft)
+    }
+
+    private func commit(_ draft: ImportDraft) {
+        heldDraft = nil
         do {
             let item = try ItemImporter().save(draft)
             onImported(item)

@@ -56,8 +56,7 @@ struct SettingsView: View {
     // MARK: - 试穿服务
 
     @State private var baseURLText = ""
-    @State private var cacheStats = TryOn2DCache.Stats(sets: 0, images: 0, megabytes: 0)
-    @State private var cacheNotice: String?
+    @State private var cleanupNotice: String?
 
     private var serviceSection: some View {
         card("试穿服务") {
@@ -84,34 +83,38 @@ struct SettingsView: View {
 
             divider
 
-            infoRow(title: "临时成品缓存", value: cacheSummary)
+            infoRow(title: "成品占用", value: resultBytesSummary)
 
             divider
 
-            linkRow(title: "清除临时缓存", value: "不影响已保存成品", identifier: "settingsClearTryOnCache") {
-                let removed = TryOn2DLibrary.clearCache()
-                refreshCacheStats()
-                cacheNotice = "已清掉 \(removed) 套临时缓存，已保存的成品不受影响"
+            linkRow(title: "清理无主图片", value: "只删没记录引用的目录", identifier: "settingsCleanupOrphans") {
+                let freed = model.cleanupOrphans()
+                cleanupNotice = freed > 0
+                    ? "已释放 \(byteText(freed))。"
+                    : "没有需要清理的无主图片。"
             }
             .alert("已清理", isPresented: Binding(
-                get: { cacheNotice != nil },
-                set: { if !$0 { cacheNotice = nil } }
+                get: { cleanupNotice != nil },
+                set: { if !$0 { cleanupNotice = nil } }
             )) {
-                Button("好", role: .cancel) { cacheNotice = nil }
+                Button("好", role: .cancel) { cleanupNotice = nil }
             } message: {
-                Text(cacheNotice ?? "")
+                Text(cleanupNotice ?? "")
             }
         }
-        .onAppear { refreshCacheStats() }
     }
 
-    private var cacheSummary: String {
-        if cacheStats.sets == 0 { return "空的" }
-        return "\(cacheStats.sets) 套 · \(cacheStats.images) 张 · \(String(format: "%.1f", cacheStats.megabytes)) MB"
+    /// 成品占用：只报数字，不设阈值、不提醒、不自动删
+    private var resultBytesSummary: String {
+        if model.results.isEmpty { return "空的" }
+        return "\(model.results.count) 套 · \(byteText(model.resultsBytes))"
     }
 
-    private func refreshCacheStats() {
-        cacheStats = TryOn2DCache.stats
+    private func byteText(_ bytes: Int64) -> String {
+        let formatter = ByteCountFormatter()
+        formatter.countStyle = .file
+        formatter.allowedUnits = [.useMB, .useKB]
+        return formatter.string(fromByteCount: bytes)
     }
 
     // MARK: - 浏览与出图

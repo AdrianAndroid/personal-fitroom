@@ -10,7 +10,9 @@
 
 | 能力 | 规格 | 为什么算数 |
 |---|---|---|
-| `app-no-bundled-assets` | [spec](app-no-bundled-assets/spec.md) | App 包内零素材、素材只走相册、成品只落 `Caches/tryon-v2`，全是当前硬规则 |
+| `app-no-bundled-assets` | [spec](app-no-bundled-assets/spec.md) | App 包内零素材、素材只走相册、成品只来自服务并落 `Application Support/FitRoom/Results/`，全是当前硬规则 |
+| `tryon-results-history` | [源](../changes/results-tab-restore/specs/tryon-results-history/spec.md)（未归档） | 成品层回归后的现行口径：一套组合一条记录 + 独立目录、成品 Tab 列表与详情、长按多选批量删、旧版缓存迁成历史成品 |
+| `tryon-cache-identity` | [源](../changes/results-tab-restore/specs/tryon-cache-identity/spec.md)（未归档） | 组合签名与命中规则：命中只读不请求、重新生成覆盖同一条、录入查重（dHash + 距离阈值） |
 | `asset-distribution` | [spec](asset-distribution/spec.md) | 大文件不进 git、走 Release 分卷 + 清单 + sha 校验（`pool-v1` / `scripts/fetch-pool.sh` 在跑） |
 | `intake-guide-thumbnails` | [spec](intake-guide-thumbnails/spec.md) | 录入空槽放该方位示例图，已落地 |
 | `full-matrix-ai-assets` | [spec](full-matrix-ai-assets/spec.md) | 图池生成口径仍有效（864 目标，已生成 134 套） |

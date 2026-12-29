@@ -186,13 +186,9 @@ final class TryOn2DService {
             bag: garments.first(where: { $0.slot == .bag })?.id,
             eyewear: garments.first(where: { $0.slot == .eyewear })?.id
         )
-        for (angle, image) in images {
-            if let data = image.jpegData(compressionQuality: 0.92) {
-                TryOn2DCache.store(signature, angle: angle, data: data)
-            }
-        }
         progress(1.0)
-        print("[FitRoom] 生成完成，服务套编号 \(code) → 缓存 \(signature)")
+        // 图只返回内存：成品落盘由调用方写进 `Results/<记录 id>/`，这里不再往 Caches 存副本
+        print("[FitRoom] 生成完成，服务套编号 \(code) → 组合签名 \(signature)")
         return TryOn2DGeneration(signature: signature, servedCode: code, images: images)
     }
 

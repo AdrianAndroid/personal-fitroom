@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 @MainActor
 @Observable
@@ -28,6 +29,10 @@ final class StudioViewModel {
     var currentOutfitID: UUID?
     private(set) var saveState: SaveState = .idle
     var storageWarning: String?
+    /// 成品记录：一套组合一条；图在 `Results/<记录 id>/`
+    private(set) var results: [SavedResult] = []
+    /// 旧版 `Caches/tryon-v2/` 是否已迁进成品层
+    private(set) var legacyMigrated = false
 
     @ObservationIgnored private let store: FitRoomPersisting
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -43,6 +48,8 @@ final class StudioViewModel {
                 camera = snapshot.draft.camera
                 currentOutfitID = snapshot.draft.currentOutfitID
                 outfits = snapshot.outfits
+                results = snapshot.results
+                legacyMigrated = snapshot.legacyMigrated
                 settings = snapshot.settings
             } else {
                 profile = .default
@@ -50,6 +57,8 @@ final class StudioViewModel {
                 camera = .default
                 currentOutfitID = nil
                 outfits = []
+                results = []
+                legacyMigrated = false
                 settings = .default
             }
         } catch {
@@ -58,10 +67,13 @@ final class StudioViewModel {
             camera = .default
             currentOutfitID = nil
             outfits = []
+            results = []
+            legacyMigrated = false
             settings = .default
             // 读不回来不再弹窗打扰：JSONLocalStore 已把坏文件备份成 .bak-<时间戳>，这里只记日志
             print("[FitRoom] 本地数据读取失败，已按空库启动：\(error)")
         }
+        migrateLegacyIfNeeded()
     }
 
     var currentOutfitName: String? {
@@ -80,6 +92,8 @@ final class StudioViewModel {
         let store = JSONLocalStore(directory: base)
         if arguments.contains("-fitroom.reset") {
             try? FileManager.default.removeItem(at: store.fileURL)
+            // 成品图目录一起清：清完记录就没了，留着图只会变成孤儿
+            try? FileManager.default.removeItem(at: ResultStore.root)
         }
         return store
     }
@@ -87,6 +101,191 @@ final class StudioViewModel {
     var sortedOutfits: [Outfit] {
         outfits.sorted { $0.updatedAt > $1.updatedAt }
     }
+
+    // MARK: - 成品（一套组合一条记录）
+
+    /// 列表顺序：真正生成/重新生成的时间倒序；命中只读不改时间，所以翻看不会打乱顺序
+    var sortedResults: [SavedResult] {
+        results.sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    /// 按签名找**可命中**的记录：旧版迁入的只读条目不参与命中
+    func result(matchingSignature signature: String) -> SavedResult? {
+        results.first { !$0.isLegacy && $0.signature == signature }
+    }
+
+    func result(id: UUID) -> SavedResult? {
+        results.first { $0.id == id }
+    }
+
+    var resultsBytes: Int64 {
+        ResultStore.totalBytes(of: results.map(\.id))
+    }
+
+    var resultsOrphans: [URL] {
+        ResultStore.orphans(knownIDs: Set(results.map(\.id)))
+    }
+
+    /// 生成成功落成品：同签名已有记录就**覆盖它**，否则新建一条。
+    /// 图先写 `Results/<id>.tmp` 再整体替换，写一半失败时旧图原样保留。
+    @discardableResult
+    func saveResult(
+        signature: String,
+        title: String,
+        avatarID: String?,
+        garments: [String: String],
+        images: [TryOn2DViewAngle: UIImage],
+        now: Date = .now
+    ) throws -> SavedResult {
+        var payload: [TryOn2DViewAngle: Data] = [:]
+        for (angle, image) in images {
+            if let data = image.jpegData(compressionQuality: 0.92) { payload[angle] = data }
+        }
+        guard payload[.front] != nil else {
+            throw ResultStoreError.noFrontImage
+        }
+
+        if let index = results.firstIndex(where: { !$0.isLegacy && $0.signature == signature }) {
+            let id = results[index].id
+            try ResultStore.replace(images: payload, id: id)
+            results[index].updatedAt = now
+            results[index].title = title
+            results[index].avatarID = avatarID
+            results[index].garments = garments
+            persistNow()
+            return results[index]
+        }
+
+        let record = SavedResult(
+            title: title,
+            createdAt: now,
+            updatedAt: now,
+            avatarID: avatarID,
+            garments: garments,
+            signature: signature
+        )
+        do {
+            try ResultStore.write(images: payload, id: record.id)
+        } catch {
+            ResultStore.delete(id: record.id)
+            throw error
+        }
+        results.append(record)
+        persistNow()
+        return record
+    }
+
+    /// 批量删：逐条尽力而为，单条失败不中断，返回「删了几条 / 几条失败」
+    @discardableResult
+    func deleteResults(ids: [UUID]) -> (deleted: Int, failed: Int) {
+        var deleted = 0
+        var failed = 0
+        for id in ids {
+            ResultStore.delete(id: id)
+            if FileManager.default.fileExists(atPath: ResultStore.directory(for: id).path) {
+                failed += 1
+            } else {
+                results.removeAll { $0.id == id }
+                deleted += 1
+            }
+        }
+        if deleted > 0 { persistNow() }
+        return (deleted, failed)
+    }
+
+    /// 只清没有记录引用的目录，返回释放的字节数
+    @discardableResult
+    func cleanupOrphans() -> Int64 {
+        let freed = ResultStore.deleteOrphans(knownIDs: Set(results.map(\.id)))
+        return freed
+    }
+
+    /// 回试穿继续改：把记录里当时的人像与各槽单品回填到当前草稿（不发请求）
+    func apply(result: SavedResult) {
+        guard !result.isLegacy else { return }
+        if let avatarID = result.avatarID, !avatarID.isEmpty {
+            settings.avatarIDRaw = avatarID
+        }
+        var next: [GarmentSlot: GarmentSelection] = [:]
+        for slot in GarmentSlot.allCases {
+            guard let raw = result.garments[slot.rawValue], !raw.isEmpty else { continue }
+            let colorID = selections[slot]?.colorID ?? GarmentColor.all[0].id
+            next[slot] = GarmentSelection(assetID: raw, colorID: colorID)
+        }
+        selections = next
+        currentOutfitID = nil
+        persistNow()
+    }
+
+    /// 这条记录引用的素材里，已经不在衣橱的有几个（人像 + 各槽）
+    func missingAssetCount(of result: SavedResult) -> Int {
+        var missing = 0
+        if let avatarID = result.avatarID, !avatarID.isEmpty,
+           ItemRepository.shared.item(legacyID: avatarID) == nil {
+            missing += 1
+        }
+        for raw in result.garments.values where ItemRepository.shared.item(legacyID: raw) == nil {
+            missing += 1
+        }
+        return missing
+    }
+
+    #if DEBUG
+    /// 测试用：直接塞记录（不落盘、不动文件），用来验证命中与旧版条目规则
+    func replaceResultsForTesting(_ new: [SavedResult]) {
+        results = new
+    }
+    #endif
+
+    /// 旧版 `Caches/tryon-v2/` 迁成只读历史成品：只跑一次，后台做文件搬运，不阻断启动
+    func migrateLegacyIfNeeded() {
+        guard !legacyMigrated else { return }
+        legacyMigrated = true
+        persistNow()
+
+        let knownSignatures = Set(results.map(\.signature))
+        Task.detached(priority: .utility) {
+            let sets = ResultStore.legacySets()
+            guard !sets.isEmpty else { return }
+            var created: [SavedResult] = []
+            for set in sets {
+                if knownSignatures.contains(set.signature) {
+                    // 已有同签名记录：删掉旧目录，不产生重复条目
+                    ResultStore.removeLegacyDirectory(set.directory)
+                    continue
+                }
+                let record = SavedResult(
+                    title: "历史成品 · \(Self.legacyTitleFormatter.string(from: set.createdAt))",
+                    createdAt: set.createdAt,
+                    updatedAt: set.createdAt,
+                    avatarID: nil,
+                    garments: [:],
+                    signature: set.signature,
+                    isLegacy: true
+                )
+                do {
+                    try ResultStore.write(images: set.images, id: record.id)
+                    created.append(record)
+                    ResultStore.removeLegacyDirectory(set.directory)
+                } catch {
+                    ResultStore.delete(id: record.id)
+                    print("[FitRoom] 旧成品迁移失败 \(set.signature)：\(error)")
+                }
+            }
+            guard !created.isEmpty else { return }
+            await MainActor.run {
+                self.results.append(contentsOf: created)
+                self.persistNow()
+            }
+        }
+    }
+
+    private static let legacyTitleFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.dateFormat = "MM-dd HH:mm"
+        return formatter
+    }()
 
     /// 当前选中的单品拼成的默认名字：「灰短袖 · 牛仔裤 · 白 AF1」，没有就「未命名搭配」
     var currentSelectionSummary: String {
@@ -298,7 +497,13 @@ final class StudioViewModel {
             camera: camera,
             currentOutfitID: currentOutfitID
         )
-        let snapshot = LocalSnapshot(draft: draft, outfits: outfits, settings: settings)
+        let snapshot = LocalSnapshot(
+            draft: draft,
+            outfits: outfits,
+            results: results,
+            legacyMigrated: legacyMigrated,
+            settings: settings
+        )
 
         do {
             try store.save(snapshot)

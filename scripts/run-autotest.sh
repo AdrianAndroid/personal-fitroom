@@ -49,23 +49,59 @@ restore_data() {
 }
 trap restore_data EXIT
 
-echo "=== 1. 服务端契约测试 ==="
-./scripts/test-mock-api.sh
+echo "=== 1/3 服务端契约测试（L3） ==="
+overall=0
+if ./scripts/test-mock-api.sh > /tmp/fr-autotest-contract.log 2>&1; then
+  tail -2 /tmp/fr-autotest-contract.log
+else
+  overall=1
+  echo "!! 契约测试失败："
+  grep -E "FAIL|失败|error" /tmp/fr-autotest-contract.log | head -20 | sed 's/^/   /' || true
+  echo "   完整日志：/tmp/fr-autotest-contract.log"
+fi
+
+# 跑一层 xcodebuild 测试：失败时打印失败用例名并记 overall=1（不中断后面的层）
+run_xcode_layer() {
+  local title="$1"; local log="$2"; shift 2
+  echo "=== $title ==="
+  if xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom "$@" > "$log" 2>&1; then
+    grep -E "Executed [0-9]+ tests|TEST SUCCEEDED" "$log" | tail -3 || true
+  else
+    overall=1
+    echo "!! $title 失败，失败用例："
+    { grep -E "error: -\[" "$log" || true; grep -E "^Test Case .* failed" "$log" || true; } | head -20 | sed 's/^/   /'
+    grep -E "Executed [0-9]+ tests" "$log" | tail -1 | sed 's/^/   /' || true
+    echo "   完整日志：$log"
+  fi
+}
 
 if [[ "$DEV_ONLY" -eq 0 && -n "$SIM_UDID" ]]; then
-  echo "=== 2. 模拟器测试 ($SIM_UDID) ==="
-  xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
+  # L1 与 L2 分开跑：失败时能直接说出是哪一层、哪条用例
+  run_xcode_layer "2/3 模拟器 · L1 单测 ($SIM_UDID)" /tmp/fr-autotest-sim-unit.log \
     -destination "platform=iOS Simulator,id=$SIM_UDID" \
     -derivedDataPath /tmp/fr-test CODE_SIGNING_ALLOWED=NO \
-    OTHER_SWIFT_FLAGS="-disable-sandbox" 2>&1 | tee /tmp/fr-autotest-sim.log \
-    | { grep -E "Executed [0-9]+ tests|TEST SUCCEEDED|TEST FAILED|error:" || true; } | tail -15
+    OTHER_SWIFT_FLAGS="-disable-sandbox" -only-testing:FitRoomTests
+  run_xcode_layer "2/3 模拟器 · L2 UI ($SIM_UDID)" /tmp/fr-autotest-sim-ui.log \
+    -destination "platform=iOS Simulator,id=$SIM_UDID" \
+    -derivedDataPath /tmp/fr-test CODE_SIGNING_ALLOWED=NO \
+    OTHER_SWIFT_FLAGS="-disable-sandbox" -only-testing:FitRoomUITests
 fi
 
 if [[ "$SIM_ONLY" -eq 0 && -n "$DEV_UDID" && -n "$DEV_NAME_ID" ]]; then
-  echo "=== 3. 真机测试 ($DEV_UDID) ==="
-  xcodebuild test -project apps/ios/FitRoom.xcodeproj -scheme FitRoom \
+  # 真机：单测零密码；UI 需设备已解锁且自动锁定「永不」
+  run_xcode_layer "3/3 真机 · L1 单测 ($DEV_UDID)" /tmp/fr-autotest-device-unit.log \
     -destination "platform=iOS,id=$DEV_NAME_ID" \
-    -derivedDataPath /tmp/fr-device-test \
-    OTHER_SWIFT_FLAGS="-disable-sandbox" 2>&1 | tee /tmp/fr-autotest-device.log \
-    | { grep -E "Executed [0-9]+ tests|TEST SUCCEEDED|TEST FAILED|error:" || true; } | tail -15
+    -derivedDataPath /tmp/fr-device-test OTHER_SWIFT_FLAGS="-disable-sandbox" \
+    -only-testing:FitRoomTests
+  run_xcode_layer "3/3 真机 · L2 UI ($DEV_UDID)" /tmp/fr-autotest-device-ui.log \
+    -destination "platform=iOS,id=$DEV_NAME_ID" \
+    -derivedDataPath /tmp/fr-device-test OTHER_SWIFT_FLAGS="-disable-sandbox" \
+    -only-testing:FitRoomUITests
 fi
+
+if [[ "$overall" -ne 0 ]]; then
+  echo "=== 自动化测试有失败层（日志路径见上） ==="
+else
+  echo "=== 自动化测试全部通过 ==="
+fi
+exit "$overall"

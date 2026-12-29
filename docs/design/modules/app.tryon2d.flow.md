@@ -12,9 +12,10 @@
 
 ## 负责
 - 选中即触发
-- 已有成品直接读缓存不再请求
-- 进度与取消
-- 失败重试
+- 命中成品直接读记录不再请求
+- 画布右上角「重新生成」
+- 进度与取消（切组合隐式取消）
+- 失败胶囊：重试 / 复制诊断
 
 ## 不负责
 - 网络细节（→ app.tryon2d.service）
@@ -28,8 +29,9 @@
 
 ## 怎么验证
 - `apps/ios/FitRoomUITests/TryOnAutoFlowTests.swift`
-- `apps/ios/FitRoomUITests/DeviceAcceptanceTests.swift`
+- `apps/ios/FitRoomUITests/ResultsTabUITests.swift`
 
 ## 关联变更
 - `tryon-2d-matrix`
 - `auto-generate-on-garment-selection`
+- `results-tab-restore`
