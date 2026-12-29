@@ -2,6 +2,22 @@
 
 ## ADDED Requirements
 
+### Requirement: 真机 UI 测试的环境前置
+跑真机 UI 用例前，设备 MUST 处于**解锁且保持亮屏**状态；「开发者模式」与「Enable UI Automation」为必需开关，但**勾选它们不免除解锁要求**。助手 MUST NOT 索取、记录或转述设备密码；需要输密码的时刻一律由用户在设备上就地完成。
+
+#### Scenario: 设备已解锁且有 UI 自动化开关
+- **WHEN** 设备停在主屏、自动锁定为「永不」，开发者模式与 UI 自动化均已开启
+- **THEN** `xcodebuild test` 跑 UI 用例全程不出现密码框（2026-12-30 实测：`testTryOn2DIsFirstTab` 11.1s 通过）
+
+#### Scenario: 设备锁屏
+- **WHEN** 设备处于锁屏状态
+- **THEN** 系统弹密码/解锁框，测试挂起等待；此情形 MUST 记为**环境前置未满足**，MUST NOT 记为 App 功能缺陷
+
+#### Scenario: 凭据处理
+- **WHEN** 出现任何要求输入设备密码的弹窗
+- **THEN** 由用户在设备上输入；助手 MUST NOT 请求用户把密码发到对话里，MUST NOT 代为输入
+
+
 ### Requirement: 三层自动化测试且一键可跑
 试穿链路的验证 MUST 由三层自动化测试覆盖，并由统一入口 `scripts/run-autotest.sh` 一次跑完，任一层失败 MUST 使整体返回非零。
 
