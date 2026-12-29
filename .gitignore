@@ -54,6 +54,20 @@ dist/
 *.sqlite3
 *.zip
 
+# 生成的大体积 3D 原始资产（通过 GitHub Release 或对象存储分发）
+test-assets/generated/**/*.fbx
+test-assets/generated/**/*.glb
+test-assets/generated/**/*.gltf
+test-assets/generated/**/*.usdz
+test-assets/generated/**/*.obj
+test-assets/generated/**/*.stl
+test-assets/generated/**/*.mtl
+test-assets/generated/**/*.jpeg
+test-assets/generated/**/*.jpg
+test-assets/generated/**/*.png
+test-assets/generated/**/*.mp4
+test-assets/generated/**/*.gif
+
 # 日志和临时文件
 *.log
 logs/
