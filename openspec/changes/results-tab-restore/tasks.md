@@ -4,20 +4,20 @@
 
 ## 1. 模型与存储（P1）
 
-- [ ] 1.1 新增 `Domain/SavedResult.swift`：`id / title / createdAt / avatarID / garments [slot→id] / signature`（无 `updatedAt`），`Codable + Identifiable + Equatable`
+- [ ] 1.1 新增 `Domain/SavedResult.swift`：`id / title / createdAt / updatedAt / avatarID / garments [slot→id] / signature`，`Codable + Identifiable + Equatable`
 - [ ] 1.2 `LocalSnapshot` 增加 `results: [SavedResult]`，解码 `decodeIfPresent ?? []`；`supportedSchemaVersion` 保持 2
-- [ ] 1.3 新增 `Domain/ResultStore.swift`：`directory(for:)`、`write(images:to:)`（atomic，先写图成功再落记录）、`delete(id:)`、`completeness(of:)`（8 张齐/缺）、`orphans()`、`totalBytes`
-- [ ] 1.4 `StudioViewModel`：`results`、`sortedResults`、`addResult(...)`（**每次新增，不按签名去重**）、`deleteResult(id:)`（记录 + 目录）、`latestResult(forSignature:)`
+- [ ] 1.3 新增 `Domain/ResultStore.swift`：`directory(for:)`、`write(images:to:)`（atomic，先写图成功再落记录）、`replace(images:for:)`（写 `<id>.tmp` 后整体替换，删旧图）、`delete(id:)`、`completeness(of:)`（8 张齐/缺）、`orphans()`、`totalBytes`
+- [ ] 1.4 `StudioViewModel`：`results`、`sortedResults`（按 `updatedAt` 倒序）、`upsertResult(...)`（同签名已有记录则覆盖图并更新 `updatedAt`，否则新增）、`deleteResult(id:)`（记录 + 目录）、`result(forSignature:)`
 - [ ] 1.5 首次启动删除 `Caches/tryon-v2/`（旧版成品副本，不迁移）
-- [ ] 1.6 单测：老快照缺 `results` 可读；同一签名两次 → 两条记录两个目录；`completeness` 三态；`orphans` 只列无记录目录
+- [ ] 1.6 单测：老快照缺 `results` 可读；同一签名两次生成 → 仍一条记录、`updatedAt` 更新、旧图不残留；`completeness` 三态；`orphans` 只列无记录目录（含 `<id>.tmp` 残留）
 
 ## 2. 出图落盘改道
 
 - [ ] 2.1 `TryOn2DService` 不再写 `Caches/tryon-v2/`，只把 8 张图与 `signature` 返回内存
-- [ ] 2.2 `TryOn2DView.generate()` 成功分支：建记录 → `ResultStore.write` → 落快照 → 显示；写图失败删半成品目录、不落记录、给失败态
-- [ ] 2.3 画布读图改为「按签名查最近一条记录 → 读该目录」（`TryOn2DLibrary.resolve` 改为查 `results` 索引，不再查缓存目录）
+- [ ] 2.2 `TryOn2DView.generate()` 成功分支：查同签名 → 有则 `replace` 覆盖图并更新 `updatedAt`，无则建记录 + `write` → 落快照 → 显示；写图失败删半成品/临时目录、旧图保持原样、给失败态
+- [ ] 2.3 画布读图改为「按签名查该组合的唯一记录 → 读该目录」（`TryOn2DLibrary.resolve` 改为查 `results` 索引，不再查缓存目录）
 - [ ] 2.4 不自动切 Tab（P3）；`onGenerated?()` 语义不变
-- [ ] 2.5 单测：三条路径（试穿页 / 回试穿 / 再生成一套）算出同一签名并索引到同一批记录
+- [ ] 2.5 单测：三条路径（试穿页 / 回试穿 / 重新生成）算出同一签名并命中同一条记录
 
 ## 3. 签名唯一性
 
@@ -66,7 +66,7 @@
 ## 8. 自动化测试与验收
 
 - [ ] 8.1 L1 单测（`FitRoomTests`）：`SavedResult` 编解码（无 `results` 老快照）、签名三路径一致、`ResultStore` 完整性/孤儿/占用、失效矩阵判定
-- [ ] 8.2 L2 真机 UI（`FitRoomUITests`）：出图 → 成品出现 → 杀进程重开仍在 → 同组合再生成 → 列表两条 → 删除一条只删自己目录 → Tab 顺序 试穿/衣橱/成品
+- [ ] 8.2 L2 真机 UI（`FitRoomUITests`）：出图 → 成品出现 → 杀进程重开仍在 → 同组合重新生成 → 仍一条且图已更新、旧图不残留 → 删除只删自己目录 → Tab 顺序 试穿/衣橱/成品
 - [ ] 8.3 L3 契约（`test-mock-api.sh`）：8 角度齐全、URL 可下载、错误码分支、延迟可控
 - [ ] 8.4 坏服务注入用例：缺字段 / 未知角度名 / 0 张 / 5xx / URL 404 / 超时，逐条断言客户端「显性失败、不落记录、不显示假图」
 - [ ] 8.5 `run-autotest.sh` 纳入 L1，三层任一失败整体非零，并打印失败用例名
@@ -95,7 +95,7 @@
 
 ## 9. 口径订正（与代码同批提交）
 
-- [ ] 9.1 `CLAUDE.md`：「不设成品层」→ 成品层回归（每次生成一条记录 + 独立目录）
+- [ ] 9.1 `CLAUDE.md`：「不设成品层」→ 成品层回归（一套组合一条记录 + 独立目录；重新生成写临时目录后整体替换，旧图删除）
 - [ ] 9.2 `openspec/specs/STATUS.md`：新增 `tryon-results-history` / `tryon-cache-identity`（现行），`app-no-bundled-assets` 说明更新
 - [ ] 9.3 `openspec/specdesk/architecture/0.1.0-baseline.md`：Tab 数 2→3、成品数据流（记录 → Results 目录）、界面一节（ASCII 按 78/73/34 列校验）
 - [ ] 9.4 长期记忆里「不设成品层」按新口径修订
