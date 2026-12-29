@@ -1,0 +1,33 @@
+digraph G {
+  graph [rankdir=TB, splines=spline, nodesep=0.4, ranksep=0.62, fontname="PingFang SC", bgcolor="white", pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="PingFang SC", fontsize=11, margin="0.14,0.08", color="#b7c0cc"];
+  edge [fontname="PingFang SC", fontsize=9, color="#8d99a8", arrowsize=0.7];
+  subgraph cluster_ios {
+    label=<<b>iOS App（SwiftUI）</b>>; labeljust=l; fontsize=15; style="rounded"; color="#4c6ef5"; penwidth=1.6;
+    FE [label=<<b>Features</b><br align="left"/>试穿画布 · 单品选择 · 八方位<br align="left"/>衣橱 · 录入向导 · 搭配 · 设置>, fillcolor="#eef2ff", color="#4c6ef5", fontsize=11];
+    DM [label=<<b>Domain</b><br align="left"/>ItemRepository · ItemImporter<br align="left"/>TryOn2DService · TryOn2DCache<br align="left"/>AppSettings · Outfit · TryOn2D>, fillcolor="#eef2ff", color="#4c6ef5", fontsize=11];
+    PS [label=<<b>Persistence</b><br align="left"/>JSONLocalStore<br align="left"/>fitroom-local-state.json>, fillcolor="#eef2ff", color="#4c6ef5", fontsize=11];
+    FS [label=<<b>App 沙盒</b><br align="left"/>Library/{items,avatars}（素材，来自相册）<br align="left"/>Caches/tryon-v2/&lt;签名&gt;/8 方位（成品，来自服务）>, fillcolor="#fff4e6", color="#e8590c", fontsize=11];
+    FE -> DM [label="调用", fontsize=9]; DM -> PS [label="存选择/配置", fontsize=9];
+    DM -> FS [label="读写素材与成品", fontsize=9];
+  }
+  CT [label=<<b>接口契约（与真实 API 同形）</b><br align="left"/>POST /v1/tryon/jobs　multipart：人像 + 单品真图 + category/views<br align="left"/>GET /v1/tryon/jobs/{id}　→ processing / succeeded + 8 个 {angle,url}<br align="left"/>GET /img/{code}/{angle}.jpg>, fillcolor="#e6fcf5", color="#0c8599", fontsize=11];
+  DM -> CT [label="只发图片，不带任何编号", fontsize=9];
+  subgraph cluster_srv {
+    label=<<b>服务端（二选一，客户端无感知）</b>>; labeljust=l; fontsize=15; style="rounded"; color="#0c8599"; penwidth=1.6;
+    RT [label=<<b>server.py</b> 路由 + 响应附加 mock 块>, fillcolor="#e3fafc", color="#0c8599", fontsize=11];
+    FP [label=<<b>fingerprint.py</b><br align="left"/>dHash 按图认单品<br align="left"/>判不出就兜底并标注>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=10];
+    RP [label=<<b>replay.py</b><br align="left"/>映射 &gt; exact &gt; same_base<br align="left"/>&gt; same_top &gt; default>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=10];
+    IDS [label=<<b>ids.py</b><br align="left"/>编号推导 P / I / F>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=10];
+    ST [label=<<b>store.py</b><br align="left"/>SQLite<br align="left"/>jobs · uploads · mapping>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=10];
+    WL [label=<<b>pool/</b> 图池<br align="left"/>864 套 × 8 方位<br align="left"/>209 套已生成>, fillcolor="#fff9db", color="#f08c00", fontsize=10];
+    WEB [label=<<b>web/</b> 观测台<br align="left"/>日志 · 识别明细 · 重放>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=10];
+    REAL [label=<<b>② 真实 AI 出图 API（未接入）</b><br align="left"/>同契约 + 鉴权头>, fillcolor="#f8f0fc", color="#ae3ec9", fontsize=10, style="rounded,filled,dashed"];
+    RT -> FP; RT -> RP; RT -> IDS; RT -> ST; RP -> WL;
+    RT -> WEB [style=dotted, label="只读 /api/*", fontsize=9];
+    { rank=same; RT; REAL; }
+  }
+  CT -> RT [label="② 改为真实服务时换 baseURL", style=dashed, fontsize=9];
+  CON [label=<<b>MockConsole（Tauri）</b><br align="left"/>启停 · 日志 · 端口 · socket 控制>, fillcolor="#f3f0ff", color="#7048e8", fontsize=10];
+  CON -> RT [label="管理面（不在运行时链路上）", style=dotted, fontsize=9];
+}

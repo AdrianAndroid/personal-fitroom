@@ -24,9 +24,22 @@
 4. App 代码中不得保留内置示例/种子/占位单品（`GarmentCatalog.placeholder`、`SeedBootstrap`、
    `GarmentTextures`、`TryOn2DGuideGlyph` 已删除）。
 
+## 设计台账读取协议（改代码前必须走一遍）
+
+事实源只有一个文件：`docs/design/model.toml`。图与文档都是它的投影，不要手改。
+
+1. 先在 `docs/design/INDEX.md` 里找命中的模块 id（29 个模块，按面分组）。
+2. 读 `docs/design/modules/<id>.md`，重点看四段：**不负责**（边界）、**不变量**（不能破）、
+   **踩过的坑**（别重复踩）、**怎么验证**（改完跑哪个测试）。
+3. 动手改。改完更新 `docs/design/model.toml` 里对应模块（状态、负责、入口、坑），
+   然后跑 `python3 scripts/render-design.py` 重新生成图与卡片。
+4. 渲染脚本会校验每个 `entry` 路径是否真实存在；报错说明台账和代码漂移了，先修台账。
+5. 给人看的效果在 `docs/design/index.html`（浏览器直接打开），三张图是
+   `product-map.svg` / `architecture.svg` / `flow.svg`。
+
 ## 其他口径
 
-- 3D 已归档到 `archive/3d-studio`，当前 App 只有 成品 / 2D 试穿 / 衣橱 三个 Tab。
-- 成品唯一来源是服务返回，持久保存在 `Application Support/FitRoom/Results/<成品 id>/`；
-  App 侧不出现服务编号。
+- 3D 已归档到 `archive/3d-studio`，当前 App 只有 2D 试穿（第一 Tab）与 衣橱 两个 Tab。
+- 成品唯一来源是服务返回，只落 `Caches/tryon-v2/<签名>/` 下的 8 张方位图（不进库、不打包、可清）。
+- 素材唯一来源是系统相册，存 `Application Support/Library/{items,avatars}/`；App 侧不出现服务编号。
 - 详细口径与运行方式见 [README.md](README.md)。

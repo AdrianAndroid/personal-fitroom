@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, splines=spline, nodesep=0.4, ranksep=0.62, fontname="PingFang SC", bgcolor="white", pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="PingFang SC", fontsize=11, margin="0.14,0.08", color="#b7c0cc"];
+  edge [fontname="PingFang SC", fontsize=9, color="#8d99a8", arrowsize=0.7];
+  pick [label=<点单品（右窄栏 / 滑入选择器）>, fillcolor="#eef2ff", color="#4c6ef5", fontsize=11];
+  sig [label=<算缓存签名（人像 + 上装/外套/下装/鞋/包/眼镜）>, fillcolor="#eef2ff", color="#4c6ef5", fontsize=11];
+  cached [label=<Caches/tryon-v2 里已有这套？>, fillcolor="#fff9db", color="#f08c00", fontsize=11];
+  show [label=<画布直接显示成品（零请求）>, fillcolor="#dff3e8", color="#2f9e6b", fontsize=11];
+  post [label=<POST /v1/tryon/jobs：只发真实图片，不带编号>, fillcolor="#e3fafc", color="#0c8599", fontsize=11];
+  save [label=<上传图落盘 data/uploads>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=11];
+  rec [label=<dHash 认单品（三件认全才用，否则兜底并标注）>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=11];
+  ladder [label=<回放阶梯选套：映射 &gt; exact &gt; same_base &gt; same_top &gt; default>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=11];
+  pool [label=<取该套 8 方位图（pool/）>, fillcolor="#fff9db", color="#f08c00", fontsize=11];
+  poll [label=<轮询 GET /v1/tryon/jobs/{id} → succeeded>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=11];
+  dl [label=<下载 8 张方位图>, fillcolor="#f1fbfd", color="#66d9e8", fontsize=11];
+  cache [label=<落 Caches/tryon-v2/&lt;签名&gt;/（不进库、不打包）>, fillcolor="#dff3e8", color="#2f9e6b", fontsize=11];
+  canvas [label=<画布换装（人像/成品同高归一，出图不缩水）>, fillcolor="#dff3e8", color="#2f9e6b", fontsize=11];
+  pick -> sig;
+  sig -> cached;
+  post -> save;
+  save -> rec;
+  rec -> ladder;
+  ladder -> pool;
+  pool -> poll;
+  poll -> dl;
+  dl -> cache;
+  cache -> canvas;
+  cached -> post [label="没有"];
+  cached -> show [label="有", color="#2f9e6b", constraint=false];
+  show -> canvas [style=dashed, color="#2f9e6b", constraint=false];
+  { rank=same; cached; show; }
+}

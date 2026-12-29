@@ -142,6 +142,16 @@ find /tmp/fr-dd/Build/Products/Debug-iphoneos/FitRoom.app -type f \
 
 ## 设计文档与进度
 
+### 功能与架构设计（人看 + AI 读）
+
+事实源只有一个文件 [`docs/design/model.toml`](docs/design/model.toml)，图和文档由它生成：
+
+- **人看**：浏览器打开 [`docs/design/index.html`](docs/design/index.html)，四页签=产品地图 / 架构分层 / 一次试穿链路 / 模块台账（可搜索、可点开看边界与坑）
+- **AI 读**：[`docs/design/INDEX.md`](docs/design/INDEX.md)（模块清单 + 不变量总表 + 踩坑总表）→ [`docs/design/modules/<id>.md`](docs/design/modules/)（单模块卡片）
+- **改完重生成**：`python3 scripts/render-design.py --png`（会校验每个入口路径是否还存在，漂移就报错退出）
+
+三张图：产品地图 `docs/design/product-map.svg` · 架构分层 `docs/design/architecture.svg` · 试穿链路 `docs/design/flow.svg`
+
 完整需求与技术方案使用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 管理：
 
 - [P0–P4 开发计划](openspec/changes/app-no-bundled-assets/plan.md) —— 任务勾选见 [App 侧](openspec/changes/app-no-bundled-assets/tasks.md) 与 [服务侧](openspec/changes/tryon-mock-api/tasks.md)；P0–P4 与 `6.1` 真机验收均已勾选

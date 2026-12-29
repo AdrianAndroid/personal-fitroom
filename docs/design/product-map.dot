@@ -1,0 +1,79 @@
+digraph G {
+  graph [rankdir=TB, splines=spline, nodesep=0.3, ranksep=0.2, fontname="PingFang SC", bgcolor="white", pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="PingFang SC", fontsize=11, margin="0.14,0.08", color="#b7c0cc"];
+  edge [fontname="PingFang SC", fontsize=9, color="#8d99a8", arrowsize=0.7];
+  subgraph "cluster_app-ios" {
+    label=<<b>iOS App（SwiftUI · 包内零素材）</b>>; labeljust=l; fontsize=14;
+    style="rounded"; color="#4c6ef5"; penwidth=1.6;
+    "app.shell.root" [label="两个 Tab 外壳", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/RootView.swift", tooltip="2D 试穿为第一 Tab；衣橱 Tab；启动时装载本地快照"];
+    "app.tryon2d.canvas" [label="试穿画布", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="成品/人像显示；画布比例归一；生成中与失败覆盖层；「我的人像·还没换装」徽标；未配地址引导"];
+    "app.tryon2d.picker" [label="右窄栏 + 滑入选择器", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="按槽位分组的单品选择；选中态与缩略图；包/眼镜可清除"];
+    "app.tryon2d.angles" [label="八方位切换", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/AngleCompass.swift", tooltip="左/右切换 + 回正视图；横滑跟手吸附；方位罗盘"];
+    "app.tryon2d.flow" [label="选完自动出图", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/TryOn2D/TryOn2DView.swift", tooltip="选中即触发；已有成品直接读缓存不再请求；进度与取消；失败重试"];
+    "app.tryon2d.service" [label="出图客户端", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOn2DService.swift", tooltip="multipart 建任务；轮询任务；下载 8 方位图；按签名落缓存；取消在途请求"];
+    "app.tryon2d.cache" [label="成品缓存", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/TryOn2DCache.swift", tooltip="Caches/tryon-v2/&lt;签名&gt;/ 8 方位图；签名计算（FNV-1a）；缓存统计与清理"];
+    "app.wardrobe.browse" [label="衣橱浏览", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Wardrobe/WardrobeView.swift", tooltip="按类别浏览单品；吸顶类别栏；单品卡与删除/改名；左上角 ＋ 入口"];
+    "app.wardrobe.intake" [label="录入向导", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Intake/ImportWizardView.swift", tooltip="人像 8 方位、衣服正/背两方位分槽导入；放入即预览；完成入库"];
+    "app.wardrobe.repository" [label="素材库", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/ItemRepository.swift", tooltip="Library/{items,avatars}/ 读写；缩略图；legacy id 映射；示例种子可删可改"];
+    "app.outfits" [label="搭配", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Outfits/OutfitsView.swift", tooltip="保存/打开搭配；当前搭配切换"];
+    "app.settings" [label="设置", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Settings/SettingsView.swift", tooltip="服务地址；默认视角；只看可直接出图；替身提示；缓存统计与清理；关于"];
+    "app.persistence" [label="本地快照", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Persistence/JSONLocalStore.swift", tooltip="Application Support/FitRoom/fitroom-local-state.json；schema 迁移与坏文件备份"];
+    "app.shared.vm" [label="共享视图模型", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Features/Shared/StudioViewModel.swift", tooltip="选择状态在试穿/衣橱/搭配间同步；持久化节流；人像选择；服务地址设置"];
+    "app.domain.model" [label="领域模型与主题", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/ios/FitRoom/Domain/WardrobeItem.swift", tooltip="单品/人像/槽位模型；配色与排版常量"];
+    "app.shell.root" -> "app.tryon2d.canvas" [style=invis];
+    "app.tryon2d.canvas" -> "app.tryon2d.picker" [style=invis];
+    "app.tryon2d.picker" -> "app.tryon2d.angles" [style=invis];
+    "app.tryon2d.angles" -> "app.tryon2d.flow" [style=invis];
+    "app.tryon2d.flow" -> "app.tryon2d.service" [style=invis];
+    "app.tryon2d.service" -> "app.tryon2d.cache" [style=invis];
+    "app.tryon2d.cache" -> "app.wardrobe.browse" [style=invis];
+    "app.wardrobe.browse" -> "app.wardrobe.intake" [style=invis];
+    "app.wardrobe.intake" -> "app.wardrobe.repository" [style=invis];
+    "app.wardrobe.repository" -> "app.outfits" [style=invis];
+    "app.outfits" -> "app.settings" [style=invis];
+    "app.settings" -> "app.persistence" [style=invis];
+    "app.persistence" -> "app.shared.vm" [style=invis];
+    "app.shared.vm" -> "app.domain.model" [style=invis];
+  }
+  subgraph "cluster_mock-api" {
+    label=<<b>本地模拟出图服务（Python · :8787）</b>>; labeljust=l; fontsize=14;
+    style="rounded"; color="#0c8599"; penwidth=1.6;
+    "mock.api.routes" [label="HTTP 路由与契约", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/server.py", tooltip="POST /v1/tryon/jobs（multipart 建任务）；GET /v1/tryon/jobs/{id}（状态与图片）；GET /img/{code}/{angle}.jpg；/api/* 观测台接口与 /healthz；响应里"];
+    "mock.api.ids" [label="编号推导", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/ids.py", tooltip="人像 P0001、单品 I0001–I0020、组合 F0001–F0864 的映射；槽位默认值"];
+    "mock.api.replay" [label="回放阶梯", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/replay.py", tooltip="人工映射 &gt; exact &gt; same_base &gt; same_top &gt; default 的选择；not_generated 错误"];
+    "mock.api.fingerprint" [label="按图片认单品（dHash）", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/fingerprint.py", tooltip="256 bit 结构指纹；按品类分池取最小距离；距离与间距双阈值判定；指纹索引缓存"];
+    "mock.api.store" [label="任务与映射持久化", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/store.py", tooltip="SQLite：jobs / uploads / mapping；老库自动补列；延迟区间与统计"];
+    "mock.api.pool" [label="图池与素材", fillcolor="#fff3d6", color="#c98a1b", URL="tools/mock-tryon-api/pool/manifest.json", tooltip="864 套组合 × 8 方位的清单；已生成 209 套的判定（images_ready）"];
+    "mock.api.rules" [label="运行规则", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/rules.json", tooltip="兜底开关；识别阈值；模拟延迟区间；默认槽位"];
+    "mock.api.web" [label="Web 观测台", fillcolor="#dff3e8", color="#2f9e6b", URL="tools/mock-tryon-api/web/index.html", tooltip="概览；请求列表（含来源与原因）；任务详情（每张图认成哪件）；规则与人工映射；重放"];
+    "mock.api.routes" -> "mock.api.ids" [style=invis];
+    "mock.api.ids" -> "mock.api.replay" [style=invis];
+    "mock.api.replay" -> "mock.api.fingerprint" [style=invis];
+    "mock.api.fingerprint" -> "mock.api.store" [style=invis];
+    "mock.api.store" -> "mock.api.pool" [style=invis];
+    "mock.api.pool" -> "mock.api.rules" [style=invis];
+    "mock.api.rules" -> "mock.api.web" [style=invis];
+  }
+  subgraph "cluster_mock-console" {
+    label=<<b>运维台 MockConsole（Tauri）</b>>; labeljust=l; fontsize=14;
+    style="rounded"; color="#7048e8"; penwidth=1.6;
+    "console.shell" [label="运维台窗口", fillcolor="#dff3e8", color="#2f9e6b", URL="apps/mock-console/src", tooltip="服务状态、端口、日志、请求数；打开 Web 面板"];
+    "console.control" [label="控制通道", fillcolor="#dff3e8", color="#2f9e6b", URL="scripts/mockctl", tooltip="socket 命令：up/status/start/stop/restart/logs/jobs/job/pool/open/reveal/quit；没开窗口也能一条命令拉起"];
+    "console.shell" -> "console.control" [style=invis];
+  }
+  subgraph "cluster_toolchain" {
+    label=<<b>工具链与需求管理</b>>; labeljust=l; fontsize=14;
+    style="rounded"; color="#868e96"; penwidth=1.6;
+    "tool.project" [label="工程生成", fillcolor="#dff3e8", color="#2f9e6b", URL="scripts/generate-project.sh", tooltip="由 project.yml 生成 Xcode 工程（XcodeGen）；新文件自动进 target"];
+    "tool.autotest" [label="自动化测试编排", fillcolor="#dff3e8", color="#2f9e6b", URL="scripts/run-autotest.sh", tooltip="契约测试 → 模拟器 → 真机三段；测试后恢复测试数据并清空成品"];
+    "tool.matrix" [label="素材生成流水线", fillcolor="#fff3d6", color="#c98a1b", URL="scripts/gen-combos.py", tooltip="组合枚举与 manifest；分批生成队列；编号落盘"];
+    "ops.openspec" [label="需求管理", fillcolor="#dff3e8", color="#2f9e6b", URL="openspec/changes", tooltip="每个需求一个 change 目录（proposal/design/tasks）；与代码改动一一对应"];
+    "tool.project" -> "tool.autotest" [style=invis];
+    "tool.autotest" -> "tool.matrix" [style=invis];
+    "tool.matrix" -> "ops.openspec" [style=invis];
+  }
+  "app.tryon2d.service" -> "mock.api.routes" [label="HTTP 契约
+（App 只发真实图片）", style=dashed, constraint=false, fontsize=9];
+  "console.control" -> "mock.api.routes" [label="socket 控制", style=dotted, constraint=false, fontsize=9];
+  "tool.autotest" -> "mock.api.web" [label="契约测试", style=dotted, constraint=false, fontsize=9];
+}
