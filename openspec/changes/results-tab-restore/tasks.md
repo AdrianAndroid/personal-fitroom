@@ -62,8 +62,10 @@
 - [ ] 8.5 `run-autotest.sh` 纳入 L1，三层任一失败整体非零，并打印失败用例名
 - [ ] 8.6 诊断信息：每次生成写 `Documents/Diagnostics/tryon.log`（滚动 200 条），失败态提供「复制诊断信息」
 - [ ] 8.7 测试数据隔离：`-fitroom.ui-tests` 下用独立库与独立成品目录，跑完不污染用户数据
-- [ ] 8.8 打包检查：`FitRoom.app` 内 `.jpg` 数量为 0
-- [ ] 8.9 保留一个运行中的 App 窗口供验收
+- [ ] 8.8 端到端对照：脚本读 `/api/overview` 的 `jobs.all` 断言「命中组合零请求」；读最新 job 的 `requested`/`resolved.slots`/`combo_id` 与 App 记录逐字段对照
+- [ ] 8.9 mock 服务补故障注入开关（`http_5xx` / `missing_field` / `empty_images` / `unknown_angle` / `image_404` / `slow`），默认关闭、不写进默认 `rules.json`
+- [ ] 8.10 打包检查：`FitRoom.app` 内 `.jpg` 数量为 0
+- [ ] 8.11 保留一个运行中的 App 窗口供验收
 
 ## 9. 口径订正（与代码同批提交）
 

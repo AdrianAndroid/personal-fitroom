@@ -66,6 +66,25 @@
 - **WHEN** 生成成功
 - **THEN** 诊断信息写入本地日志文件（滚动上限 200 条），供事后核对耗时与角度齐全性
 
+### Requirement: 服务端为测试提供审计与故障注入
+本地 mock 服务 SHALL 提供可供测试脚本读取的审计接口（已有 `/api/jobs`、`/api/jobs/<id>`、`/api/overview`，含请求的 `model_id`／`garment_ids`、解析出的槽位与 `combo_id`、`requested_code`／`served_code`、延迟与状态），并 SHALL 提供可编程的故障注入开关；故障注入 MUST 默认关闭，MUST NOT 影响正常联调与默认行为。
+
+#### Scenario: 断言命中缓存零请求
+- **WHEN** App 换到一套已有成品记录的组合
+- **THEN** 测试脚本在操作前后读取 `/api/overview` 的 `jobs.all`，两次相等，证明没有发起请求
+
+#### Scenario: 断言请求的确是这套
+- **WHEN** App 生成一套新组合
+- **THEN** 脚本读到最新 job 的 `mock.requested.model_id`／`garment_ids` 与 `resolved.slots`／`combo_id`，与 App 侧的记录逐字段对照
+
+#### Scenario: 故障注入
+- **WHEN** 测试脚本通过 `/api/rules`（或等价接口）开启指定故障：`http_5xx`、`missing_field`、`empty_images`、`unknown_angle`、`image_404`、`slow`
+- **THEN** 该服务的下一次（或按规则命中的）请求按指定方式异常返回；关闭后立即恢复正常
+
+#### Scenario: 故障注入不污染默认行为
+- **WHEN** 未开启故障注入
+- **THEN** 服务行为与现状完全一致；注入配置 MUST NOT 落进仓库的默认 `rules.json`
+
 ### Requirement: 测试数据隔离
 自动化测试 MUST 使用独立的数据目录，MUST NOT 读写用户真实素材与成品目录。
 
