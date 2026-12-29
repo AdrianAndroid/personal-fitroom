@@ -369,6 +369,16 @@ protocol PhotoPicking { func pick(kind: .single | .batch) async -> [PickedImage]
 - 衣橱与录入流程本次不动（抠图流水线是下一个变更）。
 - `Features/Outfits/OutfitsView.swift`（190 行零引用）不接回。
 
+## 自发边界（按现状定，可被推翻）
+
+| 项 | 现状 | 本次决定 |
+| --- | --- | --- |
+| 屏幕方向 | `Info.plist` 只有 `UIInterfaceOrientationPortrait` | 仍**仅竖屏**，不为横屏做布局 |
+| 设备 | 验收机 iPhone 11 | 只保证 iPhone 竖屏；iPad 分屏/多窗口不在范围 |
+| 动态字号 | 现有页面用 `minimumScaleFactor(0.8)` 防溢出 | 新页面沿用同一手法，**不专门做 Dynamic Type 重排** |
+| VoiceOver | 现有页面用系统默认读法，未加专门标签 | 新页面同现状，**不额外写无障碍标签** |
+| 语言 | 界面全中文，未做本地化 | 仍只中文 |
+
 ## 验证方式
 
 1. 单测：`SavedResult` 编解码（含老快照无 `results`）、签名三条路径一致、索引查询取最近一条、目录完整性判定。
