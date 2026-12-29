@@ -265,11 +265,13 @@ TabView(selection: $selectedTab)
   1) xcrun devicectl device copy to --device <UDID> \
        --domain-type appDataContainer --domain-identifier com.personal.fitroom.local \
        --source test-assets/garment-multiview/01-jeans --destination Documents/SeedPhotos/01-jeans
-  2) 以 -fitroom.seed-photos 启动一次 → App 用 PHPhotoLibrary(addOnly)
-     把它们写进相册「FitRoom 测试」，只灌一次（按相册存在性判重）
+  2) 以 -fitroom.seed-photos 启动一次 → App 用 PHPhotoLibrary 建「FitRoom 测试」相册
+     并写入这批图，只灌一次（按相册存在性判重）
 ```
 
 灌图入口只在调试/测试构建 + 启动参数下存在，正常构建没有这条路径；灌入的照片按「FitRoom 测试」相册名可一次性清理，不碰用户照片。
+
+建相册这件事有个权限细节：`PHPhotoLibrary` 的 addOnly 只能往相机胶卷写图，**建相册要读写权限**。所以测试构建声明读写用途说明、首次灌图时申请一次；正式构建不含此路径，用户手机不会因此多弹权限框。
 
 之后的 UI 用例靠模拟点击走完：点 `＋` → 选「录入衣服」→ 点正面槽 → 在真实面板里点一张 → 回 App 看预览 → 点背面槽 → 面板里点一张 → 名称校验 → 完成入库 → 重启回显 → 衣橱可见 → 可选进试穿。人像同理，只测正面与一个侧面两槽。
 
@@ -278,9 +280,10 @@ TabView(selection: $selectedTab)
 由此定死四条：
 
 - **衣服两槽全走真实面板**，逐槽单选、开两次面板。一次多选再分配方位会把「哪张去哪槽」的不确定性叠进来，不做。
-- **人像 8 槽只走 2 槽真面板**（正面 + 一个侧面），余下 6 槽由 L1 单测直接喂 `ImportImage` 验证落槽与缺项校验。开 8 次面板换不来额外信息，只换来 8 倍脆弱。
+- **人像 8 槽只走 2 槽真面板**（`front` + `fr45` 右前 45，相邻方位顺带验证不互相覆盖），余下 6 槽由 L1 单测直接喂 `ImportImage` 验证落槽与缺项校验。开 8 次面板换不来额外信息，只换来 8 倍脆弱。
 - **语料一次灌满 36 张后固定**，不重置、不重灌；断言用哈希，不用位置。
 - **门禁跑测试模拟器，真机冒烟进 `run-autotest.sh` 默认流程**。失败先判因：手工能选、只有框架取不到元素，是环境/定位问题；App 逻辑或契约不对才算缺陷。
+- **面板用例不重试**，首次失败即红。网络类仍允许重试一次，但报告必须标「重试后通过」，两类不混。
 
 真机跑同一套的冒烟版：打开面板 → 选到一张 → 回填 → 入库成功。相册混着用户照片，不断言选中的是正还是背。夹具取图只留作 L1 与快速回归，不能替代这条真流程当验收。
 

@@ -143,7 +143,7 @@
 自动化测试 MUST 以「测试素材真实存在于设备相册」为前提，走**真实**相册面板完成录入，MUST NOT 只靠预置沙盒或夹具取图来充当录入验证。
 
 - 模拟器：用 `xcrun simctl addmedia <udid> <files…>` 把 `test-assets/` 素材加进相册。
-- 真机：先用 `xcrun devicectl device copy to --domain-type appDataContainer --domain-identifier com.personal.fitroom.local` 把素材推到 App 容器，再以 `-fitroom.seed-photos` 启动，App 用 `PHPhotoLibrary` 的 addOnly 权限把它们写入相册的「FitRoom 测试」相册。
+- 真机：先用 `xcrun devicectl device copy to --domain-type appDataContainer --domain-identifier com.personal.fitroom.local` 把素材推到 App 容器，再以 `-fitroom.seed-photos` 启动，App 用 `PHPhotoLibrary` 把它们写入专用相册「FitRoom 测试」。**建相册需要相册读写权限**（addOnly 只能写相机胶卷、不能建相册），因此测试构建 MUST 声明读写用途说明并在首次灌图时申请；正式构建 MUST NOT 含此路径，用户手机不应因此多出权限框。
 - 灌图入口 MUST 只在调试/测试构建与测试参数下生效，正常构建 MUST NOT 出现该路径；灌入的照片 MUST 可按相册名一次性清理；素材 MUST NOT 打包进 App bundle。
 
 #### Scenario: 模拟器灌相册
@@ -204,7 +204,7 @@
 覆盖范围按素材类型分：
 
 - **衣服（正面、背面 2 槽）**：2 槽全部走真实面板，逐槽单选、开两次面板。MUST NOT 用一次多选再分配方位。
-- **人像（8 槽）**：真实面板 MUST 至少覆盖 2 槽（正面与一个侧面），其余 6 槽由 L1 单测直接喂 `ImportImage` 验证落槽与完整性校验。
+- **人像（8 槽）**：真实面板 MUST 覆盖 2 槽——正面 `front` 与右前 45 `fr45`（与正面相邻，顺带验证相邻方位不互相覆盖），其余 6 槽由 L1 单测直接喂 `ImportImage` 验证落槽与完整性校验。
 
 面板是系统出的 UI，元素标识不归 App 代码管，所以实施 MUST 先做一次**可达性实验**：进面板导出元素树，记下照片格子与确认按钮的可访问标识、以及选中后是回填还是需再点确认，并把结果写进验收说明固定使用。定位 MUST 选最稳的路径（如「第一个照片格子」），MUST NOT 依赖某个具体照片的内容或排序。
 
@@ -223,6 +223,17 @@
 #### Scenario: 面板不可达不等于功能坏
 - **WHEN** 失败仅表现为「测试框架找不到面板元素」，而同设备手工点击可正常选图
 - **THEN** 判定为环境/定位问题，先更新定位并重跑，MUST NOT 记为 App 功能缺陷
+
+### Requirement: 面板用例不重试，失败即红
+真实相册面板相关用例 MUST 不重试：首次失败即判定为失败并使整体转红。该规则与「真机网络类异常允许重试一次」并存、互不覆盖——网络类重试 MUST 在报告中标明「重试后通过」，面板类 MUST NOT 有任何重试。
+
+#### Scenario: 面板用例首次失败即红
+- **WHEN** 真实面板用例在首次执行中失败
+- **THEN** 不重试，直接报失败；报告 MUST NOT 出现同一面板用例的第二次尝试
+
+#### Scenario: 与网络重试不混淆
+- **WHEN** 同一次运行里既有面板用例失败也有网络类失败
+- **THEN** 网络类可按规则重试一次并标记，面板类仍保持不重试
 
 ### Requirement: 门禁在测试模拟器，真机冒烟进默认流程
 CI 门禁 MUST 跑在上述真实面板用例上，执行设备是测试专用模拟器；真机 MUST 跑同一套的冒烟版，且**进入 `run-autotest.sh` 默认流程**，不是只在验收时手动补跑。
