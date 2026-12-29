@@ -138,6 +138,10 @@
 - **WHEN** 真机未安装本 App，执行 `devicectl device copy to --domain-type appDataContainer`
 - **THEN** 脚本 MUST 以非零退出并明确提示「先装 App」，MUST NOT 报告灌图成功
 
+#### Scenario: 安装状态以容器探测为准
+- **WHEN** 脚本需要判断真机上 App 是否已安装
+- **THEN** MUST 用 `devicectl device info files --domain-type appDataContainer --domain-identifier <bundle-id>` 能否列出 `Documents`/`Library` 判定，MUST NOT 用 `devicectl device info apps` 的条目数判定（实测该列表对本 App 返回 0 条，但 App 已安装、容器可读）
+
 #### Scenario: 正常构建不可灌
 - **WHEN** 以正式构建、无测试参数启动
 - **THEN** 没有任何灌相册路径，也读不到容器里的种子目录

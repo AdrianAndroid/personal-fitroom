@@ -251,7 +251,9 @@ TabView(selection: $selectedTab)
 
 还有一条会咬人的：**同一文件重复 `addmedia` 不新增照片**（实测二次灌入后相册总数仍是 8）。所以用例开始前必须重置相册（擦除模拟器或清掉测试照片），不能指望「再灌一次就不一样」。
 
-**真机侧尚未实测**：`devicectl device info apps` 显示这台 iPhone 当前没有装本 App（开发 App 数 0），`copy to appDataContainer` 缺容器无法验证。脚本必须先判「App 已装」，否则直接非零退出并提示，不许假装成功。
+**真机侧已实测通过（2026-12-29）**：`devicectl device copy to --domain-type appDataContainer --domain-identifier com.personal.fitroom.local --source test-assets/garment-multiview/01-jeans --destination Documents/SeedPhotos` 成功，容器路径 `/private/var/mobile/Containers/Data/Application/678B1AB3-…/Documents/SeedPhotos`，`front.jpg` 与 `back.jpg` 各 16 KB 都在（时间戳沿用源文件 2026-12-24 13:56）。
+
+这里踩过一个坑，记下来：**不能拿 `devicectl device info apps` 判断 App 装没装**。它对这台 iPhone 返回「开发 App 数 0」，但 App 明明装着、数据容器可读——那个列表只覆盖一类开发签名 App。要判断装没装，直接用容器探测：`devicectl device info files --domain-type appDataContainer --domain-identifier <bundle-id>`，能列出 `Documents`/`Library` 就是装着；报错才是没装。脚本据此判前置，未装时非零退出并提示，不许假装成功。
 
 两条灌相册的路径：
 

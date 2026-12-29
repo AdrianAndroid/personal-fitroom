@@ -40,18 +40,23 @@ xcrun simctl addmedia <UDID> test-assets/garment-multiview/01-jeans/front.jpg ..
 
 对同一批文件再执行一次 `addmedia`，`ZASSET` 总数仍是 8，不产生新照片。意味着「想换顺序就再灌一次」也走不通；用例开始前必须重置相册。
 
-## 五、真机侧：暂无法验证（缺容器）
+## 五、真机侧：实测通过（先踩了一个判断错误）
 
-`xcrun devicectl device info apps --device C2D45033…` 解析出开发 App 数 **0**，这台 iPhone 当前没装本 App，`--domain-type appDataContainer` 没有目标容器，`copy to` 无法验证。
+第一次我用 `xcrun devicectl device info apps --device C2D45033…` 判断装没装，解析出开发 App 数 **0**，据此在需求里写下「真机缺容器、无法验证」。**这个判断是错的**——App 明明装着。
 
-已确认命令本身支持该 domain：
+改判依据：`devicectl device info files --domain-type appDataContainer --domain-identifier com.personal.fitroom.local` 能正常列出容器，根下 `Documents`、`Library` 全在，`Library/Application Support/FitRoom/fitroom-local-state.json` 也读得到。所以 `device info apps` 那个列表并不覆盖本 App，不能用来判安装状态。
+
+随后实测推文件：
 
 ```
-xcrun devicectl device copy to --device <UDID> --domain-type appDataContainer \
-  --domain-identifier com.personal.fitroom.local --source <dir> --destination Documents/SeedPhotos
+xcrun devicectl device copy to --device C2D45033-0E97-5F3F-BD74-A0E97B808445 \
+  --domain-type appDataContainer --domain-identifier com.personal.fitroom.local \
+  --source test-assets/garment-multiview/01-jeans --destination Documents/SeedPhotos
 ```
 
-真机补测列为任务 8.25：先装 App、再推一对单品、用 `copy from` 拉回比对；未装 App 时脚本必须非零退出并提示，不许报成功。
+结果成功：容器路径 `/private/var/mobile/Containers/Data/Application/678B1AB3-F357-471F-BE11-98BD522D7226/Documents/SeedPhotos`，`front.jpg` 与 `back.jpg` 各 16 KB 都在（时间戳沿用源文件 2026-12-24 13:56）。
+
+结论：真机灌文件这条路是**通的**，只差 App 内 `-fitroom.seed-photos` 入口把这批文件用 `PHPhotoLibrary` 写进相册（属于实施阶段）。判安装状态一律用容器探测，不用 `info apps`。
 
 ## 六、需求因此改了哪几处
 
@@ -61,4 +66,4 @@ xcrun devicectl device copy to --device <UDID> --domain-type appDataContainer \
 
 ## 七、结论
 
-模拟器这条路今天就能跑通，可作为 CI 门禁的基础；真机这条路的形式已确认（`devicectl` 支持 appDataContainer），但要在装了 App 之后才谈得上验证。全程未写一行 App 代码。
+两条路都已实测：模拟器 `simctl addmedia` 能灌，真机 `devicectl copy to appDataContainer` 能推。剩下的是 App 内灌图入口（`-fitroom.seed-photos`），属于实施阶段。全程未写一行 App 代码。

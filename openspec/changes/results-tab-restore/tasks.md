@@ -89,7 +89,7 @@
 - [ ] 8.22 真机断言纪律：禁时间断言；失败先读诊断日志与 `/api/jobs` 判因，仅网络类允许重试一次
 - [ ] 8.23 打包检查：`FitRoom.app` 内 `.jpg` 数量为 0
 - [ ] 8.24 保留一个运行中的 App 窗口供验收
-- [ ] 8.25 真机 `copy to appDataContainer` 补测：先装 App 再推一对单品，`copy from` 拉回比对；未装 App 时脚本必须非零退出
+- [ ] 8.25 真机 `copy to appDataContainer` 脚本化（命令已实测通过：推到 `Documents/SeedPhotos` 成功）：判安装用容器探测、推前清旧目录、推后 `copy from` 拉回比对；未装 App 时非零退出
 
 ## 9. 口径订正（与代码同批提交）
 
