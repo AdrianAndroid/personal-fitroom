@@ -8,7 +8,7 @@
 四个页签 = 产品地图 / 架构分层 / 一次试穿的链路 / 模块台账（可搜索筛选，点一行展开边界、不变量、坑、联动、验收方式）。
 节点在 SVG 里可点，直接跳到源码文件。
 
-需要纯文本版（终端 / git diff / 贴进 AI 上下文）时看 [`../architecture.md`](../architecture.md)：架构图与试穿流程图各一张 ASCII 图，和这里的 SVG 由同一份 `model.toml` 口径支撑。
+需要纯文本版（终端 / git diff / 贴进 AI 上下文）时看 [`../../openspec/specdesk/architecture/0.1.0-baseline.md`](../../openspec/specdesk/architecture/0.1.0-baseline.md)：架构图与试穿流程图各一张 ASCII 图，和这里的 SVG 由同一份 `model.toml` 口径支撑。
 
 ## AI 读
 
