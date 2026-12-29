@@ -220,8 +220,9 @@ TabView(selection: $selectedTab)
 
 | 能力 | App 单测 | App 真机 UI | 服务端契约 | 端到端（真机 ↔ mock） |
 | --- | --- | --- | --- | --- |
-| 素材录入（向导全流程） | ✅ 夹具取图 | ✅ 点＋→选槽→取图→预览→校验→入库→重启回显 | — | — |
-| 系统相册面板本体 | — | ⚠️ 只做 1 条真机冒烟（面板滚动/搜索/排序是系统行为，版本与语言一变就碎），不进 CI | — | — |
+| 素材录入（真实面板全流程） | — | ✅ 模拟器门禁：点＋→选槽→**真面板选图**→预览→校验→入库→重启回显；真机同用例作冒烟 | — | — |
+| 系统面板内部滚动/搜索/排序 | — | ⚠️ 系统行为，版本与语言一变就碎，不作为断言对象 | — | — |
+| 夹具取图 | ✅ 逻辑 | ✅ 仅快速回归，不得替代真面板验收 | — | — |
 | 组合签名三路径一致 | ✅ | ✅ | — | ✅ |
 | 命中已有组合零请求 | ✅ 桩计数 | ✅ | — | ✅ 读 `/api/overview` 的 `jobs.all` 前后相等 |
 | 生成落盘/一条一目录 | ✅ | ✅ | — | ✅ |
@@ -234,21 +235,47 @@ TabView(selection: $selectedTab)
 
 **服务端需要补的一项能力**：故障注入开关（`http_5xx` / `missing_field` / `empty_images` / `unknown_angle` / `image_404` / `slow`），默认关闭、不写进仓库默认 `rules.json`。审计侧不用新增——`/api/overview`、`/api/jobs`、`/api/jobs/<id>` 已经带了 `model_id`、`garment_ids`、`resolved.slots`、`combo_id`、`requested_code`、`served_code`、延迟与状态。
 
-### 相册取图为什么能测（以及哪一块真的测不了）
+### 真流程：先把素材放进相册，再走真实面板
 
-`ImportWizardView` 现在直接用 SwiftUI `.photosPicker`，取图结果落在 `PhotosPickerItem` → `loadSingle/loadBatch` → `ImportImage`。把这一层抽成协议即可注入：
+素材够不够：**单品 18 套 × 正/背 2 张 = 36 张**（`test-assets/garment-multiview/01-jeans … 18-dark-henley`，覆盖上装、下装、鞋、包、眼镜，刚好能搭出一整套完整组合），人像 1 套 8 方位，`tools/mock-tryon-api/pool/` 另有 141 套成品。录入与试穿都够用。
+
+单品进相册后有个真实问题：面板里一堆照片，UI 测试怎么保证「正面槽拿到 front、背面槽拿到 back」？做法是按用例预置成对单品，并让用例开始时相册内容确定：
+
+- 模拟器：擦除后只灌本次这一对（2 张），面板里第一张 = front、第二张 = back，顺序可断言。
+- 真机：相册混着用户照片，只靠「FitRoom 测试」相册定位；无法保证顺序时只断言「选中 → 该槽有预览 → 入库成功」，不断言是哪一张。要精确断言正/背槽，回模拟器做。
+- 每个用例开始前重置测试相册，不依赖上一个用例的残留。
+
+两条灌相册的路径：
 
 ```
-protocol PhotoPicking {
-    func pick(kind: .single | .batch) async -> [PickedImage]   // data + 建议角度
-}
-├─ PhotosUIPicker      生产实现：.photosPicker 面板（用户真实交互）
-└─ FixturePhotoPicker  测试实现：从夹具目录按序返回图片，仅 -fitroom.photo-picker=fixture 时启用
+模拟器（能全自动）
+  xcrun simctl addmedia <UDID> test-assets/garment-multiview/01-jeans/front.jpg  .../back.jpg
+
+真机（iOS 没有命令行写相册，两步）
+  1) xcrun devicectl device copy to --device <UDID> \
+       --domain-type appDataContainer --domain-identifier com.personal.fitroom.local \
+       --source test-assets/garment-multiview/01-jeans --destination Documents/SeedPhotos/01-jeans
+  2) 以 -fitroom.seed-photos 启动一次 → App 用 PHPhotoLibrary(addOnly)
+     把它们写进相册「FitRoom 测试」，只灌一次（按相册存在性判重）
 ```
 
-这样 UI 测试能走完整链路（点＋ → 选槽 → 取图 → 预览 → 校验 → 完成 → 入库 → 重启回显 → 能试穿），只有「面板长什么样、怎么滚」这一块交给系统。权限三态（拒绝 / 受限 / 完整）由注入的假实现模拟，验证引导文案。
+灌图入口只在调试/测试构建 + 启动参数下存在，正常构建没有这条路径；灌入的照片按「FitRoom 测试」相册名可一次性清理，不碰用户照片。
 
-真面板仍保留 1 条真机冒烟：打开面板、处理权限弹窗、点第一张。它脆弱（iOS 版本、语言、相册内容），所以不进 CI 门禁，失败记为已知脆弱项。
+之后的 UI 测试走真面板：点槽 → 面板 → 处理权限弹窗（`addUIInterruptionMonitor` 或 springboard 的「允许」）→ 点第一张 → 回 App 看预览 → 完成入库 → 重启回显 → 可试穿。
+
+分层：**模拟器必过（进 CI 门禁）**，真机同用例作为验收冒烟（面板元素随 iOS 版本/语言变，脆弱项记录，不据此判缺陷）。夹具取图只留作 L1 与快速回归，不能替代这条真流程当验收。
+
+### 夹具取图的定位（只做快速回归）
+
+`ImportWizardView` 用的是 SwiftUI `.photosPicker`，取图结果落在 `PhotosPickerItem` → `loadSingle/loadBatch` → `ImportImage`。把这层抽成 `PhotoPicking` 协议后可以有两条实现：
+
+```
+protocol PhotoPicking { func pick(kind: .single | .batch) async -> [PickedImage] }
+├─ PhotosUIPicker      生产：真实面板（验收走这条）
+└─ FixturePhotoPicker  测试：按序返回夹具图，仅 -fitroom.photo-picker=fixture 时启用
+```
+
+夹具版的价值是**快**：L1 逻辑测试和日常快速回归用它，不依赖相册状态与系统面板。但它不能替代上面的真面板用例当验收——否则「面板打开、权限弹窗、选图回填」这几段又回到没测的状态。权限三态（拒绝 / 受限 / 完整）则在夹具实现里注入，验证引导文案。
 
 ### 测不到的边界（诚实清单）
 
@@ -258,7 +285,7 @@ protocol PhotoPicking {
 | 系统主动清缓存 | 无法脚本化触发 iOS 的缓存回收 | 手动造「目录缺图」来验证不完整态 |
 | 磁盘写满 | 真机难以稳定复现 | 单测里注入写失败，验证回滚（删半成品目录、不落记录） |
 | 真实第三方 API 差异 | mock 只自洽，不代表第三方形状 | 切真接口时先跑一遍契约测试，按差异改契约文档 |
-| 相册系统选择器的交互 | 系统 UI 不受 App 控制 | UI 测试用预置素材走「已完成录入」的状态 |
+| 相册面板内部滚动、搜索、分组排序 | 系统 UI 不受 App 控制，版本与语言一变就碎 | 只断言「打开 → 允许权限 → 点第一张 → 回填」这条主路径；面板内部细节不作断言 |
 
 ### 服务端 bug 的判定与处置
 
