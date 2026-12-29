@@ -92,8 +92,11 @@ final class StudioViewModel {
         let store = JSONLocalStore(directory: base)
         if arguments.contains("-fitroom.reset") {
             try? FileManager.default.removeItem(at: store.fileURL)
-            // 成品图目录一起清：清完记录就没了，留着图只会变成孤儿
-            try? FileManager.default.removeItem(at: ResultStore.root)
+            // 成品图目录一起清：清完记录就没了，留着图只会变成孤儿。
+            // 这里**必须**用 base 派生的测试目录，不能用 ResultStore.root——
+            // 后者取决于进程参数，一旦判定为正式模式就会把用户真机上的成品图删光
+            // （12-30 实测过：主库 Results 被清空，20 条记录只剩空壳）。
+            try? FileManager.default.removeItem(at: base.appendingPathComponent("Results", isDirectory: true))
         }
         return store
     }
