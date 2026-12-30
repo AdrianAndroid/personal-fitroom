@@ -119,3 +119,27 @@ scripts/prune-shell-results.sh --apply  # 先备份状态到 /tmp，再清空壳
 - 服务端侧已经能对账：`scripts/verify-results-e2e.sh` 报「一套组合只有一条记录（4 条，无重复签名）」「对账通过」；`--snapshot-jobs` → 操作 → `--expect-no-new-job` 报「服务端 job 总数：30 → 30，命中组合零请求」。
 - App 侧新写了 `ResultsCacheHitTests`（不带 `-fitroom.ui-tests`，在**主库**上点选，命中时不许出进度遮罩）。本机主库当前的选品面板里定位不到 `tryOn2DItem-*` 卡片，用例已改成「找不到卡片就 XCTSkip」，避免默认流程变红。
 - 也就是说：零请求这条只拿到了服务端 job 计数的证据，**没拿到「App 确实点了命中组合」的证据**，所以 8.8 保持未勾。
+
+## 五、测试补充三项（3.1 / 5.14 / 5.15，2026-12-30）
+
+### 5.14 遮罩时序：在状态机层断言
+`apps/ios/FitRoomTests/GenerationCenterTests.swift` 四条，模拟器全通过：
+- 250ms 内结束的请求不出现遮罩（不闪）；
+- 过 250ms 遮罩出现，`end()` 之后至少再留 400ms 才收；
+- `cancel()` 每按一次 `cancelRequested` 加一（试穿页靠 `.onChange` 接住，避免闭包捕旧值）；
+- 结束后 `progress` 归零，下一次不会从上次位置起跳。
+UI 层「遮罩盖住 Tab 栏与顶栏、期间只有取消可点」由真机用例与 `docs/dev-log/assets/2026-12-30-results/` 截图覆盖。
+
+### 5.15 隐式取消：单测桩 + 真机日志
+单测只守「取消计数」这条接口；「用户取消 vs 换单品触发的隐式取消」是 `TryOn2DView.cancelGeneration(reason:)` 的入参，View 层不可单测，仍然由真机诊断日志 `Documents/Diagnostics/tryon.log` 作证（`换单品 · 隐式取消` / `用户取消` 两串）。
+
+### 3.1 客户端 dHash 与服务端 dHash：**实测不一致，任务保持未勾**
+用 Pillow 版 `fingerprint.py` 对同一张图算 256 bit，和客户端 `ImageFingerprint`（CGContext + DeviceGray + 高插值）逐位比：
+- `06-vest-360/front.jpg`：距离 **154** / 256
+- `07-tan-trousers/front.jpg`：距离 **121** / 256
+
+满分 256 下这个距离说明两边**不是同一套指纹**（灰度公式与缩放插值不同；服务端自己也有 pil / sips 两条解码路径，彼此也不逐位一致）。
+
+影响面：生产链路不跨端比指纹 —— App 只用它做本地录入查重（同图重编码后距离 ≤ 12，已由 `ImageFingerprintStabilityTests` 守住），服务端靠编号回放成品。所以不阻塞功能，但「客户端与服务端指纹可互换」这个假设不成立。
+
+落地方式：`ImageFingerprintStabilityTests` 留两条断言（重编码稳定性、与 python 参考值已知不一致），把差异钉住；任务 3.1 不改口径、不勾选，等真要做跨端比对时再统一算法。
