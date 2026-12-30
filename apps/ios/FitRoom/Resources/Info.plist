@@ -22,6 +22,8 @@
     <string>1</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>只在你点「录入/保存」时读取你选中的照片；导入的素材存在本机沙盒里。</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>用于把当前试穿成品图保存到相册。</string>
     <key>NSLocalNetworkUsageDescription</key>

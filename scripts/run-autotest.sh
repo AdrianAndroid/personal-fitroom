@@ -36,6 +36,20 @@ SEED_ARGS=()
 [[ -n "$DEV_UDID" && "$SIM_ONLY" -eq 0 ]] && SEED_ARGS+=(--device "$DEV_UDID")
 [[ "$REINSTALL" -eq 1 ]] && SEED_ARGS+=(--reinstall)
 
+# 相册面板用例（PhotoPickerRealPanelTests / SeedPhotoInstallTests / SeedAlbumCleanupTests）要真实相册里有照片：
+# 模拟器走 `simctl addmedia`，真机走容器推图再带 `-fitroom.seed-photos` 启动一次 App 灌进「FitRoom 测试」相册
+seed_photo_library() {
+  bash scripts/seed-photos.sh --all >/dev/null 2>&1 || echo "警告：真机容器推图失败" >&2
+  if [[ -n "$DEV_UDID" && "$SIM_ONLY" -eq 0 ]]; then
+    xcrun devicectl device process launch --device "$DEV_UDID" com.personal.fitroom.local \
+      -- -fitroom.seed-photos >/dev/null 2>&1 || true
+    sleep 20
+  fi
+  if [[ -n "$SIM_UDID" && "$DEV_ONLY" -eq 0 ]]; then
+    bash scripts/seed-photos.sh --simulator "$SIM_UDID" >/dev/null 2>&1 || echo "警告：模拟器相册灌图失败" >&2
+  fi
+}
+
 restore_data() {
   local status=$?
   echo "=== 测试结束（exit=${status}），恢复测试数据并清空成品 ==="
@@ -48,6 +62,9 @@ restore_data() {
   return "${status}"
 }
 trap restore_data EXIT
+
+echo "=== 0/3 相册语料（真实面板用例的前提） ==="
+seed_photo_library
 
 echo "=== 1/3 服务端契约测试（L3） ==="
 overall=0
